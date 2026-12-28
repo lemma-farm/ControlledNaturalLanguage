@@ -9,7 +9,7 @@ const views = ['text','cnl'];
 const saved = [null,null];
 const escapeHTML = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const json = async path => {
-  const response = await fetch(path);
+  const response = await fetch(path+'?v=3');
   if (!response.ok) throw new Error(path+' · '+response.status);
   return response.json();
 };
@@ -146,7 +146,7 @@ function highlight(){
   document.querySelectorAll('.unit').forEach(el=>{
     const index=Number(el.dataset.i);
     const same=!!s&&el.dataset.sentence===(s.sentence||s.id);
-    const statement=s?.id.startsWith('T');
+    const statement=!!s&&s.id.startsWith('T');
     el.classList.toggle('context',!mark&&statement&&same&&index!==k);
     el.classList.toggle('active',!!s&&(mark||statement?index===k:same));
     el.classList.toggle('chosen',index===selected&&mark);

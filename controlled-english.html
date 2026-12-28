@@ -110,7 +110,8 @@ split      = "First suppose that", prop, ".", block,
 branch     = prop, ", then define", assignment, ".", block ;
 reductio   = "Assume for contradiction that", prop, ".",
              block ;
-step       = binder | assume | define | infer | choose ;
+step       = binder | assume | define | infer | choose | conditional ;
+conditional = ( "If" | "As before, if" ), prop, ", then", prop, "." ;
 binder     = binderForm | "Fix", bound, "." ;
 assume     = "Suppose that", prop, "." | hypothesisForm ;
 define     = "Define", name, "on", region, "by", equation, "."
@@ -207,6 +208,7 @@ digit      = ? one ASCII digit ? ;</code></pre>
 <tr><td>Let · Fix</td><td>A typed binder consumes a matching universal goal. For <code>Fix $x∈S$.</code> require <code>∀ x, x ∈ S → P x</code>. Introduce fresh <code>x</code> and membership evidence, leaving <code>P x</code>.</td></tr>
 <tr><td>Suppose</td><td>For a goal <code>P → Q</code>, require the stated hypothesis to match <code>P</code>. Extend the child context by that assumption and prove <code>Q</code>.</td></tr>
 <tr><td>Define · Let</td><td>Check the right side before binding the new name. In <code>g(x)=t</code>, only the formal parameter is fresh inside <code>t</code>. Require the same function name in both positions of a <code>Define</code> sentence. An explicit domain fixes the argument type. Otherwise infer it uniquely or reject the definition.</td></tr>
+<tr><td>If P, then Q</td><td>Assert the implication <code>P → Q</code>. A proof of it may assume <code>P</code> locally while showing <code>Q</code>. Neither proposition enters the surrounding context on its own. The separate “then define” production instead opens a guarded case.</td></tr>
 <tr><td>Since · From</td><td>Resolve the stated premise from the local context. Produce a separate obligation for the announced consequence, with the premise recorded as evidence. A missing premise is itself an obligation.</td></tr>
 <tr><td>Assert · By</td><td>For an assertion of <code>P</code>, require evidence only of <code>P</code>. Attach any optional “By …” phrase to the atom as search guidance. It contributes no premise, binding or goal.</td></tr>
 <tr><td>Choose</td><td>For <code>choose $c∈S$ such that P</code>, require evidence of <code>∃ c, c ∈ S ∧ P c</code>. Bind <code>c</code> in the predicate and subsequent block, never in <code>S</code> or a preceding hint. Unpack membership and predicate separately. A suggested lemma leaves the existential target unchanged.</td></tr>

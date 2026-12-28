@@ -27,6 +27,8 @@ Serve the repository root with `python3 -m http.server 4173 --bind 127.0.0.1`. O
 - Each file in [definitions](definitions/) lists direct vocabulary with a meaning, parameterized phrase or role-specific forms, and optional Lean text or reference. [vocabulary.json](vocabulary.json) holds shared type and binder forms.
 - Use dollar signs for inline math and double dollar signs for display math. Escape TeX backslashes in JSON. No raw HTML is needed.
 
+For the optional browser smoke test, make Playwright and its Chromium browser available, start the server, then run `node tests/browser.cjs`. Its first argument can override the default local URL.
+
 ## Attribution
 
 U03 and U08 retypeset and annotate proofs from Jiří Lebl, [Basic Analysis I, v6.3](https://www.jirka.org/ra/realanal.pdf), © 2009–2026. U10 adapts his [Basic Analysis II](https://www.jirka.org/ra/realanal2.pdf). These materials and adaptations use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). U06 and U07 adapt Lehman, Leighton and Meyer, [Mathematics for Computer Science](https://courses.csail.mit.edu/6.042/spring18/mcs.pdf), under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). R09 adapts Anup Rao, [Coding for Sunflowers](https://doi.org/10.19086/da.11887), under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Individual records identify changes. Linked books and papers retain their own terms.
