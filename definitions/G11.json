@@ -15,11 +15,6 @@
     "phrase": "{A} is predictable for {F}"
   },
   {
-    "name": "Conditional variance clock",
-    "meaning": "The predictable quadratic variation of a centered row is $V_{n,j}=\\sum_{k\\le j}E(X_{n,k}^2\\mid\\mathcal F_{n,k-1})$.",
-    "phrase": "{V} is the conditional variance clock of {X}"
-  },
-  {
     "name": "Conditional Lindeberg condition",
     "meaning": "For every $a>0$, the sum of conditional second moments of increments on $\\{|X_{n,k}|>a\\}$ tends to zero in probability as $n\\to\\infty$.",
     "phrase": "{X} satisfies the conditional Lindeberg condition for {F}"
@@ -38,11 +33,6 @@
     "name": "Stopping time",
     "meaning": "A random time $T$ is a stopping time if $\\{T\\le t\\}\\in\\mathcal F_t$ for every $t$.",
     "phrase": "{T} is a stopping time for {F}"
-  },
-  {
-    "name": "Brownian embedding",
-    "meaning": "A row is embedded in Brownian motion if its partial sums have the joint distribution of Brownian values at an increasing sequence of stopping times.",
-    "phrase": "{T} embeds the partial sums of {X} in {B}"
   },
   {
     "name": "Modulus of continuity",

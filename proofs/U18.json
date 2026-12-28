@@ -1,487 +1,2053 @@
 {
-  "kind": "reconstruction",
-  "credit": "Independent reconstruction of the real Stone–Weierstrass theorem. See Jiří Lebl, Basic Analysis II, v6.3, §11.7. The absolute-value approximation is proved here by a polynomial recurrence.",
+  "kind": "source",
+  "flow": true,
+  "heading": "The Stone–Weierstrass theorem",
+  "credit": "Jiří Lebl, Basic Analysis II, v6.3, © 2012–2026 Jiří Lebl, §11.7, pp. 179–187, Theorem 11.7.1 through Theorem 11.7.12. Retypeset from the author’s TeX with figures cropped from the published PDF. Source, adapted controlled English and editorial additions under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).",
   "imports": [
-    "Compactness via finite subcovers",
-    "Uniform limits of continuous functions are continuous",
-    "Elementary properties of the supremum norm"
+    "Ratio test",
+    "Uniform continuity on compact sets",
+    "Density of rational numbers",
+    "Countable unions of countable sets",
+    "Proposition 11.7.6 is left as an exercise by the author."
   ],
   "steps": [
     {
-      "id": "01",
-      "op": "Fix",
-      "text": "Let $X$ be a compact metric space and $A\\subseteq C(X,\\mathbb R)$ a real algebra that separates points and vanishes nowhere collectively.",
-      "cnl": "Fix a compact metric space $X$ and a real algebra $A\\subseteq C(X,\\mathbb R)$ that separates points and has no common zero."
-    },
-    {
-      "id": "02",
-      "op": "Explain",
-      "text": "For each $x\\in X$ some member of $A$ is nonzero at $x$, but $A$ need not initially contain the constant function $1$.",
-      "cnl": "At every $x\\in X$ some function in $A$ is nonzero at $x$, although $A$ need not contain the constant function $1$."
-    },
-    {
       "id": "03",
-      "op": "Case",
-      "text": "If $X$ is empty there is only one real-valued function, so density is immediate.",
-      "cnl": "If $X$ is empty, the real-valued function is unique and density follows at once."
+      "sentence": "03",
+      "op": "Define",
+      "text": "Proof. For $x \\in [0,1]$, define $$ g(x) \\coloneqq f\\bigl((b-a)x+a\\bigr)-f(a) - x\\bigl(f(b)-f(a)\\bigr) . $$",
+      "cnl": "Proof. For each $x \\in [0,1]$ put $$ g(x) \\coloneqq f\\bigl((b-a)x+a\\bigr)-f(a) - x\\bigl(f(b)-f(a)\\bigr) . $$",
+      "page": 179,
+      "pdfPage": 179,
+      "paragraph": true
     },
     {
       "id": "04",
-      "op": "Assume",
-      "text": "Henceforth $X\\ne\\varnothing$.",
-      "cnl": "For the rest of the proof assume $X\\ne\\varnothing$."
+      "sentence": "04",
+      "op": "Reduce",
+      "text": "If we prove the theorem for $g$ and find the sequence $\\{ p_n \\}_{n=1}^\\infty$ for $g$, it is proved for $f$ as we simply composed with an invertible affine function and added an affine function to $f$.",
+      "cnl": "It suffices to prove the theorem for $g$ and obtain the sequence $\\{ p_n \\}_{n=1}^\\infty$ for $g$, since the change from $f$ only composes with an invertible affine map and adds an affine function to $f$.",
+      "page": 179,
+      "pdfPage": 179,
+      "paragraph": false
     },
     {
       "id": "05",
-      "op": "Define",
-      "text": "Let $B$ be the closure of $A$ in the uniform norm.",
-      "cnl": "Define $B$ as the uniform closure of $A$."
+      "sentence": "05",
+      "op": "Explain",
+      "text": "We reverse the process and apply that to our $p_n$, to obtain polynomials approximating $f$.",
+      "cnl": "Apply the inverse construction to the $p_n$ to obtain polynomial approximants to $f$.",
+      "page": 179,
+      "pdfPage": 179,
+      "paragraph": false
     },
     {
       "id": "06",
-      "op": "Derive",
-      "text": "The continuity of addition, scalar multiplication and multiplication in that norm makes $B$ a closed real algebra.",
-      "cnl": "Since addition, scalar multiplication and multiplication are continuous in the uniform norm, $B$ is a closed real algebra."
+      "sentence": "06",
+      "op": "Observe",
+      "text": "The function $g$ is defined on $[0,1]$ and $g(0)=g(1)=0$.",
+      "cnl": "The domain of $g$ is $[0,1]$ and $g(0)=g(1)=0$.",
+      "page": 179,
+      "pdfPage": 179,
+      "paragraph": false
     },
     {
       "id": "07",
-      "op": "Explain",
-      "text": "We first obtain absolute values without using any constant function in the algebra.",
-      "cnl": "First derive closure under absolute value without assuming that constant functions belong to the algebra."
+      "sentence": "07",
+      "op": "Define",
+      "text": "For simplicity, assume that $g$ is defined on $\\mathbb{R}$ by letting $g(x) \\coloneqq 0$ if $x < 0$ or $x > 1$.",
+      "cnl": "For convenience extend $g$ to $\\mathbb{R}$ by setting $g(x) \\coloneqq 0$ when $x < 0$ or $x > 1$.",
+      "page": 179,
+      "pdfPage": 179,
+      "paragraph": false
     },
     {
       "id": "08",
-      "op": "Define",
-      "text": "Set $p_0(t)=0$ and $p_{n+1}(t)=p_n(t)+(t^2-p_n(t)^2)/2$.",
-      "cnl": "Define $p_0(t)=0$ and recursively define $p_{n+1}(t)=p_n(t)+(t^2-p_n(t)^2)/2$."
+      "sentence": "08",
+      "op": "Derive",
+      "text": "This extended $g$ is continuous.",
+      "cnl": "The extension of $g$ is continuous.",
+      "page": 179,
+      "pdfPage": 179,
+      "paragraph": false
     },
     {
       "id": "09",
-      "op": "Derive",
-      "text": "Each $p_n$ is a polynomial with zero constant term by induction.",
-      "cnl": "By induction, every $p_n$ is a polynomial whose constant term is zero."
+      "sentence": "09",
+      "op": "Define",
+      "text": "Define $$ c_n \\coloneqq {\\left( \\int_{-1}^1 {(1-x^2)}^n\\,dx \\right)}^{-1} , \\qquad q_n(x) \\coloneqq c_n (1-x^2)^n . $$",
+      "cnl": "Put $$ c_n \\coloneqq {\\left( \\int_{-1}^1 {(1-x^2)}^n\\,dx \\right)}^{-1} , \\qquad q_n(x) \\coloneqq c_n (1-x^2)^n . $$",
+      "page": 179,
+      "pdfPage": 179,
+      "paragraph": true
     },
     {
       "id": "10",
-      "op": "Fix",
-      "text": "For $|t|\\le 1$, put $s=|t|$.",
-      "cnl": "Given $|t|\\le 1$, set $s=|t|$."
+      "sentence": "10",
+      "op": "Explain",
+      "text": "The choice of $c_n$ is so that $\\int_{-1}^1 q_n(x)\\,dx = 1$.",
+      "cnl": "Choose $c_n$ in this way to ensure $\\int_{-1}^1 q_n(x)\\,dx = 1$.",
+      "page": 179,
+      "pdfPage": 179,
+      "paragraph": false
     },
     {
       "id": "11",
-      "op": "Rewrite",
-      "text": "The error factors as $$s-p_{n+1}(t)=(s-p_n(t))\\left(1-\\frac{s+p_n(t)}2\\right).$$",
-      "cnl": "Factor the approximation error as $$s-p_{n+1}(t)=(s-p_n(t))\\left(1-\\frac{s+p_n(t)}2\\right).$$"
+      "sentence": "11",
+      "op": "Refer",
+      "text": "See Figure 11.8.",
+      "cnl": "Consult Figure 11.8.",
+      "page": 179,
+      "pdfPage": 179,
+      "paragraph": false
     },
     {
       "id": "12",
-      "op": "Derive",
-      "text": "Starting at $p_0=0$, the recurrence and factorization imply $0\\le p_n(t)\\le p_{n+1}(t)\\le s$ by induction.",
-      "cnl": "From $p_0=0$, use the recurrence and factorization to prove $0\\le p_n(t)\\le p_{n+1}(t)\\le s$ by induction."
+      "sentence": "12",
+      "op": "Figure",
+      "text": "Figure 11.8: Plot of the approximate delta functions $q_n$ on $[-1,1]$ for $n=5,10,15,20,\\ldots,100$ with higher $n$ in lighter shade.",
+      "cnl": "Figure 11.8 shows the approximate delta functions $q_n$ on $[-1,1]$ for $n=5,10,15,20,\\ldots,100$, with lighter shading for larger $n$.",
+      "page": 179,
+      "pdfPage": 179,
+      "paragraph": true,
+      "figure": "figures/U18-11-8.png",
+      "alt": "Even kernels over the interval from −1 to 1, increasingly tall and narrow around zero."
     },
     {
       "id": "13",
-      "op": "Derive",
-      "text": "Iterating the error bound yields $0\\le s-p_n(t)\\le s(1-s/2)^n$.",
-      "cnl": "Iterate the error estimate to obtain $0\\le s-p_n(t)\\le s(1-s/2)^n$."
+      "sentence": "13",
+      "op": "Explain",
+      "text": "The functions $q_n$ are peaks around 0 (ignoring what happens outside of $[-1,1]$) that get narrower and taller as $n$ increases, while the area underneath is always 1.",
+      "cnl": "The graphs of $q_n$ peak around zero when restricted to $[-1,1]$, becoming narrower and taller as $n$ increases while the area remains one.",
+      "page": 180,
+      "pdfPage": 180,
+      "paragraph": true
     },
     {
       "id": "14",
-      "op": "Fix",
-      "text": "Choose any $0<\\delta<1$.",
-      "cnl": "Fix an arbitrary $0<\\delta<1$."
+      "sentence": "14",
+      "op": "Define",
+      "text": "A classic approximation idea is to do a convolution integral with peaks like this: For $x \\in [0,1]$, let $$ p_n(x) \\coloneqq \\int_{0}^1 g(t)q_n(x-t) \\,dt \\quad \\left( = \\int_{-\\infty}^\\infty g(t)q_n(x-t) \\,dt \\right) . $$",
+      "cnl": "A standard approximation uses convolution with such peaks, so for $x \\in [0,1]$ define $$ p_n(x) \\coloneqq \\int_{0}^1 g(t)q_n(x-t) \\,dt \\quad \\left( = \\int_{-\\infty}^\\infty g(t)q_n(x-t) \\,dt \\right) . $$",
+      "page": 180,
+      "pdfPage": 180,
+      "paragraph": false
     },
     {
       "id": "15",
-      "op": "Case",
-      "text": "For $s\\le\\delta$ the error is at most $\\delta$.",
-      "cnl": "If $s\\le\\delta$, bound the error by $\\delta$."
+      "sentence": "15",
+      "op": "Explain",
+      "text": "The idea of this convolution is that we do a “weighted average” of the function $g$ around the point $x$ using $q_n$ as the weight.",
+      "cnl": "This convolution takes a weighted average of $g$ near $x$ with weight $q_n$.",
+      "page": 180,
+      "pdfPage": 180,
+      "paragraph": false
     },
     {
       "id": "16",
-      "op": "Case",
-      "text": "For $s>\\delta$ the error is at most $(1-\\delta/2)^n$, eventually less than $\\delta$ independently of $s$.",
-      "cnl": "If $s>\\delta$, bound the error by $(1-\\delta/2)^n$, which is eventually below $\\delta$ independently of $s$."
+      "sentence": "16",
+      "op": "Refer",
+      "text": "See Figure 11.9.",
+      "cnl": "Consult Figure 11.9.",
+      "page": 180,
+      "pdfPage": 180,
+      "paragraph": false
     },
     {
       "id": "17",
-      "op": "Conclude",
-      "text": "Thus $p_n(t)\\to |t|$ uniformly on $[-1,1]$.",
-      "cnl": "Conclude that $p_n(t)\\to |t|$ uniformly on $[-1,1]$."
+      "sentence": "17",
+      "op": "Figure",
+      "text": "Figure 11.9: For $x=0.3$, the plot of $q_{100}(x-t)$ (light gray peak centered at $x$), some continuous function $g(t)$ (the jagged line) and the product $g(t)q_{100}(x-t)$ (the bold line).",
+      "cnl": "Figure 11.9 shows, for $x=0.3$, the graph of $q_{100}(x-t)$ (a light gray peak around $x$), a continuous function $g(t)$ (jagged line) and their product $g(t)q_{100}(x-t)$ (bold line).",
+      "page": 180,
+      "pdfPage": 180,
+      "paragraph": true,
+      "figure": "figures/U18-11-9.png",
+      "alt": "At x = 0.3 the narrow kernel weights a jagged function, giving the bold product."
     },
     {
       "id": "18",
-      "op": "Fix",
-      "text": "Take any $h\\in B$.",
-      "cnl": "Fix an arbitrary $h\\in B$."
+      "sentence": "18",
+      "op": "Explain",
+      "text": "As $q_n$ is a narrow peak, the integral mostly sees the values of $g$ that are close to $x$ and it does the weighted average of them.",
+      "cnl": "Since $q_n$ is a narrow peak, the weighted average in the integral chiefly uses values of $g$ close to $x$.",
+      "page": 180,
+      "pdfPage": 180,
+      "paragraph": true
     },
     {
       "id": "19",
-      "op": "Define",
-      "text": "Set $M=1+\\|h\\|_\\infty$.",
-      "cnl": "Define $M=1+\\|h\\|_\\infty$."
+      "sentence": "19",
+      "op": "Explain",
+      "text": "When the peak gets narrower, we compute this average closer to $x$ and we expect the result to get closer to the value of $g(x)$.",
+      "cnl": "As the peak narrows, the averaging occurs closer to $x$ and the result should approach $g(x)$.",
+      "page": 180,
+      "pdfPage": 180,
+      "paragraph": false
     },
     {
       "id": "20",
-      "op": "Derive",
-      "text": "Each $M p_n(h/M)$ belongs to $B$ because only positive powers of $h$ occur.",
-      "cnl": "The function $M p_n(h/M)$ lies in $B$ for each index because the polynomial involves only positive powers of $h$."
+      "sentence": "20",
+      "op": "Explain",
+      "text": "Really, we are approximating what is called a delta function⁎ (don’t worry if you have not heard of this concept), and functions like $q_n$ are often called approximate delta functions.",
+      "cnl": "We are approximating a delta function⁎, a concept that need not be familiar here, and functions such as $q_n$ are called approximate delta functions.",
+      "page": 180,
+      "pdfPage": 180,
+      "paragraph": false
     },
     {
       "id": "21",
-      "op": "Conclude",
-      "text": "Closedness and uniform convergence give $|h|\\in B$.",
-      "cnl": "By uniform convergence and closedness infer $|h|\\in B$."
+      "sentence": "21",
+      "op": "Explain",
+      "text": "We could do this with any set of polynomials that look like narrower and narrower peaks near zero.",
+      "cnl": "Any family of polynomials with peaks narrowing around zero could serve here.",
+      "page": 180,
+      "pdfPage": 180,
+      "paragraph": false
     },
     {
       "id": "22",
-      "op": "Derive",
-      "text": "For $u,v\\in B$, the identities $\\max(u,v)=(u+v+|u-v|)/2$ and $\\min(u,v)=(u+v-|u-v|)/2$ give closure under both lattice operations.",
-      "cnl": "For $u,v\\in B$, apply $\\max(u,v)=(u+v+|u-v|)/2$ and $\\min(u,v)=(u+v-|u-v|)/2$ to deduce closure under both lattice operations."
+      "sentence": "22",
+      "op": "Explain",
+      "text": "These just happen to be the simplest ones.",
+      "cnl": "This family is particularly simple.",
+      "page": 180,
+      "pdfPage": 180,
+      "paragraph": false
     },
     {
       "id": "23",
-      "op": "Fix",
-      "text": "Now fix $f\\in C(X,\\mathbb R)$ and $\\varepsilon>0$.",
-      "cnl": "Fix a function $f\\in C(X,\\mathbb R)$ and a tolerance $\\varepsilon>0$."
+      "sentence": "23",
+      "op": "Explain",
+      "text": "We only need this behavior on $[-1,1]$ as the convolution sees nothing further than this as $g$ is zero outside $[0,1]$.",
+      "cnl": "We need the peak behavior only on $[-1,1]$ because the convolution uses no larger distances when $g$ vanishes outside $[0,1]$.",
+      "page": 180,
+      "pdfPage": 180,
+      "paragraph": false
     },
     {
       "id": "24",
-      "op": "Fix",
-      "text": "Consider any two points $x,y\\in X$.",
-      "cnl": "Fix arbitrary points $x,y\\in X$."
+      "sentence": "24",
+      "op": "Rewrite",
+      "text": "Because $q_n$ is a polynomial, we write $$ q_n(x-t) = a_0(t) + a_1(t)\\,x + \\cdots + a_{2n}(t)\\, x^{2n} , $$ where $a_k(t)$ are polynomials in $t$, and hence integrable functions.",
+      "cnl": "Since $q_n$ is polynomial, write $$ q_n(x-t) = a_0(t) + a_1(t)\\,x + \\cdots + a_{2n}(t)\\, x^{2n} , $$ with $a_k(t)$ polynomial in $t$ and therefore integrable.",
+      "page": 180,
+      "pdfPage": 180,
+      "paragraph": true
     },
     {
       "id": "25",
-      "op": "Choose",
-      "text": "Choose $u\\in A$ with $u(x)\\ne 0$.",
-      "cnl": "Take $u\\in A$ satisfying $u(x)\\ne 0$."
+      "sentence": "25",
+      "op": "Derive",
+      "text": "So $$ \\begin{aligned} p_n(x) & = \\int_{0}^1 g(t)q_n(x-t) \\,dt \\\\ &= \\left( \\int_0^1 g(t) a_0(t)\\,dt \\right) + \\left( \\int_0^1 g(t) a_1(t)\\,dt \\right) \\, x + \\cdots + \\left( \\int_0^1 g(t) a_{2n}(t)\\,dt \\right) \\, x^{2n} . \\end{aligned} $$",
+      "cnl": "Thus $$ \\begin{aligned} p_n(x) & = \\int_{0}^1 g(t)q_n(x-t) \\,dt \\\\ &= \\left( \\int_0^1 g(t) a_0(t)\\,dt \\right) + \\left( \\int_0^1 g(t) a_1(t)\\,dt \\right) \\, x + \\cdots + \\left( \\int_0^1 g(t) a_{2n}(t)\\,dt \\right) \\, x^{2n} . \\end{aligned} $$",
+      "page": 180,
+      "pdfPage": 180,
+      "paragraph": false
+    },
+    {
+      "id": "25b",
+      "sentence": "25b",
+      "op": "Note",
+      "text": "⁎ The delta function is not actually a function, it is a “thing” that should give “$\\int_{-\\infty}^\\infty g(t) \\delta(x-t) \\, dt = g(x)$.”",
+      "cnl": "⁎ The delta function is not itself a function, but an object intended to satisfy “$\\int_{-\\infty}^\\infty g(t) \\delta(x-t) \\, dt = g(x)$.”",
+      "page": 180,
+      "pdfPage": 180,
+      "paragraph": true
     },
     {
       "id": "26",
-      "op": "Case",
-      "text": "If $x=y$, the function $h_{xx}=f(x)u/u(x)$ matches $f$ at that point.",
-      "cnl": "If $x=y$, use $h_{xx}=f(x)u/u(x)$ to match $f$ at the common point."
+      "sentence": "26",
+      "op": "Conclude",
+      "text": "In other words, $p_n$ is a polynomial⁎ in $x$.",
+      "cnl": "Thus $p_n$ is a polynomial⁎ in $x$.",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": true
     },
     {
       "id": "27",
-      "op": "Assume",
-      "text": "For the remaining interpolation case assume $x\\ne y$.",
-      "cnl": "For the other interpolation case assume $x\\ne y$."
+      "sentence": "27",
+      "op": "Derive",
+      "text": "If $g(t)$ is real-valued, then the functions $g(t)a_j(t)$ are real-valued and $p_n$ has real coefficients, proving the “furthermore” part of the theorem.",
+      "cnl": "If $g(t)$ is real-valued, so are the functions $g(t)a_j(t)$ and hence $p_n$ has real coefficients, proving the additional assertion.",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": false
     },
     {
       "id": "28",
-      "op": "Choose",
-      "text": "Choose $v\\in A$ with $v(y)\\ne 0$.",
-      "cnl": "Take $v\\in A$ satisfying $v(y)\\ne 0$."
+      "sentence": "28",
+      "op": "Goal",
+      "text": "We still need to prove that $\\{ p_n \\}_{n=1}^\\infty$ converges to $g$.",
+      "cnl": "It remains to show that $\\{ p_n \\}_{n=1}^\\infty$ converges to $g$.",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": true
     },
     {
       "id": "29",
-      "op": "Choose",
-      "text": "By separation choose $w\\in A$ with $w(x)\\ne w(y)$.",
-      "hint": {
-        "wording": "By separation",
-        "field": "text"
-      },
-      "cnl": "Since the algebra separates points, choose $w\\in A$ such that $w(x)\\ne w(y)$."
+      "sentence": "29",
+      "op": "Explain",
+      "text": "We start with estimating the size of $c_n$.",
+      "cnl": "First estimate the size of $c_n$.",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": false
     },
     {
       "id": "30",
-      "op": "Define",
-      "text": "Put $p=(uw-w(y)u)/(u(x)(w(x)-w(y)))\\in A$.",
-      "cnl": "Define $p=(uw-w(y)u)/(u(x)(w(x)-w(y)))\\in A$."
+      "sentence": "30",
+      "op": "Observe",
+      "text": "For $x \\in [0,1]$, we have that $1-x \\leq 1-x^2$.",
+      "cnl": "For each $x \\in [0,1]$ we have $1-x \\leq 1-x^2$.",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": false
     },
     {
       "id": "31",
-      "op": "Derive",
-      "text": "Evaluating gives $p(x)=1$ and $p(y)=0$.",
-      "cnl": "Evaluate at the two points to get $p(x)=1$ and $p(y)=0$."
+      "sentence": "31",
+      "op": "Bound",
+      "text": "We estimate $$ \\begin{aligned} c_n^{-1} = \\int_{-1}^1 {(1-x^2)}^n \\, dx & = 2\\int_0^1 {(1-x^2)}^n \\, dx \\\\ & \\geq 2\\int_0^{1} {(1-x)}^n \\, dx = \\frac{2}{n+1} . \\end{aligned} $$",
+      "cnl": "Apply the estimate $$ \\begin{aligned} c_n^{-1} = \\int_{-1}^1 {(1-x^2)}^n \\, dx & = 2\\int_0^1 {(1-x^2)}^n \\, dx \\\\ & \\geq 2\\int_0^{1} {(1-x)}^n \\, dx = \\frac{2}{n+1} . \\end{aligned} $$",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": false
     },
     {
       "id": "32",
-      "op": "Define",
-      "text": "Put $q=(vw-w(x)v)/(v(y)(w(y)-w(x)))\\in A$.",
-      "cnl": "Define $q=(vw-w(x)v)/(v(y)(w(y)-w(x)))\\in A$."
+      "sentence": "32",
+      "op": "Bound",
+      "text": "So $c_n \\leq \\frac{n+1}{2} \\leq n$.",
+      "cnl": "It follows that $c_n \\leq \\frac{n+1}{2} \\leq n$.",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": false
     },
     {
       "id": "33",
-      "op": "Derive",
-      "text": "Evaluating gives $q(x)=0$ and $q(y)=1$.",
-      "cnl": "Evaluate at the two points to get $q(x)=0$ and $q(y)=1$."
+      "sentence": "33",
+      "op": "Explain",
+      "text": "Let us see how small $q_n$ is if we ignore some small interval around the origin, where the peak is.",
+      "cnl": "We now estimate $q_n$ outside a small interval around its peak at the origin.",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": false
     },
     {
       "id": "34",
-      "op": "Define",
-      "text": "Set $h_{xy}=f(x)p+f(y)q\\in A$.",
-      "cnl": "Define $h_{xy}=f(x)p+f(y)q\\in A$."
+      "sentence": "34",
+      "op": "Bound",
+      "text": "Given any $\\delta > 0$, $\\delta < 1$, we have that for all $x$ such that $\\delta \\leq \\lvert x\\rvert \\leq 1$, $$ q_n(x) \\leq c_n {(1-\\delta^2)}^n \\leq n{(1-\\delta^2)}^n , $$ because $q_n$ is increasing on $[-1,0]$ and decreasing on $[0,1]$.",
+      "cnl": "Fix $\\delta > 0$ with $\\delta < 1$ and take any $x$ with $\\delta \\leq \\lvert x\\rvert \\leq 1$, so $$ q_n(x) \\leq c_n {(1-\\delta^2)}^n \\leq n{(1-\\delta^2)}^n , $$ by the increase of $q_n$ on $[-1,0]$ and its decrease on $[0,1]$.",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": false
     },
     {
       "id": "35",
-      "op": "Conclude",
-      "text": "In either case $h_{xy}$ agrees with $f$ at both specified points.",
-      "cnl": "In both cases $h_{xy}$ takes the values of $f$ at the two given points."
+      "sentence": "35",
+      "op": "Apply",
+      "text": "By the ratio test, $n{(1-\\delta^2)}^n$ goes to 0 as $n$ goes to infinity.",
+      "cnl": "By the ratio test $n{(1-\\delta^2)}^n$ tends to zero as $n$ tends to infinity.",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": false
     },
     {
       "id": "36",
-      "op": "Fix",
-      "text": "Hold $x$ fixed for the first compactness argument.",
-      "cnl": "For the first application of compactness, fix $x$."
+      "sentence": "36",
+      "op": "Observe",
+      "text": "The function $q_n$ is even, $q_n(t) = q_n(-t)$, and $g$ is zero outside of $[0,1]$.",
+      "cnl": "The function $q_n$ is even, meaning $q_n(t) = q_n(-t)$, and $g$ vanishes off $[0,1]$.",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": true
     },
     {
       "id": "37",
-      "op": "Define",
-      "text": "For each $y$ put $U_y=\\{z:h_{xy}(z)>f(z)-\\varepsilon\\}$.",
-      "cnl": "For every $y$ define $U_y=\\{z:h_{xy}(z)>f(z)-\\varepsilon\\}$."
+      "sentence": "37",
+      "op": "Rewrite",
+      "text": "So for $x \\in [0,1]$, $$ p_n(x) = \\int_{0}^1 g(t)q_n(x-t) \\, dt = \\int_{-x}^{1-x} g(x+t)q_n(-t) \\, dt = \\int_{-1}^{1} g(x+t)q_n(t) \\, dt . $$",
+      "cnl": "Consequently for $x \\in [0,1]$ we have $$ p_n(x) = \\int_{0}^1 g(t)q_n(x-t) \\, dt = \\int_{-x}^{1-x} g(x+t)q_n(-t) \\, dt = \\int_{-1}^{1} g(x+t)q_n(t) \\, dt . $$",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": false
     },
     {
       "id": "38",
-      "op": "Derive",
-      "text": "These sets are open by continuity and cover $X$ because $y\\in U_y$.",
-      "cnl": "By continuity these sets are open, and they cover $X$ since $y\\in U_y$."
+      "sentence": "38",
+      "op": "Fix",
+      "text": "Let $\\epsilon > 0$ be given.",
+      "cnl": "Fix $\\epsilon > 0$.",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": true
     },
     {
       "id": "39",
-      "op": "Choose",
-      "text": "By compactness choose $y_1,\\ldots,y_m$ whose sets cover $X$.",
-      "hint": {
-        "wording": "By compactness",
-        "field": "text"
-      },
-      "cnl": "Use compactness to select $y_1,\\ldots,y_m$ whose corresponding sets cover $X$."
+      "sentence": "39",
+      "op": "Apply",
+      "text": "As $[-1,2]$ is compact and $g$ is continuous on $[-1,2]$, we have that $g$ is uniformly continuous.",
+      "cnl": "Since $[-1,2]$ is compact and $g$ is continuous on $[-1,2]$, conclude that $g$ is uniformly continuous.",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": false
     },
     {
       "id": "40",
-      "op": "Define",
-      "text": "Set $g_x=\\max_{1\\le i\\le m}h_{xy_i}\\in B$.",
-      "cnl": "Define $g_x=\\max_{1\\le i\\le m}h_{xy_i}\\in B$."
+      "sentence": "40",
+      "op": "Choose",
+      "text": "Pick $0 < \\delta < 1$ such that if $\\lvert x-y\\rvert < \\delta$ (and $x,y \\in [-1,2]$), then $$ \\bigl\\lvert g(x)-g(y)\\bigr\\rvert < \\frac{\\epsilon}{2} . $$",
+      "cnl": "Choose $0 < \\delta < 1$ such that whenever $\\lvert x-y\\rvert < \\delta$ with $x,y \\in [-1,2]$, we have $$ \\bigl\\lvert g(x)-g(y)\\bigr\\rvert < \\frac{\\epsilon}{2} . $$",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": false
     },
     {
       "id": "41",
-      "op": "Derive",
-      "text": "At every $z$ one of the chosen functions exceeds $f(z)-\\varepsilon$, hence $g_x(z)>f(z)-\\varepsilon$.",
-      "cnl": "For each $z$ some selected function is greater than $f(z)-\\varepsilon$, so $g_x(z)>f(z)-\\varepsilon$."
+      "sentence": "41",
+      "op": "Choose",
+      "text": "Let $M$ be such that $\\bigl\\lvert g(x)\\bigr\\rvert \\leq M$ for all $x$.",
+      "cnl": "Choose $M$ satisfying $\\bigl\\lvert g(x)\\bigr\\rvert \\leq M$ for every $x$.",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": false
     },
     {
       "id": "42",
-      "op": "Derive",
-      "text": "At $x$ every chosen function agrees with $f$, so $g_x(x)=f(x)$.",
-      "cnl": "At $x$ all selected functions equal $f$, hence $g_x(x)=f(x)$."
+      "sentence": "42",
+      "op": "Choose",
+      "text": "Let $N$ be such that for all $n \\geq N$, $$ 4M n{(1-\\delta^2)}^n < \\frac{\\epsilon}{2} . $$",
+      "cnl": "Choose $N$ such that for every $n \\geq N$ we have $$ 4M n{(1-\\delta^2)}^n < \\frac{\\epsilon}{2} . $$",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": false
     },
     {
       "id": "43",
-      "op": "Define",
-      "text": "For the second compactness argument put $V_x=\\{z:g_x(z)<f(z)+\\varepsilon\\}$.",
-      "cnl": "For the second application of compactness define $V_x=\\{z:g_x(z)<f(z)+\\varepsilon\\}$."
+      "sentence": "43",
+      "op": "Observe",
+      "text": "Note that $\\int_{-1}^1 q_n(t) \\, dt = 1$ and $q_n(t) \\geq 0$ on $[-1,1]$.",
+      "cnl": "Recall that $\\int_{-1}^1 q_n(t) \\, dt = 1$ and that $q_n(t) \\geq 0$ on $[-1,1]$.",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": false
     },
     {
       "id": "44",
-      "op": "Derive",
-      "text": "The $V_x$ form an open cover since each $g_x$ is continuous and $x\\in V_x$.",
-      "cnl": "The sets $V_x$ are an open cover because every $g_x$ is continuous and $x\\in V_x$."
+      "sentence": "44",
+      "op": "Bound",
+      "text": "So for $n \\geq N$ and every $x \\in [0,1]$, $$\\begin{aligned} \\bigl\\lvert p_n(x)-g(x)\\bigr\\rvert & = \\left\\lvert \\int_{-1}^1 g(x+t)q_n(t) \\, dt -g(x)\\int_{-1}^1 q_n(t) \\, dt\\right\\rvert \\\\ & = \\left\\lvert \\int_{-1}^1 \\bigl(g(x+t)-g(x)\\bigr)q_n(t) \\, dt\\right\\rvert \\\\ & \\leq \\int_{-1}^1 \\bigl\\lvert g(x+t)-g(x)\\bigr\\rvert q_n(t) \\, dt \\\\ & = \\int_{-1}^{-\\delta} \\bigl\\lvert g(x+t)-g(x)\\bigr\\rvert q_n(t) \\, dt \\quad + \\int_{-\\delta}^{\\delta} \\bigl\\lvert g(x+t)-g(x)\\bigr\\rvert q_n(t) \\, dt \\\\ & \\phantom{\\leq} + \\int_{\\delta}^1 \\bigl\\lvert g(x+t)-g(x)\\bigr\\rvert q_n(t) \\, dt \\end{aligned}$$",
+      "cnl": "Thus for $n \\geq N$ and each $x \\in [0,1]$ we obtain $$\\begin{aligned} \\bigl\\lvert p_n(x)-g(x)\\bigr\\rvert & = \\left\\lvert \\int_{-1}^1 g(x+t)q_n(t) \\, dt -g(x)\\int_{-1}^1 q_n(t) \\, dt\\right\\rvert \\\\ & = \\left\\lvert \\int_{-1}^1 \\bigl(g(x+t)-g(x)\\bigr)q_n(t) \\, dt\\right\\rvert \\\\ & \\leq \\int_{-1}^1 \\bigl\\lvert g(x+t)-g(x)\\bigr\\rvert q_n(t) \\, dt \\\\ & = \\int_{-1}^{-\\delta} \\bigl\\lvert g(x+t)-g(x)\\bigr\\rvert q_n(t) \\, dt \\quad + \\int_{-\\delta}^{\\delta} \\bigl\\lvert g(x+t)-g(x)\\bigr\\rvert q_n(t) \\, dt \\\\ & \\phantom{\\leq} + \\int_{\\delta}^1 \\bigl\\lvert g(x+t)-g(x)\\bigr\\rvert q_n(t) \\, dt \\end{aligned}$$",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": false
     },
     {
       "id": "45",
-      "op": "Choose",
-      "text": "Choose a finite subcover indexed by $x_1,\\ldots,x_k$.",
-      "cnl": "Select a finite subcover with indices $x_1,\\ldots,x_k$."
+      "sentence": "45",
+      "op": "Explain",
+      "text": "⁎ Do note that the functions $a_j$ depend on $n$, so the coefficients of $p_n$ change as $n$ changes.",
+      "cnl": "⁎ The functions $a_j$ depend on $n$, so the coefficients of $p_n$ vary with $n$.",
+      "page": 181,
+      "pdfPage": 181,
+      "paragraph": false
+    },
+    {
+      "id": "45b",
+      "sentence": "45b",
+      "op": "Bound",
+      "text": "$$\\begin{aligned}& \\leq 2M \\int_{-1}^{-\\delta} q_n(t) \\, dt \\quad + \\quad \\frac{\\epsilon}{2} \\int_{-\\delta}^{\\delta} q_n(t) \\, dt \\quad + \\quad 2M \\int_{\\delta}^1 q_n(t) \\, dt \\\\ & \\leq 2M n{(1-\\delta^2)}^n(1-\\delta) \\quad + \\quad \\frac{\\epsilon}{2} \\quad + \\quad 2M n{(1-\\delta^2)}^n(1-\\delta) \\\\ & < 4M n{(1-\\delta^2)}^n + \\frac{\\epsilon}{2} < \\epsilon . \\end{aligned}$$ □",
+      "cnl": "$$\\begin{aligned}& \\leq 2M \\int_{-1}^{-\\delta} q_n(t) \\, dt \\quad + \\quad \\frac{\\epsilon}{2} \\int_{-\\delta}^{\\delta} q_n(t) \\, dt \\quad + \\quad 2M \\int_{\\delta}^1 q_n(t) \\, dt \\\\ & \\leq 2M n{(1-\\delta^2)}^n(1-\\delta) \\quad + \\quad \\frac{\\epsilon}{2} \\quad + \\quad 2M n{(1-\\delta^2)}^n(1-\\delta) \\\\ & < 4M n{(1-\\delta^2)}^n + \\frac{\\epsilon}{2} < \\epsilon . \\end{aligned}$$ □",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": true
     },
     {
       "id": "46",
-      "op": "Define",
-      "text": "Set $g=\\min_{1\\le j\\le k}g_{x_j}\\in B$.",
-      "cnl": "Define $g=\\min_{1\\le j\\le k}g_{x_j}\\in B$."
+      "sentence": "46",
+      "op": "Explain",
+      "text": "A convolution often inherits some property of the functions we are convolving.",
+      "cnl": "A convolution often inherits a property of the functions used to form it.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": true
     },
     {
       "id": "47",
-      "op": "Derive",
-      "text": "Every term in this minimum exceeds $f-\\varepsilon$ everywhere, so $g>f-\\varepsilon$.",
-      "cnl": "All terms of the minimum exceed $f-\\varepsilon$ at every point, hence $g>f-\\varepsilon$."
+      "sentence": "47",
+      "op": "Explain",
+      "text": "In our case the convolution $p_n$ inherited the property of being a polynomial from $q_n$.",
+      "cnl": "Here the convolution $p_n$ inherits polynomiality from $q_n$.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": false
     },
     {
       "id": "48",
-      "op": "Derive",
-      "text": "At every point the second cover supplies at least one term below $f+\\varepsilon$, so $g<f+\\varepsilon$.",
-      "cnl": "At each point some term is less than $f+\\varepsilon$ by the second cover, so $g<f+\\varepsilon$."
+      "sentence": "48",
+      "op": "Explain",
+      "text": "The same idea of the proof is often used to get other properties.",
+      "cnl": "Analogous arguments often give other properties.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": false
     },
     {
       "id": "49",
-      "op": "Conclude",
-      "text": "The continuous error attains its maximum on $X$, giving $\\|g-f\\|_\\infty<\\varepsilon$.",
-      "cnl": "Since the continuous error has a maximum on $X$, conclude $\\|g-f\\|_\\infty<\\varepsilon$."
+      "sentence": "49",
+      "op": "Explain",
+      "text": "If $q_n$ or $g$ is infinitely differentiable, so is $p_n$.",
+      "cnl": "If either $q_n$ or $g$ is infinitely differentiable, then $p_n$ is infinitely differentiable.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": false
     },
     {
       "id": "50",
-      "op": "Conclude",
-      "text": "As $\\varepsilon$ was arbitrary and $B$ is closed, $f\\in B$.",
-      "cnl": "By arbitrariness of $\\varepsilon$ and closedness of $B$ infer $f\\in B$."
+      "sentence": "50",
+      "op": "Explain",
+      "text": "If $q_n$ or $g$ is a solution to a linear differential equation, so is $p_n$.",
+      "cnl": "If either $q_n$ or $g$ solves a linear differential equation, then $p_n$ solves it as well.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": false
     },
     {
       "id": "51",
+      "sentence": "51",
+      "op": "Explain",
+      "text": "Etc.",
+      "cnl": "And so on.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": false
+    },
+    {
+      "id": "52",
+      "sentence": "52",
+      "op": "Explain",
+      "text": "Let us note an immediate application of the Weierstrass theorem.",
+      "cnl": "Consider an immediate application of the Weierstrass theorem.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": true
+    },
+    {
+      "id": "53",
+      "sentence": "53",
+      "op": "Explain",
+      "text": "We have already seen that countable dense subsets can be very useful.",
+      "cnl": "We have already seen the usefulness of countable dense subsets.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": false
+    },
+    {
+      "id": "54",
+      "sentence": "54",
+      "op": "Claim",
+      "text": "Corollary 11.7.2. The metric spaces $C\\bigl([a,b],\\mathbb{R}\\bigr)$ and $C\\bigl([a,b],\\mathbb{C}\\bigr)$ each contain a countable dense subset.",
+      "cnl": "Corollary 11.7.2. Each of the metric spaces $C\\bigl([a,b],\\mathbb{R}\\bigr)$ and $C\\bigl([a,b],\\mathbb{C}\\bigr)$ has a countable dense subset.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": true
+    },
+    {
+      "id": "55",
+      "sentence": "55",
+      "op": "Reduce",
+      "text": "Proof. Without loss of generality, consider only $C\\bigl([a,b],\\mathbb{R}\\bigr)$ (why?).",
+      "cnl": "Proof. Without loss of generality restrict attention to $C\\bigl([a,b],\\mathbb{R}\\bigr)$ (why?).",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": true
+    },
+    {
+      "id": "56",
+      "sentence": "56",
+      "op": "Apply",
+      "text": "Real polynomials are dense in $C\\bigl([a,b],\\mathbb{R}\\bigr)$ by Weierstrass.",
+      "cnl": "By the Weierstrass theorem the real polynomials are dense in $C\\bigl([a,b],\\mathbb{R}\\bigr)$.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": false
+    },
+    {
+      "id": "57",
+      "sentence": "57",
+      "op": "Reduce",
+      "text": "If we show that every real polynomial can be approximated by polynomials with rational coefficients, we are done.",
+      "cnl": "It therefore suffices to approximate every real polynomial by polynomials with rational coefficients.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": false
+    },
+    {
+      "id": "58",
+      "sentence": "58",
+      "op": "Explain",
+      "text": "Indeed, there are only countably many rational numbers and so there are only countably many polynomials with rational coefficients (a countable union of countable sets is countable).",
+      "cnl": "The rationals are countable, so polynomials with rational coefficients form a countable set by countability of a countable union of countable sets.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": false
+    },
+    {
+      "id": "59",
+      "sentence": "59",
+      "op": "Assume",
+      "text": "Further without loss of generality, suppose $[a,b]=[0,1]$.",
+      "cnl": "Also assume without loss of generality that $[a,b]=[0,1]$.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": true
+    },
+    {
+      "id": "60",
+      "sentence": "60",
+      "op": "Fix",
+      "text": "Let $$ p(x) \\coloneqq \\sum_{k=0}^n a_k\\, x^k $$ be a polynomial of degree $n$ where $a_k \\in \\mathbb{R}$.",
+      "cnl": "Take $$ p(x) \\coloneqq \\sum_{k=0}^n a_k\\, x^k $$ of degree $n$ with $a_k \\in \\mathbb{R}$.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": false
+    },
+    {
+      "id": "61",
+      "sentence": "61",
+      "op": "Choose",
+      "text": "Given $\\epsilon > 0$, pick $b_k \\in \\mathbb{Q}$ such that $\\lvert a_k-b_k\\rvert < \\frac{\\epsilon}{n+1}$.",
+      "cnl": "For given $\\epsilon > 0$, choose $b_k \\in \\mathbb{Q}$ satisfying $\\lvert a_k-b_k\\rvert < \\frac{\\epsilon}{n+1}$.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": false
+    },
+    {
+      "id": "62",
+      "sentence": "62",
+      "op": "Bound",
+      "text": "Then if we let $$ q(x) \\coloneqq \\sum_{k=0}^n b_k \\, x^k , $$ we have $$ \\bigl\\lvert p(x)-q(x)\\bigr\\rvert = \\left\\lvert \\sum_{k=0}^n (a_k-b_k) x^k\\right\\rvert \\leq \\sum_{k=0}^n \\lvert a_k-b_k\\rvert x^k \\leq \\sum_{k=0}^n \\lvert a_k-b_k\\rvert < \\sum_{k=0}^n \\frac{\\epsilon}{n+1} = \\epsilon . $$ □",
+      "cnl": "Define $$ q(x) \\coloneqq \\sum_{k=0}^n b_k \\, x^k , $$ to obtain $$ \\bigl\\lvert p(x)-q(x)\\bigr\\rvert = \\left\\lvert \\sum_{k=0}^n (a_k-b_k) x^k\\right\\rvert \\leq \\sum_{k=0}^n \\lvert a_k-b_k\\rvert x^k \\leq \\sum_{k=0}^n \\lvert a_k-b_k\\rvert < \\sum_{k=0}^n \\frac{\\epsilon}{n+1} = \\epsilon . $$ □",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": false
+    },
+    {
+      "id": "63",
+      "sentence": "63",
+      "op": "Remark",
+      "text": "Remark 11.7.3. While we will not prove so, the corollary above implies that $C\\bigl([a,b],\\mathbb{C}\\bigr)$ has the same cardinality as $\\mathbb{R}$, which may be a bit surprising.",
+      "cnl": "Remark 11.7.3. We omit the proof of the perhaps surprising consequence of the preceding corollary that $C\\bigl([a,b],\\mathbb{C}\\bigr)$ has the cardinality of $\\mathbb{R}$.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": true
+    },
+    {
+      "id": "64",
+      "sentence": "64",
+      "op": "Explain",
+      "text": "The set of all functions $[a,b] \\to \\mathbb{C}$ has cardinality strictly greater than the cardinality of $\\mathbb{R}$, it has the cardinality of the power set of $\\mathbb{R}$.",
+      "cnl": "All functions $[a,b] \\to \\mathbb{C}$ together have cardinality strictly greater than that of $\\mathbb{R}$, namely the cardinality of the power set of $\\mathbb{R}$.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": false
+    },
+    {
+      "id": "65",
+      "sentence": "65",
+      "op": "Explain",
+      "text": "So the set of continuous functions is a very tiny subset of the set of all functions.",
+      "cnl": "In this sense the continuous functions form a very small subset of all functions.",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": false
+    },
+    {
+      "id": "66",
+      "sentence": "66",
+      "op": "Warn",
+      "text": "Warning!",
+      "cnl": "Warning!",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": true
+    },
+    {
+      "id": "67",
+      "sentence": "67",
+      "op": "Explain",
+      "text": "The fact that every continuous function $f \\colon [-1,1] \\to \\mathbb{C}$ (or any interval $[a,b]$) can be uniformly approximated by polynomials $$ \\sum_{k=0}^n a_k\\, x^k $$",
+      "cnl": "The uniform approximability of every continuous function $f \\colon [-1,1] \\to \\mathbb{C}$ (or on any interval $[a,b]$) by polynomials $$ \\sum_{k=0}^n a_k\\, x^k $$",
+      "page": 182,
+      "pdfPage": 182,
+      "paragraph": false
+    },
+    {
+      "id": "68",
+      "sentence": "68",
+      "op": "Explain",
+      "text": "does not mean that every continuous $f$ is analytic, that is, equal to a power series $$ \\sum_{k=0}^\\infty c_k\\, x^k . $$",
+      "cnl": "does not imply that every continuous $f$ is analytic, that is, representable as a power series $$ \\sum_{k=0}^\\infty c_k\\, x^k . $$",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": false
+    },
+    {
+      "id": "69",
+      "sentence": "69",
+      "op": "Example",
+      "text": "An analytic function is infinitely differentiable, however, the function $\\lvert x\\rvert $ is continuous and near the origin approximable by polynomials, and so provides a counterexample.",
+      "cnl": "An analytic function is infinitely differentiable, whereas $\\lvert x\\rvert $ is continuous and admits polynomial approximation near zero and supplies a counterexample.",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": false
+    },
+    {
+      "id": "70",
+      "sentence": "70",
+      "op": "Explain",
+      "text": "The key distinction is that the polynomials coming from the Weierstrass theorem are not the partial sums of a power series.",
+      "cnl": "The essential point is that the approximating polynomials from the Weierstrass theorem need not be partial sums of one power series.",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": true
+    },
+    {
+      "id": "71",
+      "sentence": "71",
+      "op": "Explain",
+      "text": "For each one, the coefficients $a_k$ above can be completely different—they do not need to come from a single sequence $\\{ c_k \\}_{k=1}^\\infty$.",
+      "cnl": "The coefficients $a_k$ may vary from polynomial to polynomial without arising from a common sequence $\\{ c_k \\}_{k=1}^\\infty$.",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": false
+    },
+    {
+      "id": "72",
+      "sentence": "72",
+      "op": "Explain",
+      "text": "Interestingly, to generalize Weierstrass, we will only need to use it to approximate the absolute value function by polynomials without a constant term.",
+      "cnl": "To generalize the theorem we need only approximate the absolute value by polynomials having zero constant term.",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": true
+    },
+    {
+      "id": "73",
+      "sentence": "73",
+      "op": "Claim",
+      "text": "Corollary 11.7.4. Let $[-a,a]$ be an interval.",
+      "cnl": "Corollary 11.7.4. Fix an interval $[-a,a]$.",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": true
+    },
+    {
+      "id": "74",
+      "sentence": "74",
+      "op": "Claim",
+      "text": "Then there is a sequence of real polynomials $\\{ p_n \\}_{n=1}^\\infty$ that converges uniformly to $\\lvert x\\rvert $ on $[-a,a]$ and such that $p_n(0) = 0$ for all $n$.",
+      "cnl": "There exists a sequence of real polynomials $\\{ p_n \\}_{n=1}^\\infty$ converging uniformly to $\\lvert x\\rvert $ on $[-a,a]$ with $p_n(0) = 0$ for every $n$.",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": false
+    },
+    {
+      "id": "75",
+      "sentence": "75",
+      "op": "Apply",
+      "text": "Proof. As $f(x) \\coloneqq \\lvert x\\rvert $ is continuous and real-valued on $[-a,a]$, the Weierstrass theorem gives a sequence of real polynomials $\\{ \\widetilde{p}_n \\}_{n=1}^\\infty$ that converges to $f$ uniformly on $[-a,a]$.",
+      "cnl": "Proof. Since $f(x) \\coloneqq \\lvert x\\rvert $ is continuous and real-valued on $[-a,a]$, the Weierstrass theorem supplies real polynomials $\\{ \\widetilde{p}_n \\}_{n=1}^\\infty$ converging to $f$ uniformly on $[-a,a]$.",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": true
+    },
+    {
+      "id": "76",
+      "sentence": "76",
+      "op": "Define",
+      "text": "Let $$ p_n(x) \\coloneqq \\widetilde{p}_n(x) - \\widetilde{p}_n(0) . $$",
+      "cnl": "Define $$ p_n(x) \\coloneqq \\widetilde{p}_n(x) - \\widetilde{p}_n(0) . $$",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": false
+    },
+    {
+      "id": "77",
+      "sentence": "77",
+      "op": "Observe",
+      "text": "Obviously $p_n(0) = 0$.",
+      "cnl": "Clearly $p_n(0) = 0$.",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": false
+    },
+    {
+      "id": "78",
+      "sentence": "78",
+      "op": "Choose",
+      "text": "Given $\\epsilon > 0$, let $N$ be such that for $n \\geq N$, we have $\\bigl\\lvert\\widetilde{p}_n(x)-\\lvert x\\rvert \\big\\rvert < \\tfrac{\\epsilon}{2}$ for all $x \\in [-a,a]$.",
+      "cnl": "Given $\\epsilon > 0$, choose $N$ such that for $n \\geq N$ the inequality $\\bigl\\lvert\\widetilde{p}_n(x)-\\lvert x\\rvert \\big\\rvert < \\tfrac{\\epsilon}{2}$ holds for every $x \\in [-a,a]$.",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": true
+    },
+    {
+      "id": "79",
+      "sentence": "79",
+      "op": "Derive",
+      "text": "In particular, $\\bigl\\lvert \\widetilde{p}_n(0)\\bigr\\rvert < \\tfrac{\\epsilon}{2}$.",
+      "cnl": "At zero in particular, $\\bigl\\lvert \\widetilde{p}_n(0)\\bigr\\rvert < \\tfrac{\\epsilon}{2}$.",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": false
+    },
+    {
+      "id": "80",
+      "sentence": "80",
+      "op": "Bound",
+      "text": "Then for $n \\geq N$, $$ \\bigl\\lvert p_n(x)-\\lvert x\\rvert \\bigr\\rvert = \\bigl\\lvert \\widetilde{p}_n(x) - \\widetilde{p}_n(0) - \\lvert x\\rvert \\bigr\\rvert \\leq \\bigl\\lvert \\widetilde{p}_n(x) - \\lvert x\\rvert \\bigr\\rvert + \\bigl\\lvert \\widetilde{p}_n(0)\\bigr\\rvert < \\tfrac{\\epsilon}{2} + \\tfrac{\\epsilon}{2} = \\epsilon . $$ □",
+      "cnl": "Thus for $n \\geq N$ we obtain $$ \\bigl\\lvert p_n(x)-\\lvert x\\rvert \\bigr\\rvert = \\bigl\\lvert \\widetilde{p}_n(x) - \\widetilde{p}_n(0) - \\lvert x\\rvert \\bigr\\rvert \\leq \\bigl\\lvert \\widetilde{p}_n(x) - \\lvert x\\rvert \\bigr\\rvert + \\bigl\\lvert \\widetilde{p}_n(0)\\bigr\\rvert < \\tfrac{\\epsilon}{2} + \\tfrac{\\epsilon}{2} = \\epsilon . $$ □",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": false
+    },
+    {
+      "id": "81",
+      "sentence": "81",
+      "op": "Explain",
+      "text": "Generalizing the corollary, we can make the polynomials from the Weierstrass theorem be equal to our target function at one point, not just for $\\lvert x\\rvert $, but that’s the one we will need.",
+      "cnl": "This construction permits agreement with any target function at one point, though the case of $\\lvert x\\rvert $ is the one needed here.",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": true
+    },
+    {
+      "id": "82",
+      "sentence": "82",
+      "op": "Refer",
+      "text": "It is also possible (see Exercise 11.7.14) to make the polynomials equal at finitely many points by subtracting not a constant but a properly crafted polynomial.",
+      "cnl": "Exercise 11.7.14 shows how to obtain agreement at finitely many points by subtracting a suitably chosen polynomial in place of a constant.",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": false
+    },
+    {
+      "id": "83",
+      "sentence": "83",
+      "op": "Heading",
+      "text": "11.7.2 Stone–Weierstrass approximation",
+      "cnl": "11.7.2 Stone–Weierstrass approximation",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": true
+    },
+    {
+      "id": "84",
+      "sentence": "84",
+      "op": "Explain",
+      "text": "We want to abstract away what is not really necessary and prove a general version of the Weierstrass theorem, the Stone–Weierstrass theorem⁎.",
+      "cnl": "We seek to remove inessential assumptions to obtain the Stone–Weierstrass theorem⁎, a generalization of the Weierstrass theorem.",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": true
+    },
+    {
+      "id": "85",
+      "sentence": "85",
+      "op": "Observe",
+      "text": "Polynomials are dense in the space of continuous functions on a compact interval.",
+      "cnl": "The polynomials are dense among continuous functions on a compact interval.",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": false
+    },
+    {
+      "id": "86",
+      "sentence": "86",
+      "op": "Question",
+      "text": "What other kinds of families of functions are also dense?",
+      "cnl": "Which other families of functions are dense?",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": false
+    },
+    {
+      "id": "87",
+      "sentence": "87",
+      "op": "Explain",
+      "text": "And if the domain is an arbitrary metric space, then we no longer have polynomials to begin with.",
+      "cnl": "On an arbitrary metric space there are no polynomials to start with.",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": false
+    },
+    {
+      "id": "88",
+      "sentence": "88",
+      "op": "Note",
+      "text": "⁎ Named after the American mathematician Marshall Harvey Stone (1903–1989), and the German mathematician Karl Theodor Wilhelm Weierstrass (1815–1897).",
+      "cnl": "⁎ The name commemorates American mathematician Marshall Harvey Stone (1903–1989) and German mathematician Karl Theodor Wilhelm Weierstrass (1815–1897).",
+      "page": 183,
+      "pdfPage": 183,
+      "paragraph": true
+    },
+    {
+      "id": "89",
+      "sentence": "89",
+      "op": "Define",
+      "text": "Definition 11.7.5. A set $\\mathcal{A}$ of complex-valued functions $f \\colon X \\to \\mathbb{C}$ is said to be an algebra (sometimes complex algebra or algebra over $\\mathbb{C}$) if for all $f, g \\in \\mathcal{A}$ and $c \\in \\mathbb{C}$, we have",
+      "cnl": "Definition 11.7.5. Call a set $\\mathcal{A}$ of complex-valued functions $f \\colon X \\to \\mathbb{C}$ an algebra, also called a complex algebra or an algebra over $\\mathbb{C}$, when for every $f, g \\in \\mathcal{A}$ and $c \\in \\mathbb{C}$ the following hold.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "90",
+      "sentence": "90",
+      "op": "Define",
+      "text": "(i) $f+g \\in \\mathcal{A}$.",
+      "cnl": "(i) $f+g \\in \\mathcal{A}$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "91",
+      "sentence": "91",
+      "op": "Define",
+      "text": "(ii) $fg \\in \\mathcal{A}$.",
+      "cnl": "(ii) $fg \\in \\mathcal{A}$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "92",
+      "sentence": "92",
+      "op": "Define",
+      "text": "(iii) $cg \\in \\mathcal{A}$.",
+      "cnl": "(iii) $cg \\in \\mathcal{A}$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "93",
+      "sentence": "93",
+      "op": "Define",
+      "text": "A real algebra or an algebra over $\\mathbb{R}$ is a set of real-valued functions that satisfies the three properties above for $c \\in \\mathbb{R}$.",
+      "cnl": "A real algebra, also called an algebra over $\\mathbb{R}$, consists of real-valued functions satisfying the same three conditions for $c \\in \\mathbb{R}$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "94",
+      "sentence": "94",
+      "op": "Fix",
+      "text": "We are interested in the case when $X$ is a compact metric space.",
+      "cnl": "Consider the case where $X$ is a compact metric space.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "95",
+      "sentence": "95",
+      "op": "Derive",
+      "text": "Then $C(X,\\mathbb{C})$ and $C(X,\\mathbb{R})$ are metric spaces.",
+      "cnl": "In this case $C(X,\\mathbb{C})$ and $C(X,\\mathbb{R})$ are metric spaces.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": false
+    },
+    {
+      "id": "96",
+      "sentence": "96",
+      "op": "Define",
+      "text": "Given a set $\\mathcal{A} \\subset C(X,\\mathbb{C})$, the set of all uniform limits is the metric space closure $\\overline{\\mathcal{A}}$.",
+      "cnl": "For $\\mathcal{A} \\subset C(X,\\mathbb{C})$ the uniform limits form the metric closure $\\overline{\\mathcal{A}}$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": false
+    },
+    {
+      "id": "97",
+      "sentence": "97",
+      "op": "Define",
+      "text": "When we talk about closure of an algebra from now on we mean the closure in $C(X,\\mathbb{C})$ as a metric space.",
+      "cnl": "Henceforth the closure of an algebra means its metric closure in $C(X,\\mathbb{C})$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": false
+    },
+    {
+      "id": "98",
+      "sentence": "98",
+      "op": "Define",
+      "text": "Same for $C(X,\\mathbb{R})$.",
+      "cnl": "Use the same convention in $C(X,\\mathbb{R})$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": false
+    },
+    {
+      "id": "99",
+      "sentence": "99",
+      "op": "Observe",
+      "text": "The set $\\mathcal{P}$ of all polynomials is an algebra in $C\\bigl([a,b],\\mathbb{C}\\bigr)$, and we have shown that its closure $\\overline{\\mathcal{P}} = C\\bigl([a,b],\\mathbb{C}\\bigr)$.",
+      "cnl": "All polynomials form a set $\\mathcal{P}$ that is an algebra in $C\\bigl([a,b],\\mathbb{C}\\bigr)$, and we have proved the closure equality $\\overline{\\mathcal{P}} = C\\bigl([a,b],\\mathbb{C}\\bigr)$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "100",
+      "sentence": "100",
       "op": "Conclude",
-      "text": "Hence $\\overline A=C(X,\\mathbb R)$.",
-      "cnl": "Conclude that $\\overline A=C(X,\\mathbb R)$."
+      "text": "That is, it is dense.",
+      "cnl": "Thus this algebra is dense.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": false
+    },
+    {
+      "id": "101",
+      "sentence": "101",
+      "op": "Goal",
+      "text": "That is the sort of result that we wish to prove.",
+      "cnl": "We aim to obtain a result of this form.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": false
+    },
+    {
+      "id": "102",
+      "sentence": "102",
+      "op": "Exercise",
+      "text": "We leave the following proposition as an exercise.",
+      "cnl": "The next proposition is left as an exercise.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "103",
+      "sentence": "103",
+      "op": "Claim",
+      "text": "Proposition 11.7.6. Suppose $X$ is a compact metric space.",
+      "cnl": "Proposition 11.7.6. Let $X$ be a compact metric space.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "104",
+      "sentence": "104",
+      "op": "Claim",
+      "text": "If $\\mathcal{A} \\subset C(X,\\mathbb{C})$ is an algebra, then the closure $\\overline{\\mathcal{A}}$ is also an algebra.",
+      "cnl": "If $\\mathcal{A} \\subset C(X,\\mathbb{C})$ is an algebra, its closure $\\overline{\\mathcal{A}}$ is an algebra too.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": false
+    },
+    {
+      "id": "105",
+      "sentence": "105",
+      "op": "Claim",
+      "text": "Similarly for a real algebra in $C(X,\\mathbb{R})$.",
+      "cnl": "The same statement holds for a real algebra in $C(X,\\mathbb{R})$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": false
+    },
+    {
+      "id": "106",
+      "sentence": "106",
+      "op": "Explain",
+      "text": "We distill the properties of polynomials that are sufficient for an approximation theorem.",
+      "cnl": "We now identify the properties of polynomials sufficient for approximation.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "107",
+      "sentence": "107",
+      "op": "Define",
+      "text": "Definition 11.7.7. Let $\\mathcal{A}$ be a set of complex-valued functions defined on a set $X$.",
+      "cnl": "Definition 11.7.7. Take a family $\\mathcal{A}$ of complex-valued functions on a set $X$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "108",
+      "sentence": "108",
+      "op": "Define",
+      "text": "(i) $\\mathcal{A}$ separates points if for every $x,y \\in X$ with $x \\neq y$, there is an $f \\in \\mathcal{A}$ such that $f(x) \\neq f(y)$.",
+      "cnl": "(i) Say $\\mathcal{A}$ separates points if for each $x,y \\in X$ satisfying $x \\neq y$ some $f \\in \\mathcal{A}$ satisfies $f(x) \\neq f(y)$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "109",
+      "sentence": "109",
+      "op": "Define",
+      "text": "(ii) $\\mathcal{A}$ vanishes at no point if for every $x \\in X$ there is an $f \\in \\mathcal{A}$ such that $f(x) \\neq 0$.",
+      "cnl": "(ii) Say $\\mathcal{A}$ vanishes at no point if for every $x \\in X$ some $f \\in \\mathcal{A}$ satisfies $f(x) \\neq 0$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "110",
+      "sentence": "110",
+      "op": "Example",
+      "text": "Example 11.7.8: Given any $X \\subset \\mathbb{R}$ (or $X \\subset \\mathbb{C}$), the set $\\mathcal{P}$ of polynomials in one variable separates points and vanishes at no point on $X$.",
+      "cnl": "Example 11.7.8. For any $X \\subset \\mathbb{R}$ (or $X \\subset \\mathbb{C}$), the set $\\mathcal{P}$ of one-variable polynomials separates points and vanishes at no point of $X$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "111",
+      "sentence": "111",
+      "op": "Derive",
+      "text": "That is, $1 \\in \\mathcal{P}$, so it vanishes at no point.",
+      "cnl": "Since $1 \\in \\mathcal{P}$, the family vanishes at no point.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": false
+    },
+    {
+      "id": "112",
+      "sentence": "112",
+      "op": "Choose",
+      "text": "For $x,y \\in X$, $x \\neq y$, take $f(t) \\coloneqq t$, to get $f(x) = x \\neq y = f(y)$.",
+      "cnl": "For $x,y \\in X$ with $x \\neq y$ take $f(t) \\coloneqq t$ so that $f(x) = x \\neq y = f(y)$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": false
+    },
+    {
+      "id": "113",
+      "sentence": "113",
+      "op": "Conclude",
+      "text": "So $\\mathcal{P}$ separates points.",
+      "cnl": "Thus $\\mathcal{P}$ separates points.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": false
+    },
+    {
+      "id": "114",
+      "sentence": "114",
+      "op": "Example",
+      "text": "Example 11.7.9: The set of functions of the form $$ f(t) = a_0 + \\sum_{n=1}^k a_n \\cos(nt) $$ is an algebra, which follows by the identity $\\cos(mt)\\cos(nt) = \\frac{\\cos((n+m) t)}{2}+ \\frac{\\cos((n-m) t)}{2}$.",
+      "cnl": "Example 11.7.9. The functions of the form $$ f(t) = a_0 + \\sum_{n=1}^k a_n \\cos(nt) $$ form an algebra by the identity $\\cos(mt)\\cos(nt) = \\frac{\\cos((n+m) t)}{2}+ \\frac{\\cos((n-m) t)}{2}$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "115",
+      "sentence": "115",
+      "op": "Derive",
+      "text": "The algebra vanishes at no point as it contains a constant function.",
+      "cnl": "This algebra vanishes at no point because it contains a constant function.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": false
+    },
+    {
+      "id": "116",
+      "sentence": "116",
+      "op": "Derive",
+      "text": "It does not separate points if the domain is an interval $[-a,a]$, as $f(-t) = f(t)$ for all $t$.",
+      "cnl": "On an interval $[-a,a]$ it fails to separate points since $f(-t) = f(t)$ for every $t$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": false
+    },
+    {
+      "id": "117",
+      "sentence": "117",
+      "op": "Derive",
+      "text": "It does separate points if the domain is $[0,\\pi]$; $\\cos(t)$ is one-to-one on $[0,\\pi]$.",
+      "cnl": "On $[0,\\pi]$ it separates points because $\\cos(t)$ is injective on $[0,\\pi]$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": false
+    },
+    {
+      "id": "118",
+      "sentence": "118",
+      "op": "Example",
+      "text": "Example 11.7.10: The set $\\mathcal{P}$ of real polynomials with no constant term is an algebra that vanishes at the origin.",
+      "cnl": "Example 11.7.10. The set $\\mathcal{P}$ of real polynomials with zero constant term is an algebra vanishing at zero.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "119",
+      "sentence": "119",
+      "op": "Derive",
+      "text": "Clearly, any function in the closure of $\\mathcal{P}$ also vanishes at the origin, so the closure of $\\mathcal{P}$ cannot be $C\\bigl([0,1],\\mathbb{R}\\bigr)$.",
+      "cnl": "Every function in the closure of $\\mathcal{P}$ also vanishes at zero and thus the closure of $\\mathcal{P}$ cannot equal $C\\bigl([0,1],\\mathbb{R}\\bigr)$.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": false
+    },
+    {
+      "id": "120",
+      "sentence": "120",
+      "op": "Example",
+      "text": "Similarly, the set of constant functions is an algebra that does not separate points.",
+      "cnl": "Likewise, the constant functions form an algebra that does not separate points.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": true
+    },
+    {
+      "id": "121",
+      "sentence": "121",
+      "op": "Derive",
+      "text": "Uniform limits of constants are constants, so we also do not obtain all continuous functions.",
+      "cnl": "Since a uniform limit of constants is constant, this algebra also fails to approximate all continuous functions.",
+      "page": 184,
+      "pdfPage": 184,
+      "paragraph": false
+    },
+    {
+      "id": "122",
+      "sentence": "122",
+      "op": "Explain",
+      "text": "It is interesting that these two properties, “vanishes at no point” and “separates points,” are sufficient to obtain approximation of any real-valued continuous function.",
+      "cnl": "The two properties of vanishing at no point and separating points suffice for approximation of arbitrary real-valued continuous functions.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": true
+    },
+    {
+      "id": "123",
+      "sentence": "123",
+      "op": "Explain",
+      "text": "Before we prove this theorem, we note that such an algebra can interpolate a finite number of values exactly.",
+      "cnl": "Before proving this result, observe that such an algebra admits exact interpolation at finitely many points.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": false
+    },
+    {
+      "id": "124",
+      "sentence": "124",
+      "op": "Explain",
+      "text": "We will state this result only for two points as that is all that we will require.",
+      "cnl": "We state only the two-point case required below.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": false
+    },
+    {
+      "id": "125",
+      "sentence": "125",
+      "op": "Claim",
+      "text": "Proposition 11.7.11. Suppose $\\mathcal{A}$ is an algebra of complex-valued functions on a set $X$ that separates points and vanishes at no point.",
+      "cnl": "Proposition 11.7.11. Suppose $\\mathcal{A}$ is an algebra of complex-valued functions on a set $X$ that separates points and vanishes at no point.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": true
+    },
+    {
+      "id": "126",
+      "sentence": "126",
+      "op": "Assume",
+      "text": "Suppose $x,y$ are distinct points of $X$, and $c,d \\in \\mathbb{C}$.",
+      "cnl": "Let $x,y$ be distinct points of $X$ and let $c,d \\in \\mathbb{C}$.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": false
+    },
+    {
+      "id": "127",
+      "sentence": "127",
+      "op": "Claim",
+      "text": "Then there is an $f \\in \\mathcal{A}$ such that $$ f(x) = c, \\qquad f(y) = d . $$",
+      "cnl": "There exists $f \\in \\mathcal{A}$ satisfying $$ f(x) = c, \\qquad f(y) = d . $$",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": false
+    },
+    {
+      "id": "128",
+      "sentence": "128",
+      "op": "Claim",
+      "text": "If $\\mathcal{A}$ is a real algebra, the conclusion holds for $c,d \\in \\mathbb{R}$.",
+      "cnl": "For a real algebra $\\mathcal{A}$ the same conclusion holds when $c,d \\in \\mathbb{R}$.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": false
+    },
+    {
+      "id": "129",
+      "sentence": "129",
+      "op": "Choose",
+      "text": "Proof. There must exist an $g,h,k \\in \\mathcal{A}$ such that $g(x) \\neq g(y)$, $h(x) \\neq 0$, $k(y) \\neq 0$.",
+      "cnl": "Proof. Choose $g,h,k \\in \\mathcal{A}$ satisfying $g(x) \\neq g(y)$, $h(x) \\neq 0$ and $k(y) \\neq 0$.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": true
+    },
+    {
+      "id": "130",
+      "sentence": "130",
+      "op": "Define",
+      "text": "Let $$ \\begin{aligned} f & \\coloneqq c \\frac{\\bigl(g - g(y)\\bigr)h}{\\bigl(g(x)-g(y)\\bigr)h(x) } + d \\frac{\\bigl(g - g(x)\\bigr)k}{\\bigl(g(y)-g(x)\\bigr)k(y)} \\\\ & = c \\frac{gh - g(y)h}{g(x)h(x)-g(y)h(x) } + d \\frac{gk - g(x)k}{g(y)k(y)-g(x)k(y)} . \\end{aligned} $$",
+      "cnl": "Define $$ \\begin{aligned} f & \\coloneqq c \\frac{\\bigl(g - g(y)\\bigr)h}{\\bigl(g(x)-g(y)\\bigr)h(x) } + d \\frac{\\bigl(g - g(x)\\bigr)k}{\\bigl(g(y)-g(x)\\bigr)k(y)} \\\\ & = c \\frac{gh - g(y)h}{g(x)h(x)-g(y)h(x) } + d \\frac{gk - g(x)k}{g(y)k(y)-g(x)k(y)} . \\end{aligned} $$",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": false
+    },
+    {
+      "id": "131",
+      "sentence": "131",
+      "op": "Observe",
+      "text": "We are not dividing by zero (clear from the first formula).",
+      "cnl": "The first expression shows that neither denominator vanishes.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": false
+    },
+    {
+      "id": "132",
+      "sentence": "132",
+      "op": "Derive",
+      "text": "Also by the first formula, $f(x) = c$ and $f(y) = d$.",
+      "cnl": "The first expression also gives $f(x) = c$ and $f(y) = d$.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": false
+    },
+    {
+      "id": "133",
+      "sentence": "133",
+      "op": "Conclude",
+      "text": "By the second formula, $f \\in \\mathcal{A}$ (as $\\mathcal{A}$ is an algebra). □",
+      "cnl": "By the second expression $f \\in \\mathcal{A}$ since $\\mathcal{A}$ is an algebra. □",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": false
+    },
+    {
+      "id": "134",
+      "sentence": "134",
+      "op": "Claim",
+      "text": "Theorem 11.7.12 (Stone–Weierstrass, real version). Let $X$ be a compact metric space and $\\mathcal{A}$ a real algebra of real-valued continuous functions on $X$, such that $\\mathcal{A}$ separates points and vanishes at no point.",
+      "cnl": "Theorem 11.7.12 (Stone–Weierstrass, real version). Fix a compact metric space $X$ and a real algebra $\\mathcal{A}$ of real-valued continuous functions on $X$ such that $\\mathcal{A}$ separates points and vanishes at no point.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": true
+    },
+    {
+      "id": "135",
+      "sentence": "135",
+      "op": "Conclude",
+      "text": "Then the closure $\\overline{\\mathcal{A}} = C(X,\\mathbb{R})$.",
+      "cnl": "Then its closure satisfies $\\overline{\\mathcal{A}} = C(X,\\mathbb{R})$.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": false
+    },
+    {
+      "id": "136",
+      "sentence": "136",
+      "op": "Explain",
+      "text": "The proof is divided into several claims.",
+      "cnl": "We divide the proof into several claims.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": true
+    },
+    {
+      "id": "137",
+      "sentence": "137",
+      "op": "Claim",
+      "text": "Claim 1: If $f \\in \\overline{\\mathcal{A}}$, then $\\lvert f\\rvert \\in \\overline{\\mathcal{A}}$.",
+      "cnl": "Claim 1. Given $f \\in \\overline{\\mathcal{A}}$, conclude $\\lvert f\\rvert \\in \\overline{\\mathcal{A}}$.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": true
+    },
+    {
+      "id": "138",
+      "sentence": "138",
+      "op": "Bound",
+      "text": "Proof. The function $f$ is bounded (continuous on a compact set), so there is an $M$ such that $\\bigl\\lvert f(x)\\bigr\\rvert \\leq M$ for all $x \\in X$.",
+      "cnl": "Proof. The function $f$ is bounded by continuity on a compact set, so choose $M$ satisfying $\\bigl\\lvert f(x)\\bigr\\rvert \\leq M$ for each $x \\in X$.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": true
+    },
+    {
+      "id": "139",
+      "sentence": "139",
+      "op": "Fix",
+      "text": "Let $\\epsilon > 0$ be given.",
+      "cnl": "Fix an arbitrary $\\epsilon > 0$.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": false
+    },
+    {
+      "id": "140",
+      "sentence": "140",
+      "op": "Apply",
+      "text": "By the corollary to the Weierstrass theorem, there exists a real polynomial $c_1 y + c_2 y^2 + \\cdots+ c_n y^n$ (vanishing at $y=0$) such that $$ \\left\\lvert \\lvert y\\rvert - \\sum_{k=1}^n c_k y^k\\right\\rvert < \\epsilon $$ for all $y \\in [-M,M]$.",
+      "cnl": "By the corollary to the Weierstrass theorem choose a real polynomial $c_1 y + c_2 y^2 + \\cdots+ c_n y^n$, zero at $y=0$, satisfying $$ \\left\\lvert \\lvert y\\rvert - \\sum_{k=1}^n c_k y^k\\right\\rvert < \\epsilon $$ for all $y \\in [-M,M]$.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": false
+    },
+    {
+      "id": "141",
+      "sentence": "141",
+      "op": "Derive",
+      "text": "Because $\\overline{\\mathcal{A}}$ is an algebra and because there is no constant term in the polynomial, $$ \\sum_{k=1}^n c_k f^k \\in \\overline{\\mathcal{A}} . $$",
+      "cnl": "Since $\\overline{\\mathcal{A}}$ is an algebra and the polynomial has no constant term, $$ \\sum_{k=1}^n c_k f^k \\in \\overline{\\mathcal{A}} . $$",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": false
+    },
+    {
+      "id": "142",
+      "sentence": "142",
+      "op": "Bound",
+      "text": "As $\\bigl\\lvert f(x)\\bigr\\rvert \\leq M$, we have that for all $x \\in X$, $$ \\left\\lvert \\bigl\\lvert f(x)\\bigr\\rvert - \\sum_{k=1}^n c_k {\\bigl(f(x)\\bigr)}^k\\right\\rvert < \\epsilon . $$",
+      "cnl": "Using $\\bigl\\lvert f(x)\\bigr\\rvert \\leq M$, we get for every $x \\in X$ the estimate $$ \\left\\lvert \\bigl\\lvert f(x)\\bigr\\rvert - \\sum_{k=1}^n c_k {\\bigl(f(x)\\bigr)}^k\\right\\rvert < \\epsilon . $$",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": false
+    },
+    {
+      "id": "143",
+      "sentence": "143",
+      "op": "Derive",
+      "text": "So $\\lvert f\\rvert $ is in the closure of $\\overline{\\mathcal{A}}$, which is itself closed.",
+      "cnl": "Hence $\\lvert f\\rvert $ belongs to the closure of $\\overline{\\mathcal{A}}$, a set that is already closed.",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": false
+    },
+    {
+      "id": "144",
+      "sentence": "144",
+      "op": "Conclude",
+      "text": "In other words, $\\lvert f\\rvert \\in \\overline{\\mathcal{A}}$. □",
+      "cnl": "Equivalently, $\\lvert f\\rvert \\in \\overline{\\mathcal{A}}$. □",
+      "page": 185,
+      "pdfPage": 185,
+      "paragraph": false
+    },
+    {
+      "id": "145",
+      "sentence": "145",
+      "op": "Claim",
+      "text": "Claim 2: If $f \\in \\overline{\\mathcal{A}}$ and $g \\in \\overline{\\mathcal{A}}$, then $\\max(f,g) \\in \\overline{\\mathcal{A}}$ and $\\min(f,g) \\in \\overline{\\mathcal{A}}$, where",
+      "cnl": "Claim 2. Given $f \\in \\overline{\\mathcal{A}}$ and $g \\in \\overline{\\mathcal{A}}$, conclude $\\max(f,g) \\in \\overline{\\mathcal{A}}$ and $\\min(f,g) \\in \\overline{\\mathcal{A}}$, with the pointwise definitions",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": true
+    },
+    {
+      "id": "146",
+      "sentence": "146",
+      "op": "Define",
+      "text": "$$ \\bigl(\\max(f,g)\\bigr) (x) \\coloneqq \\max \\bigl\\{ f(x), g(x) \\bigr\\} , \\qquad \\text{and} \\qquad \\bigl(\\min(f,g)\\bigr) (x) \\coloneqq \\min \\bigl\\{ f(x), g(x) \\bigr\\} . $$",
+      "cnl": "$$ \\bigl(\\max(f,g)\\bigr) (x) \\coloneqq \\max \\bigl\\{ f(x), g(x) \\bigr\\} , \\qquad \\text{and} \\qquad \\bigl(\\min(f,g)\\bigr) (x) \\coloneqq \\min \\bigl\\{ f(x), g(x) \\bigr\\} . $$",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": false
+    },
+    {
+      "id": "147",
+      "sentence": "147",
+      "op": "Rewrite",
+      "text": "Proof. Write: $$ \\max(f,g) = \\frac{f+g}{2} + \\frac{\\lvert f-g\\rvert }{2} , \\qquad\\text{and}\\qquad \\min(f,g) = \\frac{f+g}{2} - \\frac{\\lvert f-g\\rvert }{2} . $$",
+      "cnl": "Proof. Use the identities $$ \\max(f,g) = \\frac{f+g}{2} + \\frac{\\lvert f-g\\rvert }{2} , \\qquad\\text{and}\\qquad \\min(f,g) = \\frac{f+g}{2} - \\frac{\\lvert f-g\\rvert }{2} . $$",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": true
+    },
+    {
+      "id": "148",
+      "sentence": "148",
+      "op": "Conclude",
+      "text": "As $\\overline{\\mathcal{A}}$ is an algebra we are done. □",
+      "cnl": "The conclusion follows since $\\overline{\\mathcal{A}}$ is an algebra. □",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": false
+    },
+    {
+      "id": "149",
+      "sentence": "149",
+      "op": "Induct",
+      "text": "By induction, the claim is also true for the minimum or maximum of a finite collection of functions.",
+      "cnl": "Apply induction to extend this claim to the minimum or maximum of any finite collection of functions.",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": true
+    },
+    {
+      "id": "150",
+      "sentence": "150",
+      "op": "Claim",
+      "text": "Claim 3: Given $f \\in C(X,\\mathbb{R})$, $x \\in X$, and $\\epsilon > 0$, there exists a $g_x \\in \\overline{\\mathcal{A}}$ with $g_x(x) = f(x)$ and",
+      "cnl": "Claim 3. Given $f \\in C(X,\\mathbb{R})$, $x \\in X$ and $\\epsilon > 0$, there is a function $g_x \\in \\overline{\\mathcal{A}}$ satisfying $g_x(x) = f(x)$ and",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": true
+    },
+    {
+      "id": "151",
+      "sentence": "151",
+      "op": "Claim",
+      "text": "$$ g_x(t) > f(t)-\\epsilon \\qquad \\text{for all } t \\in X. $$",
+      "cnl": "$$ g_x(t) > f(t)-\\epsilon \\qquad \\text{for all } t \\in X. $$",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": false
+    },
+    {
+      "id": "152",
+      "sentence": "152",
+      "op": "Fix",
+      "text": "Proof. Fix $f$, $x$, and $\\epsilon$.",
+      "cnl": "Proof. Fix the data $f$, $x$ and $\\epsilon$.",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": true
+    },
+    {
+      "id": "153",
+      "sentence": "153",
+      "op": "Choose",
+      "text": "By Proposition 11.7.11, for every $y \\in X$, find an $h_y \\in \\mathcal{A}$ such that $$ h_y(x) = f(x), \\qquad h_y(y)=f(y) . $$",
+      "cnl": "Apply Proposition 11.7.11 for each $y \\in X$ to choose $h_y \\in \\mathcal{A}$ satisfying $$ h_y(x) = f(x), \\qquad h_y(y)=f(y) . $$",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": false
+    },
+    {
+      "id": "154",
+      "sentence": "154",
+      "op": "Derive",
+      "text": "As $h_y$ and $f$ are continuous, the function $h_y-f$ is continuous, and the set $$ U_y \\coloneqq \\bigl\\{ t \\in X : h_y(t) > f(t) -\\epsilon \\bigr\\} = {(h_y-f)}^{-1} \\bigl( (-\\epsilon,\\infty) \\bigr) $$ is open (it is the inverse image of an open set by a continuous function).",
+      "cnl": "Since $h_y$ and $f$ are continuous, $h_y-f$ is continuous and the set $$ U_y \\coloneqq \\bigl\\{ t \\in X : h_y(t) > f(t) -\\epsilon \\bigr\\} = {(h_y-f)}^{-1} \\bigl( (-\\epsilon,\\infty) \\bigr) $$ is open as the inverse image of an open set under a continuous map.",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": false
+    },
+    {
+      "id": "155",
+      "sentence": "155",
+      "op": "Observe",
+      "text": "Furthermore $y \\in U_y$.",
+      "cnl": "Also $y \\in U_y$.",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": false
+    },
+    {
+      "id": "156",
+      "sentence": "156",
+      "op": "Conclude",
+      "text": "So the sets $U_y$ cover $X$.",
+      "cnl": "Thus $U_y$ cover $X$.",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": false
+    },
+    {
+      "id": "157",
+      "sentence": "157",
+      "op": "Choose",
+      "text": "The space $X$ is compact, so there exist finitely many points $y_1,y_2,\\ldots,y_n$ in $X$ such that $$ X = \\bigcup_{k=1}^n U_{y_k} . $$",
+      "cnl": "By compactness of $X$ choose finitely many points $y_1,y_2,\\ldots,y_n$ in $X$ such that $$ X = \\bigcup_{k=1}^n U_{y_k} . $$",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": false
+    },
+    {
+      "id": "158",
+      "sentence": "158",
+      "op": "Define",
+      "text": "Let $$ g_x \\coloneqq \\max(h_{y_1},h_{y_2},\\ldots,h_{y_n}) . $$",
+      "cnl": "Define $$ g_x \\coloneqq \\max(h_{y_1},h_{y_2},\\ldots,h_{y_n}) . $$",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": false
+    },
+    {
+      "id": "159",
+      "sentence": "159",
+      "op": "Apply",
+      "text": "By Claim 2, $g_x \\in \\overline{\\mathcal{A}}$.",
+      "cnl": "Claim 2 gives $g_x \\in \\overline{\\mathcal{A}}$.",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": false
+    },
+    {
+      "id": "160",
+      "sentence": "160",
+      "op": "Refer",
+      "text": "See Figure 11.10.",
+      "cnl": "Consult Figure 11.10.",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": false
+    },
+    {
+      "id": "161",
+      "sentence": "161",
+      "op": "Derive",
+      "text": "Moreover, $$ g_x(t) > f(t) -\\epsilon $$ for all $t \\in X$, since for every $t$, there is a $y_k$ such that $t \\in U_{y_k}$, and so $h_{y_k}(t) > f(t) -\\epsilon$.",
+      "cnl": "Moreover $$ g_x(t) > f(t) -\\epsilon $$ for every $t \\in X$ because for each $t$ there exists a $y_k$ with $t \\in U_{y_k}$, implying $h_{y_k}(t) > f(t) -\\epsilon$.",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": false
+    },
+    {
+      "id": "162",
+      "sentence": "162",
+      "op": "Conclude",
+      "text": "Finally, $h_y(x) = f(x)$ for all $y \\in X$, so $g_x(x) = f(x)$. □",
+      "cnl": "Finally $h_y(x) = f(x)$ for every $y \\in X$, whence $g_x(x) = f(x)$. □",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": false
+    },
+    {
+      "id": "163",
+      "sentence": "163",
+      "op": "Explain",
+      "text": "What we have now is for each $x$ a function $g_x \\in \\overline{\\mathcal{A}}$ that is within $\\epsilon$ of $f$ near $x$ (being continuous), but also $g_x$ is within $\\epsilon$ of $f$ from at least one side at all points.",
+      "cnl": "For each $x$ we obtain a function $g_x \\in \\overline{\\mathcal{A}}$ within $\\epsilon$ of $f$ near $x$ by continuity, and $g_x$ is within $\\epsilon$ of $f$ from at least one side everywhere.",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": true
+    },
+    {
+      "id": "164",
+      "sentence": "164",
+      "op": "Explain",
+      "text": "If we cover $X$ with neighborhoods where $g_x$ is a good approximation, we can repeat the idea of the argument with a minimum to get a function that is within $\\epsilon$ from both sides.",
+      "cnl": "Covering $X$ by neighborhoods of good approximation by $g_x$ lets us repeat the argument using a minimum to approximate from both sides within $\\epsilon$.",
+      "page": 186,
+      "pdfPage": 186,
+      "paragraph": false
+    },
+    {
+      "id": "165",
+      "sentence": "165",
+      "op": "Figure",
+      "text": "Figure 11.10: Construction of $g_x$ out of two $h_{y_1}$ (longer dashes) and $h_{y_2}$ (shorter dashes).",
+      "cnl": "Figure 11.10 constructs $g_x$ from two functions $h_{y_1}$ (longer dashes) and $h_{y_2}$ (shorter dashes).",
+      "page": 187,
+      "pdfPage": 187,
+      "paragraph": true,
+      "figure": "figures/U18-11-10.png",
+      "alt": "The upper envelope of two dashed interpolants stays above the dotted lower bound and meets the target at x."
+    },
+    {
+      "id": "166",
+      "sentence": "166",
+      "op": "Claim",
+      "text": "Claim 4: If $f \\in C(X,\\mathbb{R})$ and $\\epsilon > 0$ is given, then there exists an $\\varphi \\in \\overline{\\mathcal{A}}$ such that $$ \\bigl\\lvert f(x) - \\varphi(x)\\bigr\\rvert < \\epsilon . $$",
+      "cnl": "Claim 4. Given $f \\in C(X,\\mathbb{R})$ and $\\epsilon > 0$, there exists $\\varphi \\in \\overline{\\mathcal{A}}$ satisfying $$ \\bigl\\lvert f(x) - \\varphi(x)\\bigr\\rvert < \\epsilon . $$",
+      "page": 187,
+      "pdfPage": 187,
+      "paragraph": true
+    },
+    {
+      "id": "167",
+      "sentence": "167",
+      "op": "Choose",
+      "text": "Proof. For every $x \\in X$, find the function $g_x$ as in Claim 3.",
+      "cnl": "Proof. For each $x \\in X$ select $g_x$ as in Claim 3.",
+      "page": 187,
+      "pdfPage": 187,
+      "paragraph": true
+    },
+    {
+      "id": "168",
+      "sentence": "168",
+      "op": "Define",
+      "text": "Let $$ V_x \\coloneqq \\bigl\\{ t \\in X : g_x(t) < f(t) + \\epsilon \\bigr\\}. $$",
+      "cnl": "Define $$ V_x \\coloneqq \\bigl\\{ t \\in X : g_x(t) < f(t) + \\epsilon \\bigr\\}. $$",
+      "page": 187,
+      "pdfPage": 187,
+      "paragraph": false
+    },
+    {
+      "id": "169",
+      "sentence": "169",
+      "op": "Derive",
+      "text": "The sets $V_x$ are open as $g_x$ and $f$ are continuous.",
+      "cnl": "The sets $V_x$ are open by continuity of $g_x$ and $f$.",
+      "page": 187,
+      "pdfPage": 187,
+      "paragraph": false
+    },
+    {
+      "id": "170",
+      "sentence": "170",
+      "op": "Derive",
+      "text": "As $g_x(x) = f(x)$, we have $x \\in V_x$.",
+      "cnl": "Since $g_x(x) = f(x)$, infer $x \\in V_x$.",
+      "page": 187,
+      "pdfPage": 187,
+      "paragraph": false
+    },
+    {
+      "id": "171",
+      "sentence": "171",
+      "op": "Conclude",
+      "text": "So the sets $V_x$ cover $X$.",
+      "cnl": "Hence the sets $V_x$ cover $X$.",
+      "page": 187,
+      "pdfPage": 187,
+      "paragraph": false
+    },
+    {
+      "id": "172",
+      "sentence": "172",
+      "op": "Choose",
+      "text": "By compactness of $X$, there are finitely many points $x_1,x_2,\\ldots,x_n$ such that $$ X = \\bigcup_{k=1}^n V_{x_k} . $$",
+      "cnl": "By compactness of $X$ choose finitely many points $x_1,x_2,\\ldots,x_n$ satisfying $$ X = \\bigcup_{k=1}^n V_{x_k} . $$",
+      "page": 187,
+      "pdfPage": 187,
+      "paragraph": false
+    },
+    {
+      "id": "173",
+      "sentence": "173",
+      "op": "Define",
+      "text": "Let $$ \\varphi \\coloneqq \\min(g_{x_1},g_{x_2},\\ldots,g_{x_n}) . $$",
+      "cnl": "Define $$ \\varphi \\coloneqq \\min(g_{x_1},g_{x_2},\\ldots,g_{x_n}) . $$",
+      "page": 187,
+      "pdfPage": 187,
+      "paragraph": false
+    },
+    {
+      "id": "174",
+      "sentence": "174",
+      "op": "Apply",
+      "text": "By Claim 2, $\\varphi \\in \\overline{\\mathcal{A}}$.",
+      "cnl": "By Claim 2 we obtain $\\varphi \\in \\overline{\\mathcal{A}}$.",
+      "page": 187,
+      "pdfPage": 187,
+      "paragraph": false
+    },
+    {
+      "id": "175",
+      "sentence": "175",
+      "op": "Derive",
+      "text": "Similarly as before (same argument as in Claim 3), for all $t \\in X$, $$ \\varphi(t) < f(t) + \\epsilon . $$",
+      "cnl": "Applying the argument of Claim 3 again, for every $t \\in X$ we have $$ \\varphi(t) < f(t) + \\epsilon . $$",
+      "page": 187,
+      "pdfPage": 187,
+      "paragraph": false
+    },
+    {
+      "id": "176",
+      "sentence": "176",
+      "op": "Derive",
+      "text": "Since all the $g_x$ satisfy $g_x(t) > f(t) - \\epsilon$ for all $t \\in X$, $\\varphi(t) > f(t) - \\epsilon$ as well.",
+      "cnl": "Since each $g_x$ satisfies $g_x(t) > f(t) - \\epsilon$ for all $t \\in X$, we also have $\\varphi(t) > f(t) - \\epsilon$.",
+      "page": 187,
+      "pdfPage": 187,
+      "paragraph": false
+    },
+    {
+      "id": "177",
+      "sentence": "177",
+      "op": "Conclude",
+      "text": "Hence, for all $t$, $$ -\\epsilon < \\varphi(t) - f(t) < \\epsilon , $$ which is the desired conclusion. □",
+      "cnl": "Thus for every $t$ we have $$ -\\epsilon < \\varphi(t) - f(t) < \\epsilon , $$ as required. □",
+      "page": 187,
+      "pdfPage": 187,
+      "paragraph": false
+    },
+    {
+      "id": "178",
+      "sentence": "178",
+      "op": "Apply",
+      "text": "The proof of the theorem follows from Claim 4.",
+      "cnl": "Claim 4 implies the theorem.",
+      "page": 187,
+      "pdfPage": 187,
+      "paragraph": true
+    },
+    {
+      "id": "179",
+      "sentence": "179",
+      "op": "Explain",
+      "text": "The claim states that an arbitrary continuous function is in the closure of $\\overline{\\mathcal{A}}$, which is already closed.",
+      "cnl": "By this claim every continuous function belongs to the closure of $\\overline{\\mathcal{A}}$, which is already closed.",
+      "page": 187,
+      "pdfPage": 187,
+      "paragraph": false
+    },
+    {
+      "id": "180",
+      "sentence": "180",
+      "op": "Conclude",
+      "text": "The theorem is proved.",
+      "cnl": "This completes the proof.",
+      "page": 187,
+      "pdfPage": 187,
+      "paragraph": false
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
-      "op": "Given",
-      "text": "A real continuous-function algebra on a compact metric space",
-      "cnl": "Every real algebra of continuous functions on a compact metric space"
+      "sentence": "T01",
+      "op": "Claim",
+      "text": "Theorem 11.7.1 (Weierstrass approximation theorem). If $f \\colon [a,b] \\to \\mathbb{C}$ is continuous, then there exists a sequence $\\{ p_n \\}_{n=1}^\\infty$ of polynomials converging to $f$ uniformly on $[a,b]$.",
+      "cnl": "Theorem 11.7.1 (Weierstrass approximation theorem). If $f \\colon [a,b] \\to \\mathbb{C}$ is continuous, there is a polynomial sequence $\\{ p_n \\}_{n=1}^\\infty$ converging to $f$ uniformly on $[a,b]$.",
+      "page": 179,
+      "pdfPage": 179,
+      "paragraph": true
     },
     {
       "id": "T02",
-      "op": "Condition",
-      "text": "that separates points and vanishes nowhere collectively",
-      "cnl": "that separates points and has no common zero"
-    },
-    {
-      "id": "T03",
-      "op": "Conclusion",
-      "text": "is uniformly dense.",
-      "cnl": "is dense in the uniform norm."
+      "sentence": "T02",
+      "op": "Claim",
+      "text": "Furthermore, if $f$ is real-valued, we can find $p_n$ with real coefficients.",
+      "cnl": "Moreover, if $f$ is real-valued, one may choose $p_n$ with real coefficients.",
+      "page": 179,
+      "pdfPage": 179,
+      "paragraph": false
     }
   ],
   "insertions": [
     {
       "id": "X01",
-      "after": "06",
-      "op": "Derive",
-      "text": "If $u_n\\to u$ and $v_n\\to v$ uniformly, then $u_nv_n-uv=u_n(v_n-v)+(u_n-u)v$ tends uniformly to zero because the first sequence is uniformly bounded.",
-      "cnl": "For $u_n\\to u$ and $v_n\\to v$ uniformly, use uniform boundedness of the first sequence in $u_nv_n-uv=u_n(v_n-v)+(u_n-u)v$ to deduce uniform convergence to zero."
+      "after": "04",
+      "op": "Explain",
+      "text": "For $a<b$ the inverse change of variable is $x=(t-a)/(b-a)$.",
+      "cnl": "When $a<b$, recover the old variable by $x=(t-a)/(b-a)$.",
+      "page": 179,
+      "pdfPage": 179
     },
     {
       "id": "X02",
-      "after": "09",
-      "op": "Derive",
-      "text": "Evaluating the recurrence at zero shows that $p_n(0)=0$ implies $p_{n+1}(0)=0$.",
-      "cnl": "At zero the recurrence sends $p_n(0)=0$ to $p_{n+1}(0)=0$."
+      "after": "05",
+      "op": "Explain",
+      "text": "On a one-point interval a constant polynomial already agrees with $f$.",
+      "cnl": "If the interval is a singleton, take the constant polynomial matching $f$.",
+      "page": 179,
+      "pdfPage": 179
     },
     {
       "id": "X03",
-      "after": "11",
+      "after": "08",
       "op": "Derive",
-      "text": "Whenever $0\\le p_n(t)\\le s\\le1$, the increment $(s^2-p_n(t)^2)/2$ is nonnegative.",
-      "cnl": "Under $0\\le p_n(t)\\le s\\le1$, infer $(s^2-p_n(t)^2)/2$ is nonnegative."
+      "text": "The values $g(0)=g(1)=0$ make both joins to the zero extension continuous.",
+      "cnl": "Use $g(0)=g(1)=0$ to verify continuity at both joins.",
+      "page": 179,
+      "pdfPage": 179
     },
     {
       "id": "X04",
-      "after": "11",
+      "after": "10",
       "op": "Derive",
-      "text": "Under the same bounds the error multiplier $1-(s+p_n(t))/2$ lies between zero and $1-s/2$.",
-      "cnl": "The same bounds place $1-(s+p_n(t))/2$ in the interval from zero to $1-s/2$."
+      "text": "The integral defining $c_n^{-1}$ is positive since the integrand is continuous and positive at zero.",
+      "cnl": "The continuous integrand is positive at zero, so the integral for $c_n^{-1}$ is positive.",
+      "page": 179,
+      "pdfPage": 179
     },
     {
       "id": "X05",
-      "after": "16",
-      "op": "Derive",
-      "text": "The single index chosen for the geometric bound works for every $t$ in both cases.",
-      "cnl": "Use one index from the geometric estimate for every $t$ in either case."
+      "after": "24",
+      "op": "Explain",
+      "text": "Expanding each power of $x-t$ by the binomial theorem gives the stated polynomial coefficients.",
+      "cnl": "Apply the binomial formula to the powers of $x-t$ to obtain these coefficients.",
+      "page": 180,
+      "pdfPage": 180
     },
     {
       "id": "X06",
-      "after": "19",
+      "after": "32",
       "op": "Derive",
-      "text": "The inequality $\\lVert h/M\\rVert_\\infty<1$ puts all arguments inside the interval of uniform approximation.",
-      "cnl": "By $\\lVert h/M\\rVert_\\infty<1$, every rescaled argument lies in the approximation interval."
+      "text": "The last inequality uses $n\\ge1$.",
+      "cnl": "For the final bound apply $n\\ge1$.",
+      "page": 181,
+      "pdfPage": 181
     },
     {
       "id": "X07",
-      "after": "20",
+      "after": "35",
       "op": "Derive",
-      "text": "The uniform error after rescaling is bounded above by $M\\sup_{-1\\le t\\le1}\\lvert p_n(t)-\\lvert t\\rvert\\rvert$, which tends to zero.",
-      "cnl": "Bound the rescaled uniform error by $M\\sup_{-1\\le t\\le1}\\lvert p_n(t)-\\lvert t\\rvert\\rvert$ and let this bound tend to zero."
+      "text": "The ratio of consecutive terms tends to $1-\\delta^2<1$.",
+      "cnl": "Use $1-\\delta^2<1$ as the limit of the successive ratios.",
+      "page": 181,
+      "pdfPage": 181
     },
     {
       "id": "X08",
-      "after": "22",
-      "op": "Derive",
-      "text": "An induction on the number of functions extends each binary operation to any nonempty finite family in $B$.",
-      "cnl": "By induction, apply either lattice operation to any nonempty finite family in $B$."
+      "after": "37",
+      "op": "Explain",
+      "text": "Extending the integral to $[-1,1]$ adds only zeros because the translated function vanishes there outside the original integration limits.",
+      "cnl": "When extending to $[-1,1]$, use the vanishing of the translated function on the added portions.",
+      "page": 181,
+      "pdfPage": 181
     },
     {
       "id": "X09",
-      "after": "25",
+      "after": "43",
       "op": "Explain",
-      "text": "The choice of this function uses the absence of a common zero at $x$.",
-      "cnl": "Use collective nonvanishing at $x$ for this choice."
+      "text": "The middle integral uses uniform continuity, while on the two tails the absolute difference is at most $2M$.",
+      "cnl": "Apply uniform continuity in the middle interval and bound the absolute difference on either tail by $2M$.",
+      "page": 181,
+      "pdfPage": 181
     },
     {
       "id": "X10",
-      "after": "29",
-      "op": "Derive",
-      "text": "The factors $u(x)$, $v(y)$ and $w(x)-w(y)$ are all nonzero, so the two normalizations below are defined.",
-      "cnl": "Since $u(x)$, $v(y)$ and $w(x)-w(y)$ are nonzero, both subsequent denominators are nonzero."
+      "after": "50",
+      "op": "Explain",
+      "text": "For complex functions approximate the real and imaginary parts separately to within half the desired tolerance.",
+      "cnl": "In the complex case approximate each of the real and imaginary parts with half the error budget.",
+      "page": 182,
+      "pdfPage": 182
     },
     {
       "id": "X11",
-      "after": "30",
+      "after": "62",
       "op": "Explain",
-      "text": "The expression $w(y)u$ uses scalar multiplication, so there is no need to have a constant function with value $w(y)$ in the algebra.",
-      "cnl": "Compute $w(y)u$ by scalar multiplication without assuming the algebra contains the constant function with value $w(y)$."
+      "text": "On the chosen unit interval all powers satisfy $0\\le x^k\\le1$.",
+      "cnl": "Use $0\\le x^k\\le1$ throughout the unit interval.",
+      "page": 182,
+      "pdfPage": 182
     },
     {
       "id": "X12",
-      "after": "34",
-      "op": "Derive",
-      "text": "At the first point only the coefficient $f(x)$ survives and at the second point only $f(y)$ survives.",
-      "cnl": "Evaluation at the two points leaves only $f(x)$ at the first and only $f(y)$ at the second."
+      "after": "69",
+      "op": "Explain",
+      "text": "The one-sided derivatives of $\\lvert x\\rvert$ at zero are unequal.",
+      "cnl": "At zero the left and right derivatives of $\\lvert x\\rvert$ differ.",
+      "page": 183,
+      "pdfPage": 183
     },
     {
       "id": "X13",
-      "after": "37",
+      "after": "79",
       "op": "Derive",
-      "text": "At the indexing point the strict inequality follows from $h_{xy}(y)=f(y)>f(y)-\\varepsilon$.",
-      "cnl": "Use $h_{xy}(y)=f(y)>f(y)-\\varepsilon$ for the defining inequality at the indexing point."
+      "text": "The bound at zero follows by setting $x=0$ in the uniform estimate.",
+      "cnl": "Substitute $x=0$ into the uniform bound.",
+      "page": 183,
+      "pdfPage": 183
     },
     {
       "id": "X14",
-      "after": "39",
+      "after": "102",
       "op": "Explain",
-      "text": "The selected points may depend on $x$, since the interpolating functions were chosen with that point held fixed.",
-      "cnl": "Allow the selected points to depend on $x$, which was fixed during interpolation."
+      "text": "For the exercise, uniformly convergent sequences are bounded in the uniform norm, which allows passage to products.",
+      "cnl": "To handle products in this exercise use boundedness of uniformly convergent sequences in the uniform norm.",
+      "page": 184,
+      "pdfPage": 184
     },
     {
       "id": "X15",
-      "after": "40",
-      "op": "Derive",
-      "text": "Each interpolant is in $A\\subseteq B$, so the finite maximum lies in the uniform closure.",
-      "cnl": "Use membership in $A\\subseteq B$ for every interpolant to place their finite maximum in the closure."
+      "after": "115",
+      "op": "Explain",
+      "text": "The constant function with value one belongs to this algebra.",
+      "cnl": "Choose the constant one as a member of this algebra.",
+      "page": 184,
+      "pdfPage": 184
     },
     {
       "id": "X16",
-      "after": "42",
-      "op": "Explain",
-      "text": "The first cover gives a lower bound everywhere, while interpolation gives equality with the target at $x$.",
-      "cnl": "Use the first cover for the global lower bound and interpolation for equality with the target at $x$."
+      "after": "131",
+      "op": "Derive",
+      "text": "The three factors $g(x)-g(y)$, $h(x)$ and $k(y)$ are nonzero by construction.",
+      "cnl": "By choice of the functions, each of $g(x)-g(y)$, $h(x)$ and $k(y)$ is nonzero.",
+      "page": 185,
+      "pdfPage": 185
     },
     {
       "id": "X17",
-      "after": "44",
-      "op": "Derive",
-      "text": "Indeed $g_x(x)=f(x)<f(x)+\\varepsilon$ verifies the required membership.",
-      "cnl": "Use $g_x(x)=f(x)<f(x)+\\varepsilon$ to verify membership."
+      "after": "141",
+      "op": "Explain",
+      "text": "Only positive powers of $f$ occur, so the calculation requires no multiplicative identity in the algebra.",
+      "cnl": "Use only positive powers of $f$ and hence no constant unit in the algebra.",
+      "page": 185,
+      "pdfPage": 185
     },
     {
       "id": "X18",
-      "after": "46",
-      "op": "Explain",
-      "text": "The minimum retains the lower bound common to all terms while allowing a different term to supply the upper bound at each point.",
-      "cnl": "Taking the minimum preserves the common lower bound and permits a point-dependent choice of upper bound witness."
+      "after": "148",
+      "op": "Apply",
+      "text": "Claim 1 supplies the absolute value of the difference because the closed algebra contains that difference.",
+      "cnl": "Apply Claim 1 to the difference, which belongs to the closed algebra.",
+      "page": 186,
+      "pdfPage": 186
     },
     {
       "id": "X19",
-      "after": "48",
-      "op": "Derive",
-      "text": "Together these inequalities say $\\lvert g(z)-f(z)\\rvert<\\varepsilon$ for every $z\\in X$.",
-      "cnl": "Combine the two bounds to obtain $\\lvert g(z)-f(z)\\rvert<\\varepsilon$ at every $z\\in X$."
+      "after": "153",
+      "op": "Explain",
+      "text": "For the coincident case $y=x$ it suffices to rescale one algebra member that is nonzero at the point.",
+      "cnl": "If $y=x$, scale a member nonzero there to take the prescribed value.",
+      "page": 186,
+      "pdfPage": 186
     },
     {
       "id": "X20",
-      "after": "50",
+      "after": "159",
       "op": "Explain",
-      "text": "Equivalently, every uniform neighborhood of $f$ meets $B$, hence the function lies in the closure of that already closed set.",
-      "cnl": "Every uniform neighborhood of $f$ intersects $B$, so the function belongs to its closure, which equals that set."
+      "text": "Every interpolant belongs to the original algebra and therefore to its closure.",
+      "cnl": "Use inclusion of the algebra in its closure for each interpolant.",
+      "page": 186,
+      "pdfPage": 186
+    },
+    {
+      "id": "X21",
+      "after": "166",
+      "op": "Explain",
+      "text": "The variable $x$ in this bound ranges over the entire space.",
+      "cnl": "Read the bound as holding for every $x$ in the space.",
+      "page": 187,
+      "pdfPage": 187
+    },
+    {
+      "id": "X22",
+      "after": "174",
+      "op": "Derive",
+      "text": "At each point one member of the finite cover gives an upper estimate for the minimum.",
+      "cnl": "For each point choose a covering set to bound the minimum from above.",
+      "page": 187,
+      "pdfPage": 187
+    },
+    {
+      "id": "X23",
+      "after": "177",
+      "op": "Derive",
+      "text": "On a nonempty compact space the continuous absolute error attains its maximum, so the pointwise strict bound is uniform.",
+      "cnl": "Use attainment of the maximum on a nonempty compact space to obtain the strict uniform bound.",
+      "page": 187,
+      "pdfPage": 187
     }
-  ]
+  ],
+  "theorem": "Theorem 11.7.1 (Weierstrass approximation theorem). If $f \\colon [a,b] \\to \\mathbb{C}$ is continuous, then there exists a sequence $\\{ p_n \\}_{n=1}^\\infty$ of polynomials converging to $f$ uniformly on $[a,b]$. Furthermore, if $f$ is real-valued, we can find $p_n$ with real coefficients."
 }

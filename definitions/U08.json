@@ -12,18 +12,6 @@
     }
   },
   {
-    "name": "Open interval",
-    "meaning": "$x$ belongs to $(a,b)$ if and only if $a<x$ and $x<b$.",
-    "phrase": "{x} belongs to the open interval from {a} to {b}.",
-    "lean": "def Ioo (a b : α) := { x | a < x ∧ x < b }",
-    "reference": "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Order/Interval/Set/Defs.lean#L55",
-    "forms": {
-      "Noun phrase": "the open interval from {a} to {b}",
-      "Membership": "{x} belongs to the open interval from {a} to {b}.",
-      "Binder": "Let {x} belong to ({a}, {b})."
-    }
-  },
-  {
     "name": "Continuity on a set",
     "meaning": "$f$ is continuous on $S$ if it is continuous within $S$ at every point of $S$.",
     "phrase": "{f} is continuous on {S}.",
@@ -31,20 +19,18 @@
     "reference": "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Topology/Defs/Filter.lean#L189-L190",
     "forms": {
       "Predicate": "{f} is continuous on {S}.",
-      "Hypothesis": "Suppose {f} is continuous on {S}."
+      "Hypothesis": "Assume {f} is continuous on {S}."
     }
   },
   {
     "name": "Lipschitz in the second variable",
     "lean": "def LipschitzInSecond (F : ℝ → ℝ → ℝ)\n    (I J : Set ℝ) (L : ℝ) : Prop :=\n  ∀ x ∈ I, ∀ y ∈ J, ∀ z ∈ J,\n    |F x y - F x z| ≤ L * |y - z|",
     "phrase": "{F} is Lipschitz in its second variable on {I} × {J} with bound {L}.",
-    "meaning": "For every x in I and every y and z in J, the distance between F(x,y) and F(x,z) is at most L times the distance between y and z."
-  },
-  {
-    "name": "Picard step",
-    "lean": "noncomputable def picardStep (F : ℝ → ℝ → ℝ)\n    (x₀ y₀ : ℝ) (u : ℝ → ℝ) : ℝ → ℝ :=\n  fun x => y₀ + ∫ t in x₀..x, F t (u t)",
-    "phrase": "Apply a Picard step to {u} for {F} with initial data ({x₀}, {y₀}).",
-    "meaning": "At x, add y₀ to the integral of F(t,u(t)) from x₀ to x."
+    "meaning": "For every x in I and every y and z in J, the distance between F(x,y) and F(x,z) is at most L times the distance between y and z.",
+    "forms": {
+      "Predicate": "{F} is Lipschitz in its second variable on {I} × {J} with bound {L}.",
+      "Continuation": "and Lipschitz in the second variable,"
+    }
   },
   {
     "name": "Uniform distance on an interval",
@@ -63,5 +49,13 @@
     "lean": "def SolvesIVPOn (F : ℝ → ℝ → ℝ) (x₀ y₀ : ℝ)\n    (K J : Set ℝ) (u : ℝ → ℝ) : Prop :=\n  x₀ ∈ K ∧ u x₀ = y₀ ∧ Set.MapsTo u K J ∧\n  ∀ x ∈ K, HasDerivWithinAt u (F x (u x)) K x",
     "phrase": "{u} solves the initial value problem for {F} on {K} with initial data ({x₀}, {y₀}) and values in {J}.",
     "meaning": "The interval K contains x₀. The function takes x₀ to y₀, maps K into J and has derivative F(x,u(x)) within K at every x in K."
+  },
+  {
+    "name": "Uniform convergence",
+    "meaning": "For each $\\varepsilon>0$, one index bound suffices at every point of the domain. The bound may depend on $\\varepsilon$.",
+    "forms": {
+      "Predicate": "{u} converges uniformly on {K} to {f}.",
+      "With a point variable": "{u} converges uniformly to {f} for {t} in {K}."
+    }
   }
 ]

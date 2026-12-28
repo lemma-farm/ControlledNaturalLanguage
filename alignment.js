@@ -10,23 +10,26 @@ const Alignment = (() => {
   function prepare(raw){
     const name=raw.theoremName;
     const heading=name?[{id:'N',op:'Theorem name',text:name,cnl:name}]:[];
-    const prefix=[...heading,...raw.statementSteps,...(raw.commentary?[raw.commentary]:[])];
+    const decorate=(items,section)=>items.map((s,order)=>({...s,sourceHeading:s.section&&s.section!==items[order-1]?.section?s.section:null,section,
+      breakBefore:!!s.paragraph||(!s.sentence&&order%4===0&&raw.kind!=='source')}));
+    const claim=[...decorate(raw.preludeSteps||[],'prelude'),...decorate(heading,'name'),
+      ...decorate(raw.statementSteps,'statement'),...decorate(raw.commentary?[raw.commentary]:[],'commentary')];
+    const evidence=decorate(raw.steps,'body'),end=decorate(raw.postludeSteps||[],'postlude');
+    const base=raw.statementPosition==='afterProof'?[...evidence,...claim,...end]:[...claim,...evidence,...end];
     const byParent=new Map();
     for(const s of raw.insertions||[]){
       if(!byParent.has(s.after))byParent.set(s.after,[]);
       byParent.get(s.after).push(s);
     }
-    const body=raw.steps.flatMap((s,order)=>[
-      {...s,breakBefore:!!s.paragraph||(!s.sentence&&order%4===0)},
-      ...(byParent.get(s.id)||[])
-    ]);
-    const steps=[...prefix,...body].map((s,index)=>({...s,index}));
+    const steps=base.flatMap(s=>[s,...(byParent.get(s.id)||[]).map(t=>({...t,section:s.section}))])
+      .map((s,index)=>({...s,index}));
+    if(steps.length!==base.length+(raw.insertions||[]).length)throw Error('Missing insertion anchor');
     const byId=new Map(steps.map(s=>[s.id,s]));
     for(const s of steps){
       if(s.after&&!byId.has(s.after))throw Error('Missing anchor '+s.after);
       s.anchor=s.after?byId.get(s.after).index:s.index;
     }
-    return {...raw,steps,byId,byParent,first:prefix.length};
+    return {...raw,steps,byId,byParent,first:steps.findIndex(s=>s.section==="body")};
   }
   function project(doc,mode){
     return doc.steps.filter(s=>!s.after||modes[mode].expanded);

@@ -1,377 +1,1010 @@
 {
-  "kind": "adaptation",
-  "credit": "Adapted from Jiří Lebl, Basic Analysis II, v6.3, Theorem 8.5.1, pp. 51–54, © 2012–2026 Jiří Lebl. Reworded, segmented and retypeset with intermediate estimates made explicit. This adaptation is licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).",
+  "kind": "source",
+  "heading": "Theorem 8.5.1 (Inverse function theorem)",
+  "credit": "Jiří Lebl, Basic Analysis II, v6.3, © 2012–2026 Jiří Lebl, pp. 51–54. The source has been retypeset and divided into clauses. Controlled English and expanded readings are adaptations under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).",
   "imports": [
-    "Chain rule and mean value inequality on a convex set",
-    "Completeness of closed balls in Euclidean space",
-    "Contraction mapping theorem",
-    "Continuity of matrix inversion on the invertible matrices"
+    "Stability and continuity of inversion (Proposition 8.2.6)",
+    "Chain rule",
+    "Derivative bound on a convex set",
+    "Contraction mapping principle (Chapter 7)",
+    "Completeness of closed subsets of Euclidean space",
+    "Differentiability implies continuity"
+  ],
+  "source": "https://www.jirka.org/ra/realanal2.pdf#page=51",
+  "tex": "https://github.com/jirilebl/ra/blob/master/ch-several-vars-ders.tex#L3919-L4129",
+  "flow": true,
+  "statementSteps": [
+    {
+      "id": "T01",
+      "sentence": "T01",
+      "op": "Fix",
+      "text": "Let $U \\subset \\mathbb{R}^n$ be an open set",
+      "cnl": "Let $U \\subset \\mathbb{R}^n$ be open",
+      "paragraph": true,
+      "page": 51
+    },
+    {
+      "id": "T02",
+      "sentence": "T01",
+      "op": "Fix",
+      "text": "and let $f \\colon U \\to \\mathbb{R}^n$ be a continuously differentiable function.",
+      "cnl": "and let $f \\colon U \\to \\mathbb{R}^n$ be continuously differentiable.",
+      "paragraph": false,
+      "page": 51
+    },
+    {
+      "id": "T03",
+      "sentence": "T02",
+      "op": "Assume",
+      "text": "Suppose $p \\in U$",
+      "cnl": "Suppose $p \\in U$",
+      "paragraph": false,
+      "page": 51
+    },
+    {
+      "id": "T04",
+      "sentence": "T02",
+      "op": "Assume",
+      "text": "and $f'(p)$ is invertible (that is, $J_f(p) \\neq 0$).",
+      "cnl": "and $f'(p)$ is invertible (equivalently, $J_f(p) \\neq 0$).",
+      "paragraph": false,
+      "page": 51
+    },
+    {
+      "id": "T05",
+      "sentence": "T03",
+      "op": "Claim",
+      "text": "Then there exist open sets $V, W \\subset \\mathbb{R}^n$ such that",
+      "cnl": "Then there exist open sets $V, W \\subset \\mathbb{R}^n$ such that",
+      "paragraph": false,
+      "page": 51
+    },
+    {
+      "id": "T06",
+      "sentence": "T03",
+      "op": "Claim",
+      "text": "$p \\in V \\subset U$,",
+      "cnl": "$p \\in V \\subset U$,",
+      "paragraph": false,
+      "page": 51
+    },
+    {
+      "id": "T07",
+      "sentence": "T03",
+      "op": "Claim",
+      "text": "$f(V) = W$,",
+      "cnl": "$f(V) = W$,",
+      "paragraph": false,
+      "page": 51
+    },
+    {
+      "id": "T08",
+      "sentence": "T03",
+      "op": "Claim",
+      "text": "and $f|_V$ is one-to-one.",
+      "cnl": "and $f|_V$ is injective.",
+      "paragraph": false,
+      "page": 51
+    },
+    {
+      "id": "T09",
+      "sentence": "T04",
+      "op": "Claim",
+      "text": "Hence a function $g \\colon W \\to V$ exists such that $g(y) \\coloneqq (f|_V)^{-1}(y)$.",
+      "cnl": "Hence there exists a function $g \\colon W \\to V$ such that $g(y) \\coloneqq (f|_V)^{-1}(y)$.",
+      "paragraph": false,
+      "page": 51
+    },
+    {
+      "id": "T10",
+      "sentence": "T05",
+      "op": "Claim",
+      "text": "Furthermore, $g$ is continuously differentiable",
+      "cnl": "Moreover, $g$ is continuously differentiable",
+      "paragraph": false,
+      "page": 51
+    },
+    {
+      "id": "T11",
+      "sentence": "T05",
+      "op": "Claim",
+      "text": "and $$g'(y) = {\\bigl(f'(x)\\bigr)}^{-1}, \\qquad \\text{for all } x \\in V, y = f(x).$$",
+      "cnl": "and $$g'(y) = {\\bigl(f'(x)\\bigr)}^{-1}, \\qquad \\text{for all } x \\in V, y = f(x).$$",
+      "paragraph": false,
+      "page": 51
+    }
   ],
   "steps": [
     {
       "id": "01",
-      "op": "Assume",
-      "text": "Let $f:U\\to\\mathbb R^n$ be continuously differentiable on an open set $U\\subseteq\\mathbb R^n$, with $n\\ge1$.",
-      "cnl": "Suppose that $f:U\\to\\mathbb R^n$ is continuously differentiable on the open set $U\\subseteq\\mathbb R^n$, where $n\\ge1$."
+      "sentence": "01",
+      "op": "Explain",
+      "text": "See Figure 8.11.",
+      "cnl": "See Figure 8.11.",
+      "paragraph": true,
+      "page": 51
     },
     {
       "id": "02",
-      "op": "Fix",
-      "text": "Fix $p\\in U$ where $A=Df(p)$ is invertible.",
-      "cnl": "Fix a point $p\\in U$ such that $A=Df(p)$ is invertible."
+      "sentence": "02",
+      "op": "Explain",
+      "text": "Figure 8.11: Setup of the inverse function theorem in $\\mathbb{R}^n$.",
+      "cnl": "Figure 8.11 shows the setting of the inverse function theorem in $\\mathbb{R}^n$.",
+      "paragraph": true,
+      "page": 51,
+      "figure": "figures/U10-811.png",
+      "alt": "The map f takes p and x in V to f(p) and y in W, and g returns both points."
     },
     {
       "id": "03",
-      "op": "Define",
-      "text": "Write $M=\\|A^{-1}\\|$ in the operator norm.",
-      "cnl": "Let $M=\\|A^{-1}\\|$ denote the operator norm of the inverse."
+      "sentence": "03",
+      "op": "Explain",
+      "text": "To prove the theorem, we use the contraction mapping principle from chapter 7, where we used it to prove Picard’s theorem.",
+      "cnl": "We use the contraction mapping principle from chapter 7, as in the proof of Picard’s theorem.",
+      "paragraph": true,
+      "page": 51
     },
     {
       "id": "04",
-      "op": "Choose",
-      "text": "By continuity of $Df$, choose an open ball $V$ about $p$ inside $U$ on which $\\|A-Df(x)\\|<1/(2M)$.",
-      "hint": {
-        "wording": "By continuity of $Df$",
-        "field": "text"
-      },
-      "cnl": "By continuity of $Df$, choose an open ball $V$ centered at $p$ and contained in $U$ such that $\\|A-Df(x)\\|<1/(2M)$ throughout the ball."
+      "sentence": "04",
+      "op": "Recall",
+      "text": "Recall that a mapping $f \\colon X \\to Y$ between metric spaces $(X,d_X)$ and $(Y,d_Y)$ is a contraction if there exists a $k < 1$ such that $$d_Y\\bigl(f(p),f(q)\\bigr) \\leq k \\, d_X(p,q) \\qquad \\text{for all } p,q \\in X.$$",
+      "cnl": "Recall that a map $f \\colon X \\to Y$ between metric spaces $(X,d_X)$ and $(Y,d_Y)$ is a contraction if there exists $k < 1$ such that $$d_Y\\bigl(f(p),f(q)\\bigr) \\leq k \\, d_X(p,q) \\qquad \\text{for all } p,q \\in X.$$",
+      "paragraph": false,
+      "page": 51
     },
     {
       "id": "05",
-      "op": "Derive",
-      "text": "For $x\\in V$ we have $\\|I-A^{-1}Df(x)\\|\\le M\\|A-Df(x)\\|<1/2$.",
-      "cnl": "For each $x\\in V$, we obtain $\\|I-A^{-1}Df(x)\\|\\le M\\|A-Df(x)\\|<1/2$."
+      "sentence": "05",
+      "op": "Recall",
+      "text": "The contraction mapping principle says that if $f \\colon X \\to X$ is a contraction and $X$ is a complete metric space,",
+      "cnl": "By the contraction mapping principle, if $f \\colon X \\to X$ is a contraction and $X$ is a complete metric space,",
+      "paragraph": false,
+      "page": 51
     },
     {
       "id": "06",
-      "op": "Derive",
-      "text": "If $Df(x)v=0$, this bound gives $\\|v\\|\\le\\|v\\|/2$, forcing $v=0$.",
-      "cnl": "If $Df(x)v=0$, the bound implies $\\|v\\|\\le\\|v\\|/2$ and therefore $v=0$."
+      "sentence": "05",
+      "op": "Recall",
+      "text": "then there exists a unique fixed point, that is, there exists a unique $x \\in X$ such that $f(x) = x$.",
+      "cnl": "then there is a unique fixed point, that is, a unique $x \\in X$ such that $f(x) = x$.",
+      "paragraph": false,
+      "page": 51
     },
     {
       "id": "07",
-      "op": "Conclude",
-      "text": "Thus $Df(x)$ is invertible throughout $V$ by finite dimensionality.",
-      "cnl": "By finite dimensionality, $Df(x)$ is therefore invertible at every point of $V$."
+      "sentence": "06",
+      "op": "Explain",
+      "text": "Proof.",
+      "cnl": "Proof.",
+      "paragraph": true,
+      "page": 51
     },
     {
       "id": "08",
-      "op": "Fix",
-      "text": "Take an arbitrary target $y\\in\\mathbb R^n$.",
-      "cnl": "Fix an arbitrary target $y\\in\\mathbb R^n$."
+      "sentence": "07",
+      "op": "Define",
+      "text": "Write $A = f'(p)$.",
+      "cnl": "Set $A = f'(p)$.",
+      "paragraph": false,
+      "page": 51
     },
     {
       "id": "09",
-      "op": "Define",
-      "text": "For $x\\in V$ set $\\phi_y(x)=x+A^{-1}(y-f(x))$.",
-      "cnl": "For each $x\\in V$ define $\\phi_y(x)=x+A^{-1}(y-f(x))$."
+      "sentence": "08",
+      "op": "Choose",
+      "text": "As $f'$ is continuous, there is an open ball $V$ centered at $p$ such that $$\\bigl\\lVert A-f'(x)\\bigr\\rVert < \\frac{1}{2\\lVert A^{-1}\\rVert} \\qquad \\text{for all } x \\in V.$$",
+      "cnl": "Since $f'$ is continuous, choose an open ball $V$ centered at $p$ such that $$\\bigl\\lVert A-f'(x)\\bigr\\rVert < \\frac{1}{2\\lVert A^{-1}\\rVert} \\qquad \\text{for all } x \\in V.$$",
+      "paragraph": false,
+      "page": 51
     },
     {
       "id": "10",
+      "sentence": "09",
       "op": "Derive",
-      "text": "Since $A^{-1}$ is injective, $\\phi_y(x)=x$ holds exactly when $f(x)=y$.",
-      "cnl": "By injectivity of $A^{-1}$, we have $\\phi_y(x)=x$ if and only if $f(x)=y$."
+      "text": "Consequently, the derivative $f'(x)$ is invertible for all $x \\in V$ by Proposition 8.2.6.",
+      "cnl": "Therefore the derivative $f'(x)$ is invertible for every $x \\in V$ by Proposition 8.2.6.",
+      "paragraph": false,
+      "page": 51,
+      "hint": {
+        "field": "cnl",
+        "wording": "by Proposition 8.2.6"
+      }
     },
     {
       "id": "11",
-      "op": "Derive",
-      "text": "The chain rule gives $D\\phi_y(x)=I-A^{-1}Df(x)$.",
-      "cnl": "By the chain rule, $D\\phi_y(x)=I-A^{-1}Df(x)$."
+      "sentence": "10",
+      "op": "Fix",
+      "text": "Given $y \\in \\mathbb{R}^n$,",
+      "cnl": "Fix $y \\in \\mathbb{R}^n$,",
+      "paragraph": true,
+      "page": 52
     },
     {
       "id": "12",
-      "op": "Apply",
-      "text": "The mean value inequality on the convex ball $V$ gives $$\\|\\phi_y(u)-\\phi_y(v)\\|\\le\\tfrac12\\|u-v\\|\\qquad(u,v\\in V).$$",
-      "cnl": "Apply the mean value inequality on the convex ball $V$ to obtain $$\\|\\phi_y(u)-\\phi_y(v)\\|\\le\\tfrac12\\|u-v\\|\\qquad(u,v\\in V).$$"
+      "sentence": "10",
+      "op": "Define",
+      "text": "define $\\varphi_y \\colon V \\to \\mathbb{R}^n$ by $$\\varphi_y (x) \\coloneqq x + A^{-1}\\bigl(y-f(x)\\bigr) .$$",
+      "cnl": "and define $\\varphi_y \\colon V \\to \\mathbb{R}^n$ by $$\\varphi_y (x) \\coloneqq x + A^{-1}\\bigl(y-f(x)\\bigr) .$$",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "13",
+      "sentence": "11",
       "op": "Derive",
-      "text": "Two fixed points would have distance at most half their distance, so they coincide.",
-      "cnl": "The distance between two fixed points is at most half that distance, so the two points are equal."
+      "text": "As $A^{-1}$ is one-to-one, $\\varphi_y(x) = x$ ($x$ is a fixed point) if and only if $y-f(x) = 0$,",
+      "cnl": "Since $A^{-1}$ is injective, $\\varphi_y(x) = x$ (that is, $x$ is a fixed point) if and only if $y-f(x) = 0$,",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "14",
-      "op": "Conclude",
-      "text": "Hence $f$ is injective on $V$.",
-      "cnl": "Thus $f$ is injective on $V$."
+      "sentence": "11",
+      "op": "Rewrite",
+      "text": "or in other words $f(x)=y$.",
+      "cnl": "or equivalently $f(x)=y$.",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "15",
-      "op": "Define",
-      "text": "Put $W=f(V)$.",
-      "cnl": "Define $W=f(V)$."
+      "sentence": "12",
+      "op": "Apply",
+      "text": "Using the chain rule, we obtain $$\\varphi_y'(x) = I - A^{-1} f'(x) = A^{-1} \\bigl( A-f'(x) \\bigr) .$$",
+      "cnl": "By the chain rule, $$\\varphi_y'(x) = I - A^{-1} f'(x) = A^{-1} \\bigl( A-f'(x) \\bigr) .$$",
+      "paragraph": false,
+      "page": 52,
+      "hint": {
+        "field": "cnl",
+        "wording": "By the chain rule"
+      }
     },
     {
       "id": "16",
-      "op": "Define",
-      "text": "Let $g:W\\to V$ be the inverse of $f|_V$.",
-      "cnl": "Define $g:W\\to V$ as the inverse of $f|_V$."
+      "sentence": "13",
+      "op": "Derive",
+      "text": "So for $x \\in V$, we have $$\\bigl\\lVert \\varphi_y'(x)\\bigr\\rVert \\leq \\lVert A^{-1}\\rVert \\, \\bigl\\lVert A-f'(x)\\bigr\\rVert < 1/2 .$$",
+      "cnl": "Hence for $x \\in V$, $$\\bigl\\lVert \\varphi_y'(x)\\bigr\\rVert \\leq \\lVert A^{-1}\\rVert \\, \\bigl\\lVert A-f'(x)\\bigr\\rVert < 1/2 .$$",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "17",
-      "op": "Explain",
-      "text": "Existence of fixed points for nearby targets needs a complete set that the map sends into itself.",
-      "cnl": "To obtain fixed points for nearby targets, we need a complete set that the map takes into itself."
+      "sentence": "14",
+      "op": "Derive",
+      "text": "As $V$ is a ball, it is convex.",
+      "cnl": "Since $V$ is a ball, it is convex.",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "18",
-      "op": "Fix",
-      "text": "Fix $y_0\\in W$.",
-      "cnl": "Fix a point $y_0\\in W$."
+      "sentence": "15",
+      "op": "Derive",
+      "text": "Hence, $$\\bigl\\lVert \\varphi_y(x_1)-\\varphi_y(x_2)\\bigr\\rVert \\leq \\frac{1}{2} \\lVert x_1-x_2\\rVert \\qquad \\text{for all } x_1,x_2 \\in V.$$",
+      "cnl": "Therefore $$\\bigl\\lVert \\varphi_y(x_1)-\\varphi_y(x_2)\\bigr\\rVert \\leq \\frac{1}{2} \\lVert x_1-x_2\\rVert \\qquad \\text{for all } x_1,x_2 \\in V.$$",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "19",
-      "op": "Define",
-      "text": "Set $x_0=g(y_0)$.",
-      "cnl": "Define $x_0=g(y_0)$."
+      "sentence": "16",
+      "op": "Explain",
+      "text": "In other words, $\\varphi_y$ is a contraction defined on $V$,",
+      "cnl": "Thus $\\varphi_y$ is a contraction on $V$,",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "20",
-      "op": "Choose",
-      "text": "As $V$ is open, choose $r>0$ with $C=\\overline B(x_0,r)\\subset V$.",
-      "cnl": "Since $V$ is open, choose $r>0$ such that $C=\\overline B(x_0,r)\\subset V$."
+      "sentence": "16",
+      "op": "Explain",
+      "text": "though we so far do not know what is the range of $\\varphi_y$.",
+      "cnl": "although the range of $\\varphi_y$ is still unknown.",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "21",
-      "op": "Assume",
-      "text": "Now let $\\|y-y_0\\|<r/(2M)$.",
-      "cnl": "Suppose now that $\\|y-y_0\\|<r/(2M)$."
+      "sentence": "17",
+      "op": "Explain",
+      "text": "We cannot yet apply the fixed point theorem,",
+      "cnl": "We cannot yet use the fixed point theorem,",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "22",
-      "op": "Derive",
-      "text": "The displacement of the center satisfies $\\|\\phi_y(x_0)-x_0\\|=\\|A^{-1}(y-y_0)\\|<r/2$.",
-      "cnl": "At the center we have the displacement estimate $\\|\\phi_y(x_0)-x_0\\|=\\|A^{-1}(y-y_0)\\|<r/2$."
+      "sentence": "17",
+      "op": "Claim",
+      "text": "but we can say that $\\varphi_y$ has at most one fixed point in $V$:",
+      "cnl": "but $\\varphi_y$ has at most one fixed point in $V$:",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "23",
-      "op": "Fix",
-      "text": "Take $x\\in C$.",
-      "cnl": "Fix any $x\\in C$."
+      "sentence": "17",
+      "op": "Assume",
+      "text": "If $\\varphi_y(x_1) = x_1$ and $\\varphi_y(x_2) = x_2$,",
+      "cnl": "If $\\varphi_y(x_1) = x_1$ and $\\varphi_y(x_2) = x_2$,",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "24",
+      "sentence": "17",
       "op": "Derive",
-      "text": "By contraction, $\\|\\phi_y(x)-\\phi_y(x_0)\\|\\le\\|x-x_0\\|/2\\le r/2$.",
-      "hint": {
-        "wording": "By contraction",
-        "field": "text"
-      },
-      "cnl": "By contraction, we have $\\|\\phi_y(x)-\\phi_y(x_0)\\|\\le\\|x-x_0\\|/2\\le r/2$."
+      "text": "then $\\lVert x_1-x_2\\rVert = \\bigl\\lVert \\varphi_y(x_1)-\\varphi_y(x_2)\\bigr\\rVert \\leq \\frac{1}{2} \\lVert x_1-x_2\\rVert$,",
+      "cnl": "then $\\lVert x_1-x_2\\rVert = \\bigl\\lVert \\varphi_y(x_1)-\\varphi_y(x_2)\\bigr\\rVert \\leq \\frac{1}{2} \\lVert x_1-x_2\\rVert$,",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "25",
-      "op": "Derive",
-      "text": "The triangle inequality gives $\\|\\phi_y(x)-x_0\\|<r$.",
-      "cnl": "By the triangle inequality, $\\|\\phi_y(x)-x_0\\|<r$."
+      "sentence": "17",
+      "op": "Conclude",
+      "text": "so $x_1 = x_2$.",
+      "cnl": "hence $x_1 = x_2$.",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "26",
-      "op": "Conclude",
-      "text": "Thus $\\phi_y(C)\\subseteq C$.",
-      "cnl": "It follows that $\\phi_y(C)\\subseteq C$."
+      "sentence": "18",
+      "op": "Derive",
+      "text": "That is, there exists at most one $x \\in V$ such that $f(x) = y$,",
+      "cnl": "Equivalently, at most one $x \\in V$ satisfies $f(x) = y$,",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "27",
-      "op": "Apply",
-      "text": "The contraction mapping theorem on the nonempty complete ball $C$ gives a fixed point of $\\phi_y$ in $C$.",
-      "cnl": "By the contraction mapping theorem on the nonempty complete ball $C$, there is a fixed point of $\\phi_y$ in $C$."
+      "sentence": "18",
+      "op": "Conclude",
+      "text": "and so $f|_V$ is one-to-one.",
+      "cnl": "so $f|_V$ is injective.",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "28",
-      "op": "Derive",
-      "text": "This point maps to $y$ under $f$, so $y\\in W$.",
-      "cnl": "This fixed point has image $y$ under $f$, hence $y\\in W$."
+      "sentence": "19",
+      "op": "Define",
+      "text": "Let $W \\coloneqq f(V)$",
+      "cnl": "Set $W \\coloneqq f(V)$",
+      "paragraph": true,
+      "page": 52
     },
     {
       "id": "29",
-      "op": "Conclude",
-      "text": "Since $B(y_0,r/(2M))\\subseteq W$ for each $y_0\\in W$, the image is open.",
-      "cnl": "Since $B(y_0,r/(2M))\\subseteq W$ for every $y_0\\in W$, the image is open."
+      "sentence": "19",
+      "op": "Define",
+      "text": "and let $g \\colon W \\to V$ be the inverse of $f|_V$.",
+      "cnl": "and define $g \\colon W \\to V$ as the inverse of $f|_V$.",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "30",
-      "op": "Fix",
-      "text": "To differentiate $g$, fix $y\\in W$ and let $k\\ne0$ tend to zero with $y+k\\in W$.",
-      "cnl": "To find the derivative of $g$, fix $y\\in W$ and let $k\\ne0$ approach zero subject to $y+k\\in W$."
+      "sentence": "20",
+      "op": "Goal",
+      "text": "We need to show that $W$ is open.",
+      "cnl": "We must show that $W$ is open.",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "31",
-      "op": "Define",
-      "text": "Write $x=g(y)$.",
-      "cnl": "Define $x=g(y)$."
+      "sentence": "21",
+      "op": "Fix",
+      "text": "Take a $y_0 \\in W$.",
+      "cnl": "Fix $y_0 \\in W$.",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "32",
-      "op": "Define",
-      "text": "Set $h=g(y+k)-x$.",
-      "cnl": "Let $h=g(y+k)-x$."
+      "sentence": "22",
+      "op": "Choose",
+      "text": "There is a unique $x_0 \\in V$ such that $f(x_0) = y_0$.",
+      "cnl": "There exists a unique $x_0 \\in V$ such that $f(x_0) = y_0$.",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "33",
-      "op": "Derive",
-      "text": "Substituting $f(x+h)=y+k$ gives $\\phi_y(x+h)-\\phi_y(x)=h-A^{-1}k$.",
-      "cnl": "Substitute $f(x+h)=y+k$ to obtain $\\phi_y(x+h)-\\phi_y(x)=h-A^{-1}k$."
+      "sentence": "23",
+      "op": "Choose",
+      "text": "Let $r > 0$ be small enough such that the closed ball $C(x_0,r) \\subset V$ (such $r > 0$ exists as $V$ is open).",
+      "cnl": "Choose $r > 0$ small enough that the closed ball $C(x_0,r) \\subset V$ (such $r > 0$ exists since $V$ is open).",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "34",
-      "op": "Apply",
-      "text": "The contraction bound yields $\\|h-A^{-1}k\\|\\le\\|h\\|/2$.",
-      "cnl": "By the contraction estimate, $\\|h-A^{-1}k\\|\\le\\|h\\|/2$."
+      "sentence": "24",
+      "op": "Assume",
+      "text": "Suppose $y$ is such that $$\\lVert y-y_0\\rVert < \\frac{r}{2\\lVert A^{-1}\\rVert} .$$",
+      "cnl": "Suppose $y$ satisfies $$\\lVert y-y_0\\rVert < \\frac{r}{2\\lVert A^{-1}\\rVert} .$$",
+      "paragraph": true,
+      "page": 52
     },
     {
       "id": "35",
-      "op": "Derive",
-      "text": "By the triangle inequality, $\\|h\\|\\le 2M\\|k\\|$, so $h\\to0$.",
-      "hint": {
-        "wording": "By the triangle inequality",
-        "field": "text"
-      },
-      "cnl": "By the triangle inequality, $\\|h\\|\\le 2M\\|k\\|$ and hence $h\\to0$."
+      "sentence": "25",
+      "op": "Goal",
+      "text": "If we show that $y \\in W$, then we have shown that $W$ is open.",
+      "cnl": "To show that $y \\in W$ holds is enough to show that $W$ is open.",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "36",
-      "op": "Define",
-      "text": "Put $B=Df(x)^{-1}$.",
-      "cnl": "Define $B=Df(x)^{-1}$."
+      "sentence": "26",
+      "op": "Assume",
+      "text": "If $x_1 \\in C(x_0,r)$,",
+      "cnl": "If $x_1 \\in C(x_0,r)$,",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "37",
-      "op": "Apply",
-      "text": "Differentiability at $x$ gives $k=Df(x)h+R(h)$ with $\\|R(h)\\|/\\|h\\|\\to0$.",
-      "cnl": "By differentiability at $x$, we have $k=Df(x)h+R(h)$ where $\\|R(h)\\|/\\|h\\|\\to0$."
+      "sentence": "26",
+      "op": "Derive",
+      "text": "then $$\\bigl\\lVert \\varphi_y(x_1)-x_0\\bigr\\rVert \\leq \\bigl\\lVert \\varphi_y(x_1)-\\varphi_y(x_0)\\bigr\\rVert + \\bigl\\lVert \\varphi_y(x_0)-x_0\\bigr\\rVert$$",
+      "cnl": "then $$\\bigl\\lVert \\varphi_y(x_1)-x_0\\bigr\\rVert \\leq \\bigl\\lVert \\varphi_y(x_1)-\\varphi_y(x_0)\\bigr\\rVert + \\bigl\\lVert \\varphi_y(x_0)-x_0\\bigr\\rVert$$",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "38",
+      "sentence": "26",
       "op": "Derive",
-      "text": "Multiplication by $B$ gives $h-Bk=-BR(h)$.",
-      "cnl": "Multiply by $B$ to obtain $h-Bk=-BR(h)$."
+      "text": "$$\\leq \\frac{1}{2}\\lVert x_1-x_0\\rVert + \\bigl\\lVert A^{-1}(y-y_0)\\bigr\\rVert$$",
+      "cnl": "$$\\leq \\frac{1}{2}\\lVert x_1-x_0\\rVert + \\bigl\\lVert A^{-1}(y-y_0)\\bigr\\rVert$$",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "39",
+      "sentence": "26",
       "op": "Derive",
-      "text": "Since $k\\ne0$ implies $h\\ne0$, we obtain $$\\frac{\\|h-Bk\\|}{\\|k\\|}\\le 2M\\|B\\|\\frac{\\|R(h)\\|}{\\|h\\|}\\longrightarrow0.$$",
-      "cnl": "Since $k\\ne0$ implies $h\\ne0$, it follows that $$\\frac{\\|h-Bk\\|}{\\|k\\|}\\le 2M\\|B\\|\\frac{\\|R(h)\\|}{\\|h\\|}\\longrightarrow0.$$"
+      "text": "$$\\leq \\frac{1}{2}r + \\lVert A^{-1}\\rVert \\, \\lVert y-y_0\\rVert$$",
+      "cnl": "$$\\leq \\frac{1}{2}r + \\lVert A^{-1}\\rVert \\, \\lVert y-y_0\\rVert$$",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "40",
-      "op": "Conclude",
-      "text": "Thus $Dg(y)=Df(g(y))^{-1}$.",
-      "cnl": "We conclude that $Dg(y)=Df(g(y))^{-1}$."
+      "sentence": "26",
+      "op": "Derive",
+      "text": "$$< \\frac{1}{2}r + \\lVert A^{-1}\\rVert \\frac{r}{2\\lVert A^{-1}\\rVert} = r .$$",
+      "cnl": "$$< \\frac{1}{2}r + \\lVert A^{-1}\\rVert \\frac{r}{2\\lVert A^{-1}\\rVert} = r .$$",
+      "paragraph": false,
+      "page": 52
     },
     {
       "id": "41",
-      "op": "Conclude",
-      "text": "This derivative is continuous by continuity of $g$, of $Df$, and of matrix inversion, proving that $g$ is continuously differentiable.",
-      "cnl": "The continuity of $g$, of $Df$ and of matrix inversion implies continuity of this derivative, so $g$ is continuously differentiable."
-    }
-  ],
-  "statementSteps": [
-    {
-      "id": "T01",
-      "op": "Given",
-      "text": "A continuously differentiable map with invertible derivative at a point",
-      "cnl": "Every continuously differentiable map whose derivative is invertible at a point"
+      "sentence": "27",
+      "op": "Derive",
+      "text": "So $\\varphi_y$ takes $C(x_0,r)$ into $B(x_0,r) \\subset C(x_0,r)$.",
+      "cnl": "Thus $\\varphi_y$ maps $C(x_0,r)$ into $B(x_0,r) \\subset C(x_0,r)$.",
+      "paragraph": false,
+      "page": 52
     },
     {
-      "id": "T02",
-      "op": "Conclusion",
-      "text": "has a local differentiable inverse.",
-      "cnl": "admits a differentiable local inverse there."
+      "id": "42",
+      "sentence": "28",
+      "op": "Derive",
+      "text": "It is a contraction on $C(x_0,r)$",
+      "cnl": "It is a contraction on $C(x_0,r)$",
+      "paragraph": false,
+      "page": 52
+    },
+    {
+      "id": "43",
+      "sentence": "28",
+      "op": "Derive",
+      "text": "and $C(x_0,r)$ is complete (closed subset of $\\mathbb{R}^n$ is complete).",
+      "cnl": "and $C(x_0,r)$ is complete (every closed subset of $\\mathbb{R}^n$ is complete).",
+      "paragraph": false,
+      "page": 52
+    },
+    {
+      "id": "44",
+      "sentence": "29",
+      "op": "Apply",
+      "text": "Apply the contraction mapping principle to obtain a fixed point $x$, i.e. $\\varphi_y(x) = x$.",
+      "cnl": "By the contraction mapping principle, obtain a fixed point $x$, that is, $\\varphi_y(x) = x$.",
+      "paragraph": false,
+      "page": 52,
+      "hint": {
+        "field": "cnl",
+        "wording": "By the contraction mapping principle"
+      }
+    },
+    {
+      "id": "45",
+      "sentence": "30",
+      "op": "Rewrite",
+      "text": "That is, $f(x) = y$,",
+      "cnl": "Equivalently, $f(x) = y$,",
+      "paragraph": false,
+      "page": 52
+    },
+    {
+      "id": "46",
+      "sentence": "30",
+      "op": "Derive",
+      "text": "and $y \\in f\\bigl(C(x_0,r)\\bigr) \\subset f(V) = W$.",
+      "cnl": "and hence $y \\in f\\bigl(C(x_0,r)\\bigr) \\subset f(V) = W$.",
+      "paragraph": false,
+      "page": 52
+    },
+    {
+      "id": "47",
+      "sentence": "31",
+      "op": "Conclude",
+      "text": "Therefore, $W$ is open.",
+      "cnl": "Thus $W$ is open.",
+      "paragraph": false,
+      "page": 52
+    },
+    {
+      "id": "48",
+      "sentence": "32",
+      "op": "Goal",
+      "text": "Next we need to show that $g$ is continuously differentiable",
+      "cnl": "Next we must show that $g$ is continuously differentiable",
+      "paragraph": true,
+      "page": 52
+    },
+    {
+      "id": "49",
+      "sentence": "32",
+      "op": "Goal",
+      "text": "and compute its derivative.",
+      "cnl": "and determine its derivative.",
+      "paragraph": false,
+      "page": 52
+    },
+    {
+      "id": "50",
+      "sentence": "33",
+      "op": "Goal",
+      "text": "First, let us show that it is differentiable.",
+      "cnl": "First show that it is differentiable.",
+      "paragraph": false,
+      "page": 52
+    },
+    {
+      "id": "51",
+      "sentence": "34",
+      "op": "Fix",
+      "text": "Let $y \\in W$",
+      "cnl": "Fix $y \\in W$",
+      "paragraph": false,
+      "page": 52
+    },
+    {
+      "id": "52",
+      "sentence": "34",
+      "op": "Fix",
+      "text": "and $k \\in \\mathbb{R}^n$, $k \\neq 0$, such that $y+k \\in W$.",
+      "cnl": "and $k \\in \\mathbb{R}^n$, $k \\neq 0$, such that $y+k \\in W$.",
+      "paragraph": false,
+      "page": 52
+    },
+    {
+      "id": "53",
+      "sentence": "35",
+      "op": "Choose",
+      "text": "Because $f|_V$ is a one-to-one and onto mapping of $V$ onto $W$, there are unique $x \\in V$ and",
+      "cnl": "Since $f|_V$ is a bijection from $V$ onto $W$, there exist unique $x \\in V$ and",
+      "paragraph": false,
+      "page": 52
+    },
+    {
+      "id": "54",
+      "sentence": "35",
+      "op": "Choose",
+      "text": "$h \\in \\mathbb{R}^n$, $h \\neq 0$ and $x+h \\in V$, such that",
+      "cnl": "$h \\in \\mathbb{R}^n$, $h \\neq 0$ and $x+h \\in V$, such that",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "55",
+      "sentence": "35",
+      "op": "Derive",
+      "text": "$f(x) = y$ and $f(x+h) = y+k$.",
+      "cnl": "$f(x) = y$ and $f(x+h) = y+k$.",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "56",
+      "sentence": "36",
+      "op": "Rewrite",
+      "text": "In other words, $g(y) = x$ and $g(y+k) = x+h$.",
+      "cnl": "Equivalently, $g(y) = x$ and $g(y+k) = x+h$.",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "57",
+      "sentence": "37",
+      "op": "Explain",
+      "text": "See Figure 8.12.",
+      "cnl": "See Figure 8.12.",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "58",
+      "sentence": "38",
+      "op": "Explain",
+      "text": "Figure 8.12: Proving that $g$ is differentiable.",
+      "cnl": "Figure 8.12 illustrates the proof that $g$ is differentiable.",
+      "paragraph": true,
+      "page": 53,
+      "figure": "figures/U10-812.png",
+      "alt": "The maps f and g carry x and x+h in V back and forth to y and y+k in W."
+    },
+    {
+      "id": "59",
+      "sentence": "39",
+      "op": "Explain",
+      "text": "We can still squeeze some information from the fact that $\\varphi_y$ is a contraction.",
+      "cnl": "We use again the fact that $\\varphi_y$ is a contraction.",
+      "paragraph": true,
+      "page": 53
+    },
+    {
+      "id": "60",
+      "sentence": "40",
+      "op": "Derive",
+      "text": "$$\\varphi_y(x+h)-\\varphi_y(x) = h + A^{-1} \\bigl( f(x)-f(x+h) \\bigr) = h - A^{-1} k .$$",
+      "cnl": "$$\\varphi_y(x+h)-\\varphi_y(x) = h + A^{-1} \\bigl( f(x)-f(x+h) \\bigr) = h - A^{-1} k .$$",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "61",
+      "sentence": "41",
+      "op": "Derive",
+      "text": "So $$\\lVert h-A^{-1}k\\rVert = \\bigl\\lVert \\varphi_y(x+h)-\\varphi_y(x)\\bigr\\rVert \\leq \\frac{1}{2}\\lVert x+h-x\\rVert = \\frac{\\lVert h\\rVert}{2}.$$",
+      "cnl": "Hence $$\\lVert h-A^{-1}k\\rVert = \\bigl\\lVert \\varphi_y(x+h)-\\varphi_y(x)\\bigr\\rVert \\leq \\frac{1}{2}\\lVert x+h-x\\rVert = \\frac{\\lVert h\\rVert}{2}.$$",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "62",
+      "sentence": "42",
+      "op": "Derive",
+      "text": "By the inverse triangle inequality, $\\lVert h\\rVert - \\lVert A^{-1}k\\rVert \\leq \\frac{1}{2}\\lVert h\\rVert$.",
+      "cnl": "By the inverse triangle inequality, $\\lVert h\\rVert - \\lVert A^{-1}k\\rVert \\leq \\frac{1}{2}\\lVert h\\rVert$.",
+      "paragraph": false,
+      "page": 53,
+      "hint": {
+        "field": "cnl",
+        "wording": "By the inverse triangle inequality"
+      }
+    },
+    {
+      "id": "63",
+      "sentence": "43",
+      "op": "Derive",
+      "text": "So $$\\lVert h\\rVert \\leq 2 \\lVert A^{-1}k\\rVert \\leq 2 \\lVert A^{-1}\\rVert \\, \\lVert k\\rVert.$$",
+      "cnl": "Thus $$\\lVert h\\rVert \\leq 2 \\lVert A^{-1}k\\rVert \\leq 2 \\lVert A^{-1}\\rVert \\, \\lVert k\\rVert.$$",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "64",
+      "sentence": "44",
+      "op": "Derive",
+      "text": "In particular, as $k$ goes to 0, so does $h$.",
+      "cnl": "In particular, as $k$ tends to 0, so does $h$.",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "65",
+      "sentence": "45",
+      "op": "Derive",
+      "text": "As $x \\in V$, we find that $f'(x)$ is invertible.",
+      "cnl": "Since $x \\in V$, the operator $f'(x)$ is invertible.",
+      "paragraph": true,
+      "page": 53
+    },
+    {
+      "id": "66",
+      "sentence": "46",
+      "op": "Define",
+      "text": "Let $B \\coloneqq \\bigl(f'(x)\\bigr)^{-1}$,",
+      "cnl": "Set $B \\coloneqq \\bigl(f'(x)\\bigr)^{-1}$,",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "67",
+      "sentence": "46",
+      "op": "Explain",
+      "text": "which is what we think the derivative of $g$ at $y$ is.",
+      "cnl": "which is the proposed derivative of $g$ at $y$.",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "68",
+      "sentence": "47",
+      "op": "Rewrite",
+      "text": "Then $$\\frac{\\bigl\\lVert g(y+k)-g(y)-Bk\\bigr\\rVert}{\\lVert k\\rVert} = \\frac{\\lVert h-Bk\\rVert}{\\lVert k\\rVert}$$",
+      "cnl": "Then $$\\frac{\\bigl\\lVert g(y+k)-g(y)-Bk\\bigr\\rVert}{\\lVert k\\rVert} = \\frac{\\lVert h-Bk\\rVert}{\\lVert k\\rVert}$$",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "69",
+      "sentence": "47",
+      "op": "Rewrite",
+      "text": "$$= \\frac{\\bigl\\lVert h-B\\bigl(f(x+h)-f(x)\\bigr)\\bigr\\rVert}{\\lVert k\\rVert}$$",
+      "cnl": "$$= \\frac{\\bigl\\lVert h-B\\bigl(f(x+h)-f(x)\\bigr)\\bigr\\rVert}{\\lVert k\\rVert}$$",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "70",
+      "sentence": "47",
+      "op": "Rewrite",
+      "text": "$$= \\frac{\\bigl\\lVert B\\bigl(f(x+h)-f(x)-f'(x)h\\bigr)\\bigr\\rVert}{\\lVert k\\rVert}$$",
+      "cnl": "$$= \\frac{\\bigl\\lVert B\\bigl(f(x+h)-f(x)-f'(x)h\\bigr)\\bigr\\rVert}{\\lVert k\\rVert}$$",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "71",
+      "sentence": "47",
+      "op": "Derive",
+      "text": "$$\\leq \\lVert B\\rVert \\frac{\\lVert h\\rVert}{\\lVert k\\rVert}\\, \\frac{\\bigl\\lVert f(x+h)-f(x)-f'(x)h\\bigr\\rVert}{\\lVert h\\rVert}$$",
+      "cnl": "$$\\leq \\lVert B\\rVert \\frac{\\lVert h\\rVert}{\\lVert k\\rVert}\\, \\frac{\\bigl\\lVert f(x+h)-f(x)-f'(x)h\\bigr\\rVert}{\\lVert h\\rVert}$$",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "72",
+      "sentence": "47",
+      "op": "Derive",
+      "text": "$$\\leq 2\\lVert B\\rVert \\, \\lVert A^{-1}\\rVert \\frac{\\bigl\\lVert f(x+h)-f(x)-f'(x)h\\bigr\\rVert}{\\lVert h\\rVert} .$$",
+      "cnl": "$$\\leq 2\\lVert B\\rVert \\, \\lVert A^{-1}\\rVert \\frac{\\bigl\\lVert f(x+h)-f(x)-f'(x)h\\bigr\\rVert}{\\lVert h\\rVert} .$$",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "73",
+      "sentence": "48",
+      "op": "Recall",
+      "text": "As $k$ goes to 0, so does $h$.",
+      "cnl": "As $k$ tends to 0, so does $h$.",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "74",
+      "sentence": "49",
+      "op": "Derive",
+      "text": "So the right-hand side goes to 0 as $f$ is differentiable,",
+      "cnl": "Thus the right-hand side tends to 0 since $f$ is differentiable,",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "75",
+      "sentence": "49",
+      "op": "Derive",
+      "text": "and hence the left-hand side also goes to 0.",
+      "cnl": "so the left-hand side also tends to 0.",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "76",
+      "sentence": "50",
+      "op": "Conclude",
+      "text": "And $B$ is precisely what we wanted $g'(y)$ to be.",
+      "cnl": "Thus $B$ is the required value of $g'(y)$.",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "77",
+      "sentence": "51",
+      "op": "Recall",
+      "text": "We have $g$ is differentiable,",
+      "cnl": "We know that $g$ is differentiable,",
+      "paragraph": true,
+      "page": 53
+    },
+    {
+      "id": "78",
+      "sentence": "51",
+      "op": "Goal",
+      "text": "let us show it is $C^1(W)$.",
+      "cnl": "so it remains to show that it is $C^1(W)$.",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "79",
+      "sentence": "52",
+      "op": "Derive",
+      "text": "The function $g \\colon W \\to V$ is continuous (it is differentiable),",
+      "cnl": "The function $g \\colon W \\to V$ is continuous (since it is differentiable),",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "80",
+      "sentence": "52",
+      "op": "Recall",
+      "text": "$f'$ is a continuous function from $V$ to $L(\\mathbb{R}^n)$,",
+      "cnl": "$f'$ is continuous from $V$ to $L(\\mathbb{R}^n)$,",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "81",
+      "sentence": "52",
+      "op": "Recall",
+      "text": "and $X \\mapsto X^{-1}$ is a continuous function on the set of invertible operators.",
+      "cnl": "and $X \\mapsto X^{-1}$ is continuous on the set of invertible operators.",
+      "paragraph": false,
+      "page": 53
+    },
+    {
+      "id": "82",
+      "sentence": "53",
+      "op": "Conclude",
+      "text": "As $g'(y) = {\\bigl( f'\\bigl(g(y)\\bigr)\\bigr)}^{-1}$ is the composition of these three continuous functions, it is continuous.",
+      "cnl": "Since $g'(y) = {\\bigl( f'\\bigl(g(y)\\bigr)\\bigr)}^{-1}$ is the composite of these three continuous functions, it is continuous.",
+      "paragraph": false,
+      "page": 54
     }
   ],
   "insertions": [
     {
       "id": "X01",
-      "after": "03",
-      "op": "Derive",
-      "text": "The inverse $A^{-1}$ is nonzero in positive dimension, so $M>0$.",
-      "cnl": "Since the dimension is positive, $A^{-1}$ is nonzero and hence $M>0$."
+      "after": "09",
+      "op": "Explain",
+      "text": "Since $U$ is open, the radius can also be chosen so that $V\\subset U$.",
+      "cnl": "Since $U$ is open, also choose the radius so that $V\\subset U$.",
+      "page": 51
     },
     {
       "id": "X02",
-      "after": "04",
-      "op": "Explain",
-      "text": "The radius of $V$ is fixed before we choose any target $y$.",
-      "cnl": "Choose the radius of $V$ independently of the target $y$."
+      "after": "10",
+      "op": "Derive",
+      "text": "Indeed, $\\lVert I-A^{-1}f'(x)\\rVert<1/2$ puts $A^{-1}f'(x)$ in the invertible neighborhood of the identity.",
+      "cnl": "The estimate $\\lVert I-A^{-1}f'(x)\\rVert<1/2$ places $A^{-1}f'(x)$ in the invertible neighborhood of the identity.",
+      "page": 51
     },
     {
       "id": "X03",
-      "after": "05",
-      "op": "Derive",
-      "text": "The estimate follows from $I-A^{-1}Df(x)=A^{-1}(A-Df(x))$ and submultiplicativity of the operator norm.",
-      "cnl": "Use $I-A^{-1}Df(x)=A^{-1}(A-Df(x))$ and the product inequality for the operator norm to obtain this bound."
+      "after": "14",
+      "op": "Rewrite",
+      "text": "Subtracting $x$ from the fixed point equation gives $A^{-1}(y-f(x))=0$.",
+      "cnl": "Subtract $x$ from the fixed point equation to obtain $A^{-1}(y-f(x))=0$.",
+      "page": 52
     },
     {
       "id": "X04",
-      "after": "11",
+      "after": "17",
       "op": "Explain",
-      "text": "The term $A^{-1}y$ is constant with respect to $x$ and contributes zero to the derivative.",
-      "cnl": "Since $A^{-1}y$ is constant in $x$, its derivative is zero."
+      "text": "The segment joining any $x_1,x_2\\in V$ lies in $V$, so the derivative bound controls the difference at its endpoints.",
+      "cnl": "For every $x_1,x_2\\in V$ the segment lies in $V$, so the derivative bound applies along the entire segment.",
+      "page": 52
     },
     {
       "id": "X05",
-      "after": "13",
-      "op": "Derive",
-      "text": "If $f(u)=f(v)=y$, then both $u$ and $v$ are fixed points of the same map $\\phi_y$.",
-      "cnl": "If $f(u)=f(v)=y$, then $u$ and $v$ are both fixed by $\\phi_y$."
+      "after": "20",
+      "op": "Explain",
+      "text": "Applying the contraction mapping principle on $V$ itself would require both completeness and $\\varphi_y(V)\\subset V$.",
+      "cnl": "To apply the contraction mapping principle on $V$ itself, we would need completeness and $\\varphi_y(V)\\subset V$.",
+      "page": 52
     },
     {
       "id": "X06",
-      "after": "19",
-      "op": "Explain",
-      "text": "The identity $f(x_0)=y_0$ follows from the definition of the inverse on $W$.",
-      "cnl": "We have $f(x_0)=y_0$ by the definition of the inverse on $W$."
+      "after": "25",
+      "op": "Derive",
+      "text": "The nonnegative number $d=\\lVert x_1-x_2\\rVert$ satisfies $d/2\\leq 0$, and so vanishes.",
+      "cnl": "The nonnegative number $d=\\lVert x_1-x_2\\rVert$ satisfies $d/2\\leq 0$, hence it is zero.",
+      "page": 52
     },
     {
       "id": "X07",
-      "after": "20",
+      "after": "33",
       "op": "Explain",
-      "text": "The radius $r$ may depend on $y_0$ through its preimage $x_0$.",
-      "cnl": "The choice of $r$ may depend on $y_0$ through $x_0$."
+      "text": "One can halve the radius of an open ball about $x_0$ contained in $V$ to obtain such an $r$.",
+      "cnl": "Halve the radius of an open ball about $x_0$ contained in $V$ to obtain such an $r$.",
+      "page": 52
     },
     {
       "id": "X08",
-      "after": "24",
-      "op": "Derive",
-      "text": "The sum of the distance from $\\phi_y(x)$ to $\\phi_y(x_0)$ and the displacement of the center is strictly less than $r/2+r/2=r$.",
-      "cnl": "Adding the distance between $\\phi_y(x)$ and $\\phi_y(x_0)$ to the center displacement gives a quantity strictly below $r/2+r/2=r$."
+      "after": "35",
+      "op": "Rewrite",
+      "text": "At the center we have $\\varphi_y(x_0)-x_0=A^{-1}(y-y_0)$ because $f(x_0)=y_0$.",
+      "cnl": "At the center, $\\varphi_y(x_0)-x_0=A^{-1}(y-y_0)$ since $f(x_0)=y_0$.",
+      "page": 52
     },
     {
       "id": "X09",
-      "after": "26",
+      "after": "41",
       "op": "Derive",
-      "text": "The ball $C$ contains its center and is complete as a closed subset of $\\mathbb R^n$.",
-      "cnl": "The set $C$ contains the center and is complete because it is closed in $\\mathbb R^n$."
+      "text": "Restricting $\\varphi_y$ to this closed ball therefore gives a self-map with the same Lipschitz bound $1/2$.",
+      "cnl": "The restriction of $\\varphi_y$ to this closed ball is a self-map with the same Lipschitz bound $1/2$.",
+      "page": 52
     },
     {
       "id": "X10",
-      "after": "32",
+      "after": "46",
       "op": "Derive",
-      "text": "Both $x$ and $x+h=g(y+k)$ belong to $V$, so we may compare them using a single contraction.",
-      "cnl": "Since $x$ and $x+h=g(y+k)$ lie in $V$, the same contraction estimate applies to both points."
+      "text": "The same argument works for every $y$ in the ball of radius $r/(2\\lVert A^{-1}\\rVert)$ about $y_0$.",
+      "cnl": "This holds for every $y$ in the ball of radius $r/(2\\lVert A^{-1}\\rVert)$ centered at $y_0$.",
+      "page": 52
     },
     {
       "id": "X11",
-      "after": "34",
-      "op": "Derive",
-      "text": "In fact $\\|h\\|\\le\\|h-A^{-1}k\\|+\\|A^{-1}k\\|\\le\\|h\\|/2+M\\|k\\|$.",
-      "cnl": "More explicitly, we have $\\|h\\|\\le\\|h-A^{-1}k\\|+\\|A^{-1}k\\|\\le\\|h\\|/2+M\\|k\\|$."
+      "after": "56",
+      "op": "Explain",
+      "text": "If $h=0$, the two images would coincide, contradicting $k\\ne 0$.",
+      "cnl": "If $h=0$, the two images coincide, contrary to $k\\ne 0$.",
+      "page": 53
     },
     {
       "id": "X12",
-      "after": "38",
+      "after": "63",
       "op": "Derive",
-      "text": "For nonzero $k$, the quotient $\\|h\\|/\\|k\\|$ is bounded by $2M$, independently of the direction of approach.",
-      "cnl": "Whenever $k$ is nonzero, $\\|h\\|/\\|k\\|$ is at most $2M$ in every direction."
+      "text": "Dividing by $\\lVert k\\rVert>0$ bounds the ratio $\\lVert h\\rVert/\\lVert k\\rVert$ independently of $k$.",
+      "cnl": "Divide by $\\lVert k\\rVert>0$ to bound $\\lVert h\\rVert/\\lVert k\\rVert$ independently of $k$.",
+      "page": 53
     },
     {
       "id": "X13",
-      "after": "40",
+      "after": "67",
+      "op": "Rewrite",
+      "text": "The identity $Bf'(x)h=h$ gives $h-Bk=-B(f(x+h)-f(x)-f'(x)h)$, and the sign disappears in the norm.",
+      "cnl": "Since $Bf'(x)h=h$, we have $h-Bk=-B(f(x+h)-f(x)-f'(x)h)$, and taking norms removes the minus sign.",
+      "page": 53
+    },
+    {
+      "id": "X14",
+      "after": "72",
       "op": "Explain",
-      "text": "Differentiability already implies continuity of $g$ at every point of the open image $W$.",
-      "cnl": "Since $g$ is differentiable at every point of $W$, it is continuous there."
+      "text": "The last quotient is the normalized differentiability remainder of $f$ at $x$.",
+      "cnl": "The last quotient is the normalized remainder in the definition of differentiability of $f$ at $x$.",
+      "page": 53
+    },
+    {
+      "id": "X15",
+      "after": "75",
+      "op": "Conclude",
+      "text": "This limit is exactly the defining condition for $g'(y)=B$.",
+      "cnl": "This limit gives $g'(y)=B$ by the definition of the derivative.",
+      "page": 53
+    },
+    {
+      "id": "X16",
+      "after": "81",
+      "op": "Explain",
+      "text": "The image of $f'\\circ g$ lies in the domain of inversion because $g(W)\\subset V$ and every derivative there is invertible.",
+      "cnl": "The range of $f'\\circ g$ lies in the domain of inversion since $g(W)\\subset V$ and all derivatives there are invertible.",
+      "page": 53
     }
-  ]
+  ],
+  "showHeading": true,
+  "proofPrefix": false,
+  "theorem": "Let $U \\subset \\mathbb{R}^n$ be an open set and let $f \\colon U \\to \\mathbb{R}^n$ be a continuously differentiable function. Suppose $p \\in U$ and $f'(p)$ is invertible (that is, $J_f(p) \\neq 0$). Then there exist open sets $V, W \\subset \\mathbb{R}^n$ such that $p \\in V \\subset U$, $f(V) = W$, and $f|_V$ is one-to-one. Hence a function $g \\colon W \\to V$ exists such that $g(y) \\coloneqq (f|_V)^{-1}(y)$. Furthermore, $g$ is continuously differentiable and $$g'(y) = {\\bigl(f'(x)\\bigr)}^{-1}, \\qquad \\text{for all } x \\in V, y = f(x).$$"
 }

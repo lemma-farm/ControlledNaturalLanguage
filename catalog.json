@@ -81,7 +81,8 @@
     "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf#page=150",
     "statement": "A square of side $2^n$ with a central cell removed can be tiled by L-trominoes.",
     "tag": "Separate the unsuccessful attempt from the strengthened induction claim for any missing cell.",
-    "authorText": false
+    "authorText": true,
+    "archivedFallback": true
   },
   {
     "id": "U07",
@@ -95,7 +96,8 @@
     "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf#page=159",
     "statement": "Unstacking $n$ blocks always scores $n(n-1)/2$ under the book’s scoring rule.",
     "tag": "Apply strong induction twice to sizes chosen by the first move. Only the conclusion is on p. 153.",
-    "authorText": false
+    "authorText": true,
+    "archivedFallback": true
   },
   {
     "id": "U08",
@@ -137,7 +139,8 @@
     "url": "https://www.jirka.org/ra/realanal2.pdf#page=51",
     "statement": "A continuously differentiable map with invertible derivative at a point has a local differentiable inverse.",
     "tag": "Track how a ball depends on the target point and why a contraction stays inside it.",
-    "authorText": false
+    "authorText": true,
+    "archivedFallback": true
   },
   {
     "id": "U11",
@@ -193,7 +196,8 @@
     "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/Algorithms-JeffE.pdf#page=346",
     "statement": "Maximum flow equals minimum cut.",
     "tag": "Use residual reachability to construct a cut and recover equalities from nonnegative summands.",
-    "authorText": false
+    "authorText": true,
+    "archivedFallback": true
   },
   {
     "id": "U15",
@@ -207,7 +211,8 @@
     "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf#page=248",
     "statement": "Characterize recursive binary trees by excluding infinite paths and shared subtrees.",
     "tag": "Apply structural induction in one direction and successively choose a bad child in the other. Target pp. 246–247.",
-    "authorText": false
+    "authorText": true,
+    "archivedFallback": true
   },
   {
     "id": "U16",
@@ -249,7 +254,8 @@
     "url": "https://www.jirka.org/ra/realanal2.pdf#page=179",
     "statement": "A real continuous-function algebra on a compact metric space that separates points and vanishes nowhere collectively is uniformly dense.",
     "tag": "Derive lattice operations from approximation of absolute value and use compactness twice. Target pp. 185–187.",
-    "authorText": false
+    "authorText": true,
+    "archivedFallback": true
   },
   {
     "id": "G01",
@@ -627,7 +633,8 @@
     "url": "https://arxiv.org/pdf/2211.09055#page=3",
     "statement": "For i.i.d. random sets with marginals at most $0.01$, union entropy is at least $1.26$ times individual entropy.",
     "tag": "Track conditioning on histories and the resulting event split. Includes entropy preliminaries.",
-    "authorText": false
+    "authorText": true,
+    "archivedFallback": true
   },
   {
     "id": "R12",

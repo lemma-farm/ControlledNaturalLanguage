@@ -35,18 +35,8 @@
     "phrase": "{y} is the {i}th Steenrod square of {x}"
   },
   {
-    "name": "Cartan formula",
-    "meaning": "The product rule for squares is $\\mathrm{Sq}^i(xy)=\\sum_{a+b=i}\\mathrm{Sq}^a(x)\\mathrm{Sq}^b(y)$.",
-    "phrase": "Apply the Cartan formula to {x} and {y} in degree {i}"
-  },
-  {
     "name": "Mod-two Bockstein",
     "meaning": "This is the connecting map in cohomology for $0\\to\\mathbb Z/2\\to\\mathbb Z/4\\to\\mathbb Z/2\\to0$.",
     "phrase": "{y} is the mod-two Bockstein of {x}"
-  },
-  {
-    "name": "Adem relation",
-    "meaning": "For $0<a<2b$, the relation rewrites $\\mathrm{Sq}^a\\mathrm{Sq}^b$ as the sum of $\\mathrm{Sq}^{a+b-j}\\mathrm{Sq}^j$ weighted modulo two by $\\binom{b-j-1}{a-2j}$ for $0\\le2j\\le a$.",
-    "phrase": "Rewrite the composite of squares {a} and {b} by the Adem relation"
   }
 ]

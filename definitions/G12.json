@@ -20,12 +20,6 @@
     "phrase": "{μ} is σ-finite on {X}"
   },
   {
-    "name": "Measure extension",
-    "meaning": "A measure $\\nu$ extends $\\mu$ if its domain contains that of $\\mu$ and $\\nu(A)=\\mu(A)$ on every original set.",
-    "phrase": "{ν} extends {μ} to {B}",
-    "lean": "def AgreesOnSets {X V : Type} (A : Set (Set X)) (μ ν : Set X → V) : Prop := ∀ s ∈ A, ν s = μ s"
-  },
-  {
     "name": "π-system",
     "meaning": "A family of sets is a $\\pi$-system here if it is closed under binary intersections.",
     "phrase": "{P} is a π-system",
@@ -45,10 +39,5 @@
     "name": "Carathéodory measurability",
     "meaning": "A set $E$ is measurable for $m$ if $m(B)=m(B\\cap E)+m(B\\setminus E)$ for every subset $B$ of the ambient space.",
     "phrase": "{E} is Carathéodory measurable for {m}"
-  },
-  {
-    "name": "Disjointification",
-    "meaning": "From $A_1,A_2,\\ldots$ form $B_j=A_j\\setminus\\bigcup_{k<j}A_k$. These sets are disjoint and have the same union as the original family.",
-    "phrase": "{B} is the disjointification of {A}"
   }
 ]

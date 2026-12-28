@@ -19,7 +19,10 @@ const ProofBinders = (() => {
   const input = t => set(t) ? t.slice(4) : 'Unknown';
   const fits = (a,b) => !known(a) || !known(b) || a === b ||
     (scalar.includes(a) && scalar.indexOf(a) <= scalar.indexOf(b)) ||
-    (set(a) && set(b) && fits(input(a),input(b)));
+    (set(a) && set(b) && fits(input(a),input(b))) ||
+    (a.includes(' × ') && b.includes(' × ') && !set(a) && !set(b) &&
+      a.split(' × ').length===b.split(' × ').length &&
+      a.split(' × ').every((type,i)=>fits(type,b.split(' × ')[i])));
   // Only licensed noun heads and modifiers contribute a type or restriction.
   const nouns = new Map(Object.entries({
     integer:'Int', 'natural number':'Nat', real:'Real', 'real number':'Real',
@@ -242,8 +245,14 @@ const ProofBinders = (() => {
       const op=relations.get(spell(ts.slice(1,-1)));
       if(!op||!isMath(ts.at(-1)))return null;
       const wanted=['≤','≥','<','>'].includes(op)?'Real':op==='∣'?'Int':op==='⊆'?'Set Unknown':'Unknown';
-      const lhs=term(ts[0],env,wanted);
+      let lhs=term(ts[0],env,wanted);
       const rhs=term(ts.at(-1),env,['∈','∉'].includes(op)?'Set Unknown':wanted);
+      // Separate TeX runs lose the lookahead that distinguishes an open
+      // interval from a pair. Membership in a product fixes the interpretation.
+      if(['∈','∉'].includes(op)&&input(rhs.type).includes(' × ')&&
+         lhs.kind==='Interval'&&!lhs.leftClosed&&!lhs.rightClosed){
+        lhs={kind:'Tuple',type:lhs.args.map(a=>a.type).join(' × '),args:lhs.args,start:lhs.start,end:lhs.end};
+      }
       if(['∈','∉'].includes(op)&&!fits(lhs.type,input(rhs.type))||
          ['=','⊆'].includes(op)&&!fits(lhs.type,rhs.type)&&!fits(rhs.type,lhs.type))
         error('TypeMismatch',rhs,'The two relation arguments are incompatible.');

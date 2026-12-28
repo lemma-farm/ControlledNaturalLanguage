@@ -11,17 +11,6 @@
     "phrase": "{move} is a legal move from {state}."
   },
   {
-    "name": "Transfer volume",
-    "meaning": "Pouring from a jug with $y$ units into a jug with $x$ units and capacity $a$ transfers $\\min(y,a-x)$ units.",
-    "phrase": "Pouring {y} into the jug containing {x} of {a} transfers {t}.",
-    "lean": "def transferVolume (a x y : Nat) : Nat := min y (a - x)"
-  },
-  {
-    "name": "Reachable state",
-    "meaning": "A state is reachable if a finite sequence of legal moves carries $(0,0)$ to it. The sequence may be empty.",
-    "phrase": "{state} is reachable from the empty jugs."
-  },
-  {
     "name": "Invariant",
     "meaning": "An invariant is a property true at the initial state and preserved by each legal move.",
     "phrase": "{P} is invariant under {move}.",
@@ -37,18 +26,6 @@
     "meaning": "An integer $c$ is a multiple of $d$ if $c=kd$ for an integer $k$.",
     "phrase": "{c} is a multiple of {d}.",
     "lean": "def isMultiple (c d : Int) : Prop := ∃ k : Int, c = k*d"
-  },
-  {
-    "name": "Congruence",
-    "meaning": "The integers $u,v$ satisfy $u\\equiv v\\pmod a$ if $a$ divides $u-v$.",
-    "phrase": "{u} is congruent to {v} modulo {a}.",
-    "lean": "def congruentInt (u v a : Int) : Prop := a ∣ (u-v)"
-  },
-  {
-    "name": "Round",
-    "meaning": "A round fills the $b$-jug once and pours all its contents into the $a$-jug, emptying the latter whenever it fills, including at the end of the pour.",
-    "phrase": "A round takes target amount {r} to {s} with capacities {a} and {b}.",
-    "lean": "def afterRound (a b r : Nat) : Nat := (r + b) % a"
   },
   {
     "name": "Remainder",

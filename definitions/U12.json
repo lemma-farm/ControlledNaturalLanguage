@@ -41,12 +41,6 @@
     "lean": "def FixedByAll {Q X : Type} (act : Q → X → X) (x : X) : Prop :=\n  ∀ q, act q x = x"
   },
   {
-    "name": "Left translation",
-    "meaning": "For a subset $S\\subseteq G$, its translate by $g$ is $gS=\\{gs:s\\in S\\}$.",
-    "phrase": "{T} is the left translate of {S} by {g}.",
-    "lean": "def LeftTranslate {G : Type} [Group G] (g : G) (S : Set G) : Set G :=\n  {x | ∃ s ∈ S, g * s = x}"
-  },
-  {
     "name": "Conjugate subgroup",
     "meaning": "A conjugate of $P$ by $g$ is the subgroup $gPg^{-1}=\\{ghg^{-1}:h\\in P\\}$.",
     "phrase": "{R} is the conjugate of {P} by {g}."
@@ -67,11 +61,5 @@
     "meaning": "The product set $RQ$ consists of all $rq$ with $r\\in R$ and $q\\in Q$. It is a subgroup when $Q$ normalizes $R$.",
     "phrase": "{S} is the product set of {R} and {Q}.",
     "lean": "def ProductSet {G : Type} [Group G] (R Q : Set G) : Set G :=\n  {x | ∃ r ∈ R, ∃ q ∈ Q, r * q = x}"
-  },
-  {
-    "name": "Congruence",
-    "meaning": "For integers $a,b$ and prime $p$, the relation $a\\equiv b\\pmod p$ means that $p$ divides $a-b$.",
-    "phrase": "{a} is congruent to {b} modulo {p}.",
-    "lean": "def CongruentMod (a b p : ℤ) : Prop := p ∣ a - b"
   }
 ]

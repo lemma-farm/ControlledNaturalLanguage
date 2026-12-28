@@ -5,39 +5,8 @@
     "phrase": "{r} counts the prime factors of {n} with multiplicity"
   },
   {
-    "name": "Shifted mean",
-    "meaning": "The shifted mean is $A_N(g,j)=N^{-1}\\sum_{n=1}^N g(\\Omega(n)+j)$.",
-    "phrase": "{a} is the mean of {g} at shift {j} through {N}"
-  },
-  {
-    "name": "Reciprocal mass",
-    "meaning": "For a finite set $B$ of positive integers put $S_B=\\sum_{b\\in B}1/b$.",
-    "phrase": "{s} is the reciprocal mass of {B}",
-    "lean": "noncomputable def reciprocalMass (B : Finset ℕ) : ℝ := ∑ b ∈ B, (1 : ℝ) / b"
-  },
-  {
     "name": "Logarithmic sampling",
     "meaning": "For nonempty $B$, draw $b\\in B$ with probability $1/(bS_B)$. Expectation in this law is denoted by $E_B$.",
     "phrase": "{b} is sampled logarithmically from {B}"
-  },
-  {
-    "name": "Overlap statistic",
-    "meaning": "For two independent logarithmic draws $b,c$ from $B$, put $V_B=\\mathbb E[\\gcd(b,c)-1]$.",
-    "phrase": "{v} is the overlap statistic of {B}"
-  },
-  {
-    "name": "Good window start",
-    "meaning": "A real $x\\in[n,n+1)$ is good for $D,\\delta$ if the interval $(8^x,8^{x+\\delta}]$ contains at least $D8^n/n$ primes.",
-    "phrase": "{x} is a good start in band {n} for {D} and {δ}"
-  },
-  {
-    "name": "Product block",
-    "meaning": "A block for a tuple of bands consists of all products formed by choosing one retained prime from each of its selected windows.",
-    "phrase": "{Q} is the product block for tuple {u}"
-  },
-  {
-    "name": "Asymptotic shift invariance",
-    "meaning": "The means are invariant under a unit shift in the limit when $A_N(f,1)-A_N(f,0)\\to0$ as $N\\to\\infty$.",
-    "phrase": "the means of {f} are asymptotically invariant under a unit shift"
   }
 ]

@@ -6,12 +6,6 @@
     "lean": "def isCombination (a b z : Int) : Prop := ∃ x y : Int, z = a*x + b*y"
   },
   {
-    "name": "Positive combination set",
-    "meaning": "The set $S$ contains the strictly positive values of $ax+by$ for $x,y\\in\\mathbb Z$. The coefficients may be negative.",
-    "phrase": "{z} belongs to the positive combination set of {a} and {b}.",
-    "lean": "def positiveCombination (a b z : Int) : Prop := 0 < z ∧ ∃ x y : Int, z = a*x + b*y"
-  },
-  {
     "name": "Least element",
     "meaning": "An element $d$ is least in $S$ if $d\\in S$ and $d\\le s$ for every $s\\in S$.",
     "phrase": "{d} is the least element of {S}.",
@@ -40,10 +34,5 @@
     "meaning": "For $d>0$, the remainder of $a$ on division by $d$ is the integer $r$ satisfying $0\\le r<d$ and $a=qd+r$ for some integer $q$.",
     "phrase": "{r} is the remainder of {a} modulo {d}.",
     "lean": "def isRemainder (a d r : Int) : Prop := 0 ≤ r ∧ r < d ∧ ∃ q : Int, a = q*d + r"
-  },
-  {
-    "name": "Bézout coefficients",
-    "meaning": "Integers $u,v$ are Bézout coefficients for $a,b$ when $au+bv=\\gcd(a,b)$.",
-    "phrase": "{u} and {v} witness Bézout’s identity for {a} and {b}."
   }
 ]

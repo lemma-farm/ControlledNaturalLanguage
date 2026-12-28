@@ -5,19 +5,9 @@
     "phrase": "{G} is a loopless multigraph"
   },
   {
-    "name": "Incidence",
-    "meaning": "A vertex is incident to an edge if it is one of its endpoints.",
-    "phrase": "{v} is incident to {e}"
-  },
-  {
     "name": "Degree",
     "meaning": "The degree of a vertex is the number of incident edges, counting parallel edges separately.",
     "phrase": "{v} has degree {d} in {G}"
-  },
-  {
-    "name": "Path",
-    "meaning": "A path is a sequence of distinct vertices with a chosen edge joining each consecutive pair. A path of length zero is allowed.",
-    "phrase": "{P} is a path from {u} to {v} in {G}"
   },
   {
     "name": "Connected graph",
@@ -46,16 +36,6 @@
     "meaning": "A matching is perfect when every vertex belongs to exactly one selected edge.",
     "phrase": "{F} is a perfect matching",
     "lean": "def IsPerfectMatching {V E : Type} (incident : V → E → Prop) (F : E → Prop) : Prop := ∀ v, ∃ e, F e ∧ incident v e ∧ ∀ f, F f → incident v f → f = e"
-  },
-  {
-    "name": "Unique perfect matching",
-    "meaning": "A perfect matching $F$ is unique if every perfect matching has exactly the same edges as $F$.",
-    "phrase": "{F} is the unique perfect matching of {G}"
-  },
-  {
-    "name": "Unmatched edges",
-    "meaning": "For a selected matching $F$, its edge complement is $\\overline F=E(G)\\setminus F$.",
-    "phrase": "{e} lies outside the matching {F}"
   },
   {
     "name": "Exposed vertex",

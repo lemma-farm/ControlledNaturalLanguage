@@ -22,11 +22,6 @@
     "lean": "def MaximumDegree {V : Type} (deg : V → Nat) (d : Nat) : Prop := (∃ u, deg u = d) ∧ ∀ u, deg u ≤ d"
   },
   {
-    "name": "Signed adjacency matrix",
-    "meaning": "A real symmetric matrix indexed by vertices is a signed adjacency matrix when each edge has entry $1$ or $-1$ and every other entry is zero.",
-    "phrase": "{A} is a signed adjacency matrix of {H}"
-  },
-  {
     "name": "Symmetric matrix",
     "meaning": "A matrix $A$ is symmetric if $A_{ij}=A_{ji}$ for all indices.",
     "phrase": "{A} is symmetric",
@@ -51,11 +46,5 @@
     "name": "Eigenvalue multiplicity",
     "meaning": "The algebraic multiplicity of an eigenvalue is the number of times it occurs as a root of the characteristic polynomial.",
     "phrase": "{λ} has multiplicity {m} in {A}"
-  },
-  {
-    "name": "Maximal coordinate",
-    "meaning": "An index $u$ is maximal in absolute value for $v$ if $|v_w|\\le |v_u|$ for every index $w$.",
-    "phrase": "{u} maximizes the absolute coordinates of {v}",
-    "lean": "def Maximizes {ι α : Type} [LE α] (score : ι → α) (u : ι) : Prop := ∀ w, score w ≤ score u"
   }
 ]

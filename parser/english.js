@@ -567,7 +567,7 @@ const ProofEnglish = (() => {
         Object.assign(c,initial,{env,scope:initial.scope.slice()});
         holes.length=0;hints.length=0;
         if(prefix)hints.push(prefix);
-        ast=extension.parse(rest,{math,env,node,fail,text,hint,hole});
+        ast=extension.parse(rest,{math,env,node,fail,text,hint,hole,previousExpression:context.previousExpression});
         if(ast)break;
       }
       if(!ast)throw error;
@@ -583,6 +583,15 @@ const ProofEnglish = (() => {
       }
       delete c.pending;
     }
+    // A continuation can refer only to the immediately preceding calculation.
+    delete c.previousExpression;
+    let last=ast;
+    while(['Assert','Conjoin','Equivalent','Discourse'].includes(last?.kind))
+      last=last.args?.at(-1);
+    if(last?.kind==='CalculationContinuation')last=last.args?.at(-1);
+    if(['Relation','Chain'].includes(last?.kind))last=last.args?.at(-1);
+    else if(last===ast||ast.args?.at(-1)?.kind!=='CalculationContinuation')last=null;
+    if(last&&last.type!=='Prop')c.previousExpression={kind:'PreviousExpression',atom:c.index,type:last.type,expression:last};
     c.hints.push(...hints);c.holes.push(...holes);
     return {ast:{...ast,start:0,end:text.length,hints,holes},context:c};
   }

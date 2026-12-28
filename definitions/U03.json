@@ -33,23 +33,5 @@
       "Predicate": "{f} is continuous on {S}.",
       "Hypothesis": "Suppose {f} is continuous on {S}."
     }
-  },
-  {
-    "name": "Strictly between",
-    "meaning": "Either $u<y<v$ or $v<y<u$.",
-    "phrase": "{y} lies strictly between {u} and {v}.",
-    "lean": "def BetweenEnds (y u v : ℝ) : Prop :=\n  (u < y ∧ y < v) ∨ (y < u ∧ v < y)"
-  },
-  {
-    "name": "Zero in an interval",
-    "meaning": "$c$ lies in $(a,b)$ and $g(c)=0$.",
-    "phrase": "{c} is a zero of {g} in ({a}, {b}).",
-    "lean": "def InteriorZero (g : ℝ → ℝ) (a b c : ℝ) : Prop :=\n  c ∈ Set.Ioo a b ∧ g c = 0"
-  },
-  {
-    "name": "Shifted function",
-    "meaning": "Subtract $y$ from each value of $f$. In the reverse case negate the result.",
-    "phrase": "Define {g} by subtracting {y} from {f}.",
-    "lean": "def shifted (f : ℝ → ℝ) (y x : ℝ) := f x - y\ndef reversedShift (f : ℝ → ℝ) (y x : ℝ) := y - f x"
   }
 ]

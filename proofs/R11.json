@@ -1,308 +1,1031 @@
 {
-  "kind": "reconstruction",
-  "credit": "Independent reconstruction of Justin Gilmer’s Theorem 1 and its entropy estimate. A concavity calculation supplies the numerical bound.",
+  "kind": "source",
+  "title": "A constant lower bound for the union-closed sets conjecture",
+  "credit": "Justin Gilmer, A constant lower bound for the union-closed sets conjecture, arXiv:2211.09055v2, 2022. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The original text is retypeset and segmented. Controlled English and inserted explanations are editorial adaptations.",
+  "tex": "https://arxiv.org/src/2211.09055v2",
+  "source": "https://arxiv.org/pdf/2211.09055v2",
   "imports": [
-    "Chain rule for Shannon entropy",
-    "Conditioning reduces entropy",
+    "Shannon entropy and mutual information",
+    "Data processing inequality",
     "Markov’s inequality",
     "Concavity of binary entropy"
   ],
-  "steps": [
-    {
-      "id": "01",
-      "op": "Assume",
-      "text": "Let $A,B$ be independent copies of a random subset of $[n]$ with $\\Pr(i\\in A)\\le0.01$ for every $i$.",
-      "cnl": "Assume $A,B$ are independent copies of a random subset of $[n]$ satisfying $\\Pr(i\\in A)\\le0.01$ for each $i$."
-    },
-    {
-      "id": "02",
-      "op": "Define",
-      "text": "Write $U=A\\cup B$, using subscripts for indicator bits and $<i$ for all bits before position $i$.",
-      "cnl": "Set $U=A\\cup B$, with subscripts denoting the membership bits and $<i$ denoting the bits preceding $i$."
-    },
-    {
-      "id": "03",
-      "op": "Define",
-      "text": "Write $h(t)=-t\\log_2t-(1-t)\\log_2(1-t)$, with $0\\log_2 0=0$.",
-      "cnl": "Define $h(t)=-t\\log_2t-(1-t)\\log_2(1-t)$ with the convention $0\\log_2 0=0$."
-    },
-    {
-      "id": "04",
-      "op": "Apply",
-      "text": "The chain rule gives $H(U)=\\sum_i H(U_i\\mid U_{<i})$.",
-      "cnl": "Apply the chain rule to obtain $H(U)=\\sum_i H(U_i\\mid U_{<i})$."
-    },
-    {
-      "id": "05",
-      "op": "Fix",
-      "text": "Fix one index $i$.",
-      "cnl": "Fix an arbitrary position $i$."
-    },
-    {
-      "id": "06",
-      "op": "Derive",
-      "text": "Since the two histories determine their union, $H(U_i\\mid U_{<i})\\ge H(U_i\\mid A_{<i},B_{<i})$.",
-      "cnl": "The union history is determined by the two individual histories, so $H(U_i\\mid U_{<i})\\ge H(U_i\\mid A_{<i},B_{<i})$."
-    },
-    {
-      "id": "07",
-      "op": "Define",
-      "text": "Let $P=\\Pr(A_i=1\\mid A_{<i})$ and $Q=\\Pr(B_i=1\\mid B_{<i})$ be the random conditional probabilities.",
-      "cnl": "Define the conditional probabilities $P=\\Pr(A_i=1\\mid A_{<i})$ and $Q=\\Pr(B_i=1\\mid B_{<i})$ as random variables."
-    },
-    {
-      "id": "08",
-      "op": "Derive",
-      "text": "The histories are independent copies, so $P,Q$ are independent and identically distributed.",
-      "cnl": "Since the two histories are independent copies, $P,Q$ are identically distributed and independent."
-    },
-    {
-      "id": "09",
-      "op": "Derive",
-      "text": "Conditional on both histories the two bits are independent, whence $H(U_i\\mid A_{<i},B_{<i})=\\mathbb E h(P+Q-PQ)$.",
-      "cnl": "Given both histories the bits are independent, so $H(U_i\\mid A_{<i},B_{<i})=\\mathbb E h(P+Q-PQ)$."
-    },
-    {
-      "id": "10",
-      "op": "Observe",
-      "text": "The tower property gives $\\mathbb E P=\\Pr(i\\in A)\\le0.01$ even though individual histories can make $P$ large.",
-      "cnl": "By iterated expectation $\\mathbb E P=\\Pr(i\\in A)\\le0.01$ although some histories can give a large value of $P$."
-    },
-    {
-      "id": "11",
-      "op": "Define",
-      "text": "Call a value low if it is at most $0.1$, and put $a=\\Pr(P\\le0.1)$.",
-      "cnl": "Define a probability to be low when it is at most $0.1$, and set $a=\\Pr(P\\le0.1)$."
-    },
-    {
-      "id": "12",
-      "op": "Apply",
-      "text": "By Markov’s inequality $a\\ge0.9$.",
-      "hint": {
-        "wording": "By Markov’s inequality",
-        "field": "text"
-      },
-      "cnl": "Apply Markov’s inequality to get $a\\ge0.9$."
-    },
-    {
-      "id": "13",
-      "op": "Define",
-      "text": "Split $\\mathbb E h(P)$ into $L=\\mathbb E[h(P)\\mathbf1_{P\\le0.1}]$ and $D=\\mathbb E[h(P)\\mathbf1_{P>0.1}]$.",
-      "cnl": "Decompose $\\mathbb E h(P)$ into the two terms $L=\\mathbb E[h(P)\\mathbf1_{P\\le0.1}]$ and $D=\\mathbb E[h(P)\\mathbf1_{P>0.1}]$."
-    },
-    {
-      "id": "14",
-      "op": "Case",
-      "text": "First suppose both realized probabilities $p,q$ are low.",
-      "cnl": "In the first case assume the values $p,q$ are both low."
-    },
-    {
-      "id": "15",
-      "op": "Define",
-      "text": "Set $t=(p+q)/2$.",
-      "cnl": "Define their mean by $t=(p+q)/2$."
-    },
-    {
-      "id": "16",
-      "op": "Derive",
-      "text": "Since $pq\\le0.1(p+q)$, we have $1.8t\\le p+q-pq\\le0.2$.",
-      "cnl": "From $pq\\le0.1(p+q)$ deduce $1.8t\\le p+q-pq\\le0.2$."
-    },
-    {
-      "id": "17",
-      "op": "Apply",
-      "text": "Monotonicity of $h$ up to $1/2$ gives $h(p+q-pq)\\ge h(1.8t)$.",
-      "cnl": "Since $h$ is increasing up to $1/2$, we obtain $h(p+q-pq)\\ge h(1.8t)$."
-    },
-    {
-      "id": "18",
-      "op": "Define",
-      "text": "Set $g(t)=h(1.8t)-1.4h(t)$ on $[0,0.1]$.",
-      "cnl": "Define $g(t)=h(1.8t)-1.4h(t)$ for $[0,0.1]$."
-    },
-    {
-      "id": "19",
-      "op": "Compute",
-      "text": "For $0<t<0.1$, $g''(t)=\\frac{1}{t\\ln 2}\\left(\\frac{1.4}{1-t}-\\frac{1.8}{1-1.8t}\\right)<0$.",
-      "cnl": "If $0<t<0.1$, differentiation gives $g''(t)=\\frac{1}{t\\ln 2}\\left(\\frac{1.4}{1-t}-\\frac{1.8}{1-1.8t}\\right)<0$."
-    },
-    {
-      "id": "20",
-      "op": "Check",
-      "text": "The endpoints satisfy $g(0)=0$ and $g(0.1)=h(0.18)-1.4h(0.1)>0.023$.",
-      "cnl": "At the endpoints we have $g(0)=0$ and $g(0.1)=h(0.18)-1.4h(0.1)>0.023$."
-    },
-    {
-      "id": "21",
-      "op": "Derive",
-      "text": "Concavity now gives $g(t)\\ge0$ throughout the interval.",
-      "cnl": "By concavity, $g(t)\\ge0$ at each point of this interval."
-    },
-    {
-      "id": "22",
-      "op": "Apply",
-      "text": "By concavity of $h$, $1.4h(t)\\ge0.7(h(p)+h(q))$.",
-      "hint": {
-        "wording": "By concavity of $h$",
-        "field": "text"
-      },
-      "cnl": "Apply concavity to $h$ to obtain $1.4h(t)\\ge0.7(h(p)+h(q))$."
-    },
-    {
-      "id": "23",
-      "op": "Sum",
-      "text": "Independence therefore makes the low–low contribution at least $1.4aL\\ge1.26L$.",
-      "cnl": "By independence, the contribution from two low values is at least $1.4aL\\ge1.26L$."
-    },
-    {
-      "id": "24",
-      "op": "Case",
-      "text": "Next suppose $p$ is low and $q$ is high.",
-      "cnl": "In the next case let $p$ be low and $q$ be high."
-    },
-    {
-      "id": "25",
-      "op": "Apply",
-      "text": "Concavity gives $h(p\\cdot1+(1-p)q)\\ge(1-p)h(q)\\ge0.9h(q)$.",
-      "cnl": "By concavity we have $h(p\\cdot1+(1-p)q)\\ge(1-p)h(q)\\ge0.9h(q)$."
-    },
-    {
-      "id": "26",
-      "op": "Sum",
-      "text": "Including both orders, the mixed contribution is at least $2\\cdot0.9aD\\ge1.62D$.",
-      "cnl": "Counting both orders gives a mixed contribution of at least $2\\cdot0.9aD\\ge1.62D$."
-    },
-    {
-      "id": "27",
-      "op": "Bound",
-      "text": "Discard the nonnegative contribution from two high values.",
-      "cnl": "Omit the contribution of the high–high case since it is nonnegative."
-    },
-    {
-      "id": "28",
-      "op": "Derive",
-      "text": "Combining the events gives $\\mathbb E h(P+Q-PQ)\\ge1.26(L+D)=1.26H(A_i\\mid A_{<i})$.",
-      "cnl": "Add the event bounds to obtain $\\mathbb E h(P+Q-PQ)\\ge1.26(L+D)=1.26H(A_i\\mid A_{<i})$."
-    },
-    {
-      "id": "29",
-      "op": "Conclude",
-      "text": "Sum over $i$ and use the chain rule for $A$ to obtain $H(A\\cup B)\\ge1.26H(A)$.",
-      "cnl": "Sum these inequalities over $i$ and apply the chain rule to $A$ to conclude $H(A\\cup B)\\ge1.26H(A)$."
-    }
-  ],
+  "heading": "Theorem 1.",
   "statementSteps": [
     {
       "id": "T01",
-      "op": "Given",
-      "text": "For i.i.d. random sets with marginals at most $0.01$,",
-      "cnl": "For independent and identically distributed random sets whose marginal probabilities are at most $0.01$,"
+      "page": 4,
+      "op": "Assume",
+      "text": "Let $A, B$ be independent samples from a distribution over subsets of $[n]$ such that $Pr[i \\in A] \\leq 0.01$ for all $i$.",
+      "cnl": "Let $A, B$ be independent draws from one distribution on subsets of $[n]$, with $Pr[i \\in A] \\leq 0.01$ for each $i$.",
+      "paragraph": true
     },
     {
       "id": "T02",
+      "page": 4,
       "op": "Conclusion",
-      "text": "union entropy is at least $1.26$ times individual entropy.",
-      "cnl": "the entropy of their union is at least $1.26$ times the entropy of one set."
+      "text": "Then $H(A \\cup B) \\geq 1.26 H(A)$.",
+      "cnl": "We conclude that $H(A \\cup B) \\geq 1.26 H(A)$.",
+      "paragraph": false
+    }
+  ],
+  "steps": [
+    {
+      "id": "28",
+      "page": 4,
+      "op": "Claim",
+      "text": "We first show for all $i$, $$H((A \\cup B)_i | (A \\cup B)_{< i}) \\geq 1.26 H(A_i | A_{< i}).$$",
+      "cnl": "First show that for every $i$ we have $$H((A \\cup B)_i | (A \\cup B)_{< i}) \\geq 1.26 H(A_i | A_{< i}).$$",
+      "paragraph": true,
+      "section": "Proof of Theorem 1"
+    },
+    {
+      "id": "29",
+      "page": 4,
+      "op": "Apply",
+      "text": "By applying property (2) of conditional entropy we get $$\\tag{2}  H((A \\cup B)_i | (A \\cup B)_{< i}) \\geq H((A \\cup B)_i | A_{< i}, B_{<i}). $$",
+      "cnl": "By the second conditional entropy property we obtain $$\\tag{2}  H((A \\cup B)_i | (A \\cup B)_{< i}) \\geq H((A \\cup B)_i | A_{< i}, B_{<i}). $$",
+      "paragraph": true
+    },
+    {
+      "id": "30",
+      "page": 4,
+      "op": "Explain",
+      "text": "We pause here to remark that (2) is the crucial step which takes advantage of the power of the information theoretic formulation.",
+      "cnl": "Inequality (2) is the essential use of the information theoretic formulation.",
+      "paragraph": true
+    },
+    {
+      "id": "31",
+      "page": 4,
+      "op": "Derive",
+      "text": "Because $(A \\cup B)_{<i}$ is simply a function of $A_{< i}, B_{<i}$, the entropy in $(A \\cup B)_i$ can not increase if we additionally assume we know the full history of $A_{<i}, B_{<i}$.",
+      "cnl": "Since $(A \\cup B)_{<i}$ is a function of $A_{< i}, B_{<i}$, the entropy of $(A \\cup B)_i$ cannot increase on revealing all of $A_{<i}, B_{<i}$.",
+      "paragraph": false
+    },
+    {
+      "id": "32",
+      "page": 4,
+      "op": "Explain",
+      "text": "Conditioning on $A_{< i}, B_{< i}$ dramatically simplifies the analysis, as these are iid.",
+      "cnl": "Conditioning on $A_{< i}, B_{< i}$ simplifies the analysis because the two histories are independent copies.",
+      "paragraph": false
+    },
+    {
+      "id": "33",
+      "page": 4,
+      "op": "Derive",
+      "text": "Additionally, $A_i$ and $B_i$ are Bernoulli random variables whose distribution are determined by the sampled values of $A_{<i}$ and $B_{<i}$ respectively.",
+      "cnl": "Moreover $A_i$ and $B_i$ are Bernoulli variables with laws determined by $A_{<i}$ and $B_{<i}$ respectively.",
+      "paragraph": false
+    },
+    {
+      "id": "34",
+      "page": 4,
+      "op": "Apply",
+      "text": "Thus by Lemma 1 we conclude that $$\\tag{3}  H((A \\cup B)_i | A_{< i}, B_{< i}) \\geq 1.26 H(A_i | A_{< i}). $$",
+      "cnl": "Apply Lemma 1 to deduce $$\\tag{3}  H((A \\cup B)_i | A_{< i}, B_{< i}) \\geq 1.26 H(A_i | A_{< i}). $$",
+      "paragraph": false
+    },
+    {
+      "id": "35",
+      "page": 4,
+      "op": "Conclude",
+      "text": "To end the proof we repeatedly apply the chain rule to conclude that $$\\tag{4}  H(A \\cup B) \\geq 1.26 H(A). $$",
+      "cnl": "Apply the chain rule repeatedly to obtain $$\\tag{4}  H(A \\cup B) \\geq 1.26 H(A). $$",
+      "paragraph": true
+    },
+    {
+      "id": "36",
+      "page": 5,
+      "op": "Explain",
+      "text": "For this section, we can forget all of the structure contained in the random variables $A_{<i}$ and $B_{<i}$.",
+      "cnl": "We no longer need the particular structure of $A_{<i}$ and $B_{<i}$.",
+      "paragraph": true,
+      "section": "4 · Proof of Lemma 1"
+    },
+    {
+      "id": "37",
+      "page": 5,
+      "op": "Assume",
+      "text": "Lemma 1 only assumes that they are iid over some finite set $S$.",
+      "cnl": "Lemma 1 requires only that the histories be independent copies with values in a finite set $S$.",
+      "paragraph": false,
+      "section": "4 · Proof of Lemma 1"
+    },
+    {
+      "id": "38",
+      "page": 5,
+      "op": "Claim",
+      "text": "Recall that Lemma 1 can be stated as $$\\tag{5}  \\mathbb{E}_{c, c'}\\left[H(p_c + p_{c'} - p_c p_{c'})\\right] \\geq 1.26 \\mathbb{E}_{c} \\left[H(p_c)\\right] $$ under the assumption that $\\mathbb{E}_c[p_c] \\leq 0.01 = \\mu$.",
+      "cnl": "Recall the equivalent form of Lemma 1, namely $$\\tag{5}  \\mathbb{E}_{c, c'}\\left[H(p_c + p_{c'} - p_c p_{c'})\\right] \\geq 1.26 \\mathbb{E}_{c} \\left[H(p_c)\\right] $$ under the hypothesis $\\mathbb{E}_c[p_c] \\leq 0.01 = \\mu$.",
+      "paragraph": false,
+      "section": "4 · Proof of Lemma 1"
+    },
+    {
+      "id": "39",
+      "page": 5,
+      "op": "Attempt",
+      "text": "A natural approach to Lemma 1 is to try to apply Jensen's inequality to the function $f(p_c, p_{c'}) = H(p_c + p_{c'} - p_c p_{c'}) - H(p_c)$.",
+      "cnl": "Consider applying Jensen’s inequality to $f(p_c, p_{c'}) = H(p_c + p_{c'} - p_c p_{c'}) - H(p_c)$.",
+      "paragraph": true
+    },
+    {
+      "id": "40",
+      "page": 5,
+      "op": "Obstruction",
+      "text": "However, this $f$ is not convex in $p_{c'}$.",
+      "cnl": "The function $f$ is not convex in $p_{c'}$.",
+      "paragraph": false
+    },
+    {
+      "id": "41",
+      "page": 5,
+      "op": "Obstruction",
+      "text": "Additionally, it does not hold in general that $\\mathbb{E}_{c, c'} \\left[H(p_c + p_{c'} - p_c p_{c'}) - H(p_c)\\right] \\geq H(2\\mu - \\mu^2) - H(\\mu)$.",
+      "cnl": "Also the following inequality fails in general, $\\mathbb{E}_{c, c'} \\left[H(p_c + p_{c'} - p_c p_{c'}) - H(p_c)\\right] \\geq H(2\\mu - \\mu^2) - H(\\mu)$.",
+      "paragraph": false
+    },
+    {
+      "id": "42",
+      "page": 5,
+      "op": "Example",
+      "text": "For example, conditioned on $C$ there may be no entropy left in $X$, in which case the left hand side is 0!",
+      "cnl": "Given $C$ the variable $X$ may have zero entropy, in which case the left side vanishes.",
+      "paragraph": false
+    },
+    {
+      "id": "43",
+      "page": 5,
+      "op": "Example",
+      "text": "This is exactly what will happen in Example 2 discussed in the introduction—after revealing the first bit $A_1$, all subsequent bits become deterministic.",
+      "cnl": "In Example 2 of the introduction the initial bit $A_1$ determines all the later bits.",
+      "paragraph": false
+    },
+    {
+      "id": "44",
+      "page": 5,
+      "op": "Derive",
+      "text": "This example demonstrates that some natural symmetrizations such as $g(p_c, p_{c'}) = H(p_c + p_{c'} - p_c p_{c'}) - \\frac{H(p_c) + H(p_{c'})}{2}$ are not convex.",
+      "cnl": "This also rules out convexity of natural symmetrizations such as $g(p_c, p_{c'}) = H(p_c + p_{c'} - p_c p_{c'}) - \\frac{H(p_c) + H(p_{c'})}{2}$.",
+      "paragraph": false
+    },
+    {
+      "id": "45",
+      "page": 5,
+      "op": "Attempt",
+      "text": "Another natural approach is to look for a purely information theoretic proof of Lemma 1.",
+      "cnl": "Consider instead proving Lemma 1 by information theory alone.",
+      "paragraph": true
+    },
+    {
+      "id": "46",
+      "page": 5,
+      "op": "Conjecture",
+      "text": "Indeed, one hypothesis is that there is nothing special about the union function here, but for any function $f$, $H(f(X, X') | C, C') \\geq H(X | C)$ whenever $H(f(X, X')) \\geq H(X)$.",
+      "cnl": "One might ask whether every function $f$ satisfies $H(f(X, X') | C, C') \\geq H(X | C)$ whenever $H(f(X, X')) \\geq H(X)$.",
+      "paragraph": false
+    },
+    {
+      "id": "47",
+      "page": 5,
+      "op": "Obstruction",
+      "text": "However, this strengthening turns out to be false.",
+      "cnl": "This stronger assertion is false.",
+      "paragraph": false
+    },
+    {
+      "id": "48",
+      "page": 5,
+      "op": "Example",
+      "text": "Consider the case where both $X$ and $C$ are uniform over the set $\\{0, 1, 2, 3\\}$.",
+      "cnl": "Take $X$ and $C$ both uniform on $\\{0, 1, 2, 3\\}$.",
+      "paragraph": false
+    },
+    {
+      "id": "49",
+      "page": 5,
+      "op": "Define",
+      "text": "Furthermore, let $X|C$ be uniform over $\\{0, 2\\}$ when $C \\in \\{0, 2\\}$, and $X|C$ be uniform over $\\{1, 3\\}$ when $C \\in \\{1, 3\\}$.",
+      "cnl": "Give $X|C$ the uniform distribution on $\\{0, 2\\}$ when $C \\in \\{0, 2\\}$ and give $X|C$ the uniform distribution on $\\{1, 3\\}$ when $C \\in \\{1, 3\\}$.",
+      "paragraph": false
+    },
+    {
+      "id": "50",
+      "page": 5,
+      "op": "Define",
+      "text": "Finally, define $f(x, x') = (x \\mod 2, x' \\mod 2)$.",
+      "cnl": "Define the function by $f(x, x') = (x \\mod 2, x' \\mod 2)$.",
+      "paragraph": false
+    },
+    {
+      "id": "51",
+      "page": 5,
+      "op": "Derive",
+      "text": "Then $H(f(X, X')) = H(X) = \\log(4)$, $H(X | C) = 1$, but $H(f(X, X') | C, C') = 0$.",
+      "cnl": "For this example $H(f(X, X')) = H(X) = \\log(4)$ and $H(X | C) = 1$, whereas $H(f(X, X') | C, C') = 0$.",
+      "paragraph": false
+    },
+    {
+      "id": "52",
+      "page": 5,
+      "op": "Conclude",
+      "text": "Thus any proof of Lemma 1 will need to make careful use of properties of the union function.",
+      "cnl": "Thus a proof of Lemma 1 must use properties specific to union.",
+      "paragraph": false
+    },
+    {
+      "id": "53",
+      "page": 5,
+      "op": "Explain",
+      "text": "Having been unable to make the above two proof strategies work, we resort to a more direct estimation of the terms in inequality (5).",
+      "cnl": "Since both approaches failed, estimate the terms of (5) directly.",
+      "paragraph": true
+    },
+    {
+      "id": "54",
+      "page": 5,
+      "op": "Explain",
+      "text": "Our argument is quite wasteful and surely is far from tight.",
+      "cnl": "The resulting estimate loses substantial precision.",
+      "paragraph": false
+    },
+    {
+      "id": "55",
+      "page": 5,
+      "op": "Explain",
+      "text": "First we provide a proof sketch.",
+      "cnl": "First outline the proof.",
+      "paragraph": false
+    },
+    {
+      "id": "56",
+      "page": 5,
+      "op": "Define",
+      "text": "We let $\\mathcal{C}_0 = \\{c | p_c \\leq 0.1\\}$ and let $\\mathcal{C}_1 = \\mathcal{C}_0^c$.",
+      "cnl": "Define $\\mathcal{C}_0 = \\{c | p_c \\leq 0.1\\}$ and $\\mathcal{C}_1 = \\mathcal{C}_0^c$.",
+      "paragraph": false
+    },
+    {
+      "id": "57",
+      "page": 5,
+      "op": "Apply",
+      "text": "Using the assumption that $E[X] \\leq 0.01$ we apply Markov's inequality to get that $$\\tag{6}  Pr[c \\in \\mathcal{C}_1] = Pr[p_c > 0.1] \\leq \\frac{E_{c}[p_c]}{0.1} \\le 0.1 $$",
+      "cnl": "From $E[X] \\leq 0.01$ obtain by Markov’s inequality $$\\tag{6}  Pr[c \\in \\mathcal{C}_1] = Pr[p_c > 0.1] \\leq \\frac{E_{c}[p_c]}{0.1} \\le 0.1 $$",
+      "paragraph": true
+    },
+    {
+      "id": "58",
+      "page": 5,
+      "op": "Derive",
+      "text": "This implies that $Pr[C_0] \\geq 0.9$.",
+      "cnl": "It follows that $Pr[C_0] \\geq 0.9$.",
+      "paragraph": true
+    },
+    {
+      "id": "59",
+      "page": 5,
+      "op": "Define",
+      "text": "In what follows we will sometimes write $\\mathcal{C}_0$ as shorthand for the event that $C \\in \\mathcal{C}_0$.",
+      "cnl": "In the following, $\\mathcal{C}_0$ can denote the event $C \\in \\mathcal{C}_0$.",
+      "paragraph": false
+    },
+    {
+      "id": "60",
+      "page": 5,
+      "op": "Define",
+      "text": "Similarly $\\mathcal{C}_0'$ refers to the event that $C' \\in \\mathcal{C}_0$.",
+      "cnl": "Likewise $\\mathcal{C}_0'$ denotes the event $C' \\in \\mathcal{C}_0$.",
+      "paragraph": false
+    },
+    {
+      "id": "61",
+      "page": 5,
+      "op": "Rewrite",
+      "text": "For example, the conditional entropy $H(X |C)$ can be written as $$H(X | C) = Pr[\\mathcal{C}_0]H(X | \\mathcal{C}_0) + Pr[\\mathcal{C}_1]H(X | \\mathcal{C}_1).$$",
+      "cnl": "For instance, decompose the conditional entropy $H(X |C)$ as $$H(X | C) = Pr[\\mathcal{C}_0]H(X | \\mathcal{C}_0) + Pr[\\mathcal{C}_1]H(X | \\mathcal{C}_1).$$",
+      "paragraph": false
+    },
+    {
+      "id": "62",
+      "page": 5,
+      "op": "Claim",
+      "text": "We first note that conditioned on the event that both $C, C' \\in C_0$, the entropy $H(X \\cup X')$ will be a constant factor larger than $\\frac{H(X) + H(X')}{2}$.",
+      "cnl": "When both $C, C' \\in C_0$ hold, the entropy $H(X \\cup X')$ exceeds $\\frac{H(X) + H(X')}{2}$ by a constant factor.",
+      "paragraph": true
+    },
+    {
+      "id": "63",
+      "page": 5,
+      "op": "Derive",
+      "text": "This can be leveraged to prove that $$\\tag{7}  Pr[\\mathcal{C}_0]^2H(X \\cup X' | \\mathcal{C}_0, \\mathcal{C}_0') \\geq 1.26 Pr[\\mathcal{C}_0]H(X | \\mathcal{C}_0). $$",
+      "cnl": "We will use this to prove $$\\tag{7}  Pr[\\mathcal{C}_0]^2H(X \\cup X' | \\mathcal{C}_0, \\mathcal{C}_0') \\geq 1.26 Pr[\\mathcal{C}_0]H(X | \\mathcal{C}_0). $$",
+      "paragraph": false
+    },
+    {
+      "id": "64",
+      "page": 6,
+      "op": "Case",
+      "text": "Then, in the event that exactly one of $c, c' \\in \\mathcal{C}_0$ we can show that $H(X \\cup X') \\geq 0.9H(X)$.",
+      "cnl": "When exactly one of $c, c' \\in \\mathcal{C}_0$ holds, we can establish $H(X \\cup X') \\geq 0.9H(X)$.",
+      "paragraph": true
+    },
+    {
+      "id": "65",
+      "page": 6,
+      "op": "Derive",
+      "text": "Using this property, we will show that $$\\tag{8}  2Pr[\\mathcal{C}_0]Pr[\\mathcal{C}_1]H(X \\cup X' | \\mathcal{C}_0, \\mathcal{C}_1') \\geq 1.62 Pr[\\mathcal{C}_1]H(X | \\mathcal{C}_1). $$",
+      "cnl": "We use this estimate to show $$\\tag{8}  2Pr[\\mathcal{C}_0]Pr[\\mathcal{C}_1]H(X \\cup X' | \\mathcal{C}_0, \\mathcal{C}_1') \\geq 1.62 Pr[\\mathcal{C}_1]H(X | \\mathcal{C}_1). $$",
+      "paragraph": false
+    },
+    {
+      "id": "66",
+      "page": 6,
+      "op": "Explain",
+      "text": "Example 3 discussed in the introduction helped to motivate the decomposition considered in equations (7) and (8).",
+      "cnl": "Example 3 in the introduction motivates the split in (7) and (8).",
+      "paragraph": true
+    },
+    {
+      "id": "67",
+      "page": 6,
+      "op": "Explain",
+      "text": "In this example, most of the entropy in $H(X | C)$ comes from the event that $A_1 = 1$ (this corresponds to the event $\\mathcal{C}_1$).",
+      "cnl": "In that example most of $H(X | C)$ comes from $A_1 = 1$, corresponding to $\\mathcal{C}_1$.",
+      "paragraph": false
+    },
+    {
+      "id": "68",
+      "page": 6,
+      "op": "Explain",
+      "text": "This entropy is dominated by the corresponding event that exactly one of $A_1$ and $B_1$ are equal to 1, which is exactly the conclusion of equation (8).",
+      "cnl": "The event in which exactly one of $A_1$ and $B_1$ equals one dominates this entropy as in (8).",
+      "paragraph": false
+    },
+    {
+      "id": "69",
+      "page": 6,
+      "op": "Explain",
+      "text": "This example also demonstrates that entropy coming from the term $Pr[\\mathcal{C}_1]^2 H(X, X' | C, C' \\in \\mathcal{C}_1)$ may be small relative to $Pr[\\mathcal{C}_1]H(X |\\mathcal{C}_1)$.",
+      "cnl": "The same example shows that $Pr[\\mathcal{C}_1]^2 H(X, X' | C, C' \\in \\mathcal{C}_1)$ can be small compared with $Pr[\\mathcal{C}_1]H(X |\\mathcal{C}_1)$.",
+      "paragraph": false
+    },
+    {
+      "id": "70",
+      "page": 6,
+      "op": "Bound",
+      "text": "In this work we throw this term away, it is non-negative and the sum of the left hand side of (7) and (8) are already larger than $H(X|C)$.",
+      "cnl": "Discard this nonnegative term because the left sides of (7) and (8) already sum to more than $H(X|C)$.",
+      "paragraph": false
+    },
+    {
+      "id": "71",
+      "page": 6,
+      "op": "Explain",
+      "text": "However, a tight version of Lemma 1 will require a more careful analysis.",
+      "cnl": "A sharp form of Lemma 1 will require closer estimates.",
+      "paragraph": false
+    },
+    {
+      "id": "72",
+      "page": 6,
+      "op": "Explain",
+      "text": "We now make the above proof sketch rigorous with the following sequence of lemmas.",
+      "cnl": "We prove the auxiliary lemmas that justify the sketch.",
+      "paragraph": true
+    },
+    {
+      "id": "73",
+      "page": 6,
+      "op": "Assume",
+      "text": "Assume $p, p' \\leq 0.1$.",
+      "cnl": "Suppose $p, p' \\leq 0.1$.",
+      "paragraph": true,
+      "section": "Lemma 2"
+    },
+    {
+      "id": "74",
+      "page": 6,
+      "op": "Claim",
+      "text": "Then $H(p + p' - p p') \\geq 1.4 \\left( \\frac{H(p) + H(p')}{2}\\right)$.",
+      "cnl": "We claim $H(p + p' - p p') \\geq 1.4 \\left( \\frac{H(p) + H(p')}{2}\\right)$.",
+      "paragraph": false,
+      "section": "Lemma 2"
+    },
+    {
+      "id": "75",
+      "page": 6,
+      "op": "Case",
+      "text": "Note the lemma holds when $p = p' = 0$.",
+      "cnl": "The assertion holds for $p = p' = 0$.",
+      "paragraph": true,
+      "section": "Proof of Lemma 2"
+    },
+    {
+      "id": "76",
+      "page": 6,
+      "op": "Define",
+      "text": "We let $D = [0, 0.1] \\times [0, 0.1] - \\{(0, 0)\\}$.",
+      "cnl": "Set $D = [0, 0.1] \\times [0, 0.1] - \\{(0, 0)\\}$.",
+      "paragraph": false,
+      "section": "Proof of Lemma 2"
+    },
+    {
+      "id": "77",
+      "page": 6,
+      "op": "Explain",
+      "text": "Figure 1 plots the function $f(p, p') = \\frac{2 H(p + p' - p p')}{H(p) + H(p')}$ for $(p, p') \\in D$ where the lemma can be checked visually.",
+      "cnl": "Figure 1 plots $f(p, p') = \\frac{2 H(p + p' - p p')}{H(p) + H(p')}$ on $(p, p') \\in D$ for visual inspection of the bound.",
+      "paragraph": false,
+      "section": "Proof of Lemma 2"
+    },
+    {
+      "id": "78",
+      "page": 6,
+      "op": "Apply",
+      "text": "More formally, by concavity of $H$, $\\frac{H(p) + H(p')}{2} \\leq H\\left(\\frac{p + p'}{2}\\right)$.",
+      "cnl": "By concavity of $H$ we have $\\frac{H(p) + H(p')}{2} \\leq H\\left(\\frac{p + p'}{2}\\right)$.",
+      "paragraph": false,
+      "section": "Proof of Lemma 2"
+    },
+    {
+      "id": "79",
+      "page": 6,
+      "op": "Derive",
+      "text": "Additionally, when $0 \\leq p, p' \\leq 0.1$, we have $p + p' - p p' \\geq 0.9(p + p')$.",
+      "cnl": "For $0 \\leq p, p' \\leq 0.1$ we also have $p + p' - p p' \\geq 0.9(p + p')$.",
+      "paragraph": false,
+      "section": "Proof of Lemma 2"
+    },
+    {
+      "id": "80",
+      "page": 6,
+      "op": "Bound",
+      "text": "Thus in the given domain, $f(p, p') \\geq \\frac{H(0.9(p + p'))}{H(0.5(p + p'))}$.",
+      "cnl": "Hence throughout this domain $f(p, p') \\geq \\frac{H(0.9(p + p'))}{H(0.5(p + p'))}$.",
+      "paragraph": false,
+      "section": "Proof of Lemma 2"
+    },
+    {
+      "id": "81",
+      "page": 6,
+      "op": "Claim",
+      "text": "The function $g(p) = \\frac{H(0.9p)}{H(0.5 p)}$ for $p \\in (0, 0.2]$ is minimized at $p = 0.2$.",
+      "cnl": "The function $g(p) = \\frac{H(0.9p)}{H(0.5 p)}$ on $p \\in (0, 0.2]$ attains its minimum at $p = 0.2$.",
+      "paragraph": false,
+      "section": "Proof of Lemma 2"
+    },
+    {
+      "id": "82",
+      "page": 6,
+      "op": "Conclude",
+      "text": "This implies that over the domain, $f(p, p') > g(0.2) = 1.45$.",
+      "cnl": "Therefore on the domain $f(p, p') > g(0.2) = 1.45$.",
+      "paragraph": false,
+      "section": "Proof of Lemma 2"
+    },
+    {
+      "id": "83",
+      "page": 6,
+      "op": "Claim",
+      "text": "For any $p, p' \\in [0, 1]$, $H(p + p' - p p') \\geq (1-p)H(p')$.",
+      "cnl": "For every $p, p' \\in [0, 1]$ we have $H(p + p' - p p') \\geq (1-p)H(p')$.",
+      "paragraph": true,
+      "section": "Lemma 3"
+    },
+    {
+      "id": "84",
+      "page": 6,
+      "op": "Apply",
+      "text": "By concavity of $H$, $$H(p \\cdot 1 + (1 - p)p') \\geq p H(1) + (1 - p) H(p') = (1-p)H(p').$$",
+      "cnl": "Use concavity of $H$ to obtain $$H(p \\cdot 1 + (1 - p)p') \\geq p H(1) + (1 - p) H(p') = (1-p)H(p').$$",
+      "paragraph": true,
+      "section": "Proof of Lemma 3"
+    },
+    {
+      "id": "85",
+      "page": 6,
+      "op": "Define",
+      "text": "For the next lemmas, we use $q$ to denote the distribution of $C$, that is $q(c) = Pr[C = c]$.",
+      "cnl": "Write $q$ for the distribution of $C$, so $q(c) = Pr[C = c]$.",
+      "paragraph": true
+    },
+    {
+      "id": "86",
+      "page": 6,
+      "op": "Define",
+      "text": "Additionally $q_{0}$ denotes the distribution of $C$ conditioned on the event that $C \\in \\mathcal{C}_0$.",
+      "cnl": "Let $q_{0}$ denote the conditional law of $C$ given $C \\in \\mathcal{C}_0$.",
+      "paragraph": false
+    },
+    {
+      "id": "87",
+      "page": 6,
+      "op": "Derive",
+      "text": "So for $c \\in \\mathcal{C}_0$, $q_{0}(c) = \\frac{q(c)}{Pr[C \\in \\mathcal{C}_0]}$.",
+      "cnl": "For every $c \\in \\mathcal{C}_0$ we obtain $q_{0}(c) = \\frac{q(c)}{Pr[C \\in \\mathcal{C}_0]}$.",
+      "paragraph": false
+    },
+    {
+      "id": "88",
+      "page": 6,
+      "op": "Claim",
+      "text": "Under the assumption that $\\mathbb{E}[X] \\leq 0.01$, $$Pr[\\mathcal{C}_0]^2 H(X \\cup X' | \\mathcal{C}_0, \\mathcal{C}_0') \\geq 1.26 Pr[\\mathcal{C}_0] H(X | C \\in \\mathcal{C}_0)$$",
+      "cnl": "If $\\mathbb{E}[X] \\leq 0.01$ then $$Pr[\\mathcal{C}_0]^2 H(X \\cup X' | \\mathcal{C}_0, \\mathcal{C}_0') \\geq 1.26 Pr[\\mathcal{C}_0] H(X | C \\in \\mathcal{C}_0)$$",
+      "paragraph": true,
+      "section": "Lemma 4"
+    },
+    {
+      "id": "F01",
+      "op": "Explain",
+      "page": 7,
+      "paragraph": true,
+      "figure": "figures/R11-entropy-ratio.png",
+      "alt": "Heatmap of the union entropy ratio, with its lowest values near the top right where both probabilities approach one tenth.",
+      "text": "Figure 1: Plotting the function $f(p, p') = \\frac{2H(p + p' - p p')}{H(p) + H(p')}$ over $0 \\leq p, p' \\leq 0.1$. The minimum value of $1.496$ is achieved at $p = p' = 0.1$.",
+      "cnl": "Figure 1: Plot $f(p, p') = \\frac{2H(p + p' - p p')}{H(p) + H(p')}$ on the square $0 \\leq p, p' \\leq 0.1$. The minimum $1.496$ occurs at $p = p' = 0.1$."
+    },
+    {
+      "id": "89",
+      "page": 7,
+      "op": "Derive",
+      "text": "$$\\begin{aligned} Pr[\\mathcal{C}_0] H(X | C \\in \\mathcal{C}_0) & = Pr[\\mathcal{C}_0] \\mathbb{E}_{c \\sim q_0} H(p_c) \\\\ & = \\frac{Pr[\\mathcal{C}_0]}{2} \\mathbb{E}_{c \\sim q_0}\\left[ H(p_c) + \\mathbb{E}_{c' \\sim q_0} H(p_{c'}) \\right] \\\\ & = Pr[\\mathcal{C}_0] \\mathbb{E}_{c, c' \\sim q_0}\\left[ \\frac{H(p_c) + H(p_{c'})}{2} \\right] \\\\ \\text{(By Lemma 2) } & \\leq \\frac{Pr[\\mathcal{C}_0]}{1.4} \\left[ \\mathbb{E}_{c, c' \\sim q_0} H(p_c + p_{c'} - p_c p_{c'}) \\right] \\\\ (Pr[\\mathcal{C}_0] \\geq 0.9) & \\leq \\frac{Pr[\\mathcal{C}_0]^2}{1.26} H(X \\cup X' | C, C' \\in \\mathcal{C}_0) \\end{aligned}$$",
+      "cnl": "Apply Lemma 2 in the symmetrized average and then the probability bound to obtain $$\\begin{aligned} Pr[\\mathcal{C}_0] H(X | C \\in \\mathcal{C}_0) & = Pr[\\mathcal{C}_0] \\mathbb{E}_{c \\sim q_0} H(p_c) \\\\ & = \\frac{Pr[\\mathcal{C}_0]}{2} \\mathbb{E}_{c \\sim q_0}\\left[ H(p_c) + \\mathbb{E}_{c' \\sim q_0} H(p_{c'}) \\right] \\\\ & = Pr[\\mathcal{C}_0] \\mathbb{E}_{c, c' \\sim q_0}\\left[ \\frac{H(p_c) + H(p_{c'})}{2} \\right] \\\\ \\text{(By Lemma 2) } & \\leq \\frac{Pr[\\mathcal{C}_0]}{1.4} \\left[ \\mathbb{E}_{c, c' \\sim q_0} H(p_c + p_{c'} - p_c p_{c'}) \\right] \\\\ (Pr[\\mathcal{C}_0] \\geq 0.9) & \\leq \\frac{Pr[\\mathcal{C}_0]^2}{1.26} H(X \\cup X' | C, C' \\in \\mathcal{C}_0) \\end{aligned}$$",
+      "paragraph": true,
+      "section": "Proof of Lemma 4"
+    },
+    {
+      "id": "90",
+      "page": 7,
+      "op": "Conclude",
+      "text": "Multiplying both sides by $1.26$ yields the desired result.",
+      "cnl": "Multiply both sides by $1.26$ to conclude.",
+      "paragraph": true
+    },
+    {
+      "id": "91",
+      "page": 7,
+      "op": "Claim",
+      "text": "Under the assumption that $\\mathbb{E}[X] \\leq 0.01$, $$2 Pr[\\mathcal{C}_0, \\mathcal{C}_1'] H(X \\cup X' | \\mathcal{C}_0, \\mathcal{C}_1') \\geq 1.62 Pr[\\mathcal{C}_1] H(X | C \\in \\mathcal{C}_1)$$",
+      "cnl": "If $\\mathbb{E}[X] \\leq 0.01$ then $$2 Pr[\\mathcal{C}_0, \\mathcal{C}_1'] H(X \\cup X' | \\mathcal{C}_0, \\mathcal{C}_1') \\geq 1.62 Pr[\\mathcal{C}_1] H(X | C \\in \\mathcal{C}_1)$$",
+      "paragraph": true,
+      "section": "Lemma 5"
+    },
+    {
+      "id": "92",
+      "page": 8,
+      "op": "Derive",
+      "text": "$$\\begin{aligned} 2 Pr[\\mathcal{C}_0, \\mathcal{C}_1'] H(X \\cup X' | \\mathcal{C}_0, \\mathcal{C}_1') & = 2 \\sum\\limits_{c \\in \\mathcal{C}_0, c' \\in \\mathcal{C}_1} q(c) q(c') H(p_c + p_{c'} - p_c p_{c'}) \\\\ \\text{(by Lemma 3) } & \\geq 2 \\sum\\limits_{c \\in \\mathcal{C}_0, c' \\in \\mathcal{C}_1} q(c) q(c') (1 - p_c) H(p_{c'}) \\\\ & = 2\\sum\\limits_{c \\in \\mathcal{C}_0} q(c)(1 - p_c) \\left[\\sum\\limits_{c' \\in \\mathcal{C}_1} q(c') H(p_{c'})\\right] \\\\ & = 2 Pr[\\mathcal{C}_1'] H(X' | \\mathcal{C}_1') \\sum_{c \\in \\mathcal{C}_0} q(c)(1 - p_c) \\\\ (\\text{using }p_c \\leq 0.1) & \\geq 2 Pr[\\mathcal{C}_1']H(X | \\mathcal{C}_1') \\sum_{c \\in \\mathcal{C}_0} q(c) 0.9 \\\\ & = 1.8 Pr[\\mathcal{C}_0] Pr[\\mathcal{C}_1'] H(X' | \\mathcal{C}_1') \\\\ (\\text{using }Pr[\\mathcal{C}_0] \\geq 0.9) & \\geq 1.62 Pr[\\mathcal{C}_1'] H(X' | \\mathcal{C}_1') \\end{aligned}$$",
+      "cnl": "Apply Lemma 3 to the mixed terms and use the two probability bounds to obtain $$\\begin{aligned} 2 Pr[\\mathcal{C}_0, \\mathcal{C}_1'] H(X \\cup X' | \\mathcal{C}_0, \\mathcal{C}_1') & = 2 \\sum\\limits_{c \\in \\mathcal{C}_0, c' \\in \\mathcal{C}_1} q(c) q(c') H(p_c + p_{c'} - p_c p_{c'}) \\\\ \\text{(by Lemma 3) } & \\geq 2 \\sum\\limits_{c \\in \\mathcal{C}_0, c' \\in \\mathcal{C}_1} q(c) q(c') (1 - p_c) H(p_{c'}) \\\\ & = 2\\sum\\limits_{c \\in \\mathcal{C}_0} q(c)(1 - p_c) \\left[\\sum\\limits_{c' \\in \\mathcal{C}_1} q(c') H(p_{c'})\\right] \\\\ & = 2 Pr[\\mathcal{C}_1'] H(X' | \\mathcal{C}_1') \\sum_{c \\in \\mathcal{C}_0} q(c)(1 - p_c) \\\\ (\\text{using }p_c \\leq 0.1) & \\geq 2 Pr[\\mathcal{C}_1']H(X | \\mathcal{C}_1') \\sum_{c \\in \\mathcal{C}_0} q(c) 0.9 \\\\ & = 1.8 Pr[\\mathcal{C}_0] Pr[\\mathcal{C}_1'] H(X' | \\mathcal{C}_1') \\\\ (\\text{using }Pr[\\mathcal{C}_0] \\geq 0.9) & \\geq 1.62 Pr[\\mathcal{C}_1'] H(X' | \\mathcal{C}_1') \\end{aligned}$$",
+      "paragraph": true,
+      "section": "Proof of Lemma 5"
+    },
+    {
+      "id": "93",
+      "page": 8,
+      "op": "Explain",
+      "text": "We can now quickly finish the proof of Lemma 1.",
+      "cnl": "We can now complete Lemma 1.",
+      "paragraph": true
+    },
+    {
+      "id": "94",
+      "page": 8,
+      "op": "Reduce",
+      "text": "To show that $H(X \\cup X' | C, C') \\geq 1.26 H(X | C)$, we write $H(X \\cup X' | C, C')$ as a sum of three disjoint events:",
+      "cnl": "To establish $H(X \\cup X' | C, C') \\geq 1.26 H(X | C)$, decompose $H(X \\cup X' | C, C')$ according to three disjoint events.",
+      "paragraph": true,
+      "section": "Proof of Lemma 1"
+    },
+    {
+      "id": "95",
+      "page": 8,
+      "op": "Case",
+      "text": "$Pr[C, C' \\in \\mathcal{C}_0] H(X \\cup X'| C, C' \\in \\mathcal{C}_0)$",
+      "cnl": "Both histories are in the first class, contributing $Pr[C, C' \\in \\mathcal{C}_0] H(X \\cup X'| C, C' \\in \\mathcal{C}_0)$",
+      "paragraph": true,
+      "section": "(1)"
+    },
+    {
+      "id": "96",
+      "page": 8,
+      "op": "Case",
+      "text": "$2Pr[C \\in \\mathcal{C}_0] Pr[C' \\in \\mathcal{C}_1] H(X \\cup X' | C \\in \\mathcal{C}_0, C' \\in \\mathcal{C}_1)$",
+      "cnl": "Exactly one history lies in the first class, contributing $2Pr[C \\in \\mathcal{C}_0] Pr[C' \\in \\mathcal{C}_1] H(X \\cup X' | C \\in \\mathcal{C}_0, C' \\in \\mathcal{C}_1)$",
+      "paragraph": true,
+      "section": "(2)"
+    },
+    {
+      "id": "97",
+      "page": 8,
+      "op": "Case",
+      "text": "$Pr[C, C' \\in \\mathcal{C}_1] H(X \\cup X'| C, C' \\in \\mathcal{C}_1)$",
+      "cnl": "Both histories are in the second class, contributing $Pr[C, C' \\in \\mathcal{C}_1] H(X \\cup X'| C, C' \\in \\mathcal{C}_1)$",
+      "paragraph": true,
+      "section": "(3)"
+    },
+    {
+      "id": "98",
+      "page": 8,
+      "op": "Apply",
+      "text": "By Lemma 4, event (1) has higher entropy than $ 1.26 Pr[C \\in \\mathcal{C}_0] H(X | C \\in \\mathcal{C}_0)$.",
+      "cnl": "By Lemma 4 the contribution from (1) exceeds $ 1.26 Pr[C \\in \\mathcal{C}_0] H(X | C \\in \\mathcal{C}_0)$.",
+      "paragraph": true
+    },
+    {
+      "id": "99",
+      "page": 8,
+      "op": "Apply",
+      "text": "By Lemma 5, event (2) has higher entropy than $1.62 Pr[C \\in \\mathcal{C}_1]H(X | C \\in \\mathcal{C}_1)$.",
+      "cnl": "By Lemma 5 the contribution from (2) exceeds $1.62 Pr[C \\in \\mathcal{C}_1]H(X | C \\in \\mathcal{C}_1)$.",
+      "paragraph": false
+    },
+    {
+      "id": "100",
+      "page": 8,
+      "op": "Bound",
+      "text": "Finally, event (3) has non-negative entropy.",
+      "cnl": "The contribution from (3) is nonnegative.",
+      "paragraph": false
+    },
+    {
+      "id": "101",
+      "page": 8,
+      "op": "Conclude",
+      "text": "Thus $H(X \\cup X' | C, C') \\geq 1.26 H(X | C)$.",
+      "cnl": "Consequently $H(X \\cup X' | C, C') \\geq 1.26 H(X | C)$.",
+      "paragraph": false
     }
   ],
   "insertions": [
     {
       "id": "X01",
-      "after": "02",
+      "after": "09",
+      "page": 3,
       "op": "Explain",
-      "text": "The union bit $U_i$ is one exactly when at least one of the two membership bits is one.",
-      "cnl": "We have $U_i$ equal to one if and only if either membership bit is one or both are one."
+      "text": "Once $Y$ is known, the value of $f(Y)$ no longer depends on $X$.",
+      "cnl": "Given $Y$, the value of $f(Y)$ is conditionally independent of $X$.",
+      "paragraph": false
     },
     {
       "id": "X02",
-      "after": "06",
-      "op": "Apply",
-      "text": "Conditioning on the full histories can only decrease the uncertainty relative to conditioning on their union.",
-      "cnl": "Conditional entropy cannot increase when the union history is replaced by the two full histories."
+      "after": "13",
+      "page": 3,
+      "op": "Define",
+      "text": "Write $U=A\\cup B$ and let $U_i$ be the indicator of membership of the current element.",
+      "cnl": "Put $U=A\\cup B$ and denote its current membership bit by $U_i$.",
+      "paragraph": false
     },
     {
       "id": "X03",
-      "after": "09",
-      "op": "Compute",
-      "text": "The conditional probability of two zeros is $(1-P)(1-Q)$, whose complement is $P+Q-PQ$.",
-      "cnl": "Both bits vanish with conditional probability $(1-P)(1-Q)$, so their union is one with probability $P+Q-PQ$."
+      "after": "18",
+      "page": 4,
+      "op": "Derive",
+      "text": "Given $C=c$, the entropy of the next bit is the binary entropy $H(p_c)$.",
+      "cnl": "Under $C=c$ the conditional bit entropy equals $H(p_c)$.",
+      "paragraph": false
     },
     {
       "id": "X04",
-      "after": "12",
+      "after": "22",
+      "page": 4,
       "op": "Derive",
-      "text": "The upper tail satisfies $1-a=\\Pr(P>0.1)\\le\\mathbb E P/0.1\\le0.1$.",
-      "cnl": "Estimate the upper tail by $1-a=\\Pr(P>0.1)\\le\\mathbb E P/0.1\\le0.1$."
+      "text": "Conditional independence gives a probability $(1-p_c)(1-p_{c'})$ for two zero bits, and taking its complement gives the argument of the entropy function.",
+      "cnl": "The probability of two zeros is $(1-p_c)(1-p_{c'})$ by independence, so take its complement to get the union probability.",
+      "paragraph": false
     },
     {
       "id": "X05",
-      "after": "13",
-      "op": "Explain",
-      "text": "The two indicator functions partition all histories, including those for which $P=0.1$ in the low event.",
-      "cnl": "The indicators cover all histories disjointly and assign $P=0.1$ to the low case."
+      "after": "33",
+      "page": 4,
+      "op": "Derive",
+      "text": "Averaging the conditional Bernoulli parameter over the earlier bits recovers the marginal $Pr[i\\in A]\\le 0.01$.",
+      "cnl": "By iterated expectation the mean conditional probability is the marginal $Pr[i\\in A]\\le 0.01$.",
+      "paragraph": false
     },
     {
       "id": "X06",
-      "after": "17",
-      "op": "Check",
-      "text": "Both arguments are in the increasing range because $0\\le1.8t\\le p+q-pq\\le0.2<1/2$.",
-      "cnl": "The inequalities $0\\le1.8t\\le p+q-pq\\le0.2<1/2$ put both arguments in the range of increase."
+      "after": "35",
+      "page": 4,
+      "op": "Explain",
+      "text": "The chain rule identifies the sums of the two kinds of conditional entropies with their respective joint entropies.",
+      "cnl": "Apply the chain rule on each side to identify the corresponding joint entropy.",
+      "paragraph": false
     },
     {
       "id": "X07",
-      "after": "19",
-      "op": "Compute",
-      "text": "The binary entropy has second derivative $h''(u)=-1/(u(1-u)\\ln 2)$ for $0<u<1$.",
-      "cnl": "Differentiating binary entropy twice gives $h''(u)=-1/(u(1-u)\\ln 2)$ for $0<u<1$."
+      "after": "51",
+      "page": 5,
+      "op": "Derive",
+      "text": "The parity of each draw is known from its conditioning variable, so both output bits are fixed by the two histories.",
+      "cnl": "Each history fixes the parity of its draw, hence the pair of histories determines both bits.",
+      "paragraph": false
     },
     {
       "id": "X08",
-      "after": "20",
-      "op": "Compute",
-      "text": "Evaluating the two terms gives $h(0.18)\\approx0.680077$ and $1.4h(0.1)\\approx0.656594$.",
-      "cnl": "The approximate values are $h(0.18)\\approx0.680077$ and $1.4h(0.1)\\approx0.656594$."
+      "after": "57",
+      "page": 5,
+      "op": "Explain",
+      "text": "Markov’s inequality applies to the nonnegative random variable $p_C$ at threshold $0.1$.",
+      "cnl": "Apply Markov’s inequality to $p_C$ at threshold $0.1$.",
+      "paragraph": false
     },
     {
       "id": "X09",
-      "after": "21",
-      "op": "Derive",
-      "text": "The graph of a concave function lies above the chord joining its endpoint values, which here are both nonnegative.",
-      "cnl": "By concavity the function is bounded below by the chord between its two nonnegative endpoint values."
+      "after": "80",
+      "page": 6,
+      "op": "Explain",
+      "text": "The arguments of binary entropy here lie below $1/2$, where binary entropy is increasing.",
+      "cnl": "Both arguments lie below $1/2$ in the interval of monotonic increase.",
+      "paragraph": false
     },
     {
       "id": "X10",
-      "after": "22",
-      "op": "Derive",
-      "text": "Combining the inequalities yields $h(p+q-pq)\\ge0.7(h(p)+h(q))$ on the low–low event.",
-      "cnl": "When both probabilities are low, combine the preceding estimates to get $h(p+q-pq)\\ge0.7(h(p)+h(q))$."
+      "after": "81",
+      "page": 6,
+      "op": "Explain",
+      "text": "The minimization assertion in this sentence is stated without a derivative calculation.",
+      "cnl": "The source leaves the verification of this minimum implicit.",
+      "paragraph": false
     },
     {
       "id": "X11",
-      "after": "23",
-      "op": "Compute",
-      "text": "On the low–low event the expectation of the first entropy term with its indicators equals $L\\Pr(Q\\le0.1)=aL$, and the second gives the same amount.",
-      "cnl": "Including both low indicators, the first entropy term has expectation $L\\Pr(Q\\le0.1)=aL$ and the second has equal expectation."
+      "after": "82",
+      "page": 6,
+      "op": "Explain",
+      "text": "The decimal shown in the paper is rounded, since the ratio at this endpoint is approximately $1.450071$.",
+      "cnl": "Treat the displayed decimal as a rounded value of the ratio, approximately $1.450071$.",
+      "paragraph": false
     },
     {
       "id": "X12",
-      "after": "25",
-      "op": "Explain",
-      "text": "Here $p\\cdot1+(1-p)q$ is a convex combination of one and $q$, and the entropy at one vanishes.",
-      "cnl": "Express $p\\cdot1+(1-p)q$ as a convex combination of one and $q$ and use that one has zero binary entropy."
+      "after": "90",
+      "page": 7,
+      "op": "Compute",
+      "text": "The numerical factor comes from $1.4\\cdot 0.9=1.26$.",
+      "cnl": "Multiply the constants to get $1.4\\cdot 0.9=1.26$.",
+      "paragraph": false
     },
     {
       "id": "X13",
-      "after": "26",
-      "op": "Compute",
-      "text": "In one order the weighted contribution is at least $0.9\\Pr(P\\le0.1)\\mathbb E[h(Q)\\mathbf1_{Q>0.1}]=0.9aD$ by independence.",
-      "cnl": "For one ordering use independence to obtain the lower bound $0.9\\Pr(P\\le0.1)\\mathbb E[h(Q)\\mathbf1_{Q>0.1}]=0.9aD$."
+      "after": "96",
+      "page": 8,
+      "op": "Explain",
+      "text": "The two orders in the mixed event have equal contributions by exchangeability of the independent copies.",
+      "cnl": "Exchange the two independent copies to identify the contributions of the mixed cases.",
+      "paragraph": false
     },
     {
       "id": "X14",
-      "after": "28",
-      "op": "Derive",
-      "text": "The split gives $L+D=\\mathbb E h(P)=H(A_i\\mid A_{<i})$ because each conditional bit is Bernoulli.",
-      "cnl": "Since the bit given its history is Bernoulli, the two terms satisfy $L+D=\\mathbb E h(P)=H(A_i\\mid A_{<i})$."
+      "after": "99",
+      "page": 8,
+      "op": "Bound",
+      "text": "The factor $1.62$ is at least the required $1.26$, and conditional entropy is nonnegative.",
+      "cnl": "Replace $1.62$ by the smaller $1.26$ using nonnegativity of conditional entropy.",
+      "paragraph": false
     }
-  ]
+  ],
+  "figures": [
+    {
+      "page": 7,
+      "number": 1,
+      "caption": "Plotting the function $f(p, p') = \\frac{2H(p + p' - p p')}{H(p) + H(p')}$ over $0 \\leq p, p' \\leq 0.1$. The minimum value of $1.496$ is achieved at $p = p' = 0.1$.",
+      "source": "https://arxiv.org/pdf/2211.09055v2#page=7"
+    }
+  ],
+  "theorem": "Let $A, B$ be independent samples from a distribution over subsets of $[n]$ such that $Pr[i \\in A] \\leq 0.01$ for all $i$. Then $H(A \\cup B) \\geq 1.26 H(A)$.",
+  "preludeSteps": [
+    {
+      "id": "01",
+      "page": 3,
+      "op": "Define",
+      "text": "Throughout the paper we use $\\log(x)$ to denote the base 2 logarithm of $x$.",
+      "cnl": "Write $\\log(x)$ for the logarithm to base two of $x$.",
+      "paragraph": true,
+      "section": "2 · Notation and Preliminaries"
+    },
+    {
+      "id": "02",
+      "page": 3,
+      "op": "Define",
+      "text": "If $X, X'$ are Bernoulli random variables, we will use $X \\cup X'$ to denote $\\max(X, X')$.",
+      "cnl": "For Bernoulli variables $X, X'$, let $X \\cup X'$ mean $\\max(X, X')$.",
+      "paragraph": false,
+      "section": "2 · Notation and Preliminaries"
+    },
+    {
+      "id": "03",
+      "page": 3,
+      "op": "Explain",
+      "text": "We quickly review two properties of conditional entropy that we require to complete the proofs.",
+      "cnl": "Recall the two properties of conditional entropy needed below.",
+      "paragraph": true
+    },
+    {
+      "id": "04",
+      "page": 3,
+      "op": "Cite",
+      "text": "We refer the reader to Cover and Thomas [6] for additional background on information theory.",
+      "cnl": "For further information theory background see Cover and Thomas [6].",
+      "paragraph": false
+    },
+    {
+      "id": "05",
+      "page": 3,
+      "op": "Define",
+      "text": "Chain Rule for Entropy: For a sequence of random variables $X_1, \\cdots, X_n$, denote $X_{< i} = (X_1, \\cdots, X_{i-1})$.",
+      "cnl": "For the entropy chain rule, take a sequence of random variables $X_1, \\cdots, X_n$ and set $X_{< i} = (X_1, \\cdots, X_{i-1})$.",
+      "paragraph": true
+    },
+    {
+      "id": "06",
+      "page": 3,
+      "op": "Claim",
+      "text": "Then $H(X_1, \\cdots, X_n) = \\sum\\limits_i H(X_i | X_{<i})$.",
+      "cnl": "The chain rule gives $H(X_1, \\cdots, X_n) = \\sum\\limits_i H(X_i | X_{<i})$.",
+      "paragraph": false
+    },
+    {
+      "id": "07",
+      "page": 3,
+      "op": "Claim",
+      "text": "For random variables $X$ and $Y$ and a function $f(Y)$, $$H(X | Y) \\leq H(X | f(Y)).$$",
+      "cnl": "For random variables $X$ and $Y$ and a function $f(Y)$ we have $$H(X | Y) \\leq H(X | f(Y)).$$",
+      "paragraph": true
+    },
+    {
+      "id": "08",
+      "page": 3,
+      "op": "Explain",
+      "text": "We quickly prove property (2).",
+      "cnl": "We now prove the second property.",
+      "paragraph": true
+    },
+    {
+      "id": "09",
+      "page": 3,
+      "op": "Derive",
+      "text": "The sequence $X \\rightarrow Y \\rightarrow f(Y)$ forms a Markov chain.",
+      "cnl": "The variables $X \\rightarrow Y \\rightarrow f(Y)$ form a Markov chain.",
+      "paragraph": true,
+      "section": "Proof of property (2)"
+    },
+    {
+      "id": "10",
+      "page": 3,
+      "op": "Apply",
+      "text": "Thus by the data processing inequality: $$\\begin{aligned} I(X: f(Y)) & \\leq I(X: Y) \\\\ H(X) - H(X | f(Y)) & \\leq H(X) - H(X | Y) \\\\ H(X | Y) & \\leq H(X | f(Y)) \\end{aligned}$$",
+      "cnl": "Apply the data processing inequality to obtain $$\\begin{aligned} I(X: f(Y)) & \\leq I(X: Y) \\\\ H(X) - H(X | f(Y)) & \\leq H(X) - H(X | Y) \\\\ H(X | Y) & \\leq H(X | f(Y)) \\end{aligned}$$",
+      "paragraph": false,
+      "section": "Proof of property (2)"
+    },
+    {
+      "id": "11",
+      "page": 3,
+      "op": "Explain",
+      "text": "In this section we prove our main result.",
+      "cnl": "We now prove the main theorem.",
+      "paragraph": true,
+      "section": "3 · Main Result"
+    },
+    {
+      "id": "12",
+      "page": 3,
+      "op": "Define",
+      "text": "We use $A_{<i} = (A_1, \\cdots, A_{i-1})$ to denote the sequence of indicator random variables, where $A_i = 1$ if and only if $i \\in A$.",
+      "cnl": "Let $A_{<i} = (A_1, \\cdots, A_{i-1})$ be the sequence of membership indicators, with $A_i = 1$ exactly when $i \\in A$.",
+      "paragraph": false,
+      "section": "3 · Main Result"
+    },
+    {
+      "id": "13",
+      "page": 3,
+      "op": "Reduce",
+      "text": "The proof strategy relies on revealing the bits of $A \\cup B$ and $A$ one at a time and showing at each step that $$\\tag{1}  H((A \\cup B)_i | (A \\cup B)_{<i}) \\geq 1.26 H(A_i | A_{<i}). $$",
+      "cnl": "Reveal the bits of $A \\cup B$ and $A$ in order and prove at each step that $$\\tag{1}  H((A \\cup B)_i | (A \\cup B)_{<i}) \\geq 1.26 H(A_i | A_{<i}). $$",
+      "paragraph": false,
+      "section": "3 · Main Result"
+    },
+    {
+      "id": "14",
+      "page": 3,
+      "op": "Apply",
+      "text": "By applying the chain rule this will imply that $H(A \\cup B) \\geq 1.26 H(A)$.",
+      "cnl": "By the chain rule this implies $H(A \\cup B) \\geq 1.26 H(A)$.",
+      "paragraph": false,
+      "section": "3 · Main Result"
+    },
+    {
+      "id": "15",
+      "page": 3,
+      "op": "Explain",
+      "text": "The proof of equation (1) will rely on this key technical lemma, the proof of which is provided in Section 4.",
+      "cnl": "To prove (1) we will use the following technical lemma, proved in Section 4.",
+      "paragraph": true
+    },
+    {
+      "id": "16",
+      "page": 4,
+      "op": "Fix",
+      "text": "Let $C$ denote a random variable over a finite set $S$.",
+      "cnl": "Take a random variable $C$ on a finite set $S$.",
+      "paragraph": true,
+      "section": "Lemma 1"
+    },
+    {
+      "id": "17",
+      "page": 4,
+      "op": "Fix",
+      "text": "For each $c \\in S$, let $p_c$ be a real number in $[0, 1]$.",
+      "cnl": "For every $c \\in S$ choose a real number $p_c$ in $[0, 1]$.",
+      "paragraph": false,
+      "section": "Lemma 1"
+    },
+    {
+      "id": "18",
+      "page": 4,
+      "op": "Choose",
+      "text": "Let $X$ be a Bernoulli random variable sampled according to the following process: first sample $c \\sim C$, then sample $X$ with $Pr[X = 1| C = c] = p_c$.",
+      "cnl": "Generate the Bernoulli variable $X$ by first sampling $c \\sim C$ and then drawing $X$ with $Pr[X = 1| C = c] = p_c$.",
+      "paragraph": false,
+      "section": "Lemma 1"
+    },
+    {
+      "id": "19",
+      "page": 4,
+      "op": "Assume",
+      "text": "Assume further that $\\mathbb{E}[X] \\leq 0.01$.",
+      "cnl": "Also assume $\\mathbb{E}[X] \\leq 0.01$.",
+      "paragraph": false,
+      "section": "Lemma 1"
+    },
+    {
+      "id": "20",
+      "page": 4,
+      "op": "Choose",
+      "text": "Let $C'$ be an iid copy of $C$, and sample $X'$ conditioned on $C'$ according to the same process (so $Pr[X' = 1| C' = c] = p_c$, and $X'$ is independent of $X$ and $C$).",
+      "cnl": "Take $C'$ as an independent copy of $C$ and generate $X'$ conditional on $C'$ by the same rule, so $Pr[X' = 1| C' = c] = p_c$ and $X'$ is independent of $X$ and $C$.",
+      "paragraph": false,
+      "section": "Lemma 1"
+    },
+    {
+      "id": "21",
+      "page": 4,
+      "op": "Claim",
+      "text": "Then $$ H(X \\cup X' | C, C') \\geq 1.26 H(X | C). $$",
+      "cnl": "We then have $$ H(X \\cup X' | C, C') \\geq 1.26 H(X | C). $$",
+      "paragraph": false,
+      "section": "Lemma 1"
+    },
+    {
+      "id": "22",
+      "page": 4,
+      "op": "Rewrite",
+      "text": "We note that Lemma 1 can be restated a bit more succinctly that assuming $\\{p_c\\}_{c \\in S} \\subset [0,1]$ is a finite sequence of real numbers satisfying $\\mathbb{E}_c[p_c] \\leq 0.01$, then: $$ \\mathbb{E}_{c, c'}\\left[H(p_c + p_{c'} - p_c p_{c'})\\right] \\geq 1.26 \\mathbb{E}_{c} \\left[H(p_c)\\right]. $$",
+      "cnl": "Equivalently, if $\\{p_c\\}_{c \\in S} \\subset [0,1]$ is a finite sequence of reals satisfying $\\mathbb{E}_c[p_c] \\leq 0.01$ then $$ \\mathbb{E}_{c, c'}\\left[H(p_c + p_{c'} - p_c p_{c'})\\right] \\geq 1.26 \\mathbb{E}_{c} \\left[H(p_c)\\right]. $$",
+      "paragraph": true
+    },
+    {
+      "id": "23",
+      "page": 4,
+      "op": "Explain",
+      "text": "Here, $X, X'$ correspond to the random bits $A_i, B_i$ respectively, and $C, C'$ correspond to the histories $A_{<i}, B_{<i}$.",
+      "cnl": "The variables $X, X'$ represent the bits $A_i, B_i$, respectively, and $C, C'$ represent the histories $A_{<i}, B_{<i}$.",
+      "paragraph": true
+    },
+    {
+      "id": "24",
+      "page": 4,
+      "op": "Explain",
+      "text": "The constant $0.01$ was not optimized as new ideas will be needed to achieve a tight result.",
+      "cnl": "The bound $0.01$ is not optimized, and a sharp estimate will need further ideas.",
+      "paragraph": false
+    },
+    {
+      "id": "25",
+      "page": 4,
+      "op": "Conjecture",
+      "text": "We hypothesize that if $\\mathbb{E}[X] < \\frac{3-\\sqrt{5}}{2}$, then $H(X \\cup X' | C, C') \\geq (1 + \\epsilon) H(X | C)$ for an $\\epsilon > 0$ which depends on the value of $\\mathbb{E}[X]$.",
+      "cnl": "We conjecture that if $\\mathbb{E}[X] < \\frac{3-\\sqrt{5}}{2}$ then $H(X \\cup X' | C, C') \\geq (1 + \\epsilon) H(X | C)$ for some $\\epsilon > 0$ depending on $\\mathbb{E}[X]$.",
+      "paragraph": false
+    },
+    {
+      "id": "26",
+      "page": 4,
+      "op": "Explain",
+      "text": "We discuss challenges in obtaining a stronger bound for Lemma 1 along with counter examples to natural strengthenings in Section 4.",
+      "cnl": "Section 4 discusses the obstacles to strengthening Lemma 1 and counterexamples to natural extensions.",
+      "paragraph": false
+    },
+    {
+      "id": "27",
+      "page": 4,
+      "op": "Reduce",
+      "text": "Assuming Lemma 1, we now prove our main result:",
+      "cnl": "Use Lemma 1 to prove the main theorem.",
+      "paragraph": true
+    }
+  ],
+  "flow": true,
+  "showHeading": true
 }

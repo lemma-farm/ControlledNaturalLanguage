@@ -1,11 +1,5 @@
 [
   {
-    "name": "Standardization",
-    "meaning": "For a random variable $X$ with finite mean $\\mu$ and positive finite standard deviation $\\sigma$, its standardization is $(X-\\mu)/\\sigma$.",
-    "phrase": "{Y} is the standardization of {X} with mean {μ} and deviation {σ}",
-    "lean": "noncomputable def standardize (x μ σ : ℝ) : ℝ := (x - μ) / σ"
-  },
-  {
     "name": "Weak convergence",
     "meaning": "The laws of $S_n$ converge weakly to the law of $Z$ if $\\mathbb E f(S_n)\\to\\mathbb E f(Z)$ for every bounded continuous real function $f$.",
     "phrase": "the laws of {S} converge weakly to the law of {Z}"
@@ -21,20 +15,9 @@
     "phrase": "{I} is a dyadic cell of level {j}"
   },
   {
-    "name": "Cell mean",
-    "meaning": "The cell mean of $X$ on an interval $I$ of positive length is $|I|^{-1}\\int_I X(u)\\,du$.",
-    "phrase": "{a} is the mean of {X} on cell {I}"
-  },
-  {
     "name": "Multinomial counts",
     "meaning": "In $n$ independent uniform choices from $m$ cells, $K_j$ counts choices of cell $j$. For nonnegative counts summing to $n$ the mass is $n!m^{-n}/\\prod_j K_j!$.",
     "phrase": "{K} is the count vector for {n} uniform draws from {m} cells"
-  },
-  {
-    "name": "Centered lattice coordinate",
-    "meaning": "The scaled deviation in cell $j$ is $x_j=(K_j-n/m)/\\sqrt n$. The deviations sum to zero.",
-    "phrase": "{x} is the centered lattice coordinate for count {K} in {n} trials over {m} cells",
-    "lean": "noncomputable def countCoordinate (K n m : ℕ) : ℝ := ((K : ℝ) - (n : ℝ) / m) / Real.sqrt n"
   },
   {
     "name": "Standard normal law",

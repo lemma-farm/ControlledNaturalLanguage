@@ -6,7 +6,9 @@ This project studies how mathematical proof writing can be annotated and express
 
 ## Source coverage
 
-**2 of 50 selected passages have aligned author wording.** U03 and U08 are the two transcriptions. The other 48 four-view sets are editorial fallbacks, kept in a separate group in the reader. A PDF link, a reconstructed proof and a successful parse each count for zero additional transcriptions. The target is a checked statement and proof span for every selection, including its supporting results.
+**9 of 50 public selections have aligned author wording.** These are U03, U06, U07, U08, U10, U14, U15, U18, R11. The other 41 records are editorial fallbacks. The [edition manifest](sources.json) gives the physical PDF pages, SHA-256 digest and reuse note for every selection. The [per-record audit](SOURCES.md) separates local preparation from public coverage. The reader keeps displaced versions under **Archived fallback**.
+
+A dotted underline identifies a draft that the parser does not accept. Open the atom to see the diagnostic. U03 and U08 have trees for both entire readings, including mathematical expressions. Contextual holes, unknown types and open obligations remain explicit. A source transcription and a syntax tree are separate results.
 
 ## Read the collection
 
@@ -14,7 +16,7 @@ Search titles, authors, statements, source locations and annotation prompts. Fil
 
 Each pane has its own representation menu. Hover a sentence to follow its counterpart. Choose **Show atoms** to inspect the proposed operations within the prose. Click to keep a selection, use the arrows to move, or link directly to an address such as `#U03.05`. The two panes follow corresponding clauses when text wraps differently. **Definitions** opens a single layer of vocabulary for the current document and preserves both pane settings.
 
-The collection covers 18 undergraduate passages, 16 graduate passages and 16 research passages. It contains two retypeset source proofs, four credited adaptations, 43 independent reconstructions and one independent sketch. For empirical claims about an author's phrasing, consult the source text or original PDF. Reconstructions study the mathematics and cannot establish how the original author wrote it. **Source & tags** identifies provenance, prerequisites and annotation targets. G14 explicitly marks an omitted argument. R07 tests a reading of the printed size hypothesis and states the variant proved here.
+The collection covers 18 undergraduate passages, 16 graduate passages and 16 research passages. For empirical claims about an author's phrasing, consult the source text or original PDF. Reconstructions study the mathematics and cannot establish how the original author wrote it. **Source & tags** identifies provenance, prerequisites and annotation targets. G14 explicitly marks an omitted argument. R07 tests a reading of the printed size hypothesis and states the variant proved here.
 
 ## Four readings per record
 
@@ -42,8 +44,14 @@ Serve the repository root with `python3 -m http.server 4173 --bind 127.0.0.1`. O
 
 For the optional browser smoke test, make Playwright and its Chromium browser available, start the server, then run `node tests/browser.cjs`. Its first argument can override the default local URL.
 
+## Local source access
+
+Choose **Check edition** to view the source PDF directly or open an exact local copy in your browser. The file stays local and its hash must match. Embedding depends on the publisher and browser. For local facsimiles run `python3 scripts/prepare.py --download` with Poppler and curl installed, then serve on loopback and open [private mode](http://127.0.0.1:4173/?local=1#U01). The script checks each edition, renders the selected pages and keeps text extraction separate from the page images. A changed edition stops the import. The cache is ignored by Git. Private aligned texts are present only on the prepared machine. The optional `--aligned DIRECTORY` argument imports previously reviewed JSON, notes and figures. The public download alone gives page images, without the private annotations.
+
+Use `node tests/sources.cjs --local` for the local reading checks and local syntax counts. Use `node tests/calc.cjs` and `node tests/hints.cjs` for inferred facts, open edge goals, structured hints and erasure. The [calculation specification](controlled-english.html#calculations) describes the semantics. No Lean process runs in the reader.
+
 ## Attribution
 
-U03 and U08 retypeset and annotate proofs from Jiří Lebl, [Basic Analysis I, v6.3](https://www.jirka.org/ra/realanal.pdf), © 2009–2026. U10 adapts his [Basic Analysis II](https://www.jirka.org/ra/realanal2.pdf). These materials and adaptations use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). U06 and U07 adapt Lehman, Leighton and Meyer, [Mathematics for Computer Science](https://courses.csail.mit.edu/6.042/spring18/mcs.pdf), under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). R09 adapts Anup Rao, [Coding for Sunflowers](https://doi.org/10.19086/da.11887), under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Individual records identify changes. Linked books and papers retain their own terms.
+Jiří Lebl’s [Basic Analysis I](https://www.jirka.org/ra/realanal.pdf) and [II](https://www.jirka.org/ra/realanal2.pdf) use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Lehman, Leighton and Meyer’s [Mathematics for Computer Science](https://courses.csail.mit.edu/6.042/spring18/mcs.pdf) uses [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Jeff Erickson’s [Algorithms](https://jeffe.cs.illinois.edu/teaching/algorithms/book/Algorithms-JeffE.pdf) and Justin Gilmer’s [paper](https://arxiv.org/abs/2211.09055v2) use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Anup Rao’s [Coding for Sunflowers](https://doi.org/10.19086/da.11887) uses [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Individual records identify changes. Source-specific licenses apply to the respective transcriptions, diagrams and adaptations.
 
 The reader bundles [KaTeX](https://katex.org/) 0.19.4 and its WOFF2 fonts under the [MIT license](vendor/KaTeX-LICENSE.txt). Mathlib references link to the upstream declarations or documentation, and their short excerpts are credited to the [Mathlib contributors](https://github.com/leanprover-community/mathlib4) under [Apache 2.0](https://github.com/leanprover-community/mathlib4/blob/master/LICENSE).

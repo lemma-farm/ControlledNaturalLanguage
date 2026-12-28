@@ -21,27 +21,10 @@
     "lean": "def NilpotentOp {R : Type} [MonoidWithZero R] (N : R) : Prop :=\n  ∃ m : ℕ, 0 < m ∧ N ^ m = 0"
   },
   {
-    "name": "Endomorphism",
-    "meaning": "An endomorphism of $V$ is a linear map from $V$ to $V$.",
-    "phrase": "{T} is an endomorphism of {V}."
-  },
-  {
-    "name": "Invariant subspace",
-    "meaning": "A subspace $W$ is invariant under $T$ if every $w\\in W$ satisfies $Tw\\in W$.",
-    "phrase": "{W} is invariant under {T}.",
-    "lean": "def InvariantUnder {V : Type} (T : V → V) (W : Set V) : Prop :=\n  ∀ v ∈ W, T v ∈ W"
-  },
-  {
     "name": "Kernel",
     "meaning": "The kernel of $T$ is the subspace $\\{v:Tv=0\\}$.",
     "phrase": "{v} belongs to the kernel of {T}.",
     "lean": "def InKernel {V W : Type} [Zero W] (T : V → W) (v : V) : Prop := T v = 0"
-  },
-  {
-    "name": "Image",
-    "meaning": "The image of $N$ on $E$ consists of vectors $w$ for which some $v\\in E$ satisfies $Nv=w$.",
-    "phrase": "{w} belongs to the image of {N} on {E}.",
-    "lean": "def InImageOn {V W : Type} (N : V → W) (E : Set V) (w : W) : Prop :=\n  ∃ v ∈ E, N v = w"
   },
   {
     "name": "Eigenvalue",
@@ -66,18 +49,8 @@
     "phrase": "{L} is the span of {family}."
   },
   {
-    "name": "Independence modulo a subspace",
-    "meaning": "Vectors $u_i$ are independent modulo $W$ if $\\sum_i a_i u_i\\in W$ forces every coefficient $a_i$ to vanish.",
-    "phrase": "{vectors} are linearly independent modulo {W}."
-  },
-  {
     "name": "Direct sum",
     "meaning": "A sum of subspaces is direct if each vector of the sum has a unique decomposition into one vector from each summand, with only finitely many nonzero terms.",
     "phrase": "{V} is the direct sum of {summands}."
-  },
-  {
-    "name": "Complement",
-    "meaning": "A subspace $C$ complements $L$ in $E$ if $L+C=E$ and $L\\cap C=\\{0\\}$.",
-    "phrase": "{C} complements {L} in {E}."
   }
 ]

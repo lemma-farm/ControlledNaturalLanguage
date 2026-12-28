@@ -38,15 +38,5 @@
     "name": "Orthonormal basis",
     "meaning": "A family of unit vectors is an orthonormal basis if distinct vectors are orthogonal and its linear span is dense.",
     "phrase": "{e} is an orthonormal basis of {H}"
-  },
-  {
-    "name": "Product basis",
-    "meaning": "With the inner product linear in its first argument, the kernel basis used here consists of $g_{jk}(x,y)=h_k(x)\\overline{e_j(y)}$ for source and target bases $e,h$.",
-    "phrase": "{g} is the kernel product basis formed from {e} and {h}"
-  },
-  {
-    "name": "Parseval identity",
-    "meaning": "For an orthonormal basis $(e_j)$ of a Hilbert space, $\\|x\\|^2=\\sum_j|\\langle x,e_j\\rangle|^2$.",
-    "phrase": "Expand the squared norm of {x} in the basis {e}"
   }
 ]

@@ -33,17 +33,5 @@
     "name": "Diameter",
     "meaning": "The diameter of a nonempty set is the supremum of the distances between pairs of its points.",
     "phrase": "{d} is the diameter of {A}."
-  },
-  {
-    "name": "Nearest point",
-    "meaning": "A point $y\\in K$ is nearest to $v$ when $d(v,y)\\le d(v,z)$ for all $z\\in K$.",
-    "phrase": "{y} is a nearest point of {K} to {v}.",
-    "lean": "def IsNearestPoint {X : Type*} [MetricSpace X] (K : Set X) (v y : X) : Prop := y ∈ K ∧ ∀ z ∈ K, dist v y ≤ dist v z"
-  },
-  {
-    "name": "Extension",
-    "meaning": "A map on a simplex extends its boundary map if their values agree at every boundary point.",
-    "phrase": "{g} extends {f} from {A}.",
-    "lean": "def ExtendsOn {X Y : Type*} (A : Set X) (f g : X → Y) : Prop := ∀ x ∈ A, g x = f x"
   }
 ]

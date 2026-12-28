@@ -12,34 +12,14 @@
     "lean": "def restrictSquare {ι κ K : Type} (A : ι → ι → K) (index : κ → ι) : κ → κ → K := fun i j => A (index i) (index j)"
   },
   {
-    "name": "Conjugate transpose",
-    "meaning": "The entry of $A^*$ at position $(i,j)$ is the complex conjugate of $A_{ji}$.",
-    "phrase": "{B} is the conjugate transpose of {A}"
-  },
-  {
-    "name": "Unitary similarity",
-    "meaning": "Matrices $A,B$ are unitarily similar if $B=U^*AU$ for some square matrix satisfying $U^*U=UU^*=I$.",
-    "phrase": "{A} is unitarily similar to {B}"
-  },
-  {
     "name": "Eigenvalue",
     "meaning": "A scalar $\\lambda$ is an eigenvalue of $A$ if a nonzero vector $v$ satisfies $Av=\\lambda v$. Such a $v$ is an eigenvector for $\\lambda$.",
     "phrase": "{λ} is an eigenvalue of {A} with eigenvector {v}"
   },
   {
-    "name": "Spectrum",
-    "meaning": "The spectrum of a finite square complex matrix is the set of its eigenvalues. In an ordered eigenvalue list each eigenvalue is repeated according to its multiplicity as a root of the characteristic polynomial.",
-    "phrase": "{λ} belongs to the spectrum of {A}"
-  },
-  {
     "name": "Characteristic polynomial",
     "meaning": "The convention here is $p_A(x)=\\det(A-xI)$. Its roots are the eigenvalues of $A$.",
     "phrase": "{p} is the characteristic polynomial of {A}"
-  },
-  {
-    "name": "Cofactor",
-    "meaning": "The cofactor at $(i,j)$ is $(-1)^{i+j}$ times the determinant left after deleting row $i$ and column $j$.",
-    "phrase": "{c} is the cofactor of {A} at {i}, {j}"
   },
   {
     "name": "Real-rooted polynomial",

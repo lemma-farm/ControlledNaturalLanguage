@@ -69,7 +69,7 @@ footer a{display:inline-block;margin-right:16px}
 <li><a href="#views">Four readings</a></li>
 <li><a href="#implementation">Parser coverage</a></li>
 <li><a href="#grammar">Proof grammar</a></li>
-<li><a href="#math">Math grammar</a></li>
+<li><a href="#math">Math grammar</a></li><li><a href="#aggregates">Integrals and sums</a></li><li><a href="#calculations">Calculations</a></li><li><a href="#advice">Edge hints</a></li>
 <li><a href="#roles">Vocabulary</a></li>
 <li><a href="#context">Proof state</a></li>
 <li><a href="#lean">Lean meanings</a></li>
@@ -110,9 +110,9 @@ footer a{display:inline-block;margin-right:16px}
 <h2><span>03</span>Implemented parser</h2>
 <p>Choose <a href="./#U03.06">U03.06</a> and open <strong>Parsed syntax</strong>. Change the equality in the conclusion to a strict inequality and run the parser again. Compare the relation operators in the two trees. Edits are local to the inspector. <a href="./#U03.05">U03.05</a> shows why an omitted witness property needs a typed placeholder.</p>
 <h3>Measured coverage</h3>
-<p id="source-breakdown">These counts include editorial fallbacks. Only U03 and U08 currently preserve the author’s wording.</p>
+<p id="source-breakdown">These counts include editorial fallbacks. Source fidelity and syntax coverage are measured separately.</p>
 <div id="coverage" aria-live="polite">Loading the <a href="parser/coverage.json">corpus measurements</a>…</div>
-<p>Counts are per clause, including statements and explanatory text. Two optional theorem names are metadata. Each expanded reading includes its base clauses. The two rows therefore overlap. “With holes” means the grammar consumed the clause and recorded a contextual reference. “Without holes” means it consumed the clause without an explicit contextual hole. Unknown mathematical types may remain in either group. Neither is a count of verified proofs.</p>
+<p>Counts are per clause, including statements and explanatory text. Optional theorem names are metadata. Each expanded reading includes its base clauses. The two rows therefore overlap. “With holes” means the grammar consumed the clause and recorded a contextual reference. “Without holes” means it consumed the clause without an explicit contextual hole. Unknown mathematical types may remain in either group. Neither is a count of verified proofs.</p>
 <p>The parser reads each controlled clause in document order with that document’s vocabulary and previously recognized bindings. It receives no atom ID, editorial operation label, source translation or expected tree. A failure records a diagnostic and leaves the previous context unchanged. Later clauses can still parse locally, even when earlier context is missing. In the inspector, skipped clauses are counted explicitly. Unsupported prose, unconsumed fragments and rejected math receive no syntax credit.</p>
 <h3>Executable fragment</h3>
 <p>The implemented rules live in the <a href="parser/english.js">English parser</a>, <a href="parser/domain.js">domain grammar</a>, <a href="parser/binders.js">binder grammar</a> and <a href="parser/math.js">mathematical expression parser</a>. The <a href="parser/grammar.md">grammar notes</a> give the versioned entry point. The broader design grammar below is a target. The two grammars do not yet coincide.</p>
@@ -201,6 +201,38 @@ digit      = ? one ASCII digit ? ;</code></pre>
 </figure>
 <p>Tokenize identifiers and digit runs maximally. Inside math, spaces separate tokens and are otherwise insignificant. Recognize <code>\in</code>, <code>\ne</code>, <code>\le</code>, <code>\ge</code> and <code>\cdot</code> as aliases of <code>∈ ≠ ≤ ≥ *</code> respectively. Read <code>\coloneqq</code> as <code>:=</code>. Read a backslash and the following maximal run of letters as one command. Reject other commands and implicit products. Write <code>2*k</code> for twice <code>k</code>. A mathematical identifier is case-sensitive.</p>
 <p>Products and sums fold to the left. In this small grammar unary minus binds more tightly than powers. Write <code>-(x^2)</code> for the negative of a square. Allow a strict three-term chain in either direction. Read <code>$a&lt;x&lt;b$</code> as <code>a &lt; x ∧ x &lt; b</code> and <code>$a&gt;x&gt;b$</code> as <code>x &lt; a ∧ b &lt; x</code>. Keep the written order of the adjacent pairs. Normalize each <code>u &gt; v</code> to <code>v &lt; u</code>. The symbol <code>:=</code> introduces a definition in a conditional branch. Parentheses containing two endpoints denote an open interval only in set position. Function application consumes an argument list. Tuple literals are outside this fragment.</p>
+<h3 id="aggregates">Integrals, sums and bound variables</h3>
+<p>The following rules extend the small arithmetic fragment above. The executable parser also accepts juxtaposition, indexed applications and longer chains. It preserves the surface order of comparisons. Its types are provisional. A rendered delimiter, a successful syntax tree and a fully elaborated term are three separate checks.</p>
+<figure><figcaption>Mathematical binder forms · braces group TeX arguments</figcaption><pre><code>integral   = "\int", bounds, integrand, differential
+bounds     = "_", lower, "^", upper | "_", region | empty
+differential = "d", variable | "\mathrm{d}", variable
+             | "d", measure, "(", variable, ")" | "d", measure
+aggregate  = operator, "_", indexSpec, [ "^", upper ], product
+operator   = "\sum" | "\prod" | "\bigcup" | "\bigcap" | "\bigoplus"
+indexSpec  = "{", variable, "=", lower, "}"
+           | "{", variable, "\in", region, "}" | variable
+limit      = ("\lim" | "\limsup" | "\liminf"),
+             "_", "{", variable, approach, endpoint, "}", product
+approach   = "\to" | "\uparrow" | "\downarrow"</code></pre></figure>
+<p><strong>Real integration.</strong> In <a href="./#U08.03">U08.03</a>, <code>\int_{x_0}^x F(t,f(t))\,dt</code> produces an <code>Integral</code> with lower term <code>x₀</code>, upper term <code>x</code>, a two-argument call to <code>F</code>, and a <code>Differential</code>. Both limits are read in the outer scope. Only the integrand sees the new real <code>t</code>. Its occurrences point back to the differential. The earlier meaning of <code>t</code> resumes after the integral. The limits and value are real. This is an oriented integral, zero at equal endpoints and negated when endpoints are reversed. The intended translation uses real interval integration. Domain membership, integrability and the hypotheses of any interchange rule still need evidence.</p>
+<p><strong>Sets and measures.</strong> A single set subscript designates integration over a region, with no orientation. A bare numeric lower endpoint is incomplete. An explicit measure in <code>dμ(t)</code> supplies a measure and binds <code>t</code>. The shorthand <code>dμ</code> names a measure without introducing a named point. A measure, ambient space or point missing from context must be resolved before translation. The current syntax accepts a restricted set of measure names and models named point variables as real. A missing differential is a syntax error. <a href="./#U08.20">U08.20</a> binds the integration variable independently of the iterate index in <code>f_{k-1}(t)</code>.</p>
+<p><strong>Finite sums.</strong> The formula in <a href="./#U18.60">U18.60</a> contains <code>\sum_{k=0}^n a_k x^k</code>. The mathematical subparser produces an <code>Aggregate</code> with <code>InclusiveRange</code>. It binds <code>k</code> in both factors, with <code>n</code>, <code>a</code> and <code>x</code> outside that binding. Both integer bounds are inclusive. A reversed range is empty. A sum over <code>i ∈ S</code> visits each element of a finite set once. The result uses the additive identity on an empty set. A product uses the multiplicative identity. The index must have the element type of the set. Finiteness and the required additive or multiplicative structure must be established separately. No finite sum automatically denotes an infinite series.</p>
+<p><strong>Other binders.</strong> For indexed unions and intersections the body is set-valued. A direct sum requires a compatible indexed family. A bare index, exclusion or inequality restriction requires a contextual index universe. An approach condition binds its variable only inside the limit body. A sequence limit at infinity still needs its index type. An up or down arrow records the indicated direction. Use parentheses for a body containing addition. Limits do not imply convergence. Quantifiers accept a variable or a membership restriction and bind that variable in their body. The set in a restriction is evaluated outside the binder. Set builders separate a generating term from its conditions. Multiple simultaneous indices, unspecified universes, arbitrary measure spaces and general TeX environments are outside the reliably elaborated fragment. See the <a href="tests/math.cjs">positive and negative mathematical tests</a> and <a href="definitions/U08.json">Picard vocabulary</a>.</p>
+<h3 id="calculations">Calculations introduce local facts</h3>
+<p>A calculation can start without a target. Read <code>a = b ≤ c &lt; d</code> as three adjacent comparisons. The parser stores both endpoints, the relation, the operator span, the clause location, optional reasons and one open obligation for each comparison. In an appropriate ordered type the result is the provisional local fact <code>a &lt; d</code>. It plays the role of a Lean <code>have</code>. It neither requires a matching goal nor closes the current goal. The type requirements and all three obligations must be discharged before a proof can use it as evidence.</p>
+<p>Equality is neutral. Two comparisons in the same direction compose, and strictness propagates if either is strict. The analogous rule applies to strict and weak set inclusion. Mixed directions, conflicting types or an unsupported relation cannot export a combined fact. Unknown comparison types leave explicit requirements. A leading relation extends the immediately preceding calculation. Its first operand is that calculation’s last term. An unsupported intervening clause breaks adjacency. In <a href="./#U08.33">U08.33</a> through <a href="./#U08.36">U08.36</a>, two equalities followed by two weak inequalities yield one weak inequality. In <a href="./#U08.24">U08.24</a> a single display supplies all the edges.</p>
+<h3 id="advice">What travels with a reason</h3>
+<p>The five equalities in <a href="./#U08.57">U08.54–57</a> carry two separate annotations. The second edge, <a href="./#U08.55">U08.55</a>, keeps <code>\text{(by continuity of } F\text{)}</code> exactly. Its property refers to the local <code>F</code> declared on <code>I × J</code>. The third edge, <a href="./#U08.56">U08.56</a>, keeps <code>\text{(by uniform convergence)}</code>. Its search pattern suggests the family <code>t ↦ F(t,fₙ(t))</code>, limit <code>t ↦ F(t,f(t))</code> and the interval from 0 to x, ordered according to the sign of x. This is a candidate from the preceding clauses. No applicability check has been made.</p>
+<figure><figcaption>Proposed interface to a future Lean obligation dispatcher</figcaption>
+<pre><code>Hint = { raw, origin: { atom, start, end }, scope,
+         resolution, payload }
+payload = LocalRef(name, type, binder)
+        | DeclarationRef(label)
+        | Property(predicate, subject, domain)
+        | Method(pattern, typedSlots, sources)
+        | Unresolved
+dispatch(context, openGoal, hints) → candidate proof terms</code></pre></figure>
+<p>The executable JSON stores the variant fields directly on the payload. Every hint retains the raw source slice and half-open UTF-16 span, even on successful lookup. The atom number counts parsed clauses in the current reading. A resolved local name identifies a binder only. A candidate suggests a search. An unresolved label still supplies its original text. A reason may be irrelevant or wrong. It adds no assumption, proof obligation or justification. Removing all hints leaves the same comparison goals and endpoint fact. Ordinary parenthetical reasons use the same mechanism. Mathematical parentheses remain part of the expression. See <a href="tests/hints.cjs">payload tests</a> and <a href="tests/calc.cjs">calculation tests</a>.</p>
 <h3>Type rules</h3>
 <p>The base types are ℕ, ℤ and ℝ. The initial context may also declare sets and functions of fixed arity. A call needs the declared number of arguments with the declared types. Intervals have real endpoints. A set of type <code>Set α</code> expects an element of type <code>α</code>. A proposition has type <code>Prop</code>.</p>
 <p>Unify both operands of each arithmetic or comparison operator. Addition, multiplication and comparison accept all three base types. Subtraction and negation accept ℤ and ℝ. Division here means real division, with a separate nonzero-denominator obligation. An exponent is a natural numeral. Infer numeral types from their surroundings. Reject underdetermined numerals or mixed types rather than silently inserting casts. A definition cannot refer to itself.</p>
@@ -287,24 +319,19 @@ ContinuousOn ?subject ?domain
 <figcaption>Illustrative Lean 4 denotations · requires Mathlib</figcaption>
 <pre><code>import Mathlib
 
-def BetweenEnds (y u v : ℝ) : Prop :=
-  (u &lt; y ∧ y &lt; v) ∨ (y &lt; u ∧ v &lt; y)
-
-def InteriorZero (g : ℝ → ℝ) (a b c : ℝ) : Prop :=
-  c ∈ Set.Ioo a b ∧ g c = 0
-
-def ZeroBetween (a b : ℝ) : Prop :=
-  ∀ g : ℝ → ℝ, ContinuousOn g (Set.Icc a b) →
-    g a &lt; 0 → 0 &lt; g b → ∃ c, InteriorZero g a b c</code></pre>
+-- Signature of an imported result
+variable (a b : ℝ)
+variable (zero_between : ∀ g : ℝ → ℝ, ContinuousOn g (Set.Icc a b) →
+    g a &lt; 0 → 0 &lt; g b → ∃ c, c ∈ Set.Ioo a b ∧ g c = 0)</code></pre>
 </figure>
 <p>The order of the two conjuncts in the second branch follows <a href="./#U03.07">U03.07</a>. Reordering a conjunction requires an explicit conversion when an imported statement uses the reverse order. Define matching by bound-variable renaming, expansion of declared local definitions, function application reduction and normalization of the approved notation. Do not equate mathematically equivalent propositions by default.</p>
 <h3>Dependency contract</h3>
-<p>Give each dependency a source-qualified key, a typed signature, an ordered argument list, an evidence status and a reference to its origin. For example, the dependency table could supply <code>zero_between : ZeroBetween a b</code>. This is a separate modeling choice, independent of the words “By Lemma 3.3.7”. A search procedure that tries <code>zero_between g</code> must provide evidence for continuity and both signs to construct that particular proof term. Such intermediate search tasks belong to the attempted proof. They do not enter the logical goals of the annotated text. The local name <code>zero_between</code> is illustrative.</p>
+<p>Give each dependency a source-qualified key, a typed signature, an ordered argument list, an evidence status and a reference to its origin. For example, the dependency table could supply <code>zero_between</code>. This is a separate modeling choice, independent of the words “By Lemma 3.3.7”. A search procedure that tries <code>zero_between g</code> must provide evidence for continuity and both signs to construct that particular proof term. Such intermediate search tasks belong to the attempted proof. They do not enter the logical goals of the annotated text. The local name <code>zero_between</code> is illustrative.</p>
 <p>A source reference establishes provenance. To count as checked evidence it must resolve to a Lean declaration in a specified environment, a verified preceding proof or a stated parameter of the theorem. A proof with a parameter proves the conditional statement only. Record the Lean and Mathlib versions, imported modules and allowed axioms when checking. A complete translation requires a kernel-accepted term without placeholders, undeclared assumptions or remaining obligations.</p>
 </section>
 <section id="example">
 <h2><span>09</span>A worked proof</h2>
-<p>Take real numbers <code>a, b, y</code>, a function <code>f : ℝ → ℝ</code>, its continuity on <code>[a,b]</code> and a proof of <code>BetweenEnds y (f a) (f b)</code>. The goal is <code>∃ c, c ∈ Set.Ioo a b ∧ f c = y</code>. Assume the zero-finding lemma above.</p>
+<p>Take real numbers <code>a, b, y</code>, a function <code>f : ℝ → ℝ</code>, its continuity on <code>[a,b]</code> and a proof of <code>(f a &lt; y ∧ y &lt; f b) ∨ (f b &lt; y ∧ y &lt; f a)</code>. The goal is <code>∃ c, c ∈ Set.Ioo a b ∧ f c = y</code>. Assume the zero-finding lemma above.</p>
 <p>These are the six aligned proof sentences. Each branch opens with one conditional definition. The next sentence combines two sign claims and a compressed lemma application. The last sentence is an implication.</p>
 <figure><figcaption><a href="./#U03.01">U03.01–06</a> · Increasing endpoint values</figcaption>
 <pre class="english"><code>If $f(a) &lt; y &lt; f(b)$, then define $g(x) := f(x)-y$.
@@ -314,7 +341,7 @@ If $g(c) = 0$, then $f(c) = y$.</code></pre></figure>
 <pre class="english"><code>Similarly, if $f(a)&gt;y&gt;f(b)$, then define $g(x) := y-f(x)$.
 Again, $g(a)&lt;0$ and $g(b)&gt;0$, and we apply Lemma 3.3.7 to find $c$.
 As before, if $g(c) = 0$, then $f(c) = y$.</code></pre></figure>
-<p>The compressed choice is outside the core grammar unless a contextual interpretation of the missing predicate is supplied. Preserve its span and leave the intended property of the point unresolved. In <a href="./#U03.06">U03.06</a> and <a href="./#U03.12">U03.12</a>, the proposition is <code>g c = 0 → f c = y</code>. It grants no fact <code>g c = 0</code> to the surrounding context. An explicit application to a proof of the antecedent would be a further operation.</p>
+<p>The parser represents the compressed choice with a typed hole for the missing predicate. Preserve its span and leave the intended property of the point unresolved. In <a href="./#U03.06">U03.06</a> and <a href="./#U03.12">U03.12</a>, the proposition is <code>g c = 0 → f c = y</code>. It grants no fact <code>g c = 0</code> to the surrounding context. An explicit application to a proof of the antecedent would be a further operation.</p>
 <h3>Tracing the choice</h3>
 <p>In <a href="./#U03.05">U03.05</a> the author applies a lemma to obtain a point. The optional expansion shown at the top of this page makes the intended properties of that point explicit. Its sole logical obligation is <code>∃ c, c ∈ Set.Ioo a b ∧ g c = 0</code>. Erasing the prefix leaves <code>choose $c\in(a,b)$ such that $g(c)=0$.</code> One possible proof applies the separately supplied zero-finding lemma to the current <code>g</code>. Continuity is a prerequisite at the use of the lemma. That prerequisite follows from the given continuity of <code>f</code> and continuity of a constant using the branch-local definition. The two definitions at <a href="./#U03.02">U03.02</a> and <a href="./#U03.08">U03.08</a> reverse the order of subtraction. Each branch has its own <code>g</code> and its own witness. The sign hypotheses come from <a href="./#U03.03">U03.03</a> and <a href="./#U03.04">U03.04</a>. For the last line, the chosen point supplies membership directly. The remaining equation follows by unfolding <code>g</code> and applying the zero-difference rule.</p>
 <figure>
@@ -374,8 +401,10 @@ U03.X07   Use the witness with its interval membership.</code></pre>
 </article>
 </main>
 <script>
-fetch('parser/coverage.json?v=5').then(r=>r.json()).then(report=>{
+fetch('parser/coverage.json?v=6').then(r=>r.json()).then(report=>{
  const target=document.getElementById('coverage');
+ const authors=report.documents.filter(d=>d.authorText);
+ document.getElementById('source-breakdown').textContent=authors.length+' public author transcriptions · '+(report.documents.length-authors.length)+' editorial fallbacks. '+authors.filter(d=>!d.cnl.unsupported&&!d.expandedCnl.unsupported).length+' author transcriptions have complete syntax coverage in both readings. Dotted underlines mark unsupported drafts.';
  const table=document.createElement('table');
  table.innerHTML='<thead><tr><th>Reading</th><th>Clauses</th><th>Without holes</th><th>With holes</th><th>Unsupported</th></tr></thead>';
  for(const [key,name] of [['cnl','Base'],['expandedCnl','Expanded']]){

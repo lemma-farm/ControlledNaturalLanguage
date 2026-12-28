@@ -39,10 +39,5 @@
     "name": "Consistent witness",
     "meaning": "A witness is consistent with a table if every recorded clause is false at its invocation, using for each variable the table index given by its earlier occurrences.",
     "phrase": "{W} is consistent with assignment table {A}"
-  },
-  {
-    "name": "Restart threshold",
-    "meaning": "For $m\\ge1$ clauses the trial is stopped when one top-level repair reaches $\\lceil\\log_2 m\\rceil+2$ invocations.",
-    "phrase": "{L} is the restart threshold for {m} clauses"
   }
 ]

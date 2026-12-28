@@ -19,8 +19,8 @@ const ProofMath = (() => {
   const names = s => new Set(s.split(' '));
   const spaces = names('left right big bigl bigr Big Bigl Bigr biggl biggr Biggl Biggr quad qquad , ! ; : thinspace');
   const greek = names('alpha beta gamma delta epsilon varepsilon zeta eta theta vartheta iota kappa lambda mu nu xi pi varpi rho varrho sigma varsigma tau upsilon phi varphi chi psi omega Gamma Delta Theta Lambda Xi Pi Sigma Upsilon Phi Psi Omega ell partial nabla');
-  const funcs = names('gcd log ln exp sin cos tan max min sup inf Pr dim ker det deg limsup liminf');
-  const commands = names('frac binom sqrt mathbb mathcal mathbf mathrm operatorname overline bar widehat widetilde hat tilde sum prod int lim bigcup bigcap bigoplus');
+  const funcs = names('gcd log ln exp sin cos tan max min sup inf Pr dim ker det deg');
+  const commands = names('frac binom sqrt mathbb mathcal mathbf mathrm operatorname overline bar widehat widetilde hat tilde sum prod int lim limsup liminf bigcup bigcap bigoplus');
   const comparisons = names('= ≠ ≤ ≥ < > ≈ ∼ ≡ ≅ ∈ ∉ ⊆ ⊂ ⊇ ⊃ ∣ ∤ ≪ ≫ ⊥ ↓ ↑');
   const powers = new Map();
   for (const [rank,ops] of [
@@ -136,7 +136,9 @@ const ProofMath = (() => {
     const compatible=(x,y)=>check(fits(x.type,y.type)||fits(y.type,x.type),'Incompatible types '+x.type+' and '+y.type,y);
     const promote=(a,b)=>numeric(a)&&numeric(b)?numberTypes[Math.max(numberTypes.indexOf(a),numberTypes.indexOf(b))]:unknown;
     const atomStart=t=>['num','id','cmd','func'].includes(t.tag)||['(','[','{','⦃','⌈','⌊','⟨','⎸','⟪','∅','∞','ℝ','ℕ','ℤ','ℚ','ℂ','…'].includes(t.value);
-    const variable=(name,start,end)=>node('Variable', types[name]??unknown,start,end,{name});
+    const scope=new Map();
+    const variable=(name,start,end)=>node('Variable',types[name]??unknown,start,end,
+      {name,...(scope.has(name)?{boundBy:scope.get(name)}:{})});
     const setName=(name,element,start,end)=>node('Set','Set '+element,start,end,{name});
     const grouped=(x,t,end)=>node('Group',x.type,t.start,end,{args:[x]});
     function items() {
@@ -222,12 +224,108 @@ const ProofMath = (() => {
       }
       return node('Call',type,callee.start,end,{callee,args});
     }
+    // Integral limits are in the outer scope. Only the integrand sees the
+    // differential's binder. Keep the token itself so its span is recoverable.
+    const differentialStops=new Set();
+    function integral(t,bounds){
+      if(bounds.upper&&!bounds.lower)fail('SYNTAX','Missing lower integration limit',bounds.upper.start);
+      if(bounds.upper){scalar(bounds.lower);scalar(bounds.upper);}
+      if(bounds.lower&&!bounds.upper&&numeric(bounds.lower.type))
+        fail('SYNTAX','Missing upper integration limit',bounds.lower.end);
+      let stop,depth=0,variableToken,measure;
+      for(let j=pos;j<ts.length;j++){
+        const a=ts[j],v=a.value;
+        if(!depth&&(comparisons.has(v)||v==='int'||v===','||v==='⎹'||v==='⟫'||!v)) break;
+        if(['(','[','{','⦃','⎸','⟪'].includes(v)){depth++;continue;}
+        if([')',']','}','⦄','⎹','⟫'].includes(v)){if(--depth<0)break;continue;}
+        if(depth)continue;
+        let k=j;
+        if(v==='mathrm'&&ts[k+1]?.value==='{'&&ts[k+2]?.value==='d'&&ts[k+3]?.value==='}')k+=4;
+        else if(v==='d')k++;
+        else continue;
+        if(ts[k]?.tag!=='id')continue;
+        const id=ts[k];
+        if(ts[k+1]?.value==='('&&ts[k+2]?.tag==='id'&&ts[k+3]?.value===')'){
+          measure=id;variableToken=ts[k+2];
+        } else if(!bounds.upper&&['\\mu','\\nu','\\rho','\\lambda'].includes(id.value)){
+          measure=id;
+        } else variableToken=id;
+        stop=a;break;
+      }
+      if(!stop)fail('SYNTAX','An integral requires an explicit differential such as dt',peek().start);
+      if(stop===peek())fail('SYNTAX','Missing integrand',stop.start);
+      const name=variableToken?.value,old=types[name];
+      if(name)types[name]='Real';
+      differentialStops.add(stop);
+      const body=expr();
+      differentialStops.delete(stop);
+      if(name){if(old===undefined)delete types[name];else types[name]=old;}
+      if(peek()!==stop)fail('SYNTAX','Malformed integrand before the differential',peek().start);
+      scalar(body);
+      const binding=variableToken&&node('Variable','Real',variableToken.start,variableToken.end,{name});
+      const annotate=x=>{
+        if(x.kind==='Variable'&&x.name===name)x.boundBy=binding.start;
+        if(x.lower)annotate(x.lower);
+        if(x.upper)annotate(x.upper);
+        if(x.callee)annotate(x.callee);
+        if(!(['Lambda','Quantifier','Integral'].includes(x.kind)&&x.name===name))
+          (x.args||[]).forEach(annotate);
+      };
+      if(binding)annotate(body);
+      const measureTerm=measure&&variable(measure.value,measure.start,measure.end);
+      const last=measure&&variableToken?ts[ts.indexOf(variableToken)+1]:variableToken||measure;
+      pos=ts.indexOf(last)+1;
+      const differential=node('Differential',measure?'Measure':'Real',stop.start,last.end,
+        {args:[measureTerm,binding].filter(Boolean)});
+      return node('Integral','Real',t.start,last.end,{...bounds,...(name?{name,bindingType:'Real'}:{}),
+        args:[body,differential]});
+    }
+    function aggregate(t,bounds) {
+      const op=t.value,limit=['lim','limsup','liminf'].includes(op);
+      const unwrap=x=>x?.kind==='Group'?x.args[0]:x;
+      const clause=unwrap(bounds.lower);
+      if(!clause)fail('SYNTAX','A bound variable is required for '+op,t.start);
+      const parameter=clause.kind==='Variable'?clause:clause.args?.[0];
+      if(parameter?.kind!=='Variable')fail('UNSUPPORTED','Expected a single bound variable',clause.start);
+      const name=parameter.name,rule=clause.op;
+      let bindingType=unknown,domainKind;
+      if(limit){
+        if(!['→','↓','↑'].includes(rule)||bounds.upper)fail('SYNTAX','A limit requires a single approach condition',clause.start);
+        domainKind='Approach';
+        bindingType=clause.args[1].kind==='Infinity'?unknown:'Real';
+      }else if(rule==='='){
+        if(!bounds.upper)fail('SYNTAX','An inclusive range needs an upper bound',clause.end);
+        scalar(clause.args[1]);scalar(bounds.upper);
+        bindingType=clause.args[1].type==='Int'?'Int':'Nat';
+        domainKind='InclusiveRange';
+      }else{
+        if(bounds.upper)fail('SYNTAX','Use a lower equality for an inclusive range',bounds.upper.start);
+        if(['∈','∉'].includes(rule)){
+          domainKind=rule==='∈'?'Membership':'Exclusion';
+          bindingType=setOf(clause.args[1].type);
+        }else if(['≤','≥','<','>'].includes(rule)){
+          domainKind='RestrictedIndex';
+          bindingType='Int';
+        }else if(clause.kind==='Variable')domainKind='ImplicitIndex';
+        else fail('UNSUPPORTED','Unsupported index condition',clause.start);
+      }
+      parameter.type=bindingType;
+      const old=types[name],previous=scope.get(name);
+      scope.set(name,parameter.start);
+      types[name]=bindingType;
+      const body=expr(12);
+      if(old===undefined)delete types[name];else types[name]=old;
+      if(previous===undefined)scope.delete(name);else scope.set(name,previous);
+      if(op==='bigcup'||op==='bigcap')collection(body);
+      if(op==='sum'||op==='prod')check(body.type!=='Prop','Cannot aggregate propositions',body);
+      return node('Aggregate',body.type,t.start,body.end,{op,name,bindingType,domainKind,...bounds,args:[body]});
+    }
     function prefix(){
       const t=peek(),v=t.value;
       if(!v) fail('SYNTAX','Expected a term at end of formula',t.start);
       take();
       if(t.tag==='num')return node('Number',v.includes('.')?'Real':'Nat',t.start,t.end,{value:v});
-      if(t.tag==='id')return variable(v,t.start,t.end);
+      if(t.tag==='id')return t.binder?node('Variable',unknown,t.start,t.end,{name:v}):variable(v,t.start,t.end);
       if(t.tag==='func')return node('Operator',unknown,t.start,t.end,{name:v});
       if(['(','[','{','⦃','⟨'].includes(v))return group(t);
       if(['ℝ','ℕ','ℤ','ℚ','ℂ','∅'].includes(v))return setName(v,({ℝ:'Real',ℕ:'Nat',ℤ:'Int',ℚ:'Rat',ℂ:'Complex'})[v]||unknown,t.start,t.end);
@@ -271,15 +369,22 @@ const ProofMath = (() => {
       if(['widehat','widetilde','hat','bar','tilde','overline'].includes(v)){
         const a=arg();return node('Accent',unknown,t.start,a.end,{op:v,args:[a]});
       }
-      if(['sum','prod','int','lim','bigcup','bigcap','bigoplus'].includes(v)){
+      if(['sum','prod','int','lim','limsup','liminf','bigcup','bigcap','bigoplus'].includes(v)){
         const bounds={};
         while(at('_')||at('^')){
           const script=take(),key=script.value==='_'?'lower':'upper';
           if(bounds[key])fail('SYNTAX','Repeated bound',script.start);
+          const first=ts[pos+(at('{')?1:0)];
+          const target=key==='lower'&&v!=='int'&&first?.tag==='id'?first:null;
+          if(target){
+            // Only the binder occurrence shadows here. The other occurrences
+            // in the bounds (as in i=0,...,i) refer to the outside scope.
+            target.binder=true;
+          }
           bounds[key]=arg();
         }
-        const body=expr(12);
-        return node('Aggregate',unknown,t.start,body.end,{op:v,...bounds,args:[body]});
+        if(v==='int')return integral(t,bounds);
+        return aggregate(t,bounds);
       }
       if(v==='∀'||v==='∃'){
         const candidate=peek().value,outer=types[candidate];
@@ -408,6 +513,7 @@ const ProofMath = (() => {
       let left=prefix();
       while(true) {
         const t=peek(),v=t.value;
+        if(differentialStops.has(t))break;
         if(v==='('&&(['Variable','Index','Call','Operator','Accent','Prime'].includes(left.kind)||
             (left.kind==='Power'&&(left.args[1].kind==='Symbol'||left.args[0].kind==='Accent'||/^[A-Z]$/.test(left.args[0].name||''))))){
           left=call(left);continue;

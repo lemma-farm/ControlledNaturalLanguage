@@ -11,12 +11,6 @@
     "lean": "def PointwiseLimitReal {X : Type*} (s : ℕ → X → ℝ) (f : X → ℝ) : Prop := ∀ x, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ k ≥ N, |s k x - f x| < ε"
   },
   {
-    "name": "Tail failure set",
-    "meaning": "A point belongs to $B_{j,m}$ if $|f_k(x)-f(x)|\\ge1/j$ for at least one $k\\ge m$, with $j>0$.",
-    "phrase": "{x} fails accuracy {ε} at some index from {m} onward.",
-    "lean": "def TailFailure {X : Type*} (s : ℕ → X → ℝ) (f : X → ℝ) (ε : ℝ) (m : ℕ) : Set X := {x | ∃ k ≥ m, ε ≤ |s k x - f x|}"
-  },
-  {
     "name": "Decreasing sequence of sets",
     "meaning": "A sequence decreases when $B_{m+1}\\subseteq B_m$ for every $m$.",
     "phrase": "{B} is a decreasing sequence of sets.",
@@ -27,10 +21,5 @@
     "meaning": "For every $\\varepsilon>0$ one cutoff $N$ works simultaneously for every $x\\in E$ and $k\\ge N$, giving $|f_k(x)-f(x)|<\\varepsilon$.",
     "phrase": "{s} converges uniformly to {f} on {E}.",
     "lean": "def UniformOnSet {X : Type*} (s : ℕ → X → ℝ) (f : X → ℝ) (E : Set X) : Prop := ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ k ≥ N, ∀ x ∈ E, |s k x - f x| < ε"
-  },
-  {
-    "name": "Almost uniform convergence",
-    "meaning": "For each $\\varepsilon>0$, there is a measurable $E$ with $\\mu(X\\setminus E)<\\varepsilon$ on which the convergence is uniform.",
-    "phrase": "{s} converges almost uniformly to {f} with respect to {μ}."
   }
 ]

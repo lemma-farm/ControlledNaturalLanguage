@@ -45,11 +45,6 @@
     "phrase": "{q} is the Herbrand quotient of {M} for {G}"
   },
   {
-    "name": "Sylow subgroup",
-    "meaning": "A Sylow $p$-subgroup of a finite group $G$ has order the largest power of $p$ dividing $|G|$.",
-    "phrase": "{H} is a Sylow {p}-subgroup of {G}"
-  },
-  {
     "name": "S-unit",
     "meaning": "An $S$-unit is a nonzero element of $K$ that is a local unit at every finite place outside $S$. The group of these elements is $U_S$.",
     "phrase": "{a} is an {S}-unit of {K}"

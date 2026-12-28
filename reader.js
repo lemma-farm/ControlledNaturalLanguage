@@ -3,7 +3,10 @@ const $ = id => document.getElementById(id);
 const levels = {U:'Undergraduate', G:'Graduate', R:'Research'};
 const kinds = {source:'Source text', reconstruction:'Independent reconstruction', adaptation:'Adaptation', sketch:'Proof sketch'};
 const modes=Alignment.modes;
-let transcriptions = [];
+let transcriptions = [],localIndex={},sources={},localRecord=false;
+const privateMode=new URLSearchParams(location.search).has('local')&&['127.0.0.1','localhost','[::1]'].includes(location.hostname);
+const fallbackMode=new URLSearchParams(location.search).has('fallback');
+
 let hoveredPart=null;
 let catalog, vocab, entry, proof, defs, selected=-1, hover=-1, request=0;
 const views = ['text','cnl'];
@@ -13,7 +16,7 @@ for(const [i,name] of ['left','right'].entries()){
 }
 const escapeHTML = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const json = async path => {
-  const response = await fetch(path+'?v=5');
+  const response = await fetch(path+'?v=6');
   if (!response.ok) throw new Error(path+' · '+response.status);
   return response.json();
 };
@@ -50,9 +53,24 @@ function list(){
 }
 function meta(){
   const x=entry;
-  const indication=proof.kind==='source'?'':'<div class="gap"><b>Editorial fallback.</b> The four readings here use a '+(proof.kind==='adaptation'?'credited adaptation':proof.kind==='sketch'?'proof sketch':'reconstruction')+'. The author’s wording is still pending.</div>';
+  const indication=proof.kind==='source'?'':'<div class="gap"><b>Editorial fallback.</b> The four readings here use a '+(proof.kind==='adaptation'?'credited adaptation':proof.kind==='sketch'?'proof sketch':'reconstruction')+'. '+(x.authorText?'The author transcription is available separately.':'The author’s wording is still pending.')+'</div>';
 
   $('meta').innerHTML='<div class="headrow"><span class="id">'+x.id+'</span><span class="level">'+levels[x.id[0]]+' ·</span>'+x.topic+' · '+pageLabel(x)+ext(x.url,'Original PDF')+'</div><h1>'+escapeHTML(x.title)+'</h1><div class="source"><span>'+escapeHTML(x.author+' · '+x.source+' · '+x.section)+'</span><button id="about">Source &amp; tags +</button></div>'+indication;
+  const access=document.createElement('button');access.id='edition-button';
+  access.textContent=privateMode?'Source pages':'Check edition';
+  access.onclick=openEdition;$('meta').querySelector('.source').append(access);
+  if(x.archivedFallback){
+    const link=document.createElement('a');link.textContent=fallbackMode?'Author text':'Archived fallback';
+    link.href=(fallbackMode?'?':'?fallback=1')+'#'+x.id;$('meta').querySelector('.source').append(link);
+    if(!fallbackMode){
+      const notes=document.createElement('a');notes.textContent='Review notes';notes.target='_blank';notes.href='provenance/'+x.id+'.md';
+      $('meta').querySelector('.source').append(notes);
+    }
+  }
+  if(localRecord){
+    const a=document.createElement('a');a.textContent='Local review notes';a.href='.local/notes/'+x.id+'.md';a.target='_blank';
+    $('meta').querySelector('.source').append(a);
+  }
   $('about').onclick=()=>$('info').showModal();
   $('details').innerHTML='<h2>'+x.id+' · '+escapeHTML(x.title)+'</h2><p>'+escapeHTML(x.author+' · '+x.source)+'</p><p>'+escapeHTML(pageLabel(x)+' · '+x.section)+'</p><p>'+ext(x.url,'Original PDF')+(proof.tex?'　'+ext(proof.tex,'Author’s TeX'):'')+'</p><h3>Statement</h3><p>'+typeset(x.statement)+'</p><h3>What to tag</h3><p>'+escapeHTML(x.tag)+'</p><h3>'+kinds[proof.kind]+'</h3><p>'+escapeHTML(proof.credit).replace(/https:\/\/creativecommons.org\/licenses\/[\w./-]+/g,url=>ext(url,'License'))+'</p><h3>Imported results and prerequisites</h3><ul>'+proof.imports.map(t=>'<li>'+typeset(t)+'</li>').join('')+'</ul><p class="fine">Lengths count inclusive printed pages, including supporting results. Controlled English is manually aligned. Expanded views add editorial reasoning in green. The formal grammar covers a subset of the corpus. No Lean translation has been checked.</p>';
   document.title=x.id+' · '+x.title+' — Controlled Natural Language';
@@ -65,7 +83,8 @@ const item=(i,k)=>$('paper'+i).querySelector('[data-i="'+corresponding(i,k)+'"]'
 
 function pane(i){
   const mode=modes[views[i]], key=mode.field;
-  const label=kinds[proof.kind];
+  const stats=mode.field==='cnl'?ParsePanel.stats(views[i]):null;
+  const label=stats?stats.drafts?stats.drafts+' drafts / '+stats.total:stats.total+' parsed · '+stats.holes+' with holes':localRecord?'Local author text':kinds[proof.kind];
   const options=Object.entries(modes).map(([k,m])=>
     '<option value="'+k+'" '+(k===views[i]?'selected':'')+'>'+m.title+'</option>').join('');
   const side=i?'Right':'Left';
@@ -73,25 +92,33 @@ function pane(i){
   $('pane'+i).innerHTML='<div class="panehead"><select aria-label="'+side+' representation" id="view'+i+'">'+options+'</select><small>'+label+note+'</small></div><div class="paper" tabindex="0" id="paper'+i+'" aria-label="'+side+' proof"></div>';
   const paper=$('paper'+i);
   function unit(s){
-    const kind=s.after?' addition':'';
+    const syntax=ParsePanel.result(s,views[i]);
+    const kind=(s.after?' addition':'')+(syntax?.status==='unsupported'?' draft':'');
+    const draft=syntax?.status==='unsupported'?' title="Draft · '+escapeHTML(syntax.diagnostic.message)+'"':'';
+
     const extra=s.after?' data-after="'+entry.id+'.'+s.after+'"':'';
     const parts=Alignment.sentences(s[key]);
+    if(parts.length!==Alignment.sentences(s[key==='text'?'cnl':'text']).length)parts.splice(0,parts.length,s[key]);
     let text=parts.length===1?typeset(s[key]):parts.map((part,n)=>
       '<span data-part="'+n+'">'+typeset(part)+'</span>').join(' ');
     if(entry.id==='U03'&&key==='text'&&!s.after)text=text.replace('Lemma 3.3.7','<span class="lemma">Lemma 3.3.7</span>');
-    return '<span class="unit'+kind+'" data-i="'+s.index+'" data-op="'+escapeHTML(s.op)+'" data-atom="'+entry.id+'.'+s.id+'" data-sentence="'+(s.sentence||s.id)+'"'+extra+'>'+text+'</span>';
+    if(s.sourceHeading)text='<b class="source-heading">'+escapeHTML(s.sourceHeading)+'</b> '+text;
+    if(s.figure&&/^figures\/[A-Za-z0-9._-]+\.png$/.test(s.figure))
+      text='<img class="illustration" src="'+(localRecord?'.local/':'')+s.figure+'" alt="'+escapeHTML(s.alt||'Source figure')+'">'+text;
+    return '<span class="unit'+kind+'"'+draft+' data-i="'+s.index+'" data-op="'+escapeHTML(s.op)+'" data-atom="'+entry.id+'.'+s.id+'" data-sentence="'+(s.sentence||s.id)+'"'+extra+'>'+text+'</span>';
   }
+  const paragraphs=rows=>rows.map((s,n)=>(n?s.breakBefore?'</p><p>':' ':'')+unit(s)).join('');
+  const list=Alignment.project(proof,views[i]);
+  const section=key=>list.filter(s=>s.section===key);
   const heading=proof.theoremName?unit(proof.byId.get('N')):'';
-  const explanation=proof.commentary?unit(proof.byId.get(proof.commentary.id)):'';
-  const statement=proof.statementSteps.map(s=>unit(proof.byId.get(s.id))).join(' ');
-  const title=proof.theoremName?'<b>'+escapeHTML(proof.heading||'Theorem')+'</b> ('+heading+').':'<b>Claim.</b>';
-  let html='<div class="theorem">'+title+' <i>'+statement+'</i>'+(proof.commentary?'<p class="note">'+explanation+'</p>':'')+'</div><div class="proof"><p><i>Proof.</i> ';
-  Alignment.project(proof,views[i]).slice(proof.first).forEach((s,j)=>{
-    if(j)html+=s.breakBefore?'</p><p>':' ';
-    html+=unit(s);
-  });
-  html+='<span class="qed">□</span></p>';
-  paper.innerHTML='<article>'+html+'</div></article>';
+  const explanation=section('commentary').map(unit).join(' ');
+  const name=proof.kind==='source'?(proof.heading||''):'Claim.';
+  const title=proof.theoremName?'<b>'+escapeHTML(proof.heading||'Theorem')+'</b> ('+heading+').':
+    ((proof.flow&&!proof.showHeading)||proof.inlineHeading?'':'<b>'+escapeHTML(name)+'</b>');
+  const intro=key=>section(key).length?'<div class="proof"><p>'+paragraphs(section(key))+'</p></div>':'';
+  const claim='<div class="theorem"><p>'+title+' '+paragraphs(section('statement'))+'</p>'+(explanation?'<p class="note">'+explanation+'</p>':'')+'</div>';
+  const evidence='<div class="proof"><p>'+(proof.proofPrefix===false||proof.flow||proof.statementPosition==='afterProof'?'':'<i>Proof.</i> ')+paragraphs(section('body'))+(proof.flow||proof.statementPosition==='afterProof'?'':'<span class="qed">□</span>')+'</p></div>';
+  paper.innerHTML='<article>'+intro('prelude')+(proof.statementPosition==='afterProof'?evidence+claim:claim+evidence)+intro('postlude')+'</article>';
   $('view'+i).onchange=e=>switchView(i,e.target.value);
   paper.onpointerover=e=>{
     const el=e.target.closest('.unit');
@@ -189,7 +216,7 @@ function highlight(){
   const links=proof.byParent.get(active.id)||[];
   const context=active.after?'Insertion after <a href="#'+entry.id+'.'+active.after+'">'+entry.id+'.'+active.after+'</a>':/^[NTE]/.test(active.id)?'Statement':'Proof · S'+(active.sentence||active.id);
   const expansion=links.length?'<div class="hint"><b>Inspect insertions</b> '+links.map(t=>'<a href="#'+entry.id+'.'+t.id+'">'+t.id+' '+escapeHTML(t.op)+'</a>').join(' · ')+'</div>':active.expansion?'<div class="hint"><b>Optional expansion</b> '+typeset(active.expansion)+'</div>':'';
-  $('inspector').innerHTML='<div class="inspecthead"><b>'+id+'</b><strong>'+escapeHTML(active.op)+'</strong><span>'+context+'</span>'+ParsePanel.status(active,expanded(0)||expanded(1))+'<span class="spacer"></span><a href="#'+id+'">Permalink</a></div><div class="parallel"><div><small>'+(active.after?'Editorial insertion':kinds[proof.kind])+'</small>'+typeset(active.text)+'</div><div><small>Controlled English</small>'+typeset(active.cnl)+'</div></div>'+hint+expansion;
+  $('inspector').innerHTML='<div class="inspecthead"><b>'+id+'</b><strong>'+escapeHTML(active.op)+'</strong><span>'+context+'</span>'+ParsePanel.status(active,expanded(0)||expanded(1))+(active.page?' <span>PDF '+escapeHTML(active.pdfPage||active.page)+'</span>':'')+'<span class="spacer"></span><a href="#'+id+'">Permalink</a></div><div class="parallel"><div><small>'+(active.after?'Editorial insertion':kinds[proof.kind])+'</small>'+typeset(active.text)+'</div><div><small>Controlled English</small>'+typeset(active.cnl)+'</div></div>'+hint+expansion;
 }
 function showAtoms(on){
   $('atoms').checked=on;
@@ -244,9 +271,11 @@ async function route(){
   const x=catalog.find(t=>t.id===id)||catalog.find(t=>t.id==='U03');
   const current=++request;
   if(entry?.id!==x.id){
-    const data=await Promise.all([json('proofs/'+x.id+'.json'),json('definitions/'+x.id+'.json')]);
+    const privateFile=!!localIndex[x.id]?.aligned&&!x.authorText&&!fallbackMode;
+    const directory=privateFile?'.local/proofs/':fallbackMode&&x.archivedFallback?'fallbacks/':'proofs/';
+    const data=await Promise.all([json(directory+x.id+'.json'),json('definitions/'+x.id+'.json')]);
     if(current!==request)return;
-    entry=x;proof=Alignment.prepare(data[0]);defs=data[1];hover=selected=-1;
+    entry=x;localRecord=privateFile;proof=Alignment.prepare(data[0]);defs=data[1];hover=selected=-1;
     ParsePanel.load(proof,defs,vocab);
     meta();list();dictionary();
     $('panes').innerHTML='<section id="pane0" class="pane"></section><section id="pane1" class="pane"></section>';
@@ -264,8 +293,9 @@ async function route(){
 }
 async function start(){
   ParsePanel.start();
-  [catalog,vocab]=await Promise.all([json('catalog.json'),json('vocabulary.json')]);
-  transcriptions=catalog.filter(x=>x.authorText).map(x=>x.id);
+  [catalog,vocab,sources]=await Promise.all([json('catalog.json'),json('vocabulary.json'),json('sources.json')]);
+  if(privateMode)localIndex=await json('.local/index.json');
+  transcriptions=catalog.filter(x=>fallbackMode?x.authorText&&!x.archivedFallback:x.authorText||localIndex[x.id]?.aligned).map(x=>x.id);
   for(const t of [...new Set(catalog.map(x=>x.topic))].sort())$('topic').add(new Option(t,t));
   const controls=['search','level','length','topic','pilots'];
   controls.forEach(id=>$(id).oninput=list);
@@ -286,3 +316,45 @@ async function start(){
 }
 function fail(err){$('meta').textContent='Could not load this document. Reload to try again. '+err.message;console.error(err)}
 start().catch(fail);
+async function openEdition(){
+  const data=sources[entry.id],doc=entry.id;
+  const panel=$('facsimile'),view=$('original'),choice=$('pdf-pages'),note=$('edition-note');
+  let blob=null;
+  $('edition').textContent=doc+' · '+entry.source;
+  choice.replaceChildren(...data.physicalPages.map(n=>new Option('PDF page '+n,n)));
+  const atom=proof.steps[selected],pg=atom?.pdfPage||atom?.page||Number(entry.url.split('=').at(-1));
+  if(data.physicalPages.includes(pg))choice.value=pg;
+  const draw=()=>{
+    view.replaceChildren();
+    if(privateMode&&!blob){
+      const img=new Image();img.src='.local/pages/'+data.pdf+'-'+choice.value+'.png';
+      img.alt=doc+' source, PDF page '+choice.value;view.append(img);
+    }else{
+      const frame=document.createElement('iframe');
+      frame.title='Selected PDF edition';
+      frame.src=(blob||entry.url.split('#')[0])+'#page='+choice.value;
+      frame.referrerPolicy='no-referrer';view.append(frame);
+    }
+    view.scrollTop=0;
+  };
+  const display=msg=>{
+    note.textContent=msg+' '+data.terms+' ';
+    const a=document.createElement('a');a.href=entry.url;a.target='_blank';a.rel='noopener';a.textContent='Open publisher PDF ↗';note.append(a);
+  };
+  choice.onchange=draw;
+  $('pdf-file').value='';
+  $('pdf-file').onchange=async e=>{
+    const f=e.target.files[0];if(!f)return;
+    const hash=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());
+    if(!panel.open||doc!==entry.id)return;
+    if(Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')!==data.sha256){
+      display('Edition mismatch. The selected file was not opened.');return;
+    }
+    if(blob)URL.revokeObjectURL(blob);
+    blob=URL.createObjectURL(f);display('Local PDF matches the pinned edition.');draw();
+  };
+  $('leave-source').onclick=()=>panel.close();
+  panel.onclose=()=>{if(blob)URL.revokeObjectURL(blob);view.replaceChildren()};
+  display(privateMode?'Rendered locally from the pinned edition.':'If embedding is blocked, open the publisher PDF or select a local copy. The file stays in your browser.');
+  panel.showModal();draw();
+}

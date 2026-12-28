@@ -1,10 +1,5 @@
 [
   {
-    "name": "Local inverse",
-    "meaning": "A local inverse of $f$ at $p$ is a map $g:W\\to V$ on open neighborhoods $W$ of $f(p)$ and $V$ of $p$ satisfying $g(f(x))=x$ on $V$ and $f(g(y))=y$ on $W$, with $f(V)=W$.",
-    "phrase": "{g} is a local inverse of {f} at {p}."
-  },
-  {
     "name": "Derivative",
     "meaning": "A linear map $A$ is the derivative of $f$ at $x$ if $\\|f(x+h)-f(x)-Ah\\|/\\|h\\|\\to0$ as nonzero $h\\to0$.",
     "phrase": "{f} has derivative {A} at {x}.",
@@ -45,11 +40,6 @@
     "phrase": "{U} is open."
   },
   {
-    "name": "Convex set",
-    "meaning": "A set $V$ is convex if $(1-t)x+ty\\in V$ whenever $x,y\\in V$ and $0\\le t\\le1$.",
-    "phrase": "{V} is convex."
-  },
-  {
     "name": "Contraction",
     "meaning": "A map $\\phi$ on $C$ is a contraction with factor $q$ if $0\\le q<1$ and $\\|\\phi(x)-\\phi(z)\\|\\le q\\|x-z\\|$ for all $x,z\\in C$. The fixed point theorem also requires $\\phi(C)\\subseteq C$.",
     "phrase": "{phi} is a contraction with factor {q} on {C}.",
@@ -60,22 +50,5 @@
     "meaning": "A fixed point of $\\phi$ is a point $x$ in its domain with $\\phi(x)=x$.",
     "phrase": "{x} is a fixed point of {phi}.",
     "lean": "def IsFixedHere {X : Type} (φ : X → X) (x : X) : Prop := φ x = x"
-  },
-  {
-    "name": "Self-map",
-    "meaning": "A function maps $C$ into itself if $\\phi(x)\\in C$ whenever $x\\in C$.",
-    "phrase": "{phi} maps {C} into itself.",
-    "lean": "def PreservesSet {X : Type} (φ : X → X) (C : Set X) : Prop :=\n  ∀ x ∈ C, φ x ∈ C"
-  },
-  {
-    "name": "Complete metric space",
-    "meaning": "A metric space is complete if every Cauchy sequence in the space converges to a point of the space.",
-    "phrase": "{C} is complete."
-  },
-  {
-    "name": "Injective restriction",
-    "meaning": "The restriction of $f$ to $V$ is injective if $f(u)=f(v)$ implies $u=v$ for all $u,v\\in V$.",
-    "phrase": "{f} is injective on {V}.",
-    "lean": "def InjectiveHere {X Y : Type} (f : X → Y) (V : Set X) : Prop :=\n  ∀ u ∈ V, ∀ v ∈ V, f u = f v → u = v"
   }
 ]

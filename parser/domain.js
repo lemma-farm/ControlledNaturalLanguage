@@ -115,6 +115,14 @@ const ProofDomain = (() => {
       if(!type)return null;
       const a=math(t);
       let v=a;
+      if(a.kind==='Sequence' && a.args.length>=2){
+        const tail=a.args.at(-1);
+        if(tail.kind!=='Relation'||!['<','≤','>','≥','∈'].includes(tail.op))return null;
+        const names=[...a.args.slice(0,-1),tail.args[0]];
+        if(!names.every(x=>['Variable','Index'].includes(x.kind)))return null;
+        if(new Set(names.map(x=>x.name)).size!==names.length)return err(t,'Repeated binder in list.');
+        return N('CommonBound',[...names,tail.args[1]],{op:tail.op,sort:type});
+      }
       if(a.kind==='Declaration'||a.kind==='Relation') v=a.args[0];
       if(a.kind==='Chain' && a.args.length===3) v=a.args[1];
       if(v?.kind==='Tuple' && a.kind==='Relation' && a.op==='∈' && v.args.every(x=>['Variable','Index'].includes(x.kind))){
@@ -143,6 +151,8 @@ const ProofDomain = (() => {
     function claim(ts) {
       if(!ts.length)return null;
       const str=surface(ts);
+      const analysis=analysisClaim(ts);
+      if(analysis)return analysis;
       // A leading mathematical relation requires a preceding calculation.
       // Keep that reference open rather than inventing a left operand.
       if(str==='@' && /^(?:\s*)(?:=|≤|≥|\\(?:leq?|geq?)\b)/.test(ts[0].value)){
@@ -160,8 +170,11 @@ const ProofDomain = (() => {
         }
         const rhs=math({...t,inner:start,value});
         if(isProp(rhs) && !['Relation','Chain'].includes(rhs.kind))return err(t,'Expected a continuation term or comparison chain.');
-        const left=api.hole('previousExpression',isProp(rhs)?rhs.args[0].type:rhs.type,[],t.inner??t.start+1);
-        return N('CalculationContinuation',[left,rhs],{op:rel});
+        const left=api.previousExpression?
+          {kind:'PreviousExpression',...api.previousExpression}:
+          api.hole('previousExpression',isProp(rhs)?rhs.args[0].type:rhs.type,[],t.inner??t.start+1);
+        const relStart=(t.inner??t.start+1)+head[0].indexOf(head[1]);
+        return N('CalculationContinuation',[left,rhs],{op:rel,operatorSpan:{start:relStart,end:relStart+head[1].length}});
       }
       if(str==='@') return proposition(ts[0]);
       if(str==='@ holds') return proposition(ts[0]);
@@ -317,7 +330,7 @@ const ProofDomain = (() => {
       if(ts.length>4 && /^\( (?:theorem|proposition|lemma|corollary) \d+(?:\.\d+)* \)$/.test(surface(ts.slice(-4)))){
         const method=reason(ts.slice(0,-4));
         if(!method)return null;
-        api.hint(ts.slice(-4),'citation');
+        api.hint(ts,'citation');
         return method;
       }
       const method=dictionary(techniques,ts);
@@ -325,10 +338,229 @@ const ProofDomain = (() => {
       if(surface(ts)==='@')return math(ts[0]);
       return null;
     }
+    // Small slot grammar for prose surrounding computations. Productions
+    // below assemble nested operations, not opaque sentence or proof IDs.
+    const dictionaries={
+      method:['Picard','Newton','Jacobi','Gauss-Seidel','Euler'],
+      object:['functions','approximations','terms','vectors'],
+      stage:['initial','final','next','previous'],
+      coord:['first','second','third'],axis:['first-variable','second-variable','third-variable'], side:['left-hand','right-hand'],
+      action:['substitute','insert'], improvement:['better','new','improved'],
+      sign:['positive','nonnegative','nonpositive','negative','zero','nonzero'],
+      quantity:['minimum','maximum','supremum','infimum'],
+      point:['point','value','time'], size:['smaller','larger'],
+      property:['continuous','differentiable','bounded','integrable','measurable','finite','positive','nonnegative'],
+      noun:['map','function','operator'], reference:['sequence','series','iteration'],
+      connector:['therefore','hence','thus'], verb:['deduce','infer','obtain','conclude'],
+      bound:['bound','estimate','inequality'], endpoint:['upper','lower','first','second'],
+      normalization:['zero','one'], mode:['uniform','pointwise'],
+      transform:['translation','rescaling','substitution'], invariant:['norm','magnitude','absolute value'],
+      compare:['greater','less'], delta:['raises','lowers'], step:['one','two'],
+      attention:['goal','idea','aim'], type:['integral','differential']
+    };
+    // A parameter may capture exactly one TeX token, a numbered reference,
+    // a typed noun from the vocabulary, or a lexical alternative. A failed
+    // match produces no labels, annotations or bindings.
+    function slots(ts,pattern){
+      let index=0;
+      const fields=[];
+      for(const field of pattern.split(' ')){
+        if(index>=ts.length)return null;
+        if(field==='@'){
+          if(ts[index].kind!=='math')return null;
+          fields.push(ts[index++]);continue;
+        }
+        if(field==='#'){
+          const label=ts.slice(index,index+3);
+          if(!/^\( \d+(?:\.\d+)* \)$/.test(surface(label)))return null;
+          fields.push(N('EquationReference',[],{name:label[1].value,type:'Equation',
+            start:label[0].start,end:label[2].end}));
+          index+=3;continue;
+        }
+        if(field.startsWith(':')){
+          const lexicon=dictionaries[field.slice(1)];
+          const hit=lexicon.find(name=>starts(ts.slice(index),name.toLowerCase()));
+          if(!hit)return null;
+          fields.push(hit);index+=hit.split(' ').length;continue;
+        }
+        if(key(ts[index++])!==field)return null;
+      }
+      return index===ts.length?fields:null;
+    }
+    // Predicates licensed for an explicit subject or a typed discourse
+    // referent. In particular a sketched explanation never generates a
+    // replacement mathematical premise.
+    function analysisClaim(ts){
+      const match=pattern=>slots(ts,pattern);
+      const ref=(role,type,part)=>api.hole?.(role,type,part,part[0]?.start);
+      let m;
+      if((m=match('the assumed solution @ is :property')))
+        return N('SolutionProperty',[term(m[0],'function')],{predicate:predicates[m[1]]});
+      if((m=match('@ is :property on its domain'))){
+        const f=term(m[0],'function');
+        return N('OnDomain',[f,N('Domain',[f],{type:'Set Unknown'})],{predicate:predicates[m[1]]});
+      }
+      if((m=match('the integrand is :property')))
+        return N(predicates[m[0]],[ref('integrand','Real → Real',ts.slice(0,2))]);
+      if((m=match('the :quantity is :property')))
+        return N(predicates[m[1]],[ref(m[0],'Real',ts.slice(0,2))]);
+      if((m=match('the absolute difference is :property on the compact interval @'))){
+        const interval=term(m[1],'set');
+        if(interval.kind!=='Interval')return err(m[1],'Expected an interval.');
+        return N('OnCompactInterval',[ref('absoluteDifference','Real → Real',ts.slice(0,3)),interval],{predicate:predicates[m[0]]});
+      }
+      if((m=match('@ is compact by closedness and boundedness of the intervals'))){
+        const product=term(m[0],'set');
+        if(product.kind!=='Binary'||product.op!=='×')return err(m[0],'Expected a product of intervals.');
+        return N('From',[N('ClosedBoundedFactors',product.args),N('Compact',[product])]);
+      }
+      if((m=match('@ contains distinct values @'))){
+        const scope=term(m[0],'set'), pair=term(m[1]);
+        if(pair.kind!=='Sequence'||pair.args.length!==2||pair.args.some(isProp))
+          return err(m[1],'Expected a pair of values.');
+        return N('ContainsDistinct',[scope,pair]);
+      }
+      if((m=match('both :stage coordinates are interior points')))
+        return N('InteriorPoints',[ref(m[0]+'Coordinates','Real × Real',ts.slice(0,3))],{count:2});
+      if((m=match('@ is :property with its sole value @ in @'))){
+        const f=term(m[0],'function'),y=term(m[2]),domain=term(m[3],'set');
+        return N('And',[N(predicates[m[1]],[f]),N('ConstantValue',[f,y]),N('Member',[y,domain])]);
+      }
+      if((m=match('the denominator exceeds the :sign numerator by @'))){
+        const delta=proposition(m[1]);
+        if(delta.kind!=='Relation'||delta.op!=='>'||delta.args[1].value!=='0')
+          return err(m[1],'Expected a positive difference of the form d > 0.');
+        const den=ref('denominator','Real',ts.slice(0,2)),num=ref('numerator','Real',ts.slice(3,6));
+        return N('ExceedsBy',[den,N('Sign',[num],{sign:m[0]}),delta]);
+      }
+      if(match('the integration endpoints coincide'))
+        return N('CoincidentEndpoints',[ref('integrationEndpoints','Real × Real',ts.slice(0,3))]);
+      if((m=match('the integral equals :normalization')))
+        return N('Eq',[ref('integral','Real',ts.slice(0,2)),N('Number',[],{type:'Real',value:m[0]==='zero'?'0':'1'})]);
+      return null;
+    }
+    function prose(ts,sub){
+      const match=pattern=>slots(ts,pattern);
+      const ref=(role,type,part)=>api.hole?.(role,type,part,part[0]?.start);
+      const describe=(kind,args,attrs={})=>N(kind,args,{type:'Explanation',...attrs});
+      let m;
+      // Strategies are modal. An intended result is not asserted or assumed.
+      if(starts(ts,'the idea of our proof is that we try to')||starts(ts,'we try to')){
+        const content=ts.slice(key(ts[0])==='we'?3:10);
+        return describe('Strategy',[sub(content)]);
+      }
+      if(starts(ts,'we hope that')){
+        const body=ts.slice(key(ts[3]||ts[0])==='ultimately'?4:3);
+        return describe('Hope',[sub(body)],{eventual:body.length===ts.length-4});
+      }
+      if((m=match(':action approximations to a solution into the :side side of # to get :improvement approximations on the :side side of #'))){
+        const [action,from,equation,quality,to,result]=m;
+        return describe('ImproveApproximation',[
+          N('EquationSide',[equation],{side:from}),N('EquationSide',[result],{side:to})
+        ],{action,quality,object:'solution'});
+      }
+      if((m=match('the :reference converges and solves # and :connector #'))||
+         (m=match('the :reference converges and solves #'))){
+        const subject=ref(m[0],'Unknown',ts.slice(0,2));
+        const first=N('Solves',[subject,m[1]]);
+        return N('And',[N('Converges',[subject]),m[3]?N('Then',[first,N('Solves',[subject,m[3]])]):first]);
+      }
+      if((m=match('call the following technique :method iteration')))
+        return describe('NameTechnique',[N('Iteration',[],{name:m[0]})],{direction:'following'});
+      if((m=match('call the individual :object @ the :method iterates')))
+        return describe('NameIterates',[term(m[1])],{sort:m[0],method:m[2]});
+      // Calculus, changes of variables and the use of an initial value.
+      if((m=match('integrating the derivative from @ to @ gives @ and :connector accounts for the :stage term @'))){
+        const evaluation=N('EvaluateDerivativeIntegral',[ref('derivative','Real → Real',ts.slice(1,3)),
+          term(m[0],'number'),term(m[1],'number'),term(m[2],'number')]);
+        return describe('AccountsFor',[evaluation,term(m[5],'number')],{stage:m[4]});
+      }
+      if((m=match('set @ and use the :side side @ so that the :stage :point becomes :normalization'))){
+        return N('ChangeVariable',[equation(m[0]),equation(m[2]),N('Normalize',[],{
+          stage:m[3],quantity:m[4],value:m[5]==='zero'?0:1})],{side:m[1]});
+      }
+      if((m=match('the :transform preserves the :axis lipschitz bound and has inverse @'))){
+        return N('PreservesLipschitz',[ref(m[0],'Unknown',ts.slice(0,2)),N('InverseRule',[equation(m[2])])],{coordinate:m[1]});
+      }
+      if((m=match('integrate the equation for @ with the same :stage value to :verb @')))
+        return N('IntegrateSolution',[term(m[0],'function'),ref(m[1]+'Value','Real',ts.slice(6,10)),equation(m[3])]);
+      if((m=match('compose the :property :noun @ with the :property :noun @'))){
+        const f=term(m[2],'function'),g=term(m[5],'function');
+        return N('Compose',[f,g],{innerProperty:m[0],outerProperty:m[3],innerKind:m[1],outerKind:m[4]});
+      }
+      if((m=match('reverse the integration limits to change the sign while retaining the absolute :bound @')))
+        return N('ReverseLimits',[ref('integral','Real',ts.slice(2,4)),term(m[1],'number')],{negate:true,preserve:'absoluteBound'});
+      if((m=match('apply the same lipschitz :bound to @ and @ since both take values in @'))){
+        const f=term(m[1],'function'),g=term(m[2],'function'),range=term(m[3],'set');
+        return N('From',[N('And',[N('TakesValuesIn',[f,range]),N('TakesValuesIn',[g,range])]),
+          N('Apply',[N('Method',[],{name:'LipschitzBound',type:'Method'}),f,g])]);
+      }
+      if((m=match('apply the lipschitz :bound to this pair to :verb @')))
+        return N('Apply',[N('Method',[],{name:'LipschitzBound',type:'Method'}),
+          ref('pair','Unknown × Unknown',ts.slice(5,7)),proposition(m[2])]);
+      // Local estimates. A comparison is always parsed as a proposition;
+      // a scalar magnitude and a member of its domain are term slots.
+      if((m=match('choose a common @ as the :quantity of two :sign admissible radii'))){
+        const radii=ref('admissibleRadii','Real × Real',ts.slice(-4));
+        return N('Choose',[binder([m[0]]),N('Extremum',[radii],{operation:m[1],property:m[2],count:2})]);
+      }
+      if((m=match('the two entries are :sign by @ , @ and @ , and :connector @'))){
+        const reasons=N('And',[proposition(m[1]),proposition(m[2]),proposition(m[3])]);
+        const entries=ref('entries','Real × Real',ts.slice(0,3));
+        return N('Then',[N('From',[reasons,N('EachHasSign',[entries],{sign:m[0]})]),proposition(m[5])]);
+      }
+      if((m=match('cancel the two terms @ and note that the integrand :bound is independent of @'))){
+        const estimate=ref('integrandBound','Real',ts.slice(8,11));
+        return N('Then',[N('CancelPair',[term(m[0],'number')]),N('IndependentOf',[estimate,term(m[2])])]);
+      }
+      if((m=match('interchanging @ and @ preserves the :invariant of the difference by invariance under negation'))){
+        const a=term(m[0],'integer'),b=term(m[1],'integer');
+        return N('From',[N('InvariantUnderNegation',[],{quantity:m[2]}),
+          N('SwapPreserves',[a,b,ref('difference','Unknown',ts.slice(9,11))],{quantity:m[2]})]);
+      }
+      if((m=match('each step :delta both indices by :step and contributes the factor @ , making the :coord index :normalization after @ steps'))){
+        return N('IterationEstimate',[N('PerStep',[term(m[2],'number')],{
+          indexDelta:(m[0]==='raises'?1:-1)*(m[1]==='one'?1:2),indices:2}),
+          N('IndexAfter',[term(m[5],'integer')],{coordinate:m[3],value:m[4]==='zero'?0:1})]);
+      }
+      if((m=match('use the :size index as exponent to :verb @')))
+        return N('PowerEstimate',[ref('indexPair','Nat × Nat',ts.slice(1,4)),proposition(m[2])],{index:m[0]});
+      if((m=match('rewrite the :bound as @ , where the first factor is :sign and the second is :sign'))){
+        const p=proposition(m[1]),lhs=p.args?.[0];
+        if(p.kind!=='Relation'||!['<','≤','>','≥'].includes(p.op)||lhs.kind!=='Binary'||!['*','·'].includes(lhs.op))
+          return err(m[1],'Expected an inequality with two factors on its left side.');
+        return N('RewriteWithSigns',[p,N('Sign',[lhs.args[0]],{sign:m[2]}),N('Sign',[lhs.args[1]],{sign:m[3]})]);
+      }
+      // Restrictions of convergence and uniform bounds.
+      if((m=match('at each fixed @ use :mode convergence from :mode convergence and the fact that @ is closed under limits of convergent sequences'))){
+        return N('Forall',[binder([m[0]]),N('Use',[N('ConvergenceImplication',[],{from:m[2],to:m[1]}),
+          N('SequentiallyClosed',[term(m[3],'set')])])]);
+      }
+      if((m=match('the :bound @ tends to :normalization independently of @ , giving one cutoff for all points'))){
+        const limit=N('Converges',[term(m[1],'number'),N('Number',[],{value:m[2]==='zero'?'0':'1',type:'Real'})]);
+        return N('Then',[N('IndependentOf',[limit,term(m[3])]),N('UniformCutoff',[])]);
+      }
+      if((m=match('for either endpoint order the subinterval lies in @ , so it inherits the :mode error bound'))){
+        const subinterval=ref('subinterval','Set Real',ts.slice(4,6));
+        return N('Restriction',[N('Subset',[subinterval,term(m[0],'set')]),N('InheritErrorBound',[subinterval],{mode:m[1]})],{endpointOrder:'either'});
+      }
+      if((m=match('for the :stage equality , use that @ has the same limit as @')))
+        return N('Use',[N('SameLimit',[term(m[1]),term(m[2])])],{stage:m[0]});
+      if((m=match(':verb @ , giving the range condition for the :stage iterate'))){
+        const relation=proposition(m[1]);
+        if(!['Chain','Relation'].includes(relation.kind))return err(m[1],'A range estimate needs a comparison.');
+        return N('Provides',[relation,N('RangeCondition',[],{stage:m[2]})]);
+      }
+      if((m=match('@ is :property , meeting the hypothesis for differentiating the integral')))
+        return N('Provides',[predicate(m[0],predicates[m[1]]),N('DifferentiationHypothesis',[])]);
+      return null;
+    }
     function op(ts,depth=0){
       if(!ts.length||depth>20)return null;
       const str=surface(ts), sub=part=>op(part,depth+1);
       const first=key(ts[0]);
+      const narrative=prose(ts,sub);
+      if(narrative)return narrative;
       const uses=seek(ts,'to choose',1);
       if(first==='use' && uses>1){
         const method=reason(ts.slice(1,uses));if(!method)return null;
@@ -435,7 +667,7 @@ const ProofDomain = (() => {
       if(str==='let @ be a real number'||str==='let @ be an integer'||str==='let @ be a positive integer'){
         return N('Fix',[binder([...ts.slice(3),ts[1]])]);
       }
-      if(['since','because','from','if','when','given'].includes(first)){
+      if(['since','because','from','if','when','given','as'].includes(first)){
         const comma=seek(ts,',',1);
         let at=comma;
         if(at===-1 && ['from','when','given'].includes(first)&&starts(ts.slice(1),'@'))at=2;
@@ -543,7 +775,12 @@ const ProofDomain = (() => {
           const method=reason(j<0?direct:direct.slice(0,j));if(!method)return null;
           const arg=j<0?[]:j===direct.length-2?[term(direct.at(-1))]:[null];
           const target=ts.slice(i+p.split(' ').length);
-          return N('Apply',[method,...arg,claim(target)]);
+          const asserted=claim(target);
+          if(method.kind==='Method' && !arg.length && p==='to show that'){
+            if(!direct.some(t=>t.value==='('))api.hint(direct,'method');
+            return N('Apply',[asserted],{roles:['conclusion']});
+          }
+          return N('Apply',[method,...arg,asserted]);
         }
         const to=seek(ts,'to',1);
         if(to>1&&to===ts.length-2)return N('Apply',[reason(ts.slice(1,to)),term(ts.at(-1))]);

@@ -10,12 +10,6 @@
     "phrase": "{F} is the Fourier transform of {f}"
   },
   {
-    "name": "Conjugate reflection",
-    "meaning": "The conjugate reflection of $f$ is $g(x)=\\overline{f(-x)}$.",
-    "phrase": "{g} is the conjugate reflection of {f}",
-    "lean": "def conjugateReflection (f : ℝ → ℂ) (x : ℝ) : ℂ := star (f (-x))"
-  },
-  {
     "name": "Convolution",
     "meaning": "The convolution is $(f*g)(x)=\\int_{\\mathbb R} f(x-t)g(t)\\,dt$ wherever the integral exists.",
     "phrase": "{h} is the convolution of {f} and {g}"
@@ -35,10 +29,5 @@
     "name": "L² convergence",
     "meaning": "A sequence $f_n$ converges in $L^2$ to $f$ when $\\int|f_n-f|^2\\to0$.",
     "phrase": "{f_n} converges to {f} in L²"
-  },
-  {
-    "name": "Plancherel identity",
-    "meaning": "In the given Fourier convention the identity is $\\int|\\widehat f|^2=\\int|f|^2$ for $f\\in L^1\\cap L^2$.",
-    "phrase": "The Fourier transform preserves the L² norm of {f}"
   }
 ]

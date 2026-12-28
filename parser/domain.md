@@ -29,6 +29,13 @@ For example, “For each integer $k$ choose $z$ such that $z>k$ and $z<k+2$.” 
 
 An assignment needs an equation with a named target and distinct formal parameters. A witness binder needs a name, a declaration or a constraint on a variable. A term cannot supply a proposition or vice versa. Known scalar, function and set types are checked for the roles that require them. Unknown term types can remain unresolved. The dedicated binders extension manages publication of names on its own successful paths. Domain-only binders record local syntax and do not establish persistent proof state.
 
-The shared parser separates prefix hints. Recognized suffixes and citations retain advisory spans. A calculation beginning with an equality or inequality gets an explicit hole for the previous expression. Unresolved referents such as “their interiors” are also contextual. A failed parse is unsupported and supplies no fallback proposition. This is a finite grammar for experiments, not a proof checker or a translation to Lean.
+The shared parser separates prefix hints. Recognized suffixes and citations retain advisory spans. A calculation beginning with an equality or inequality keeps the immediately preceding mathematical expression with its atom index. Without that context it gets an explicit typed hole. Unresolved referents such as “their interiors” are also contextual. A failed parse is unsupported and supplies no fallback proposition. This is a finite grammar for experiments, not a proof checker or a translation to Lean.
 
 Run `node tests/domain.cjs` to test varied names, nesting, malformed inputs, slot types, contextual holes and hint erasure. The tests reuse the production tokenizer and mathematical parser.
+
+
+## Explanatory writing
+
+A lexical slot grammar distinguishes plans and hopes from assertions. It parses numbered equation references, orientation of equation sides, approximation goals, named iteration methods, convergence restrictions, integral evaluations, changes of variables and factor signs. A method such as “We try to …” creates an explanation, with the intended operation as a child. It does not assert the success of the method. Contextual arguments such as “the integrand” retain a grammatical role and source span.
+
+The end-to-end checks run both controlled projections of U08. They check that every math token has a parsed mathematical descendant, that each authored advisory span is present, and that display continuations carry their operator span and preceding expression. These checks cover syntax, not the mathematical validity of the arguments.

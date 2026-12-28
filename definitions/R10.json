@@ -31,11 +31,6 @@
     "phrase": "{A} and {B} form a balanced cut of {X}"
   },
   {
-    "name": "Misplaced vertex",
-    "meaning": "After each fine part is assigned to its concentrated parent, a vertex is misplaced if it lies outside the parent assigned to its part.",
-    "phrase": "{v} is misplaced under assignment {a}"
-  },
-  {
     "name": "Tower of twos",
     "meaning": "Set $T(0)=1$ and $T(j+1)=2^{T(j)}$. The integer $j$ is the tower height.",
     "phrase": "{t} is the height-{j} tower of twos",

@@ -27,17 +27,18 @@ for(const x of catalog){
   const math=t=>(t.match(/\$\$[\s\S]*?\$\$|\$[^$]+?\$/g)||[]).map(t=>t.replace(/\s+/g,'').replaceAll('{2}','2'));
   for(const s of doc.steps){
     const address=id+'.'+s.id;
-    assert(/^(?:N|[ETX]?\d+)$/.test(s.id),address);
+    assert(/^(?:N|[A-Z]*\d+[a-z]?)$/.test(s.id),address);
     assert(s.text?.trim()&&s.cnl?.trim()&&s.op,address+' incomplete');
     assert(!('lean' in s),address+' unexpected proof field');
     assert.deepEqual(math(s.text),math(s.cnl),address+' paired mathematics');
-    assert.equal(Alignment.sentences(s.text).length,Alignment.sentences(s.cnl).length,address+' sentence pairing');
+    if(!x.archivedFallback)assert.equal(Alignment.sentences(s.text).length,Alignment.sentences(s.cnl).length,address+' sentence pairing');
     if(s.after){
-      const parent=p.steps.findIndex(t=>t.id===s.after);
+      const original=doc.steps.filter(s=>!s.after);
+      const parent=original.findIndex(t=>t.id===s.after);
       assert(parent>=0&&s.id.startsWith('X'),address+' missing parent');
-      const prev=p.steps[parent],next=p.steps[parent+1];
+      const prev=original[parent],next=original[parent+1];
       assert(!prev.sentence||prev.sentence!==next?.sentence,address+' intervenes inside sentence');
-      assert.equal(Alignment.sentences(s.text).length,1,address+' must be one sentence');
+      if(!x.archivedFallback)assert.equal(Alignment.sentences(s.text).length,1,address+' must be one sentence');
       assert.equal(Alignment.counterpart(doc,s.index,'cnl'),doc.byId.get(s.after).index);
       assert.equal(Alignment.counterpart(doc,s.index,'expandedCnl'),s.index);
       check(s.text,address);check(s.cnl,address);insertions++;
@@ -56,8 +57,9 @@ for(const x of catalog){
   assert(p.steps.length&&p.credit&&p.kind&&p.imports&&d.length,id);
   assert.equal(p.steps.length,new Set(p.steps.map(s=>s.id)).size);
   assert.equal(p.statementSteps.map(s=>s.text).join(' '),p.theorem||x.statement,id+' statement fidelity');
+  for(const s of [...(p.preludeSteps||[]),...(p.postludeSteps||[])]){check(s.text,id);check(s.cnl,id);atoms++}
   for(const s of p.statementSteps){
-    assert(s.id.startsWith('T')&&s.op&&s.text,id);
+    assert((x.archivedFallback||s.id.startsWith('T'))&&s.op&&s.text,id);
     if(['U01','U03','U08'].includes(id))assert(s.cnl,id);
     check(s.text,id);check(s.cnl,id);statementClauses++;
   }

@@ -1,230 +1,483 @@
 {
-  "kind": "adaptation",
-  "credit": "Adapted from Eric Lehman, F. Thomson Leighton and Albert R. Meyer, Mathematics for Computer Science (6 June 2018), © 2018 the authors. Source and adaptation under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Theorem 5.2.1, pp. 151–153. Selected source wording retained. The scoring rule and the two uses of induction are made explicit, and the calculation is retypeset.",
+  "kind": "source",
+  "heading": "Theorem 5.2.1.",
+  "credit": "Eric Lehman, F. Thomson Leighton and Albert R. Meyer, Mathematics for Computer Science, 6 June 2018, © 2018 the authors. Source and controlled English adaptation under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Retypeset, segmented and annotated.",
   "imports": [
-    "Strong induction on the positive integers"
+    "Strong induction on the positive integers",
+    "Scoring rule from §5.2.5, included in preludeSteps"
   ],
-  "steps": [
+  "source": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf#page=159",
+  "distribution": "CC BY-SA 3.0",
+  "preludeSteps": [
     {
-      "id": "01",
-      "op": "Explain",
-      "text": "A move splits one stack into two nonempty stacks of sizes $a,b$ and scores $ab$ points. Play ends when every stack has size one.",
-      "cnl": "Each move divides one stack into two nonempty stacks of sizes $a,b$ and earns $ab$ points. The game ends when all stacks have size one."
+      "id": "P01",
+      "op": "Heading",
+      "text": "5.2.5 The Stacking Game",
+      "cnl": "5.2.5 The Stacking Game",
+      "paragraph": true,
+      "page": 159,
+      "sentence": "P01"
     },
     {
-      "id": "02",
+      "id": "P02",
       "op": "Explain",
-      "text": "The proof is by strong induction.",
-      "cnl": "Use strong induction."
+      "text": "Here is another exciting game that’s surely about to sweep the nation!",
+      "cnl": "Here is another exciting game that will surely sweep the nation!",
+      "paragraph": true,
+      "page": 159,
+      "sentence": "P02"
     },
     {
-      "id": "03",
+      "id": "P03",
+      "op": "Fix",
+      "text": "You begin with a stack of $n$ boxes.",
+      "cnl": "Start with one stack of $n$ boxes.",
+      "paragraph": true,
+      "page": 159,
+      "sentence": "P03"
+    },
+    {
+      "id": "P04",
+      "op": "Explain",
+      "text": "Then you make a sequence of moves.",
+      "cnl": "Then perform a sequence of moves.",
+      "paragraph": false,
+      "page": 159,
+      "sentence": "P04"
+    },
+    {
+      "id": "P05",
       "op": "Define",
-      "text": "Let $P(n)$ be the proposition that every way of unstacking $n$ blocks gives a score of $n(n-1)/2$.",
-      "cnl": "Let $P(n)$ assert that each way of unstacking $n$ blocks yields the score $n(n-1)/2$."
+      "text": "In each move, you divide one stack of boxes into two nonempty stacks.",
+      "cnl": "In each move, divide one stack of boxes into two nonempty stacks.",
+      "paragraph": false,
+      "page": 159,
+      "sentence": "P05"
     },
     {
-      "id": "04",
-      "op": "Case",
-      "text": "Base case. If $n=1$, then there is only one block.",
-      "cnl": "Base case. If $n=1$, there is exactly one block."
+      "id": "P06",
+      "op": "Define",
+      "text": "The game ends when you have $n$ stacks, each containing a single box.",
+      "cnl": "End the game when there are $n$ stacks with one box in each.",
+      "paragraph": false,
+      "page": 159,
+      "sentence": "P06"
     },
     {
-      "id": "05",
-      "op": "Derive",
-      "text": "No moves are possible, and so the total score for the game is $1(1-1)/2=0$.",
-      "cnl": "No move is possible, so the total score is $1(1-1)/2=0$."
+      "id": "P07",
+      "op": "Define",
+      "text": "You earn points for each move; in particular, if you divide one stack of height $a+b$ into two stacks with heights $a$ and $b$, then you score $ab$ points for that move.",
+      "cnl": "Each move earns points, and splitting a stack of height $a+b$ into stacks of heights $a$ and $b$ earns $ab$ points.",
+      "paragraph": false,
+      "page": 159,
+      "sentence": "P07"
     },
     {
-      "id": "06",
-      "op": "Conclude",
-      "text": "Therefore, $P(1)$ is true.",
-      "cnl": "Hence $P(1)$ holds."
+      "id": "P08",
+      "op": "Define",
+      "text": "Your overall score is the sum of the points that you earn for each move.",
+      "cnl": "The total score is the sum of the scores of the individual moves.",
+      "paragraph": false,
+      "page": 159,
+      "sentence": "P08"
     },
     {
-      "id": "07",
-      "op": "Fix",
-      "text": "For the inductive step, fix $n\\ge1$.",
-      "cnl": "For the induction step, fix $n\\ge1$."
+      "id": "P09",
+      "op": "Question",
+      "text": "What strategy should you use to maximize your total score?",
+      "cnl": "Which strategy maximizes the total score?",
+      "paragraph": false,
+      "page": 159,
+      "sentence": "P09"
     },
     {
-      "id": "08",
-      "op": "Assume",
-      "text": "Suppose that $P(1),\\ldots,P(n)$ are all true.",
-      "cnl": "Assume that all of $P(1),\\ldots,P(n)$ hold."
+      "id": "P10",
+      "op": "Example",
+      "text": "As an example, suppose that we begin with a stack of $n=10$ boxes.",
+      "cnl": "For example, assume the initial stack contains $n=10$ boxes.",
+      "paragraph": true,
+      "page": 159,
+      "sentence": "P10"
     },
     {
-      "id": "09",
-      "op": "Fix",
-      "text": "Take any play starting with a stack of $n+1$ blocks.",
-      "cnl": "Fix any play that begins with one stack of $n+1$ blocks."
-    },
-    {
-      "id": "10",
-      "op": "Choose",
-      "text": "Let $a$ and $b$ be the sizes of the two stacks produced by its first move.",
-      "cnl": "Let $a$ and $b$ denote the sizes of the two stacks after the first move."
-    },
-    {
-      "id": "11",
-      "op": "Derive",
-      "text": "Since both stacks are nonempty and $a+b=n+1$, we have $1\\le a,b\\le n$.",
-      "cnl": "Since both stacks are nonempty and $a+b=n+1$, it follows that $1\\le a,b\\le n$."
-    },
-    {
-      "id": "12",
-      "op": "Derive",
-      "text": "The first move earns $ab$ points.",
-      "cnl": "The score for the first move is $ab$ points."
-    },
-    {
-      "id": "13",
+      "id": "P11",
       "op": "Explain",
-      "text": "Later moves only split stacks. Grouping them by which of the two original substacks they descend from gives two complete games, even if the moves alternate.",
-      "cnl": "Subsequent moves only split stacks. Group the moves by the original substack from which they descend to obtain two complete games, even when the moves alternate."
+      "text": "Then the game might proceed as shown in Figure 5.6.",
+      "cnl": "Figure 5.6 shows one possible play.",
+      "paragraph": false,
+      "page": 159,
+      "sentence": "P11"
     },
     {
-      "id": "14",
-      "op": "Apply",
-      "text": "By $P(a)$, unstacking the first substack contributes $a(a-1)/2$ points.",
-      "hint": {
-        "wording": "By $P(a)$",
-        "field": "text"
-      },
-      "cnl": "By $P(a)$, the first substack contributes $a(a-1)/2$ points."
+      "id": "P12",
+      "op": "Question",
+      "text": "Can you find a better strategy?",
+      "cnl": "Is there a better strategy?",
+      "paragraph": false,
+      "page": 159,
+      "sentence": "P12"
     },
     {
-      "id": "15",
-      "op": "Apply",
-      "text": "By $P(b)$, unstacking the second contributes $b(b-1)/2$ points.",
-      "hint": {
-        "wording": "By $P(b)$",
-        "field": "text"
-      },
-      "cnl": "By $P(b)$, the second substack contributes $b(b-1)/2$ points."
+      "id": "P13",
+      "op": "Heading",
+      "text": "Analyzing the Game",
+      "cnl": "Analyzing the Game",
+      "paragraph": true,
+      "page": 159,
+      "sentence": "P13"
     },
     {
-      "id": "16",
-      "op": "Derive",
-      "text": "The total score is therefore $$ab+\\frac{a(a-1)}2+\\frac{b(b-1)}2.$$",
-      "cnl": "Therefore the total score is $$ab+\\frac{a(a-1)}2+\\frac{b(b-1)}2.$$"
+      "id": "P14",
+      "op": "Explain",
+      "text": "Let’s use strong induction to analyze the unstacking game.",
+      "cnl": "Use strong induction to analyze the unstacking game.",
+      "paragraph": true,
+      "page": 159,
+      "sentence": "P14"
     },
     {
-      "id": "17",
-      "op": "Rewrite",
-      "text": "Collecting terms gives $\\big((a+b)^2-(a+b)\\big)/2$.",
-      "cnl": "Collect the terms to obtain $\\big((a+b)^2-(a+b)\\big)/2$."
-    },
-    {
-      "id": "18",
-      "op": "Rewrite",
-      "text": "Substituting $a+b=n+1$ gives $(n+1)n/2$.",
-      "cnl": "Substitute $a+b=n+1$ to obtain $(n+1)n/2$."
-    },
-    {
-      "id": "19",
-      "op": "Conclude",
-      "text": "This shows that $P(1),P(2),\\ldots,P(n)$ imply $P(n+1)$.",
-      "cnl": "This proves that $P(1),P(2),\\ldots,P(n)$ imply $P(n+1)$."
-    },
-    {
-      "id": "20",
-      "op": "Conclude",
-      "text": "Therefore, the claim is true by strong induction.",
-      "cnl": "The claim therefore follows by strong induction."
+      "id": "P15",
+      "op": "Explain",
+      "text": "We’ll prove that your score is determined entirely by the number of boxes—your strategy is irrelevant!",
+      "cnl": "We will prove that the number of boxes alone determines the score, independently of the strategy!",
+      "paragraph": false,
+      "page": 159,
+      "sentence": "P15"
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
-      "op": "Given",
-      "text": "Unstacking $n$ blocks",
-      "cnl": "Every way of unstacking $n$ blocks"
-    },
-    {
-      "id": "T02",
-      "op": "Conclusion",
-      "text": "always scores $n(n-1)/2$ under the book’s scoring rule.",
-      "cnl": "gives a score of $n(n-1)/2$ under the book’s scoring rule."
+      "op": "Claim",
+      "text": "Every way of unstacking $n$ blocks gives a score of $n(n-1)/2$ points.",
+      "cnl": "Each way of unstacking $n$ blocks gives a total of $n(n-1)/2$ points.",
+      "paragraph": true,
+      "page": 159,
+      "sentence": "H01"
     }
   ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Explain",
+      "text": "There are a couple technical points to notice in the proof:",
+      "cnl": "Note the following two technical points in the proof:",
+      "paragraph": true,
+      "page": 159,
+      "sentence": "01"
+    },
+    {
+      "id": "02",
+      "op": "Explain",
+      "text": "The template for a strong induction proof mirrors the one for ordinary induction.",
+      "cnl": "The form of a proof by strong induction follows that of ordinary induction.",
+      "paragraph": true,
+      "page": 159,
+      "sentence": "02"
+    },
+    {
+      "id": "03",
+      "op": "Explain",
+      "text": "As with ordinary induction, we have some freedom to adjust indices.",
+      "cnl": "As in ordinary induction, we may adjust the indices.",
+      "paragraph": true,
+      "page": 159,
+      "sentence": "03"
+    },
+    {
+      "id": "04",
+      "op": "Explain",
+      "text": "In this case, we prove $P(1)$ in the base case and prove that $P(1),\\ldots,P(n)$ imply $P(n+1)$ for all $n\\ge1$ in the inductive step.",
+      "cnl": "Here prove $P(1)$ in the base case and prove that $P(1),\\ldots,P(n)$ imply $P(n+1)$ for every $n\\ge1$ in the inductive step.",
+      "paragraph": false,
+      "page": 159,
+      "sentence": "04"
+    },
+    {
+      "id": "05",
+      "op": "Diagram",
+      "text": "$$\\begin{array}{llllllllllrl}&&&\\textbf{Stack Heights}&&&&&&&&\\textbf{Score}\\\\\\underline{10}\\\\5&\\underline5&&&&&&&&&&25\\text{ points}\\\\\\underline5&3&2&&&&&&&&&6\\\\\\underline4&3&2&1&&&&&&&&4\\\\2&\\underline3&2&1&2&&&&&&&4\\\\\\underline2&2&2&1&2&1&&&&&&2\\\\1&\\underline2&2&1&2&1&1&&&&&1\\\\1&1&\\underline2&1&2&1&1&1&&&&1\\\\1&1&1&1&\\underline2&1&1&1&1&&&1\\\\1&1&1&1&1&1&1&1&1&1&&1\\\\\\hline&&&&&&\\textbf{Total Score}&&&&=&45\\text{ points}\\end{array}$$",
+      "cnl": "$$\\begin{array}{llllllllllrl}&&&\\textbf{Stack Heights}&&&&&&&&\\textbf{Score}\\\\\\underline{10}\\\\5&\\underline5&&&&&&&&&&25\\text{ points}\\\\\\underline5&3&2&&&&&&&&&6\\\\\\underline4&3&2&1&&&&&&&&4\\\\2&\\underline3&2&1&2&&&&&&&4\\\\\\underline2&2&2&1&2&1&&&&&&2\\\\1&\\underline2&2&1&2&1&1&&&&&1\\\\1&1&\\underline2&1&2&1&1&1&&&&1\\\\1&1&1&1&\\underline2&1&1&1&1&&&1\\\\1&1&1&1&1&1&1&1&1&1&&1\\\\\\hline&&&&&&\\textbf{Total Score}&&&&=&45\\text{ points}\\end{array}$$",
+      "paragraph": true,
+      "page": 160,
+      "sentence": "05"
+    },
+    {
+      "id": "06",
+      "op": "Caption",
+      "text": "Figure 5.6 An example of the stacking game with $n=10$ boxes.",
+      "cnl": "Figure 5.6 An example of the stacking game for $n=10$ boxes.",
+      "paragraph": true,
+      "page": 160,
+      "sentence": "06"
+    },
+    {
+      "id": "07",
+      "op": "Explain",
+      "text": "On each line, the underlined stack is divided in the next step.",
+      "cnl": "The underlined stack on each line is divided in the next move.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "07"
+    },
+    {
+      "id": "08",
+      "op": "Induct",
+      "text": "Proof. The proof is by strong induction.",
+      "cnl": "Proof. Use strong induction.",
+      "paragraph": true,
+      "page": 160,
+      "sentence": "08"
+    },
+    {
+      "id": "09",
+      "op": "Define",
+      "text": "Let $P(n)$ be the proposition that every way of unstacking $n$ blocks gives a score of $n(n-1)/2$.",
+      "cnl": "Let $P(n)$ mean that every way of unstacking $n$ blocks gives a score of $n(n-1)/2$.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "09"
+    },
+    {
+      "id": "10",
+      "op": "Case",
+      "text": "Base case: If $n=1$, then there is only one block.",
+      "cnl": "Base case: If $n=1$, there is exactly one block.",
+      "paragraph": true,
+      "page": 160,
+      "sentence": "10"
+    },
+    {
+      "id": "11",
+      "op": "Derive",
+      "text": "No moves are possible, and so the total score for the game is $1(1-1)/2=0$.",
+      "cnl": "No move is possible, so the total score is $1(1-1)/2=0$.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "11"
+    },
+    {
+      "id": "12",
+      "op": "Conclude",
+      "text": "Therefore, $P(1)$ is true.",
+      "cnl": "Hence $P(1)$ holds.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "12"
+    },
+    {
+      "id": "13",
+      "op": "Explain",
+      "text": "Inductive step: Now we must show that $P(1),\\ldots,P(n)$ imply $P(n+1)$ for all $n\\ge1$.",
+      "cnl": "Inductive step: We must show that $P(1),\\ldots,P(n)$ imply $P(n+1)$ for each $n\\ge1$.",
+      "paragraph": true,
+      "page": 160,
+      "sentence": "13"
+    },
+    {
+      "id": "14",
+      "op": "Assume",
+      "text": "So assume that $P(1),\\ldots,P(n)$ are all true",
+      "cnl": "Assume that $P(1),\\ldots,P(n)$ all hold",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "14"
+    },
+    {
+      "id": "15",
+      "op": "Fix",
+      "text": "and that we have a stack of $n+1$ blocks.",
+      "cnl": "and that there is a stack of $n+1$ blocks.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "14"
+    },
+    {
+      "id": "16",
+      "op": "Choose",
+      "text": "The first move must split this stack into substacks with positive sizes $a$ and $b$ where $a+b=n+1$ and $0<a,b\\le n$.",
+      "cnl": "The first move splits the stack into substacks of positive sizes $a$ and $b$ such that $a+b=n+1$ and $0<a,b\\le n$.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "15"
+    },
+    {
+      "id": "17",
+      "op": "Derive",
+      "text": "Now the total score for the game is the sum of points for this first move plus points obtained by unstacking the two resulting substacks:",
+      "cnl": "The total score is the sum of the first move’s score and the scores from unstacking the two resulting substacks:",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "16"
+    },
+    {
+      "id": "18",
+      "op": "Rewrite",
+      "text": "$$\\begin{aligned}\\text{total score}&=\\text{(score for 1st move)}\\\\&\\quad+\\text{(score for unstacking }a\\text{ blocks)}\\\\&\\quad+\\text{(score for unstacking }b\\text{ blocks)}\\end{aligned}$$",
+      "cnl": "$$\\begin{aligned}\\text{total score}&=\\text{(score for 1st move)}\\\\&\\quad+\\text{(score for unstacking }a\\text{ blocks)}\\\\&\\quad+\\text{(score for unstacking }b\\text{ blocks)}\\end{aligned}$$",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "16"
+    },
+    {
+      "id": "19",
+      "op": "Apply",
+      "text": "$$=ab+\\frac{a(a-1)}{2}+\\frac{b(b-1)}{2}\\qquad\\text{by }P(a)\\text{ and }P(b)$$",
+      "cnl": "$$=ab+\\frac{a(a-1)}{2}+\\frac{b(b-1)}{2}\\qquad\\text{by }P(a)\\text{ and }P(b)$$",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "16"
+    },
+    {
+      "id": "20",
+      "op": "Rewrite",
+      "text": "$$=\\frac{(a+b)^2-(a+b)}{2}=\\frac{(a+b)((a+b)-1)}{2}$$",
+      "cnl": "$$=\\frac{(a+b)^2-(a+b)}{2}=\\frac{(a+b)((a+b)-1)}{2}$$",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "16"
+    },
+    {
+      "id": "21",
+      "op": "Rewrite",
+      "text": "$$=\\frac{(n+1)n}{2}$$",
+      "cnl": "$$=\\frac{(n+1)n}{2}$$",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "16"
+    },
+    {
+      "id": "22",
+      "op": "Conclude",
+      "text": "This shows that $P(1),P(2),\\ldots,P(n)$ imply $P(n+1)$.",
+      "cnl": "Thus $P(1),P(2),\\ldots,P(n)$ imply $P(n+1)$.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "17"
+    },
+    {
+      "id": "23",
+      "op": "Conclude",
+      "text": "Therefore, the claim is true by strong induction.",
+      "cnl": "By strong induction the claim follows.",
+      "paragraph": true,
+      "page": 161,
+      "sentence": "18"
+    }
+  ],
+  "postludeSteps": [],
   "insertions": [
     {
       "id": "X01",
-      "after": "01",
-      "op": "Derive",
-      "text": "Every move increases the number of stacks by one while preserving the number of blocks, so a play starting from one stack of $n$ blocks ends after $n-1$ moves.",
-      "cnl": "Each move adds one stack and preserves the block count, so a play from a single stack of $n$ blocks ends after $n-1$ moves."
+      "op": "Explain",
+      "text": "The proposition quantifies over all legal sequences of moves, including all choices of the first split.",
+      "cnl": "The proposition covers every legal play and every possible initial split.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "X01",
+      "after": "09"
     },
     {
       "id": "X02",
-      "after": "05",
       "op": "Explain",
-      "text": "A split into two nonempty stacks would require at least two blocks in the original stack.",
-      "cnl": "To split into two nonempty stacks, the original stack must contain at least two blocks."
+      "text": "Splitting a single block into two nonempty stacks would require at least two blocks.",
+      "cnl": "Two nonempty stacks require at least two blocks, so a single block cannot be split.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "X02",
+      "after": "11"
     },
     {
       "id": "X03",
-      "after": "09",
       "op": "Derive",
-      "text": "The initial stack has at least two blocks because $n\\ge1$, so a first move is required.",
-      "cnl": "Since the initial stack has at least two blocks by $n\\ge1$, a first move is necessary."
+      "text": "Because $n\\ge1$, the initial stack contains at least two blocks and requires a first move.",
+      "cnl": "By $n\\ge1$ the initial stack has at least two blocks, so a first move is necessary.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "X03",
+      "after": "15"
     },
     {
       "id": "X04",
-      "after": "10",
       "op": "Derive",
-      "text": "Conservation of the number of blocks gives $a+b=n+1$.",
-      "cnl": "Since the block count is unchanged, $a+b=n+1$."
+      "text": "Since $a+b=n+1$ and both sizes are positive integers, neither can exceed $n$.",
+      "cnl": "From $a+b=n+1$ and positivity of both integer sizes, neither size exceeds $n$.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "X04",
+      "after": "16"
     },
     {
       "id": "X05",
-      "after": "11",
       "op": "Explain",
-      "text": "In detail, $b\\ge1$ forces $a\\le n$, and $a\\ge1$ forces $b\\le n$.",
-      "cnl": "Specifically, $b\\ge1$ implies $a\\le n$ and $a\\ge1$ implies $b\\le n$."
+      "text": "Every later move splits a descendant of exactly one of the two first substacks, so grouping the moves by that origin gives two separate complete plays.",
+      "cnl": "Group the later moves by their unique originating substack to obtain two complete plays.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "X05",
+      "after": "16"
     },
     {
       "id": "X06",
-      "after": "13",
-      "op": "Explain",
-      "text": "A move in one group changes neither the stack sizes nor the points available for a move in the other group.",
-      "cnl": "Each move in one group preserves all stack sizes and move scores in the other group."
+      "op": "Apply",
+      "text": "The scoring rule awards $ab$ points for the initial split.",
+      "cnl": "The initial split scores $ab$ by the rule.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "X06",
+      "after": "16"
     },
     {
       "id": "X07",
-      "after": "13",
-      "op": "Derive",
-      "text": "Both groups end with only singleton stacks because that is the stopping condition for the entire play.",
-      "cnl": "By the stopping condition for the whole play, each group ends with stacks of size one."
+      "op": "Apply",
+      "text": "By $P(a)$ the first group contributes $a(a-1)/2$ points, even if moves from the second group intervene.",
+      "cnl": "Apply $P(a)$ to obtain $a(a-1)/2$ points for the first group independently of the interleaving.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "X07",
+      "after": "16"
     },
     {
       "id": "X08",
-      "after": "15",
-      "op": "Explain",
-      "text": "If either size is one, its contribution is zero by the base case, so the same formulas still apply.",
-      "cnl": "For either substack of size one, the base case gives zero points and the formula remains valid."
+      "op": "Apply",
+      "text": "By $P(b)$ the second group contributes $b(b-1)/2$ points.",
+      "cnl": "Apply $P(b)$ to get $b(b-1)/2$ points for the second group.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "X08",
+      "after": "16"
     },
     {
       "id": "X09",
-      "after": "16",
       "op": "Rewrite",
-      "text": "Over a common denominator of two, the numerator becomes $2ab+a^2-a+b^2-b$.",
-      "cnl": "Using denominator two gives the numerator $2ab+a^2-a+b^2-b$."
+      "text": "With a common denominator of two, the numerator is $2ab+a^2-a+b^2-b=(a+b)^2-(a+b)$.",
+      "cnl": "Bring the summands over denominator two to obtain the numerator $2ab+a^2-a+b^2-b=(a+b)^2-(a+b)$.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "X09",
+      "after": "21"
     },
     {
       "id": "X10",
-      "after": "17",
-      "op": "Derive",
-      "text": "Here $a^2+2ab+b^2=(a+b)^2$, while the two linear terms sum to $-(a+b)$.",
-      "cnl": "Use $a^2+2ab+b^2=(a+b)^2$ and combine the linear terms into $-(a+b)$."
+      "op": "Explain",
+      "text": "The substitution $a+b=n+1$ eliminates the two individual substack sizes from the result.",
+      "cnl": "Use $a+b=n+1$ to remove the individual substack sizes from the expression.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "X10",
+      "after": "21"
     },
     {
       "id": "X11",
-      "after": "18",
       "op": "Explain",
-      "text": "The final expression depends only on the initial size $n+1$, so no choice made during play can affect it.",
-      "cnl": "Since only the initial size $n+1$ occurs in the result, the choices during play do not affect it."
+      "text": "No restriction was placed on the first split or on any later moves apart from the rules of the game.",
+      "cnl": "The first split and later moves were arbitrary among all legal choices.",
+      "paragraph": false,
+      "page": 160,
+      "sentence": "X11",
+      "after": "22"
     }
-  ]
+  ],
+  "proofPrefix": false,
+  "theorem": "Every way of unstacking $n$ blocks gives a score of $n(n-1)/2$ points."
 }

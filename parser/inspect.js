@@ -52,6 +52,17 @@ const ParsePanel=(()=>{
       add('p','The grammar consumed this clause. This does not establish its truth or certify a Lean expression.');
       if(ast.holes.length)add('p','Context needed for '+ast.holes.map(h=>h.role+' ('+h.type+')').join(', ')+'.');
       for(const h of ast.hints)add('p','Optional hint ['+h.start+', '+h.end+') · '+h.wording);
+      for(const h of ast.hints)if(h.payload){
+        add('h3','Search hint · '+h.payload.resolution);
+        add('pre',JSON.stringify(h.payload,null,2));
+      }
+      if(ast.calc){
+        const c=ast.calc;
+        add('h3',c.conclusion?'Inferred local fact · open':'Calculation · no inferred fact');
+        add('p',c.edges.map(e=>e.op+(e.hints.length?' '+e.hints.map(h=>h.display).join(' '):'')).join('  ·  '));
+        add('p',c.edges.length+' open comparisons. The current goal is unchanged.');
+        add('pre',JSON.stringify(c.conclusion||c.diagnostic,null,2));
+      }
       add('h3','Operation tree');
       add('pre',JSON.stringify(ast,null,2));
     }
@@ -74,5 +85,10 @@ const ParsePanel=(()=>{
       get('parse-out').replaceChildren();get('parse-status').textContent='Edited · Run parser to update';
     };
   }
-  return {start,load,status};
+  function result(s,mode){return table[mode]?.get(s.id)}
+  function stats(mode){
+    const records=[...table[mode].values()];
+    return {total:records.length,drafts:records.filter(r=>!r.ast).length,holes:records.filter(r=>r.status==='contextual').length};
+  }
+  return {start,load,status,result,stats};
 })();

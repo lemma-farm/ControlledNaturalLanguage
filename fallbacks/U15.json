@@ -1,0 +1,301 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of the recursive tree theorem in Lehman, Leighton & Meyer, Mathematics for Computer Science, June 2018, §§7.6.1–2.",
+  "imports": [
+    "Structural induction on a recursively generated class",
+    "Recursion on the natural numbers"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Work with nodes that are either leaves or have two designated children, left and right.",
+      "cnl": "Take nodes that are leaves or that have two designated children called left and right."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "A finite path is a word of left and right moves that can be followed from the starting node.",
+      "cnl": "Define a finite path as a finite word of left and right moves valid from the starting node."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Write $D(T)$ for the nodes reached from $T$ by finite paths, including $T$ via the empty path.",
+      "cnl": "Let $D(T)$ consist of all nodes reached from $T$ by finite paths, with $T$ reached by the empty path."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "Sharing means that two different paths from the same start end at the very same node.",
+      "cnl": "Say that sharing occurs if two distinct paths from one start reach the same node."
+    },
+    {
+      "id": "05",
+      "op": "Explain",
+      "text": "Copies with identical shapes may still be different nodes.",
+      "cnl": "Identically shaped copies need not be the same node."
+    },
+    {
+      "id": "06",
+      "op": "Define",
+      "text": "An infinite path is a sequence of moves that can be followed for arbitrarily many steps without reaching a leaf.",
+      "cnl": "Define an infinite path as a sequence of moves that can be followed for arbitrarily many steps without meeting a leaf."
+    },
+    {
+      "id": "07",
+      "op": "Define",
+      "text": "Let $\\mathcal F$ consist of roots with neither sharing nor an infinite path.",
+      "cnl": "Define $\\mathcal F$ as the class of roots with no sharing and no infinite path."
+    },
+    {
+      "id": "08",
+      "op": "Define",
+      "text": "Let $\\mathcal R$ be the least class containing every leaf and admitting a branching root whenever both children belong to $\\mathcal R$ and their sets of reachable nodes are disjoint.",
+      "cnl": "Define $\\mathcal R$ as the least class containing all leaves and closed under adjoining a branching root when both children are in $\\mathcal R$ and their reachable sets are disjoint."
+    },
+    {
+      "id": "09",
+      "op": "Induct",
+      "text": "Prove $T\\in\\mathcal F$ by structural induction on $T\\in\\mathcal R$.",
+      "cnl": "To show $T\\in\\mathcal F$, use structural induction on $T\\in\\mathcal R$."
+    },
+    {
+      "id": "10",
+      "op": "Case",
+      "text": "At a leaf the empty path is the only path, so neither obstruction occurs.",
+      "cnl": "For a leaf only the empty path exists, so both obstructions are absent."
+    },
+    {
+      "id": "11",
+      "op": "Case",
+      "text": "Consider a branching constructor with children $L,R$ satisfying $D(L)\\cap D(R)=\\varnothing$.",
+      "cnl": "Take a branching root constructed from children $L,R$ with $D(L)\\cap D(R)=\\varnothing$."
+    },
+    {
+      "id": "12",
+      "op": "Assume",
+      "text": "By the induction hypotheses, $L,R\\in\\mathcal F$.",
+      "hint": {
+        "wording": "By the induction hypotheses",
+        "field": "text"
+      },
+      "cnl": "Use the induction hypotheses $L,R\\in\\mathcal F$."
+    },
+    {
+      "id": "13",
+      "op": "Derive",
+      "text": "An infinite path from $T$ would have an infinite tail from one of its children, which is impossible.",
+      "cnl": "An infinite path from $T$ would leave an impossible infinite path in a child after the first move."
+    },
+    {
+      "id": "14",
+      "op": "Derive",
+      "text": "A nonempty path cannot return to $T$, since repeating that path would give an infinite path.",
+      "cnl": "A nonempty path back to $T$ would give an infinite path by repetition, so no such return exists."
+    },
+    {
+      "id": "15",
+      "op": "Assume",
+      "text": "Suppose two different paths from $T$ have the same endpoint.",
+      "cnl": "Assume that two distinct paths starting at $T$ end at the same node."
+    },
+    {
+      "id": "16",
+      "op": "Derive",
+      "text": "Both must be nonempty by the exclusion of returns to $T$.",
+      "cnl": "Neither path is empty because a return to $T$ is impossible."
+    },
+    {
+      "id": "17",
+      "op": "Case",
+      "text": "If their first moves agree, deleting those moves witnesses sharing in one child, contrary to induction.",
+      "cnl": "If the first moves are equal, remove them to obtain sharing in the same child, contradicting the induction hypothesis."
+    },
+    {
+      "id": "18",
+      "op": "Case",
+      "text": "If their first moves differ, their endpoint belongs to $D(L)\\cap D(R)$, contrary to disjointness.",
+      "cnl": "If the first moves differ, the endpoint lies in $D(L)\\cap D(R)$, contradicting disjointness."
+    },
+    {
+      "id": "19",
+      "op": "Conclude",
+      "text": "This proves $\\mathcal R\\subseteq\\mathcal F$.",
+      "cnl": "Conclude that $\\mathcal R\\subseteq\\mathcal F$."
+    },
+    {
+      "id": "20",
+      "op": "Fix",
+      "text": "For the converse fix $T\\in\\mathcal F$.",
+      "cnl": "To prove the reverse inclusion, fix $T\\in\\mathcal F$."
+    },
+    {
+      "id": "21",
+      "op": "Assume",
+      "text": "Suppose $T\\notin\\mathcal R$.",
+      "cnl": "Assume that $T\\notin\\mathcal R$."
+    },
+    {
+      "id": "22",
+      "op": "Derive",
+      "text": "No $S\\in D(T)$ has sharing, since prepending a path from $T$ to $S$ would produce sharing at $T$.",
+      "cnl": "For each $S\\in D(T)$, sharing there would give sharing at the root by prefixing a path from $T$ to $S$, contrary to the condition on $T$."
+    },
+    {
+      "id": "23",
+      "op": "Fix",
+      "text": "Consider any $S\\in D(T)$ outside $\\mathcal R$.",
+      "cnl": "Fix any $S\\in D(T)$ not in $\\mathcal R$."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "It must branch because every leaf belongs to $\\mathcal R$.",
+      "cnl": "Since every leaf lies in $\\mathcal R$, this node must branch."
+    },
+    {
+      "id": "25",
+      "op": "Derive",
+      "text": "Its children have disjoint reachable sets, since a common endpoint would witness sharing at $S$.",
+      "cnl": "The children have disjoint reachable sets because a common endpoint would give sharing at $S$."
+    },
+    {
+      "id": "26",
+      "op": "Derive",
+      "text": "At least one child lies outside $\\mathcal R$, or the constructor would put $S$ in $\\mathcal R$.",
+      "cnl": "Some child is outside $\\mathcal R$, since otherwise the constructor places $S$ in $\\mathcal R$."
+    },
+    {
+      "id": "27",
+      "op": "Define",
+      "text": "Starting with $S_0=T$, take $S_{n+1}$ to be the left child of $S_n$ if that child lies outside $\\mathcal R$, and the right child otherwise.",
+      "cnl": "Set $S_0=T$ initially and choose $S_{n+1}$ as the left child of $S_n$ if that child is outside $\\mathcal R$, or as the right child otherwise."
+    },
+    {
+      "id": "28",
+      "op": "Derive",
+      "text": "Induction on $n$ gives $S_n\\in D(T)\\setminus\\mathcal R$ at every stage, so the rule always supplies a next move.",
+      "cnl": "By induction on $n$ obtain $S_n\\in D(T)\\setminus\\mathcal R$ for every stage, so the next move is always defined."
+    },
+    {
+      "id": "29",
+      "op": "Conclude",
+      "text": "These moves define an infinite path from $T$, contradicting $T\\in\\mathcal F$.",
+      "cnl": "The resulting sequence is an infinite path from $T$, contrary to $T\\in\\mathcal F$."
+    },
+    {
+      "id": "30",
+      "op": "Conclude",
+      "text": "Thus $\\mathcal F\\subseteq\\mathcal R$, proving equality.",
+      "cnl": "Conclude that $\\mathcal F\\subseteq\\mathcal R$ and therefore that the classes are equal."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Characterize recursive binary trees",
+      "cnl": "Show that a binary tree is recursive"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "by excluding infinite paths and shared subtrees.",
+      "cnl": "exactly when it has neither an infinite path nor a shared subtree."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "03",
+      "op": "Derive",
+      "text": "If $S\\in D(T)$ then $D(S)\\subseteq D(T)$ by concatenating a path to the intermediate node with a path from it.",
+      "cnl": "Given $S\\in D(T)$, infer $D(S)\\subseteq D(T)$ by path concatenation."
+    },
+    {
+      "id": "X02",
+      "after": "08",
+      "op": "Explain",
+      "text": "The least-class condition requires membership in $\\mathcal R$ to follow from finitely many applications of the leaf and branching rules.",
+      "cnl": "Membership in $\\mathcal R$ requires a finite derivation from the leaf and branching rules."
+    },
+    {
+      "id": "X03",
+      "after": "12",
+      "op": "Derive",
+      "text": "In particular, no infinite sequence of moves can continue in either $L$ or $R$.",
+      "cnl": "Neither $L$ nor $R$ admits an infinite path."
+    },
+    {
+      "id": "X04",
+      "after": "14",
+      "op": "Explain",
+      "text": "Returning to the very same node makes exactly the same sequence of child choices available again.",
+      "cnl": "After returning to the same node, the same choices of children remain valid."
+    },
+    {
+      "id": "X05",
+      "after": "16",
+      "op": "Derive",
+      "text": "If one path were empty, its endpoint would be $T$ and the other path would be a nonempty return.",
+      "cnl": "An empty path would end at $T$ and force the distinct path to be a nonempty return."
+    },
+    {
+      "id": "X06",
+      "after": "17",
+      "op": "Derive",
+      "text": "Removing a common first move preserves distinctness because otherwise the original paths would coincide.",
+      "cnl": "The remaining paths are distinct, since equal tails with a common first move give equal paths."
+    },
+    {
+      "id": "X07",
+      "after": "18",
+      "op": "Explain",
+      "text": "The two comparisons of first moves exhaust all pairs of nonempty paths.",
+      "cnl": "Every pair of nonempty paths has equal or distinct first moves."
+    },
+    {
+      "id": "X08",
+      "after": "22",
+      "op": "Derive",
+      "text": "Adding the same fixed prefix to two distinct words preserves their distinctness and their common endpoint.",
+      "cnl": "Prefixing both distinct paths by the same path preserves distinctness and the common endpoint."
+    },
+    {
+      "id": "X09",
+      "after": "25",
+      "op": "Derive",
+      "text": "Paths from the two children to a common node would acquire different first moves when extended back to $S$.",
+      "cnl": "Prefix paths to a common node by the different child choices at $S$ to obtain distinct paths."
+    },
+    {
+      "id": "X10",
+      "after": "27",
+      "op": "Explain",
+      "text": "The preference for the left child specifies a unique move even when both children fail to be recursive.",
+      "cnl": "If both children are nonrecursive, the rule uniquely selects the left child."
+    },
+    {
+      "id": "X11",
+      "after": "27",
+      "op": "Derive",
+      "text": "The initial node belongs to $D(T)\\setminus\\mathcal R$ by the empty path and the contradiction hypothesis.",
+      "cnl": "By the empty path and the contradiction hypothesis, the root lies in $D(T)\\setminus\\mathcal R$."
+    },
+    {
+      "id": "X12",
+      "after": "27",
+      "op": "Derive",
+      "text": "Following the selected child preserves reachability from $T$ and keeps the new node outside $\\mathcal R$.",
+      "cnl": "Each selected move preserves reachability from $T$ and nonmembership in $\\mathcal R$."
+    },
+    {
+      "id": "X13",
+      "after": "28",
+      "op": "Derive",
+      "text": "Every node on the resulting path branches because every leaf belongs to $\\mathcal R$.",
+      "cnl": "Since all leaves lie in $\\mathcal R$, every selected node branches."
+    }
+  ]
+}

@@ -37,25 +37,8 @@
     "lean": "def ExactAtMiddle {A B C : Type*} [Zero C] (f : A → B) (g : B → C) : Prop := ∀ b, g b = 0 ↔ ∃ a, f a = b"
   },
   {
-    "name": "Commutativity up to sign",
-    "meaning": "Two composites around a square agree up to sign if one equals the other multiplied by a fixed sign $+1$ or $-1$.",
-    "phrase": "{f} agrees with {g} up to sign.",
-    "lean": "def AgreeUpToSign {A B : Type*} [Neg B] (f g : A → B) : Prop := f = g ∨ ∀ a, f a = -(g a)"
-  },
-  {
-    "name": "Directed family of open sets",
-    "meaning": "The family is nonempty and each pair of members is contained in some common member.",
-    "phrase": "{U} is directed by inclusion."
-  },
-  {
     "name": "Cofinal family",
     "meaning": "A subfamily is cofinal under inclusion when each set in the original family is contained in some member of the subfamily.",
     "phrase": "{A} is cofinal in {B} under inclusion."
-  },
-  {
-    "name": "Maximal open set",
-    "meaning": "A member $P$ is maximal in the chosen collection if no other member properly contains $P$.",
-    "phrase": "{P} is maximal in {A} under inclusion.",
-    "lean": "def IsMaximalSet {X : Type*} (A : Set (Set X)) (P : Set X) : Prop := P ∈ A ∧ ∀ Q ∈ A, P ⊆ Q → Q = P"
   }
 ]

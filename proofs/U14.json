@@ -1,310 +1,1041 @@
 {
-  "kind": "reconstruction",
-  "credit": "Independent reconstruction of the max-flow min-cut argument. See Jeff Erickson, Algorithms, §§10.1–10.3.",
+  "kind": "source",
+  "flow": true,
+  "heading": "The Maxflow-Mincut Theorem",
+  "credit": "Jeff Erickson, Algorithms, 2019, © 2019 Jeff Erickson, §§10.1–10.3, pp. 328–333. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retypeset equations, excerpted figures, segmentation, controlled English and optional notes added.",
   "imports": [
-    "Extreme value theorem on compact subsets of finite-dimensional Euclidean space",
-    "Existence of a simple path between reachable vertices"
+    "Conservation of flow",
+    "Existence of a maximum feasible flow, implicit in the passage"
   ],
   "steps": [
     {
-      "id": "01",
-      "op": "Fix",
-      "text": "Let $G=(V,E)$ be a finite directed network with distinct terminals $s,t$ and finite capacities $c_e\\ge 0$.",
-      "cnl": "Fix a finite directed network $G=(V,E)$ with distinct terminals $s,t$ and finite capacities $c_e\\ge 0$."
-    },
-    {
       "id": "02",
+      "sentence": "02",
       "op": "Define",
-      "text": "A feasible flow assigns $0\\le f_e\\le c_e$ to each arc, with equal inflow and outflow at every vertex other than $s,t$.",
-      "cnl": "Call a flow feasible if it assigns $0\\le f_e\\le c_e$ to each arc and inflow equals outflow at each vertex except $s,t$."
+      "text": "An $(s,t)$-flow (or just a flow if the source and target vertices are clear from context) is a function $f:E\\to\\mathbb R$ that satisfies the following conservation constraint at every vertex $v$ except possibly $s$ and $t$: $$\\sum_u f(u\\to v)=\\sum_w f(v\\to w).$$",
+      "cnl": "Define an $(s,t)$-flow, or simply a flow for known terminals, as a function $f:E\\to\\mathbb R$ satisfying conservation at each vertex $v$ other than possibly $s$ and $t$, namely $$\\sum_u f(u\\to v)=\\sum_w f(v\\to w).$$",
+      "page": 328,
+      "pdfPage": 346,
+      "paragraph": true
     },
     {
       "id": "03",
-      "op": "Define",
-      "text": "Write $b_f(v)$ for the total outgoing flow at $v$ minus its total incoming flow.",
-      "cnl": "Define $b_f(v)$ as the outgoing flow at $v$ minus the incoming flow there, summing over all incident arcs of each kind."
+      "sentence": "03",
+      "op": "Explain",
+      "text": "In English, the total flow into $v$ is equal to the total flow out of $v$.",
+      "cnl": "The total flow entering $v$ equals the total flow leaving $v$.",
+      "page": 328,
+      "pdfPage": 346,
+      "paragraph": false
     },
     {
       "id": "04",
+      "sentence": "04",
       "op": "Define",
-      "text": "The flow value is $|f|=b_f(s)$.",
-      "cnl": "Define the value of the flow by $|f|=b_f(s)$."
+      "text": "To keep the notation simple, we define $f(u\\to v)=0$ if there is no edge $u\\to v$ in the graph.",
+      "cnl": "For convenience put $f(u\\to v)=0$ whenever the graph has no edge $u\\to v$.",
+      "page": 328,
+      "pdfPage": 346,
+      "paragraph": false
     },
     {
       "id": "05",
-      "op": "Fix",
-      "text": "Consider any cut $S\\subseteq V$ with $s\\in S$ and $t\\notin S$.",
-      "cnl": "Fix an arbitrary cut $S\\subseteq V$ satisfying $s\\in S$ and $t\\notin S$."
+      "sentence": "05",
+      "op": "Define",
+      "text": "The value of the flow $f$, denoted $|f|$, is the total net flow out of the source vertex $s$: $$|f|:=\\sum_w f(s\\to w)-\\sum_u f(u\\to s).$$",
+      "cnl": "Define the value of $f$, written $|f|$, as the net outflow at the source $s$ given by $$|f|:=\\sum_w f(s\\to w)-\\sum_u f(u\\to s).$$",
+      "page": 328,
+      "pdfPage": 346,
+      "paragraph": true
     },
     {
       "id": "06",
-      "op": "Define",
-      "text": "Write $\\delta^+(S)$ and $\\delta^-(S)$ for the arcs leaving and entering $S$, respectively.",
-      "cnl": "Denote by $\\delta^+(S)$ and $\\delta^-(S)$ the sets of arcs leaving and entering $S$, respectively."
+      "sentence": "06",
+      "op": "Claim",
+      "text": "It’s not hard to prove that $|f|$ is also equal to the total net flow into the target vertex $t$, as follows.",
+      "cnl": "We show directly that $|f|$ equals the net inflow at the target $t$.",
+      "page": 329,
+      "pdfPage": 347,
+      "paragraph": false
     },
     {
       "id": "07",
+      "sentence": "07",
       "op": "Define",
-      "text": "The cut capacity is $C(S)=\\sum_{e\\in\\delta^+(S)}c_e$.",
-      "cnl": "Define the capacity of this cut by $C(S)=\\sum_{e\\in\\delta^+(S)}c_e$."
+      "text": "To simplify notation, let $\\partial f(v)$ denote the total net flow out of any vertex $v$: $$\\partial f(v):=\\sum_u f(u\\to v)-\\sum_w f(v\\to w).$$",
+      "cnl": "For convenience denote the net outflow at any vertex by $\\partial f(v)$, with vertex $v$ and the displayed definition $$\\partial f(v):=\\sum_u f(u\\to v)-\\sum_w f(v\\to w).$$",
+      "page": 329,
+      "pdfPage": 347,
+      "paragraph": false
     },
     {
       "id": "08",
+      "sentence": "08",
       "op": "Derive",
-      "text": "Conservation gives $\\sum_{v\\in S} b_f(v)=|f|$.",
-      "cnl": "By conservation, obtain $\\sum_{v\\in S} b_f(v)=|f|$."
+      "text": "The conservation constraint implies that $\\partial f(v)=0$ or every vertex $v$ except $s$ and $t$, so $$\\sum_v\\partial f(v)=\\partial f(s)+\\partial f(t).$$",
+      "cnl": "Conservation gives $\\partial f(v)=0$ for each vertex $v$ other than $s$ and $t$, hence $$\\sum_v\\partial f(v)=\\partial f(s)+\\partial f(t).$$",
+      "page": 329,
+      "pdfPage": 347,
+      "paragraph": false
     },
     {
       "id": "09",
+      "sentence": "09",
       "op": "Derive",
-      "text": "Each internal arc contributes once with each sign, so $|f|=\\sum_{e\\in\\delta^+(S)} f_e-\\sum_{e\\in\\delta^-(S)} f_e$.",
-      "cnl": "Cancel the positive and negative contributions of each internal arc to obtain $|f|=\\sum_{e\\in\\delta^+(S)} f_e-\\sum_{e\\in\\delta^-(S)} f_e$."
+      "text": "On the other hand, any flow that leaves one vertex must enter another vertex, so we must have $\\sum_v\\partial f(v)=0$.",
+      "cnl": "Since flow leaving one vertex enters another, $\\sum_v\\partial f(v)=0$.",
+      "page": 329,
+      "pdfPage": 347,
+      "paragraph": false
     },
     {
       "id": "10",
-      "op": "Rewrite",
-      "text": "Subtracting from the capacity gives $$C(S)-|f|=\\sum_{e\\in\\delta^+(S)}(c_e-f_e)+\\sum_{e\\in\\delta^-(S)}f_e.$$",
-      "cnl": "Subtract the flow value from the cut capacity to obtain $$C(S)-|f|=\\sum_{e\\in\\delta^+(S)}(c_e-f_e)+\\sum_{e\\in\\delta^-(S)}f_e.$$"
+      "sentence": "10",
+      "op": "Conclude",
+      "text": "It follows immediately that $|f|=\\partial f(s)=-\\partial f(t)$.",
+      "cnl": "Conclude directly that $|f|=\\partial f(s)=-\\partial f(t)$.",
+      "page": 329,
+      "pdfPage": 347,
+      "paragraph": false
     },
     {
       "id": "11",
-      "op": "Conclude",
-      "text": "The capacity bounds make each summand nonnegative, so every cut bounds every flow from above.",
-      "cnl": "Since the capacity bounds make all terms nonnegative, the value of any flow is at most the capacity of any cut."
+      "sentence": "11",
+      "op": "Assume",
+      "text": "Now suppose we have another function $c:E\\to\\mathbb R_{\\ge0}$ that assigns a non-negative capacity $c(e)$ to each edge $e$.",
+      "cnl": "Assume there is a function $c:E\\to\\mathbb R_{\\ge0}$ assigning a nonnegative capacity $c(e)$ to each edge $e$.",
+      "page": 329,
+      "pdfPage": 347,
+      "paragraph": true
     },
     {
       "id": "12",
-      "op": "Derive",
-      "text": "Equality holds exactly when every outgoing arc is saturated and every incoming arc carries zero flow, since a finite sum of nonnegative terms vanishes exactly when each term vanishes.",
-      "cnl": "Equality holds if and only if every outgoing arc is saturated and every incoming arc has zero flow, because a finite sum of nonnegative terms is zero if and only if every term is zero."
+      "sentence": "12",
+      "op": "Define",
+      "text": "We say that a flow $f$ is feasible (with respect to $c$) if $0\\le f(e)\\le c(e)$ for every edge $e$.",
+      "cnl": "Call $f$ feasible with respect to $c$ if $0\\le f(e)\\le c(e)$ for every edge $e$.",
+      "page": 329,
+      "pdfPage": 347,
+      "paragraph": false
     },
     {
       "id": "13",
-      "op": "Observe",
-      "text": "The zero flow is feasible.",
-      "cnl": "Observe that the flow identically equal to zero is feasible."
+      "sentence": "13",
+      "op": "Explain",
+      "text": "Most of the time we consider only flows that are feasible with respect to some fixed capacity function $c$.",
+      "cnl": "Usually we restrict attention to flows feasible for a fixed capacity function $c$.",
+      "page": 329,
+      "pdfPage": 347,
+      "paragraph": false
     },
     {
       "id": "14",
-      "op": "Derive",
-      "text": "The feasible set is compact because conservation cuts out a closed subset of the bounded box $\\prod_e[0,c_e]$.",
-      "cnl": "The feasible flows form a compact set, since conservation defines a closed subset of the bounded box $\\prod_e[0,c_e]$."
+      "sentence": "14",
+      "op": "Define",
+      "text": "We say that a flow $f$ saturates edge $e$ if $f(e)=c(e)$, and avoids edge $e$ if $f(e)=0$.",
+      "cnl": "Say that $f$ saturates $e$ when $f(e)=c(e)$ and avoids $e$ when $f(e)=0$.",
+      "page": 329,
+      "pdfPage": 347,
+      "paragraph": false
     },
     {
       "id": "15",
-      "op": "Choose",
-      "text": "Take a feasible flow $f$ of maximum value by continuity of the linear objective.",
-      "cnl": "By continuity of the linear objective, choose a feasible flow $f$ attaining its maximum."
+      "sentence": "15",
+      "op": "Define",
+      "text": "The maximum flow problem is to compute a feasible $(s,t)$-flow in a given directed graph, with a given capacity function, whose value is as large as possible.",
+      "cnl": "The maximum flow problem asks for a feasible $(s,t)$-flow of greatest value given the directed graph and capacity function.",
+      "page": 329,
+      "pdfPage": 347,
+      "paragraph": false
     },
     {
       "id": "16",
-      "op": "Define",
-      "text": "For each original arc $e=(u,v)$ with $f_e<c_e$, put a forward residual arc $u\\to v$ of capacity $c_e-f_e$ in a new graph.",
-      "cnl": "For each original arc $e=(u,v)$ satisfying $f_e<c_e$, add to a new graph a forward residual arc $u\\to v$ with capacity $c_e-f_e$."
+      "sentence": "16",
+      "op": "Figure",
+      "text": "Figure 10.2. A feasible $(s,t)$-flow with value 10. Each edge is labeled with its flow/capacity.",
+      "cnl": "Figure 10.2 shows a feasible $(s,t)$-flow of value 10. Each edge label gives flow divided by capacity as a pair of numbers.",
+      "page": 329,
+      "pdfPage": 347,
+      "paragraph": true,
+      "figure": "figures/U14-10-2.png",
+      "alt": "Four inner vertices between s and t with total outgoing flow 10 at the source."
     },
     {
       "id": "17",
-      "op": "Define",
-      "text": "For every $e=(u,v)$ with $f_e>0$, also put a backward residual arc $v\\to u$ of capacity $f_e$ in that graph.",
-      "cnl": "For each $e=(u,v)$ satisfying $f_e>0$, add to the same graph a backward residual arc $v\\to u$ with capacity $f_e$."
+      "sentence": "17",
+      "op": "Heading",
+      "text": "10.2 Cuts",
+      "cnl": "10.2 Cuts",
+      "page": 329,
+      "pdfPage": 347,
+      "paragraph": true
     },
     {
       "id": "18",
-      "op": "Explain",
-      "text": "The residual arcs retain their original arc labels, so parallel and opposite arcs cause no ambiguity.",
-      "cnl": "Keep the label of the original arc on each residual arc to distinguish parallel and opposite arcs."
+      "sentence": "18",
+      "op": "Define",
+      "text": "An $(s,t)$-cut (or just cut if the source and target vertices are clear from context) is a partition of the vertices into disjoint subsets $S$ and $T$—meaning $S\\cup T=V$ and $S\\cap T=\\varnothing$—where $s\\in S$ and $t\\in T$.",
+      "cnl": "An $(s,t)$-cut, or cut when the terminals are known, partitions the vertices into sets $S$ and $T$ satisfying $S\\cup T=V$ and $S\\cap T=\\varnothing$ with $s\\in S$ and $t\\in T$.",
+      "page": 329,
+      "pdfPage": 347,
+      "paragraph": true
     },
     {
       "id": "19",
-      "op": "Assume",
-      "text": "Suppose the residual graph contains a path from $s$ to $t$.",
-      "cnl": "Assume that a residual path leads from $s$ to $t$."
+      "sentence": "19",
+      "op": "Define",
+      "text": "If we have a capacity function $c:E\\to\\mathbb R_{\\ge0}$, the capacity of a cut is the sum of the capacities of the edges that start in $S$ and end in $T$: $$\\lVert S,T\\rVert:=\\sum_{v\\in S}\\sum_{w\\in T}c(v\\to w).$$",
+      "cnl": "Given $c:E\\to\\mathbb R_{\\ge0}$, define the cut capacity as the sum of capacities from $S$ to $T$, namely $$\\lVert S,T\\rVert:=\\sum_{v\\in S}\\sum_{w\\in T}c(v\\to w).$$",
+      "page": 329,
+      "pdfPage": 347,
+      "paragraph": true
     },
     {
       "id": "20",
-      "op": "Choose",
-      "text": "Take a simple such path $P$.",
-      "cnl": "Choose such a path $P$ without repeated vertices."
+      "sentence": "20",
+      "op": "Define",
+      "text": "(Again, if $v\\to w$ is not an edge in the graph, we assume $c(v\\to w)=0$.)",
+      "cnl": "(Again, for an absent edge $v\\to w$ take $c(v\\to w)=0$.)",
+      "page": 329,
+      "pdfPage": 347,
+      "paragraph": false
     },
     {
       "id": "21",
-      "op": "Define",
-      "text": "Let $\\varepsilon$ be the minimum residual capacity on $P$, which is positive.",
-      "cnl": "Define $\\varepsilon$ as the minimum residual capacity along $P$, which is positive."
+      "sentence": "21",
+      "op": "Explain",
+      "text": "Notice that the definition is asymmetric; edges that start in $T$ and end in $S$ are unimportant.",
+      "cnl": "The definition is asymmetric because edges from $T$ to $S$ do not count.",
+      "page": 329,
+      "pdfPage": 347,
+      "paragraph": false
     },
     {
       "id": "22",
+      "sentence": "22",
       "op": "Define",
-      "text": "Change the flow on each arc used by $P$ by $+\\varepsilon$ for a forward traversal and $-\\varepsilon$ for a backward traversal.",
-      "cnl": "For each arc traversed by $P$, adjust its flow by $+\\varepsilon$ on a forward traversal and by $-\\varepsilon$ on a backward traversal."
+      "text": "The minimum cut problem is to compute an $(s,t)$-cut whose capacity is as small as possible.",
+      "cnl": "The minimum cut problem asks for an $(s,t)$-cut of least capacity.",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": false
     },
     {
       "id": "23",
-      "op": "Derive",
-      "text": "No flow bound is violated by the definition of $\\varepsilon$ and simplicity of $P$.",
-      "cnl": "By the choice of $\\varepsilon$ and the simplicity of $P$, all flow bounds still hold."
+      "sentence": "23",
+      "op": "Figure",
+      "text": "Figure 10.3. An $(s,t)$-cut with capacity 15. Each edge is labeled with its capacity.",
+      "cnl": "Figure 10.3 shows an $(s,t)$-cut of capacity 15. Edge labels give the capacities.",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": true,
+      "figure": "figures/U14-10-3.png",
+      "alt": "Two shaded parts with outgoing cut edges of capacities 5 and 10."
     },
     {
       "id": "24",
-      "op": "Derive",
-      "text": "Each internal path vertex has one residual arrival and one departure, so its balance stays unchanged.",
-      "cnl": "At each internal vertex of the path, one residual arrival and one departure preserve the balance."
+      "sentence": "24",
+      "op": "Explain",
+      "text": "Intuitively, the minimum cut is the cheapest way to disrupt all flow from $s$ to $t$.",
+      "cnl": "Informally a minimum cut stops every flow from $s$ to $t$ at least cost.",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": true
     },
     {
       "id": "25",
-      "op": "Derive",
-      "text": "The new balance at $s$ is $|f|+\\varepsilon$, contradicting maximality.",
-      "cnl": "The balance at $s$ becomes $|f|+\\varepsilon$, contrary to maximality."
+      "sentence": "25",
+      "op": "Explain",
+      "text": "Indeed, it is not hard to show the following relationship between flows and cuts:",
+      "cnl": "We can directly establish the following relation between flows and cuts.",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": false
     },
     {
       "id": "26",
-      "op": "Define",
-      "text": "Let $S_*$ be the vertices reachable from $s$ in the residual graph, including $s$ itself.",
-      "cnl": "Define $S_*$ to be the set of vertices reachable from $s$ in the residual graph, including $s$ itself."
+      "sentence": "26",
+      "op": "Claim",
+      "text": "Lemma 10.1. Let $f$ be any feasible $(s,t)$-flow, and let $(S,T)$ be any $(s,t)$-cut.",
+      "cnl": "Lemma 10.1. Fix any feasible flow $f$ for terminals $(s,t)$ and any cut $(S,T)$ for terminals $(s,t)$.",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": true
     },
     {
       "id": "27",
-      "op": "Conclude",
-      "text": "Since $t$ is unreachable, $S_*$ defines a cut.",
-      "cnl": "Since $t$ is unreachable, take $S_*$ as a cut."
+      "sentence": "27",
+      "op": "Claim",
+      "text": "The value of $f$ is at most the capacity of $(S,T)$.",
+      "cnl": "The value of $f$ does not exceed the capacity of $(S,T)$.",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": false
     },
     {
       "id": "28",
-      "op": "Derive",
-      "text": "Every arc leaving $S_*$ is saturated, since a forward residual arc would reach its other endpoint.",
-      "cnl": "Each arc leaving $S_*$ is saturated because otherwise its forward residual arc would reach the opposite endpoint."
+      "sentence": "28",
+      "op": "Claim",
+      "text": "Moreover, $|f|=\\lVert S,T\\rVert$ if and only if $f$ saturates every edge from $S$ to $T$ and avoids every edge from $T$ to $S$.",
+      "cnl": "Furthermore $|f|=\\lVert S,T\\rVert$ holds exactly when $f$ saturates each edge from $S$ to $T$ and avoids each edge from $T$ to $S$.",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": false
     },
     {
       "id": "29",
-      "op": "Derive",
-      "text": "Every arc entering $S_*$ carries zero flow, since a backward residual arc would reach its tail.",
-      "cnl": "Each arc entering $S_*$ has zero flow because otherwise its backward residual arc would reach the tail."
+      "sentence": "29",
+      "op": "Fix",
+      "text": "Proof: Choose your favorite flow $f$ and your favorite cut $(S,T)$, and then follow the bouncing inequalities:",
+      "cnl": "Proof. Choose an arbitrary flow $f$ and cut $(S,T)$ and consider the following chain.",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": true
     },
     {
       "id": "30",
-      "op": "Apply",
-      "text": "The equality criterion now gives $C(S_*)=|f|$.",
-      "cnl": "Apply the equality criterion to obtain $C(S_*)=|f|$."
+      "sentence": "30",
+      "op": "Rewrite",
+      "text": "$$|f|=\\partial f(s)\\qquad\\text{[by definition]}$$",
+      "cnl": "$$|f|=\\partial f(s)\\qquad\\text{[by definition]}$$",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": false
     },
     {
       "id": "31",
+      "sentence": "31",
+      "op": "Rewrite",
+      "text": "$$=\\sum_{v\\in S}\\partial f(v)\\qquad\\text{[conservation constraint]}$$",
+      "cnl": "$$=\\sum_{v\\in S}\\partial f(v)\\qquad\\text{[conservation constraint]}$$",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": false
+    },
+    {
+      "id": "32",
+      "sentence": "32",
+      "op": "Rewrite",
+      "text": "$$=\\sum_{v\\in S}\\sum_w f(v\\to w)-\\sum_{v\\in S}\\sum_u f(u\\to v)\\qquad\\text{[math, definition of }\\partial\\text{]}$$",
+      "cnl": "$$=\\sum_{v\\in S}\\sum_w f(v\\to w)-\\sum_{v\\in S}\\sum_u f(u\\to v)\\qquad\\text{[math, definition of }\\partial\\text{]}$$",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": false
+    },
+    {
+      "id": "33",
+      "sentence": "33",
+      "op": "Rewrite",
+      "text": "$$=\\sum_{v\\in S}\\sum_{w\\notin S} f(v\\to w)-\\sum_{v\\in S}\\sum_{u\\notin S} f(u\\to v)\\qquad\\text{[removing edges from }S\\text{ to }S\\text{]}$$",
+      "cnl": "$$=\\sum_{v\\in S}\\sum_{w\\notin S} f(v\\to w)-\\sum_{v\\in S}\\sum_{u\\notin S} f(u\\to v)\\qquad\\text{[removing edges from }S\\text{ to }S\\text{]}$$",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": false
+    },
+    {
+      "id": "34",
+      "sentence": "34",
+      "op": "Rewrite",
+      "text": "$$=\\sum_{v\\in S}\\sum_{w\\in T} f(v\\to w)-\\sum_{v\\in S}\\sum_{u\\in T} f(u\\to v)\\qquad\\text{[definition of cut]}$$",
+      "cnl": "$$=\\sum_{v\\in S}\\sum_{w\\in T} f(v\\to w)-\\sum_{v\\in S}\\sum_{u\\in T} f(u\\to v)\\qquad\\text{[definition of cut]}$$",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": false
+    },
+    {
+      "id": "35",
+      "sentence": "35",
+      "op": "Bound",
+      "text": "$$\\le\\sum_{v\\in S}\\sum_{w\\in T} f(v\\to w)\\qquad\\text{[because } f(u\\to v)\\ge0\\text{]}$$",
+      "cnl": "$$\\le\\sum_{v\\in S}\\sum_{w\\in T} f(v\\to w)\\qquad\\text{[because } f(u\\to v)\\ge0\\text{]}$$",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": false
+    },
+    {
+      "id": "36",
+      "sentence": "36",
+      "op": "Bound",
+      "text": "$$\\le\\sum_{v\\in S}\\sum_{w\\in T} c(v\\to w)\\qquad\\text{[because } f(v\\to w)\\le c(v\\to w)\\text{]}$$",
+      "cnl": "$$\\le\\sum_{v\\in S}\\sum_{w\\in T} c(v\\to w)\\qquad\\text{[because } f(v\\to w)\\le c(v\\to w)\\text{]}$$",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": false
+    },
+    {
+      "id": "37",
+      "sentence": "37",
+      "op": "Rewrite",
+      "text": "$$=\\lVert S,T\\rVert\\qquad\\text{[by definition]}$$",
+      "cnl": "$$=\\lVert S,T\\rVert\\qquad\\text{[by definition]}$$",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": false
+    },
+    {
+      "id": "38",
+      "sentence": "38",
+      "op": "Explain",
+      "text": "In the second step, we are just adding zeros, because $\\partial f(v)=0$ for every vertex $v\\in S\\setminus\\{s\\}$.",
+      "cnl": "The second step adds only zeros since $\\partial f(v)=0$ for every $v\\in S\\setminus\\{s\\}$.",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": true
+    },
+    {
+      "id": "39",
+      "sentence": "39",
+      "op": "Explain",
+      "text": "In the fourth step, we are removing flow values $f(x\\to y)$ where",
+      "cnl": "In the fourth step delete contributions $f(x\\to y)$ for which",
+      "page": 330,
+      "pdfPage": 348,
+      "paragraph": false
+    },
+    {
+      "id": "40",
+      "sentence": "40",
+      "op": "Explain",
+      "text": "both $x$ and $y$ are in $S$, because they appear in both sums: positively when $v=x$ and $w=y$, and negatively when $v=y$ and $u=x$.",
+      "cnl": "both $x$ and $y$ lie in $S$, because the two occurrences have opposite signs, positive for $v=x$ and $w=y$ and negative for $v=y$ and $u=x$.",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": false
+    },
+    {
+      "id": "41",
+      "sentence": "41",
+      "op": "Derive",
+      "text": "The first inequalities in this derivation is actually an equality if and only if $f$ avoids every edge from $T$ to $S$.",
+      "cnl": "The first inequality is an equality precisely when $f$ avoids all edges from $T$ to $S$.",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": true
+    },
+    {
+      "id": "42",
+      "sentence": "42",
       "op": "Conclude",
-      "text": "The universal upper bound therefore makes $S_*$ a minimum cut and yields $\\max_f|f|=\\min_S C(S)$.",
-      "cnl": "By the bound for all cuts, conclude that $S_*$ is a minimum cut and that $\\max_f|f|=\\min_S C(S)$."
+      "text": "Similarly, the second inequality is actually an equality if and only if $f$ saturates every edge from $S$ to $T$. □",
+      "cnl": "Likewise the second inequality is an equality precisely when $f$ saturates all edges from $S$ to $T$. □",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": false
+    },
+    {
+      "id": "43",
+      "sentence": "43",
+      "op": "Conclude",
+      "text": "This lemma immediately implies that if $|f|=\\lVert S,T\\rVert$, then $f$ must be a maximum flow, and $(S,T)$ must be a minimum cut.",
+      "cnl": "By the lemma, $|f|=\\lVert S,T\\rVert$ implies that $f$ is a maximum flow and $(S,T)$ is a minimum cut.",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": true
+    },
+    {
+      "id": "44",
+      "sentence": "44",
+      "op": "Heading",
+      "text": "10.3 The Maxflow-Mincut Theorem",
+      "cnl": "10.3 The Maxflow-Mincut Theorem",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": true
+    },
+    {
+      "id": "45",
+      "sentence": "45",
+      "op": "Claim",
+      "text": "Surprisingly, in every flow network, there is a feasible $(s,t)$-flow $f$ and an $(s,t)$-cut $(S,T)$ such that $|f|=\\lVert S,T\\rVert$.",
+      "cnl": "In every flow network there exist a feasible $(s,t)$-flow $f$ and an $(s,t)$-cut $(S,T)$ satisfying $|f|=\\lVert S,T\\rVert$.",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": true
+    },
+    {
+      "id": "46",
+      "sentence": "46",
+      "op": "Note",
+      "text": "This is the famous Maxflow-Mincut Theorem, first proved by Lester Ford (of shortest-path fame) and Delbert Fulkerson in 1954 and independently by Peter Elias, Amiel Feinstein, and Claude Shannon (of information-theory and maze-solving-robot fame) in 1956.",
+      "cnl": "This is the Maxflow-Mincut Theorem, proved by Lester Ford (known for shortest paths) and Delbert Fulkerson in 1954 and independently by Peter Elias, Amiel Feinstein and Claude Shannon (known for information theory and a maze-solving robot) in 1956.",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": false
+    },
+    {
+      "id": "47",
+      "sentence": "47",
+      "op": "Claim",
+      "text": "The Maxflow-Mincut Theorem. In every flow network with source $s$ and target $t$, the value of the maximum $(s,t)$-flow is equal to the capacity of the minimum $(s,t)$-cut.",
+      "cnl": "The Maxflow-Mincut Theorem. For any network with source $s$ and target $t$, the maximum $(s,t)$-flow value equals the minimum $(s,t)$-cut capacity.",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": true
+    },
+    {
+      "id": "48",
+      "sentence": "48",
+      "op": "Explain",
+      "text": "Ford and Fulkerson proved this theorem as follows.",
+      "cnl": "The following argument is due to Ford and Fulkerson.",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": true
+    },
+    {
+      "id": "49",
+      "sentence": "49",
+      "op": "Fix",
+      "text": "Fix a graph $G$, vertices $s$ and $t$, and a capacity function $c:E\\to\\mathbb R_{\\ge0}$.",
+      "cnl": "Take a graph $G$ with vertices $s$ and $t$ and a capacity function $c:E\\to\\mathbb R_{\\ge0}$.",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": false
+    },
+    {
+      "id": "50",
+      "sentence": "50",
+      "op": "Assume",
+      "text": "The proof will be easier if we assume that $G$ is reduced, meaning there is at most one edge between any two vertices $u$ and $v$.",
+      "cnl": "For simplicity assume $G$ is reduced, so there is at most one edge between any two vertices $u$ and $v$.",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": false
+    },
+    {
+      "id": "51",
+      "sentence": "51",
+      "op": "Derive",
+      "text": "In particular, either $c(u\\to v)=0$ or $c(v\\to u)=0$.",
+      "cnl": "Thus $c(u\\to v)=0$ or $c(v\\to u)=0$.",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": false
+    },
+    {
+      "id": "52",
+      "sentence": "52",
+      "op": "Reduce",
+      "text": "This assumption is easy to enforce: Subdivide each edge $u\\to v$ in $G$ with a new vertex $x$, replacing $u\\to v$ with a path $u\\to x\\to v$, and define $c(u\\to x)=c(x\\to v)=c(u\\to v)$.",
+      "cnl": "To enforce this condition subdivide each edge $u\\to v$ of $G$ at a new vertex $x$, replacing $u\\to v$ by the path $u\\to x\\to v$ with $c(u\\to x)=c(x\\to v)=c(u\\to v)$.",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": false
+    },
+    {
+      "id": "53",
+      "sentence": "53",
+      "op": "Claim",
+      "text": "The modified graph has the same maximum flow value and minimum cut capacity as the original graph.",
+      "cnl": "This modification preserves the maximum flow value and the minimum cut capacity.",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": false
+    },
+    {
+      "id": "54",
+      "sentence": "54",
+      "op": "Figure",
+      "text": "Figure 10.4. Enforcing the one-direction assumption.",
+      "cnl": "Figure 10.4 illustrates how subdivision enforces the one-direction condition.",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": true,
+      "figure": "figures/U14-10-4.png",
+      "alt": "Oppositely directed edges become paths through separate new vertices."
+    },
+    {
+      "id": "55",
+      "sentence": "55",
+      "op": "Fix",
+      "text": "Let $f$ be an arbitrary feasible $(s,t)$-flow in $G$.",
+      "cnl": "Fix any $f$ that is a feasible $(s,t)$-flow in $G$.",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": true
+    },
+    {
+      "id": "56",
+      "sentence": "56",
+      "op": "Define",
+      "text": "We define a new capacity function $c_f:V\\times V\\to\\mathbb R$, called the residual capacity, as follows: $$c_f(u\\to v)=\\begin{cases}c(u\\to v)-f(u\\to v)&\\text{if }u\\to v\\in E\\\\f(v\\to u)&\\text{if }v\\to u\\in E\\\\0&\\text{otherwise}\\end{cases}$$",
+      "cnl": "Define the residual capacity function $c_f:V\\times V\\to\\mathbb R$ by $$c_f(u\\to v)=\\begin{cases}c(u\\to v)-f(u\\to v)&\\text{if }u\\to v\\in E\\\\f(v\\to u)&\\text{if }v\\to u\\in E\\\\0&\\text{otherwise}\\end{cases}$$",
+      "page": 331,
+      "pdfPage": 349,
+      "paragraph": false
+    },
+    {
+      "id": "57",
+      "sentence": "57",
+      "op": "Explain",
+      "text": "Intuitively, the residual capacity of an edge indicates how much more flow can be pushed through that edge.",
+      "cnl": "Interpret residual capacity as the additional flow available along an edge.",
+      "page": 332,
+      "pdfPage": 350,
+      "paragraph": false
+    },
+    {
+      "id": "58",
+      "sentence": "58",
+      "op": "Derive",
+      "text": "Because $f\\ge0$ and $f\\le c$, these residual capacities are always non-negative.",
+      "cnl": "Since $f\\ge0$ and $f\\le c$, every residual capacity is nonnegative.",
+      "page": 332,
+      "pdfPage": 350,
+      "paragraph": false
+    },
+    {
+      "id": "59",
+      "sentence": "59",
+      "op": "Observe",
+      "text": "It is possible to have $c_f(u\\to v)>0$ even if $u\\to v$ is not an edge in the original graph $G$.",
+      "cnl": "We may have $c_f(u\\to v)>0$ even for $u\\to v$ absent from $G$.",
+      "page": 332,
+      "pdfPage": 350,
+      "paragraph": false
+    },
+    {
+      "id": "60",
+      "sentence": "60",
+      "op": "Define",
+      "text": "Thus, we define the residual graph $G_f=(V,E_f)$, where $E_f$ is the set of edges whose residual capacity is positive.",
+      "cnl": "Define the residual graph by $G_f=(V,E_f)$ with $E_f$ consisting exactly of edges with positive residual capacity.",
+      "page": 332,
+      "pdfPage": 350,
+      "paragraph": false
+    },
+    {
+      "id": "61",
+      "sentence": "61",
+      "op": "Observe",
+      "text": "Most residual graphs are not reduced; in particular, if $0<f(u\\to v)<c(u\\to v)$, then the residual graph $G_f$ contains both $u\\to v$ and its reversal $v\\to u$.",
+      "cnl": "Residual graphs generally need not be reduced, since $0<f(u\\to v)<c(u\\to v)$ implies that $G_f$ contains both $u\\to v$ and the reverse edge $v\\to u$.",
+      "page": 332,
+      "pdfPage": 350,
+      "paragraph": false
+    },
+    {
+      "id": "62",
+      "sentence": "62",
+      "op": "Figure",
+      "text": "Figure 10.5. A flow $f$ in a weighted graph $G$ and the corresponding residual graph $G_f$.",
+      "cnl": "Figure 10.5 shows a flow $f$ in a weighted graph $G$ alongside its residual graph $G_f$.",
+      "page": 332,
+      "pdfPage": 350,
+      "paragraph": true,
+      "figure": "figures/U14-10-5.png",
+      "alt": "The original flow and its positive residual arcs, with their capacities."
+    },
+    {
+      "id": "63",
+      "sentence": "63",
+      "op": "Cases",
+      "text": "Now we have two cases to consider: Either there is a directed path from the source vertex $s$ to the target vertex $t$ in the residual graph $G_f$, or there isn’t.",
+      "cnl": "Distinguish whether a directed path from the source $s$ to the target $t$ exists in $G_f$.",
+      "page": 332,
+      "pdfPage": 350,
+      "paragraph": true
+    },
+    {
+      "id": "64",
+      "sentence": "64",
+      "op": "Assume",
+      "text": "First suppose the residual graph $G_f$ contains a directed path $P$ from $s$ to $t$; we call $P$ an augmenting path.",
+      "cnl": "First assume $G_f$ contains a directed path $P$ from $s$ to $t$ and call $P$ an augmenting path.",
+      "page": 332,
+      "pdfPage": 350,
+      "paragraph": true
+    },
+    {
+      "id": "65",
+      "sentence": "65",
+      "op": "Define",
+      "text": "Let $F=\\min_{u\\to v\\in P}c_f(u\\to v)$ denote the maximum amount of flow that we can push through $P$.",
+      "cnl": "Define $F=\\min_{u\\to v\\in P}c_f(u\\to v)$ as the largest amount of flow that can be sent along $P$.",
+      "page": 332,
+      "pdfPage": 350,
+      "paragraph": false
+    },
+    {
+      "id": "66",
+      "sentence": "66",
+      "op": "Define",
+      "text": "We define a new flow $f':E\\to\\mathbb R$ (in the original graph) as follows: $$f'(u\\to v)=\\begin{cases}f(u\\to v)+F&\\text{if }u\\to v\\in P\\\\f(u\\to v)-F&\\text{if }v\\to u\\in P\\\\f(u\\to v)&\\text{otherwise}\\end{cases}$$",
+      "cnl": "In the original graph define a new flow $f':E\\to\\mathbb R$ by $$f'(u\\to v)=\\begin{cases}f(u\\to v)+F&\\text{if }u\\to v\\in P\\\\f(u\\to v)-F&\\text{if }v\\to u\\in P\\\\f(u\\to v)&\\text{otherwise}\\end{cases}$$",
+      "page": 332,
+      "pdfPage": 350,
+      "paragraph": false
+    },
+    {
+      "id": "67",
+      "sentence": "67",
+      "op": "Figure",
+      "text": "Figure 10.6. An augmenting path with value $F=5$ and the resulting augmented flow $f'$.",
+      "cnl": "Figure 10.6 shows an augmenting path of value $F=5$ and the resulting flow $f'$.",
+      "page": 332,
+      "pdfPage": 350,
+      "paragraph": true,
+      "figure": "figures/U14-10-6.png",
+      "alt": "A highlighted path augments the flow by five, reversing one original flow."
+    },
+    {
+      "id": "68",
+      "sentence": "68",
+      "op": "Claim",
+      "text": "I claim that this new flow $f'$ is feasible with respect to the original capacities $c$, meaning $f'\\ge0$ and $f'\\le c$ everywhere.",
+      "cnl": "We claim $f'$ is feasible for the original capacities $c$, that is, $f'\\ge0$ and $f'\\le c$ everywhere.",
+      "page": 332,
+      "pdfPage": 350,
+      "paragraph": true
+    },
+    {
+      "id": "69",
+      "sentence": "69",
+      "op": "Fix",
+      "text": "Consider an edge $u\\to v$ in the original graph $G$.",
+      "cnl": "Fix an edge $u\\to v$ in $G$.",
+      "page": 332,
+      "pdfPage": 350,
+      "paragraph": false
+    },
+    {
+      "id": "70",
+      "sentence": "70",
+      "op": "Cases",
+      "text": "There are three cases to consider.",
+      "cnl": "Distinguish three cases.",
+      "page": 332,
+      "pdfPage": 350,
+      "paragraph": false
+    },
+    {
+      "id": "71",
+      "sentence": "71",
+      "op": "Case",
+      "text": "• If the augmenting path $P$ contains $u\\to v$, then $$f'(u\\to v)=f(u\\to v)+F>f(u\\to v)\\ge0$$",
+      "cnl": "• If $P$ contains $u\\to v$, then $$f'(u\\to v)=f(u\\to v)+F>f(u\\to v)\\ge0$$",
+      "page": 332,
+      "pdfPage": 350,
+      "paragraph": true
+    },
+    {
+      "id": "72",
+      "sentence": "72",
+      "op": "Bound",
+      "text": "because $f$ is feasible, and $$\\begin{aligned}f'(u\\to v)&=f(u\\to v)+F&&\\text{by definition of }f'\\\\&\\le f(u\\to v)+c_f(u\\to v)&&\\text{by definition of }F\\\\&=f(u\\to v)+c(u\\to v)-f(u\\to v)&&\\text{by definition of }c_f\\\\&=c(u\\to v)&&\\text{Duh.}\\end{aligned}$$",
+      "cnl": "by feasibility of $f$, and $$\\begin{aligned}f'(u\\to v)&=f(u\\to v)+F&&\\text{by definition of }f'\\\\&\\le f(u\\to v)+c_f(u\\to v)&&\\text{by definition of }F\\\\&=f(u\\to v)+c(u\\to v)-f(u\\to v)&&\\text{by definition of }c_f\\\\&=c(u\\to v)&&\\text{Duh.}\\end{aligned}$$",
+      "page": 333,
+      "pdfPage": 351,
+      "paragraph": false
+    },
+    {
+      "id": "73",
+      "sentence": "73",
+      "op": "Case",
+      "text": "• If the augmenting path $P$ contains the reversed edge $v\\to u$, then $$f'(u\\to v)=f(u\\to v)-F<f(u\\to v)\\le c(u\\to v),$$",
+      "cnl": "• If $P$ contains the reverse edge $v\\to u$, then $$f'(u\\to v)=f(u\\to v)-F<f(u\\to v)\\le c(u\\to v),$$",
+      "page": 333,
+      "pdfPage": 351,
+      "paragraph": true
+    },
+    {
+      "id": "74",
+      "sentence": "74",
+      "op": "Bound",
+      "text": "again because $f$ is feasible, and $$\\begin{aligned}f'(u\\to v)&=f(u\\to v)-F&&\\text{by definition of }f'\\\\&\\ge f(u\\to v)-c_f(v\\to u)&&\\text{by definition of }F\\\\&=f(u\\to v)-f(u\\to v)&&\\text{by definition of }c_f\\\\&=0&&\\text{Duh.}\\end{aligned}$$",
+      "cnl": "again by feasibility of $f$, and $$\\begin{aligned}f'(u\\to v)&=f(u\\to v)-F&&\\text{by definition of }f'\\\\&\\ge f(u\\to v)-c_f(v\\to u)&&\\text{by definition of }F\\\\&=f(u\\to v)-f(u\\to v)&&\\text{by definition of }c_f\\\\&=0&&\\text{Duh.}\\end{aligned}$$",
+      "page": 333,
+      "pdfPage": 351,
+      "paragraph": false
+    },
+    {
+      "id": "75",
+      "sentence": "75",
+      "op": "Case",
+      "text": "• Finally, if neither $u\\to v$ nor $v\\to u$ is in the augmenting path, then $f'(u\\to v)=f(u\\to v)$, and therefore $0\\le f'(u\\to v)\\le c(u\\to v)$, because $f$ is feasible.",
+      "cnl": "• If the path contains neither $u\\to v$ nor $v\\to u$, then $f'(u\\to v)=f(u\\to v)$, so $0\\le f'(u\\to v)\\le c(u\\to v)$ by feasibility of $f$.",
+      "page": 333,
+      "pdfPage": 351,
+      "paragraph": true
+    },
+    {
+      "id": "76",
+      "sentence": "76",
+      "op": "Conclude",
+      "text": "So $f$ is indeed feasible.",
+      "cnl": "Hence $f$ is feasible.",
+      "page": 333,
+      "pdfPage": 351,
+      "paragraph": true
+    },
+    {
+      "id": "77",
+      "sentence": "77",
+      "op": "Derive",
+      "text": "Finally, only the first edge in the augmenting path leaves $s$, which implies $|f'|=|f|+F>|f|$.",
+      "cnl": "Only the initial edge of the augmenting path leaves $s$, hence $|f'|=|f|+F>|f|$.",
+      "page": 333,
+      "pdfPage": 351,
+      "paragraph": true
+    },
+    {
+      "id": "78",
+      "sentence": "78",
+      "op": "Conclude",
+      "text": "Thus, $f'$ is a feasible flow with larger value than $f$.",
+      "cnl": "Thus $f'$ is feasible and has value greater than that of $f$.",
+      "page": 333,
+      "pdfPage": 351,
+      "paragraph": false
+    },
+    {
+      "id": "79",
+      "sentence": "79",
+      "op": "Conclude",
+      "text": "We conclude that if there is a path from $s$ to $t$ in the residual graph $G_f$, then $f$ is not a maximum flow.",
+      "cnl": "If a path from $s$ to $t$ exists in $G_f$, conclude that $f$ is not maximum.",
+      "page": 333,
+      "pdfPage": 351,
+      "paragraph": false
+    },
+    {
+      "id": "80",
+      "sentence": "80",
+      "op": "Assume",
+      "text": "On the other hand, suppose the residual graph $G_f$ does not contain a directed path from $s$ to $t$.",
+      "cnl": "In the other case assume $G_f$ has no directed path from $s$ to $t$.",
+      "page": 333,
+      "pdfPage": 351,
+      "paragraph": true
+    },
+    {
+      "id": "81",
+      "sentence": "81",
+      "op": "Define",
+      "text": "Let $S$ be the set of vertices that are reachable from $s$ in $G_f$, and let $T=V\\setminus S$.",
+      "cnl": "Define $S$ as the vertices reachable from $s$ in $G_f$ and put $T=V\\setminus S$.",
+      "page": 333,
+      "pdfPage": 351,
+      "paragraph": false
+    },
+    {
+      "id": "82",
+      "sentence": "82",
+      "op": "Derive",
+      "text": "The partition $(S,T)$ is clearly an $(s,t)$-cut.",
+      "cnl": "The partition $(S,T)$ is therefore an $(s,t)$-cut.",
+      "page": 333,
+      "pdfPage": 351,
+      "paragraph": false
+    },
+    {
+      "id": "83",
+      "sentence": "83",
+      "op": "Derive",
+      "text": "For every vertex $u\\in S$ and $v\\in T$, we have $$c_f(u\\to v)=(c(u\\to v)-f(u\\to v))+f(v\\to u)=0.$$",
+      "cnl": "For any $u\\in S$ and $v\\in T$ we obtain $$c_f(u\\to v)=(c(u\\to v)-f(u\\to v))+f(v\\to u)=0.$$",
+      "page": 333,
+      "pdfPage": 351,
+      "paragraph": false
+    },
+    {
+      "id": "84",
+      "sentence": "84",
+      "op": "Derive",
+      "text": "The feasibility of $f$ implies $c(u\\to v)-f(u\\to v)\\ge0$ and $f(v\\to u)\\ge0$, so in fact we must have $c(u\\to v)-f(u\\to v)=0$ and $f(v\\to u)=0$.",
+      "cnl": "By feasibility of $f$ we have $c(u\\to v)-f(u\\to v)\\ge0$ and $f(v\\to u)\\ge0$, which force $c(u\\to v)-f(u\\to v)=0$ and $f(v\\to u)=0$.",
+      "page": 333,
+      "pdfPage": 351,
+      "paragraph": false
+    },
+    {
+      "id": "85",
+      "sentence": "85",
+      "op": "Rewrite",
+      "text": "In other words, our flow $f$ saturates every edge from $S$ to $T$ and avoids every edge from $T$ to $S$.",
+      "cnl": "Equivalently, $f$ saturates each edge from $S$ to $T$ and avoids each edge from $T$ to $S$.",
+      "page": 333,
+      "pdfPage": 351,
+      "paragraph": false
+    },
+    {
+      "id": "86",
+      "sentence": "86",
+      "op": "Apply",
+      "text": "Lemma 10.1 now implies that $|f|=\\lVert S,T\\rVert$, which means $f$ is a maximum flow and $(S,T)$ is a minimum cut.",
+      "cnl": "By Lemma 10.1 obtain $|f|=\\lVert S,T\\rVert$, making $f$ a maximum flow and $(S,T)$ a minimum cut.",
+      "page": 333,
+      "pdfPage": 351,
+      "paragraph": false
+    },
+    {
+      "id": "87",
+      "sentence": "87",
+      "op": "Conclude",
+      "text": "This completes the proof! □",
+      "cnl": "The proof is complete. □",
+      "page": 333,
+      "pdfPage": 351,
+      "paragraph": true
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
-      "op": "Given",
-      "text": "Maximum flow",
-      "cnl": "The maximum flow value"
-    },
-    {
-      "id": "T02",
-      "op": "Conclusion",
-      "text": "equals minimum cut.",
-      "cnl": "is equal to the minimum cut capacity."
+      "sentence": "T01",
+      "op": "Heading",
+      "text": "10.1 Flows",
+      "cnl": "10.1 Flows",
+      "page": 328,
+      "pdfPage": 346,
+      "paragraph": true
     }
   ],
   "insertions": [
     {
       "id": "X01",
-      "after": "02",
-      "op": "Fix",
-      "text": "For the initial bound, let $f$ be any feasible flow.",
-      "cnl": "Fix an arbitrary feasible flow $f$ for the initial bound."
+      "after": "07",
+      "op": "Explain",
+      "text": "The printed formula gives inflow minus outflow, so the subsequent equalities use the opposite sign convention for $\\partial f(v)$.",
+      "cnl": "Read the later occurrences of $\\partial f(v)$ as outflow minus inflow, reversing the sign of the printed display.",
+      "page": 329,
+      "pdfPage": 347
     },
     {
       "id": "X02",
-      "after": "08",
+      "after": "09",
       "op": "Derive",
-      "text": "The only possible nonzero balance in this sum is $b_f(s)$ because the sink lies outside the cut.",
-      "cnl": "Since the sink is outside the cut, only $b_f(s)$ can be nonzero in the sum."
+      "text": "Each arc appears once at its tail and once at its head with opposite signs.",
+      "cnl": "For each arc cancel the terms at its two endpoints.",
+      "page": 329,
+      "pdfPage": 347
     },
     {
       "id": "X03",
-      "after": "09",
+      "after": "21",
       "op": "Explain",
-      "text": "An arc with both endpoints outside $S$ never occurs in the balance sum.",
-      "cnl": "An arc entirely outside $S$ contributes no term to the balance sum."
+      "text": "Reversing the two sides can therefore change the sum of capacities.",
+      "cnl": "Interchanging the sides may change the capacity sum.",
+      "page": 329,
+      "pdfPage": 347
     },
     {
       "id": "X04",
-      "after": "12",
-      "op": "Derive",
-      "text": "The outgoing terms vanish precisely when $f_e=c_e$ on each outgoing arc.",
-      "cnl": "Each outgoing term is zero if and only if $f_e=c_e$ on its arc."
+      "after": "37",
+      "op": "Explain",
+      "text": "Equality in the entire chain requires equality in each of its two inequalities.",
+      "cnl": "For equality between the endpoints require both intermediate inequalities to be exact.",
+      "page": 330,
+      "pdfPage": 348
     },
     {
       "id": "X05",
-      "after": "14",
-      "op": "Explain",
-      "text": "Each conservation equation is the zero set of a continuous linear function on $\\mathbb R^E$.",
-      "cnl": "Each conservation condition defines a closed zero set of a continuous linear function on $\\mathbb R^E$."
+      "after": "42",
+      "op": "Derive",
+      "text": "A finite sum of nonnegative flow values or capacity slacks is zero exactly when all its summands are zero.",
+      "cnl": "To make either nonnegative sum vanish, require each flow or slack in it to vanish.",
+      "page": 331,
+      "pdfPage": 349
     },
     {
       "id": "X06",
-      "after": "15",
-      "op": "Explain",
-      "text": "The extreme value theorem applies because the feasible set is both nonempty and compact.",
-      "cnl": "Apply the extreme value theorem to the nonempty compact feasible set."
+      "after": "53",
+      "op": "Derive",
+      "text": "Conservation at $x$ forces both segments of the subdivided edge to carry the same flow.",
+      "cnl": "By conservation at $x$, the flows on the two segments agree.",
+      "page": 331,
+      "pdfPage": 349
     },
     {
       "id": "X07",
-      "after": "20",
-      "op": "Explain",
-      "text": "Deleting the segment between two visits to a repeated vertex shortens a walk without changing either endpoint.",
-      "cnl": "For a repeated vertex, remove the intervening segment to obtain a shorter walk with the same endpoints."
+      "after": "53",
+      "op": "Derive",
+      "text": "For a fixed cut on the old vertices, placing each new vertex on the side of its predecessor preserves the original capacity.",
+      "cnl": "Extend a cut without changing capacity by placing each new vertex on its predecessor’s side.",
+      "page": 331,
+      "pdfPage": 349
     },
     {
       "id": "X08",
-      "after": "21",
+      "after": "53",
       "op": "Derive",
-      "text": "The minimum is taken over finitely many positive numbers and the path contains at least one arc since $s\\ne t$.",
-      "cnl": "Since $s\\ne t$, the path supplies a finite nonempty set of positive residual capacities."
+      "text": "Conversely, any path replacing a forward cut edge has a forward crossing of the same capacity, so restricting a cut to the original vertices cannot increase its capacity.",
+      "cnl": "Since each replaced forward edge forces a forward crossing of equal capacity, restriction cannot increase cut capacity.",
+      "page": 331,
+      "pdfPage": 349
     },
     {
       "id": "X09",
-      "after": "22",
+      "after": "65",
       "op": "Derive",
-      "text": "Simplicity prevents the two residual directions of the same original arc from both being used by $P$.",
-      "cnl": "Since the path is simple, $P$ cannot use both directions of one original arc."
+      "text": "Each residual capacity along the finite path is positive, hence $F>0$.",
+      "cnl": "Take the minimum of the finitely many positive path capacities to get $F>0$.",
+      "page": 332,
+      "pdfPage": 350
     },
     {
       "id": "X10",
-      "after": "23",
-      "op": "Derive",
-      "text": "On a forward traversal we have $f_e+\\varepsilon\\le c_e$, while on a backward traversal we have $f_e-\\varepsilon\\ge0$.",
-      "cnl": "For a forward traversal infer $f_e+\\varepsilon\\le c_e$, and for a backward traversal infer $f_e-\\varepsilon\\ge0$."
+      "after": "66",
+      "op": "Explain",
+      "text": "Each internal path vertex gains and loses the same amount of net flow under the update, preserving conservation.",
+      "cnl": "The update preserves conservation because the two changes at each internal path vertex cancel.",
+      "page": 332,
+      "pdfPage": 350
     },
     {
       "id": "X11",
-      "after": "24",
+      "after": "76",
       "op": "Explain",
-      "text": "Even a backward traversal increases the balance at its residual tail by $\\varepsilon$ because it reduces an incoming flow there.",
-      "cnl": "On a backward traversal the residual tail gains $\\varepsilon$ in balance by a decrease in incoming flow."
+      "text": "The preceding three cases establish feasibility of the updated flow $f'$, though the printed line names the original flow.",
+      "cnl": "The printed conclusion refers to the original flow, but the cases establish feasibility of $f'$.",
+      "page": 333,
+      "pdfPage": 351
     },
     {
       "id": "X12",
-      "after": "25",
-      "op": "Conclude",
-      "text": "Thus no residual path can lead from $s$ to $t$.",
-      "cnl": "Conclude that no residual path exists from $s$ to $t$."
+      "after": "79",
+      "op": "Derive",
+      "text": "A maximum exists since the feasible flows form a nonempty compact subset of finite-dimensional space and the objective is continuous.",
+      "cnl": "Use continuity of the flow value and compactness of the nonempty feasible set in finite dimensions to obtain a maximum.",
+      "page": 333,
+      "pdfPage": 351
     },
     {
       "id": "X13",
-      "after": "27",
+      "after": "79",
       "op": "Derive",
-      "text": "If a residual arc started in $S_*$ and ended outside it, appending it to a path to its tail would reach its head.",
-      "cnl": "A residual arc leaving $S_*$ would extend a path to its tail into a path to its head."
+      "text": "Choosing a maximum flow rules out the augmenting-path case just considered.",
+      "cnl": "For a maximum flow, exclude the case of an augmenting path.",
+      "page": 333,
+      "pdfPage": 351
     },
     {
       "id": "X14",
-      "after": "30",
+      "after": "82",
       "op": "Derive",
-      "text": "Every other cut has capacity at least the value of this same flow $f$.",
-      "cnl": "For any other cut, its capacity is at least the value of $f$."
+      "text": "The source is reachable by the empty path while the target is unreachable by assumption.",
+      "cnl": "Use the empty path for the source and the assumption of unreachability for the target.",
+      "page": 333,
+      "pdfPage": 351
+    },
+    {
+      "id": "X15",
+      "after": "83",
+      "op": "Explain",
+      "text": "A positive residual capacity across the cut would extend a path from the source to a vertex outside $S$.",
+      "cnl": "If a residual capacity across the cut were positive, append the corresponding edge to reach a vertex outside $S$.",
+      "page": 333,
+      "pdfPage": 351
+    },
+    {
+      "id": "X16",
+      "after": "84",
+      "op": "Derive",
+      "text": "A sum of two nonnegative numbers vanishes only when both numbers vanish.",
+      "cnl": "From a zero sum of two nonnegative terms deduce that each equals zero.",
+      "page": 333,
+      "pdfPage": 351
     }
-  ]
+  ],
+  "theorem": "10.1 Flows"
 }

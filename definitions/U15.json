@@ -15,11 +15,6 @@
     "phrase": "{p} is a finite path from {T} to {S}."
   },
   {
-    "name": "Reachable subtree",
-    "meaning": "A subtree of $T$ is a node reached by a finite path from $T$. The set $D(T)$ includes $T$ itself.",
-    "phrase": "{S} is a subtree of {T}."
-  },
-  {
     "name": "Infinite path",
     "meaning": "An infinite path is an infinite sequence of choices for which every finite initial segment can be followed from the root.",
     "phrase": "{p} is an infinite path from {T}."
@@ -28,12 +23,6 @@
     "name": "Shared subtree",
     "meaning": "A subtree is shared if two distinct finite paths from the root reach the same node. Equality of shape alone is insufficient.",
     "phrase": "{p} and {q} witness sharing at {T}."
-  },
-  {
-    "name": "Disjoint descendants",
-    "meaning": "Two roots have disjoint descendants if $D(L)\\cap D(R)=\\varnothing$.",
-    "phrase": "{L} and {R} have no common subtree.",
-    "lean": "def disjointDescendants {N : Type} (D : N → N → Prop) (l r : N) : Prop := ∀ x, D l x → ¬ D r x"
   },
   {
     "name": "Recursive tree",
@@ -45,10 +34,5 @@
     "meaning": "The class $\\mathcal F$ consists of roots admitting neither an infinite path nor a shared subtree.",
     "phrase": "{T} has neither an infinite path nor sharing.",
     "lean": "def finiteUnshared {N : Type} (infinitePath sharing : N → Prop) (t : N) : Prop := ¬ infinitePath t ∧ ¬ sharing t"
-  },
-  {
-    "name": "Structural induction",
-    "meaning": "To prove a property for every recursively generated tree, establish it for leaves and show that each allowed constructor preserves it from its children to the parent.",
-    "phrase": "Prove {P} by structural induction on {T}."
   }
 ]

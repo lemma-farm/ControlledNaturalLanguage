@@ -106,3 +106,56 @@ reject('Suppose $f$ maps $A$ to $B$.',{A:'Nat'});
 reject('Assume $h$ is nonnegative.',{h:'Set Real'});
 reject('Fix an integer $r$.',{r:'Real'});
 console.log('Domain syntax, roles, explicit holes and advisory erasure passed.');
+// Explanatory and modal constructions use the same role grammar with new
+// equation numbers and objects. A plan or hope must not assert its content.
+const strategy=ok('We try to insert approximations to a solution into the left-hand side of (7.4) to get improved approximations on the right-hand side of (7.9).','Strategy');
+assert.equal(strategy.type,'Explanation');
+assert.equal(strategy.args[0].args[1].args[0].name,'7.9');
+ok('We hope that the series converges and solves (4.2).','Hope');
+ok('Call the following technique Newton iteration.','NameTechnique');
+ok('Call the individual vectors $v_n$ the Jacobi iterates.','NameIterates');
+ok('The translation preserves the first-variable Lipschitz bound and has inverse $s=t-c$.','PreservesLipschitz');
+ok('Since $J$ contains distinct values $a,b$, apply the Lipschitz estimate to this pair to obtain $K>0$.','From');
+ok('The bound $3r^k$ tends to zero independently of $z$, giving one cutoff for all points.','Then');
+ok('Interchanging $i$ and $j$ preserves the magnitude of the difference by invariance under negation.','From');
+ok('Rewrite the inequality as $(2-r)v>0$, where the first factor is nonnegative and the second is positive.','RewriteWithSigns');
+reject('Call the following technique potato iteration.');
+reject('We hope that the sequence converges and solves (garbage).');
+reject('Rewrite the inequality as $a+b>0$, where the first factor is positive and the second is positive.');
+reject('Since $J$ contains distinct values $a=b$, apply the Lipschitz estimate to this pair to infer $K>0$.');
+reject('The bound $x=1$ tends to zero independently of $w$, giving one cutoff for all points.');
+const corpus=require('../parser/corpus.js'),alignment=require('../alignment.js');
+const doc=alignment.prepare(require('../proofs/U08.json'));
+for(const mode of ['cnl','expandedCnl']){
+  const records=corpus.analyze(doc,require('../definitions/U08.json'),require('../vocabulary.json'),mode);
+  let formulas=0,continuations=0;
+  for(const [id,record] of records){
+    const step=doc.byId.get(id);
+    assert(record.ast,[mode,id,record.diagnostic?.message].join(' '));
+    const nodes=[];
+    function visit(n){
+      if(!n||typeof n!=='object'||['PreviousExpression','Hole','Hint'].includes(n.kind))return;
+      if(n.kind)nodes.push(n);
+      for(const [k,v] of Object.entries(n))
+        if(!['guard','visible','origin','scope','hints','holes'].includes(k))visit(v);
+    }
+    visit(record.ast);
+    for(const token of english.lex(step.cnl).filter(x=>x.kind==='math')){
+      formulas++;
+      assert(nodes.some(a=>a.start>=token.inner && a.end<=token.inner+token.value.length&&a.end>a.start),
+        mode+' '+id+' missing math syntax for '+token.value);
+    }
+    if(step.hint)assert(record.ast.hints.some(h=>h.wording===step.hint.wording),mode+' '+id+' missing hint');
+    for(const calc of nodes.filter(n=>n.kind==='CalculationContinuation')){
+      continuations++;
+      assert.equal(calc.args[0].kind,'PreviousExpression');
+      assert.equal(calc.args[0].atom,record.before.index);
+      assert(calc.args[0].expression?.kind);
+      assert.match(step.cnl.slice(calc.operatorSpan.start,calc.operatorSpan.end),/^(=|\\leq)$/);
+      assert(calc.args[1].kind);
+    }
+  }
+  assert.equal(continuations,8);
+  assert.equal(formulas,mode==='cnl'?105:167);
+  console.log(mode,records.size,'clauses,',formulas,'formula spans,',continuations,'calculation references');
+}

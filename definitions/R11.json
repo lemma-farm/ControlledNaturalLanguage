@@ -10,11 +10,6 @@
     "phrase": "{p} is the marginal of {A} at {i}"
   },
   {
-    "name": "History",
-    "meaning": "The history $A_{<i}$ is the vector $(A_1,\\ldots,A_{i-1})$.",
-    "phrase": "{H} is the history of {A} before {i}"
-  },
-  {
     "name": "Shannon entropy",
     "meaning": "For a finite distribution with probabilities $p_x$, its entropy in bits is $H(X)=-\\sum_x p_x\\log_2p_x$ with zero summands at $p_x=0$.",
     "phrase": "{h} is the entropy of {X} in bits"
@@ -29,17 +24,5 @@
     "meaning": "For $0\\le p\\le1$, put $h(p)=-p\\log_2p-(1-p)\\log_2(1-p)$ with $0\\log_2 0=0$.",
     "phrase": "{h} is the binary entropy at {p}",
     "lean": "noncomputable def binaryEntropy (p : ℝ) : ℝ := -(p * Real.log p + (1 - p) * Real.log (1 - p)) / Real.log 2"
-  },
-  {
-    "name": "Union probability",
-    "meaning": "For independent events of probabilities $p,q$, the probability of their union equals $p+q-pq$.",
-    "phrase": "{r} is the union probability for independent probabilities {p} and {q}",
-    "lean": "noncomputable def unionProb (p q : ℝ) : ℝ := p + q - p * q"
-  },
-  {
-    "name": "Low conditional probability",
-    "meaning": "In the event split, a probability $p$ is low when $p\\le1/10$ and high otherwise.",
-    "phrase": "{p} is a low conditional probability",
-    "lean": "def IsLowProb (p : ℝ) : Prop := p ≤ 1 / 10"
   }
 ]

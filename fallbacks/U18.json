@@ -1,0 +1,487 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of the real Stone–Weierstrass theorem. See Jiří Lebl, Basic Analysis II, v6.3, §11.7. The absolute-value approximation is proved here by a polynomial recurrence.",
+  "imports": [
+    "Compactness via finite subcovers",
+    "Uniform limits of continuous functions are continuous",
+    "Elementary properties of the supremum norm"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let $X$ be a compact metric space and $A\\subseteq C(X,\\mathbb R)$ a real algebra that separates points and vanishes nowhere collectively.",
+      "cnl": "Fix a compact metric space $X$ and a real algebra $A\\subseteq C(X,\\mathbb R)$ that separates points and has no common zero."
+    },
+    {
+      "id": "02",
+      "op": "Explain",
+      "text": "For each $x\\in X$ some member of $A$ is nonzero at $x$, but $A$ need not initially contain the constant function $1$.",
+      "cnl": "At every $x\\in X$ some function in $A$ is nonzero at $x$, although $A$ need not contain the constant function $1$."
+    },
+    {
+      "id": "03",
+      "op": "Case",
+      "text": "If $X$ is empty there is only one real-valued function, so density is immediate.",
+      "cnl": "If $X$ is empty, the real-valued function is unique and density follows at once."
+    },
+    {
+      "id": "04",
+      "op": "Assume",
+      "text": "Henceforth $X\\ne\\varnothing$.",
+      "cnl": "For the rest of the proof assume $X\\ne\\varnothing$."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "Let $B$ be the closure of $A$ in the uniform norm.",
+      "cnl": "Define $B$ as the uniform closure of $A$."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "The continuity of addition, scalar multiplication and multiplication in that norm makes $B$ a closed real algebra.",
+      "cnl": "Since addition, scalar multiplication and multiplication are continuous in the uniform norm, $B$ is a closed real algebra."
+    },
+    {
+      "id": "07",
+      "op": "Explain",
+      "text": "We first obtain absolute values without using any constant function in the algebra.",
+      "cnl": "First derive closure under absolute value without assuming that constant functions belong to the algebra."
+    },
+    {
+      "id": "08",
+      "op": "Define",
+      "text": "Set $p_0(t)=0$ and $p_{n+1}(t)=p_n(t)+(t^2-p_n(t)^2)/2$.",
+      "cnl": "Define $p_0(t)=0$ and recursively define $p_{n+1}(t)=p_n(t)+(t^2-p_n(t)^2)/2$."
+    },
+    {
+      "id": "09",
+      "op": "Derive",
+      "text": "Each $p_n$ is a polynomial with zero constant term by induction.",
+      "cnl": "By induction, every $p_n$ is a polynomial whose constant term is zero."
+    },
+    {
+      "id": "10",
+      "op": "Fix",
+      "text": "For $|t|\\le 1$, put $s=|t|$.",
+      "cnl": "Given $|t|\\le 1$, set $s=|t|$."
+    },
+    {
+      "id": "11",
+      "op": "Rewrite",
+      "text": "The error factors as $$s-p_{n+1}(t)=(s-p_n(t))\\left(1-\\frac{s+p_n(t)}2\\right).$$",
+      "cnl": "Factor the approximation error as $$s-p_{n+1}(t)=(s-p_n(t))\\left(1-\\frac{s+p_n(t)}2\\right).$$"
+    },
+    {
+      "id": "12",
+      "op": "Derive",
+      "text": "Starting at $p_0=0$, the recurrence and factorization imply $0\\le p_n(t)\\le p_{n+1}(t)\\le s$ by induction.",
+      "cnl": "From $p_0=0$, use the recurrence and factorization to prove $0\\le p_n(t)\\le p_{n+1}(t)\\le s$ by induction."
+    },
+    {
+      "id": "13",
+      "op": "Derive",
+      "text": "Iterating the error bound yields $0\\le s-p_n(t)\\le s(1-s/2)^n$.",
+      "cnl": "Iterate the error estimate to obtain $0\\le s-p_n(t)\\le s(1-s/2)^n$."
+    },
+    {
+      "id": "14",
+      "op": "Fix",
+      "text": "Choose any $0<\\delta<1$.",
+      "cnl": "Fix an arbitrary $0<\\delta<1$."
+    },
+    {
+      "id": "15",
+      "op": "Case",
+      "text": "For $s\\le\\delta$ the error is at most $\\delta$.",
+      "cnl": "If $s\\le\\delta$, bound the error by $\\delta$."
+    },
+    {
+      "id": "16",
+      "op": "Case",
+      "text": "For $s>\\delta$ the error is at most $(1-\\delta/2)^n$, eventually less than $\\delta$ independently of $s$.",
+      "cnl": "If $s>\\delta$, bound the error by $(1-\\delta/2)^n$, which is eventually below $\\delta$ independently of $s$."
+    },
+    {
+      "id": "17",
+      "op": "Conclude",
+      "text": "Thus $p_n(t)\\to |t|$ uniformly on $[-1,1]$.",
+      "cnl": "Conclude that $p_n(t)\\to |t|$ uniformly on $[-1,1]$."
+    },
+    {
+      "id": "18",
+      "op": "Fix",
+      "text": "Take any $h\\in B$.",
+      "cnl": "Fix an arbitrary $h\\in B$."
+    },
+    {
+      "id": "19",
+      "op": "Define",
+      "text": "Set $M=1+\\|h\\|_\\infty$.",
+      "cnl": "Define $M=1+\\|h\\|_\\infty$."
+    },
+    {
+      "id": "20",
+      "op": "Derive",
+      "text": "Each $M p_n(h/M)$ belongs to $B$ because only positive powers of $h$ occur.",
+      "cnl": "The function $M p_n(h/M)$ lies in $B$ for each index because the polynomial involves only positive powers of $h$."
+    },
+    {
+      "id": "21",
+      "op": "Conclude",
+      "text": "Closedness and uniform convergence give $|h|\\in B$.",
+      "cnl": "By uniform convergence and closedness infer $|h|\\in B$."
+    },
+    {
+      "id": "22",
+      "op": "Derive",
+      "text": "For $u,v\\in B$, the identities $\\max(u,v)=(u+v+|u-v|)/2$ and $\\min(u,v)=(u+v-|u-v|)/2$ give closure under both lattice operations.",
+      "cnl": "For $u,v\\in B$, apply $\\max(u,v)=(u+v+|u-v|)/2$ and $\\min(u,v)=(u+v-|u-v|)/2$ to deduce closure under both lattice operations."
+    },
+    {
+      "id": "23",
+      "op": "Fix",
+      "text": "Now fix $f\\in C(X,\\mathbb R)$ and $\\varepsilon>0$.",
+      "cnl": "Fix a function $f\\in C(X,\\mathbb R)$ and a tolerance $\\varepsilon>0$."
+    },
+    {
+      "id": "24",
+      "op": "Fix",
+      "text": "Consider any two points $x,y\\in X$.",
+      "cnl": "Fix arbitrary points $x,y\\in X$."
+    },
+    {
+      "id": "25",
+      "op": "Choose",
+      "text": "Choose $u\\in A$ with $u(x)\\ne 0$.",
+      "cnl": "Take $u\\in A$ satisfying $u(x)\\ne 0$."
+    },
+    {
+      "id": "26",
+      "op": "Case",
+      "text": "If $x=y$, the function $h_{xx}=f(x)u/u(x)$ matches $f$ at that point.",
+      "cnl": "If $x=y$, use $h_{xx}=f(x)u/u(x)$ to match $f$ at the common point."
+    },
+    {
+      "id": "27",
+      "op": "Assume",
+      "text": "For the remaining interpolation case assume $x\\ne y$.",
+      "cnl": "For the other interpolation case assume $x\\ne y$."
+    },
+    {
+      "id": "28",
+      "op": "Choose",
+      "text": "Choose $v\\in A$ with $v(y)\\ne 0$.",
+      "cnl": "Take $v\\in A$ satisfying $v(y)\\ne 0$."
+    },
+    {
+      "id": "29",
+      "op": "Choose",
+      "text": "By separation choose $w\\in A$ with $w(x)\\ne w(y)$.",
+      "hint": {
+        "wording": "By separation",
+        "field": "text"
+      },
+      "cnl": "Since the algebra separates points, choose $w\\in A$ such that $w(x)\\ne w(y)$."
+    },
+    {
+      "id": "30",
+      "op": "Define",
+      "text": "Put $p=(uw-w(y)u)/(u(x)(w(x)-w(y)))\\in A$.",
+      "cnl": "Define $p=(uw-w(y)u)/(u(x)(w(x)-w(y)))\\in A$."
+    },
+    {
+      "id": "31",
+      "op": "Derive",
+      "text": "Evaluating gives $p(x)=1$ and $p(y)=0$.",
+      "cnl": "Evaluate at the two points to get $p(x)=1$ and $p(y)=0$."
+    },
+    {
+      "id": "32",
+      "op": "Define",
+      "text": "Put $q=(vw-w(x)v)/(v(y)(w(y)-w(x)))\\in A$.",
+      "cnl": "Define $q=(vw-w(x)v)/(v(y)(w(y)-w(x)))\\in A$."
+    },
+    {
+      "id": "33",
+      "op": "Derive",
+      "text": "Evaluating gives $q(x)=0$ and $q(y)=1$.",
+      "cnl": "Evaluate at the two points to get $q(x)=0$ and $q(y)=1$."
+    },
+    {
+      "id": "34",
+      "op": "Define",
+      "text": "Set $h_{xy}=f(x)p+f(y)q\\in A$.",
+      "cnl": "Define $h_{xy}=f(x)p+f(y)q\\in A$."
+    },
+    {
+      "id": "35",
+      "op": "Conclude",
+      "text": "In either case $h_{xy}$ agrees with $f$ at both specified points.",
+      "cnl": "In both cases $h_{xy}$ takes the values of $f$ at the two given points."
+    },
+    {
+      "id": "36",
+      "op": "Fix",
+      "text": "Hold $x$ fixed for the first compactness argument.",
+      "cnl": "For the first application of compactness, fix $x$."
+    },
+    {
+      "id": "37",
+      "op": "Define",
+      "text": "For each $y$ put $U_y=\\{z:h_{xy}(z)>f(z)-\\varepsilon\\}$.",
+      "cnl": "For every $y$ define $U_y=\\{z:h_{xy}(z)>f(z)-\\varepsilon\\}$."
+    },
+    {
+      "id": "38",
+      "op": "Derive",
+      "text": "These sets are open by continuity and cover $X$ because $y\\in U_y$.",
+      "cnl": "By continuity these sets are open, and they cover $X$ since $y\\in U_y$."
+    },
+    {
+      "id": "39",
+      "op": "Choose",
+      "text": "By compactness choose $y_1,\\ldots,y_m$ whose sets cover $X$.",
+      "hint": {
+        "wording": "By compactness",
+        "field": "text"
+      },
+      "cnl": "Use compactness to select $y_1,\\ldots,y_m$ whose corresponding sets cover $X$."
+    },
+    {
+      "id": "40",
+      "op": "Define",
+      "text": "Set $g_x=\\max_{1\\le i\\le m}h_{xy_i}\\in B$.",
+      "cnl": "Define $g_x=\\max_{1\\le i\\le m}h_{xy_i}\\in B$."
+    },
+    {
+      "id": "41",
+      "op": "Derive",
+      "text": "At every $z$ one of the chosen functions exceeds $f(z)-\\varepsilon$, hence $g_x(z)>f(z)-\\varepsilon$.",
+      "cnl": "For each $z$ some selected function is greater than $f(z)-\\varepsilon$, so $g_x(z)>f(z)-\\varepsilon$."
+    },
+    {
+      "id": "42",
+      "op": "Derive",
+      "text": "At $x$ every chosen function agrees with $f$, so $g_x(x)=f(x)$.",
+      "cnl": "At $x$ all selected functions equal $f$, hence $g_x(x)=f(x)$."
+    },
+    {
+      "id": "43",
+      "op": "Define",
+      "text": "For the second compactness argument put $V_x=\\{z:g_x(z)<f(z)+\\varepsilon\\}$.",
+      "cnl": "For the second application of compactness define $V_x=\\{z:g_x(z)<f(z)+\\varepsilon\\}$."
+    },
+    {
+      "id": "44",
+      "op": "Derive",
+      "text": "The $V_x$ form an open cover since each $g_x$ is continuous and $x\\in V_x$.",
+      "cnl": "The sets $V_x$ are an open cover because every $g_x$ is continuous and $x\\in V_x$."
+    },
+    {
+      "id": "45",
+      "op": "Choose",
+      "text": "Choose a finite subcover indexed by $x_1,\\ldots,x_k$.",
+      "cnl": "Select a finite subcover with indices $x_1,\\ldots,x_k$."
+    },
+    {
+      "id": "46",
+      "op": "Define",
+      "text": "Set $g=\\min_{1\\le j\\le k}g_{x_j}\\in B$.",
+      "cnl": "Define $g=\\min_{1\\le j\\le k}g_{x_j}\\in B$."
+    },
+    {
+      "id": "47",
+      "op": "Derive",
+      "text": "Every term in this minimum exceeds $f-\\varepsilon$ everywhere, so $g>f-\\varepsilon$.",
+      "cnl": "All terms of the minimum exceed $f-\\varepsilon$ at every point, hence $g>f-\\varepsilon$."
+    },
+    {
+      "id": "48",
+      "op": "Derive",
+      "text": "At every point the second cover supplies at least one term below $f+\\varepsilon$, so $g<f+\\varepsilon$.",
+      "cnl": "At each point some term is less than $f+\\varepsilon$ by the second cover, so $g<f+\\varepsilon$."
+    },
+    {
+      "id": "49",
+      "op": "Conclude",
+      "text": "The continuous error attains its maximum on $X$, giving $\\|g-f\\|_\\infty<\\varepsilon$.",
+      "cnl": "Since the continuous error has a maximum on $X$, conclude $\\|g-f\\|_\\infty<\\varepsilon$."
+    },
+    {
+      "id": "50",
+      "op": "Conclude",
+      "text": "As $\\varepsilon$ was arbitrary and $B$ is closed, $f\\in B$.",
+      "cnl": "By arbitrariness of $\\varepsilon$ and closedness of $B$ infer $f\\in B$."
+    },
+    {
+      "id": "51",
+      "op": "Conclude",
+      "text": "Hence $\\overline A=C(X,\\mathbb R)$.",
+      "cnl": "Conclude that $\\overline A=C(X,\\mathbb R)$."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "A real continuous-function algebra on a compact metric space",
+      "cnl": "Every real algebra of continuous functions on a compact metric space"
+    },
+    {
+      "id": "T02",
+      "op": "Condition",
+      "text": "that separates points and vanishes nowhere collectively",
+      "cnl": "that separates points and has no common zero"
+    },
+    {
+      "id": "T03",
+      "op": "Conclusion",
+      "text": "is uniformly dense.",
+      "cnl": "is dense in the uniform norm."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "06",
+      "op": "Derive",
+      "text": "If $u_n\\to u$ and $v_n\\to v$ uniformly, then $u_nv_n-uv=u_n(v_n-v)+(u_n-u)v$ tends uniformly to zero because the first sequence is uniformly bounded.",
+      "cnl": "For $u_n\\to u$ and $v_n\\to v$ uniformly, use uniform boundedness of the first sequence in $u_nv_n-uv=u_n(v_n-v)+(u_n-u)v$ to deduce uniform convergence to zero."
+    },
+    {
+      "id": "X02",
+      "after": "09",
+      "op": "Derive",
+      "text": "Evaluating the recurrence at zero shows that $p_n(0)=0$ implies $p_{n+1}(0)=0$.",
+      "cnl": "At zero the recurrence sends $p_n(0)=0$ to $p_{n+1}(0)=0$."
+    },
+    {
+      "id": "X03",
+      "after": "11",
+      "op": "Derive",
+      "text": "Whenever $0\\le p_n(t)\\le s\\le1$, the increment $(s^2-p_n(t)^2)/2$ is nonnegative.",
+      "cnl": "Under $0\\le p_n(t)\\le s\\le1$, infer $(s^2-p_n(t)^2)/2$ is nonnegative."
+    },
+    {
+      "id": "X04",
+      "after": "11",
+      "op": "Derive",
+      "text": "Under the same bounds the error multiplier $1-(s+p_n(t))/2$ lies between zero and $1-s/2$.",
+      "cnl": "The same bounds place $1-(s+p_n(t))/2$ in the interval from zero to $1-s/2$."
+    },
+    {
+      "id": "X05",
+      "after": "16",
+      "op": "Derive",
+      "text": "The single index chosen for the geometric bound works for every $t$ in both cases.",
+      "cnl": "Use one index from the geometric estimate for every $t$ in either case."
+    },
+    {
+      "id": "X06",
+      "after": "19",
+      "op": "Derive",
+      "text": "The inequality $\\lVert h/M\\rVert_\\infty<1$ puts all arguments inside the interval of uniform approximation.",
+      "cnl": "By $\\lVert h/M\\rVert_\\infty<1$, every rescaled argument lies in the approximation interval."
+    },
+    {
+      "id": "X07",
+      "after": "20",
+      "op": "Derive",
+      "text": "The uniform error after rescaling is bounded above by $M\\sup_{-1\\le t\\le1}\\lvert p_n(t)-\\lvert t\\rvert\\rvert$, which tends to zero.",
+      "cnl": "Bound the rescaled uniform error by $M\\sup_{-1\\le t\\le1}\\lvert p_n(t)-\\lvert t\\rvert\\rvert$ and let this bound tend to zero."
+    },
+    {
+      "id": "X08",
+      "after": "22",
+      "op": "Derive",
+      "text": "An induction on the number of functions extends each binary operation to any nonempty finite family in $B$.",
+      "cnl": "By induction, apply either lattice operation to any nonempty finite family in $B$."
+    },
+    {
+      "id": "X09",
+      "after": "25",
+      "op": "Explain",
+      "text": "The choice of this function uses the absence of a common zero at $x$.",
+      "cnl": "Use collective nonvanishing at $x$ for this choice."
+    },
+    {
+      "id": "X10",
+      "after": "29",
+      "op": "Derive",
+      "text": "The factors $u(x)$, $v(y)$ and $w(x)-w(y)$ are all nonzero, so the two normalizations below are defined.",
+      "cnl": "Since $u(x)$, $v(y)$ and $w(x)-w(y)$ are nonzero, both subsequent denominators are nonzero."
+    },
+    {
+      "id": "X11",
+      "after": "30",
+      "op": "Explain",
+      "text": "The expression $w(y)u$ uses scalar multiplication, so there is no need to have a constant function with value $w(y)$ in the algebra.",
+      "cnl": "Compute $w(y)u$ by scalar multiplication without assuming the algebra contains the constant function with value $w(y)$."
+    },
+    {
+      "id": "X12",
+      "after": "34",
+      "op": "Derive",
+      "text": "At the first point only the coefficient $f(x)$ survives and at the second point only $f(y)$ survives.",
+      "cnl": "Evaluation at the two points leaves only $f(x)$ at the first and only $f(y)$ at the second."
+    },
+    {
+      "id": "X13",
+      "after": "37",
+      "op": "Derive",
+      "text": "At the indexing point the strict inequality follows from $h_{xy}(y)=f(y)>f(y)-\\varepsilon$.",
+      "cnl": "Use $h_{xy}(y)=f(y)>f(y)-\\varepsilon$ for the defining inequality at the indexing point."
+    },
+    {
+      "id": "X14",
+      "after": "39",
+      "op": "Explain",
+      "text": "The selected points may depend on $x$, since the interpolating functions were chosen with that point held fixed.",
+      "cnl": "Allow the selected points to depend on $x$, which was fixed during interpolation."
+    },
+    {
+      "id": "X15",
+      "after": "40",
+      "op": "Derive",
+      "text": "Each interpolant is in $A\\subseteq B$, so the finite maximum lies in the uniform closure.",
+      "cnl": "Use membership in $A\\subseteq B$ for every interpolant to place their finite maximum in the closure."
+    },
+    {
+      "id": "X16",
+      "after": "42",
+      "op": "Explain",
+      "text": "The first cover gives a lower bound everywhere, while interpolation gives equality with the target at $x$.",
+      "cnl": "Use the first cover for the global lower bound and interpolation for equality with the target at $x$."
+    },
+    {
+      "id": "X17",
+      "after": "44",
+      "op": "Derive",
+      "text": "Indeed $g_x(x)=f(x)<f(x)+\\varepsilon$ verifies the required membership.",
+      "cnl": "Use $g_x(x)=f(x)<f(x)+\\varepsilon$ to verify membership."
+    },
+    {
+      "id": "X18",
+      "after": "46",
+      "op": "Explain",
+      "text": "The minimum retains the lower bound common to all terms while allowing a different term to supply the upper bound at each point.",
+      "cnl": "Taking the minimum preserves the common lower bound and permits a point-dependent choice of upper bound witness."
+    },
+    {
+      "id": "X19",
+      "after": "48",
+      "op": "Derive",
+      "text": "Together these inequalities say $\\lvert g(z)-f(z)\\rvert<\\varepsilon$ for every $z\\in X$.",
+      "cnl": "Combine the two bounds to obtain $\\lvert g(z)-f(z)\\rvert<\\varepsilon$ at every $z\\in X$."
+    },
+    {
+      "id": "X20",
+      "after": "50",
+      "op": "Explain",
+      "text": "Equivalently, every uniform neighborhood of $f$ meets $B$, hence the function lies in the closure of that already closed set.",
+      "cnl": "Every uniform neighborhood of $f$ intersects $B$, so the function belongs to its closure, which equals that set."
+    }
+  ]
+}

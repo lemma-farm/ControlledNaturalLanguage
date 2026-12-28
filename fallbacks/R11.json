@@ -1,0 +1,308 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of Justin Gilmer’s Theorem 1 and its entropy estimate. A concavity calculation supplies the numerical bound.",
+  "imports": [
+    "Chain rule for Shannon entropy",
+    "Conditioning reduces entropy",
+    "Markov’s inequality",
+    "Concavity of binary entropy"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Assume",
+      "text": "Let $A,B$ be independent copies of a random subset of $[n]$ with $\\Pr(i\\in A)\\le0.01$ for every $i$.",
+      "cnl": "Assume $A,B$ are independent copies of a random subset of $[n]$ satisfying $\\Pr(i\\in A)\\le0.01$ for each $i$."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "Write $U=A\\cup B$, using subscripts for indicator bits and $<i$ for all bits before position $i$.",
+      "cnl": "Set $U=A\\cup B$, with subscripts denoting the membership bits and $<i$ denoting the bits preceding $i$."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Write $h(t)=-t\\log_2t-(1-t)\\log_2(1-t)$, with $0\\log_2 0=0$.",
+      "cnl": "Define $h(t)=-t\\log_2t-(1-t)\\log_2(1-t)$ with the convention $0\\log_2 0=0$."
+    },
+    {
+      "id": "04",
+      "op": "Apply",
+      "text": "The chain rule gives $H(U)=\\sum_i H(U_i\\mid U_{<i})$.",
+      "cnl": "Apply the chain rule to obtain $H(U)=\\sum_i H(U_i\\mid U_{<i})$."
+    },
+    {
+      "id": "05",
+      "op": "Fix",
+      "text": "Fix one index $i$.",
+      "cnl": "Fix an arbitrary position $i$."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "Since the two histories determine their union, $H(U_i\\mid U_{<i})\\ge H(U_i\\mid A_{<i},B_{<i})$.",
+      "cnl": "The union history is determined by the two individual histories, so $H(U_i\\mid U_{<i})\\ge H(U_i\\mid A_{<i},B_{<i})$."
+    },
+    {
+      "id": "07",
+      "op": "Define",
+      "text": "Let $P=\\Pr(A_i=1\\mid A_{<i})$ and $Q=\\Pr(B_i=1\\mid B_{<i})$ be the random conditional probabilities.",
+      "cnl": "Define the conditional probabilities $P=\\Pr(A_i=1\\mid A_{<i})$ and $Q=\\Pr(B_i=1\\mid B_{<i})$ as random variables."
+    },
+    {
+      "id": "08",
+      "op": "Derive",
+      "text": "The histories are independent copies, so $P,Q$ are independent and identically distributed.",
+      "cnl": "Since the two histories are independent copies, $P,Q$ are identically distributed and independent."
+    },
+    {
+      "id": "09",
+      "op": "Derive",
+      "text": "Conditional on both histories the two bits are independent, whence $H(U_i\\mid A_{<i},B_{<i})=\\mathbb E h(P+Q-PQ)$.",
+      "cnl": "Given both histories the bits are independent, so $H(U_i\\mid A_{<i},B_{<i})=\\mathbb E h(P+Q-PQ)$."
+    },
+    {
+      "id": "10",
+      "op": "Observe",
+      "text": "The tower property gives $\\mathbb E P=\\Pr(i\\in A)\\le0.01$ even though individual histories can make $P$ large.",
+      "cnl": "By iterated expectation $\\mathbb E P=\\Pr(i\\in A)\\le0.01$ although some histories can give a large value of $P$."
+    },
+    {
+      "id": "11",
+      "op": "Define",
+      "text": "Call a value low if it is at most $0.1$, and put $a=\\Pr(P\\le0.1)$.",
+      "cnl": "Define a probability to be low when it is at most $0.1$, and set $a=\\Pr(P\\le0.1)$."
+    },
+    {
+      "id": "12",
+      "op": "Apply",
+      "text": "By Markov’s inequality $a\\ge0.9$.",
+      "hint": {
+        "wording": "By Markov’s inequality",
+        "field": "text"
+      },
+      "cnl": "Apply Markov’s inequality to get $a\\ge0.9$."
+    },
+    {
+      "id": "13",
+      "op": "Define",
+      "text": "Split $\\mathbb E h(P)$ into $L=\\mathbb E[h(P)\\mathbf1_{P\\le0.1}]$ and $D=\\mathbb E[h(P)\\mathbf1_{P>0.1}]$.",
+      "cnl": "Decompose $\\mathbb E h(P)$ into the two terms $L=\\mathbb E[h(P)\\mathbf1_{P\\le0.1}]$ and $D=\\mathbb E[h(P)\\mathbf1_{P>0.1}]$."
+    },
+    {
+      "id": "14",
+      "op": "Case",
+      "text": "First suppose both realized probabilities $p,q$ are low.",
+      "cnl": "In the first case assume the values $p,q$ are both low."
+    },
+    {
+      "id": "15",
+      "op": "Define",
+      "text": "Set $t=(p+q)/2$.",
+      "cnl": "Define their mean by $t=(p+q)/2$."
+    },
+    {
+      "id": "16",
+      "op": "Derive",
+      "text": "Since $pq\\le0.1(p+q)$, we have $1.8t\\le p+q-pq\\le0.2$.",
+      "cnl": "From $pq\\le0.1(p+q)$ deduce $1.8t\\le p+q-pq\\le0.2$."
+    },
+    {
+      "id": "17",
+      "op": "Apply",
+      "text": "Monotonicity of $h$ up to $1/2$ gives $h(p+q-pq)\\ge h(1.8t)$.",
+      "cnl": "Since $h$ is increasing up to $1/2$, we obtain $h(p+q-pq)\\ge h(1.8t)$."
+    },
+    {
+      "id": "18",
+      "op": "Define",
+      "text": "Set $g(t)=h(1.8t)-1.4h(t)$ on $[0,0.1]$.",
+      "cnl": "Define $g(t)=h(1.8t)-1.4h(t)$ for $[0,0.1]$."
+    },
+    {
+      "id": "19",
+      "op": "Compute",
+      "text": "For $0<t<0.1$, $g''(t)=\\frac{1}{t\\ln 2}\\left(\\frac{1.4}{1-t}-\\frac{1.8}{1-1.8t}\\right)<0$.",
+      "cnl": "If $0<t<0.1$, differentiation gives $g''(t)=\\frac{1}{t\\ln 2}\\left(\\frac{1.4}{1-t}-\\frac{1.8}{1-1.8t}\\right)<0$."
+    },
+    {
+      "id": "20",
+      "op": "Check",
+      "text": "The endpoints satisfy $g(0)=0$ and $g(0.1)=h(0.18)-1.4h(0.1)>0.023$.",
+      "cnl": "At the endpoints we have $g(0)=0$ and $g(0.1)=h(0.18)-1.4h(0.1)>0.023$."
+    },
+    {
+      "id": "21",
+      "op": "Derive",
+      "text": "Concavity now gives $g(t)\\ge0$ throughout the interval.",
+      "cnl": "By concavity, $g(t)\\ge0$ at each point of this interval."
+    },
+    {
+      "id": "22",
+      "op": "Apply",
+      "text": "By concavity of $h$, $1.4h(t)\\ge0.7(h(p)+h(q))$.",
+      "hint": {
+        "wording": "By concavity of $h$",
+        "field": "text"
+      },
+      "cnl": "Apply concavity to $h$ to obtain $1.4h(t)\\ge0.7(h(p)+h(q))$."
+    },
+    {
+      "id": "23",
+      "op": "Sum",
+      "text": "Independence therefore makes the low–low contribution at least $1.4aL\\ge1.26L$.",
+      "cnl": "By independence, the contribution from two low values is at least $1.4aL\\ge1.26L$."
+    },
+    {
+      "id": "24",
+      "op": "Case",
+      "text": "Next suppose $p$ is low and $q$ is high.",
+      "cnl": "In the next case let $p$ be low and $q$ be high."
+    },
+    {
+      "id": "25",
+      "op": "Apply",
+      "text": "Concavity gives $h(p\\cdot1+(1-p)q)\\ge(1-p)h(q)\\ge0.9h(q)$.",
+      "cnl": "By concavity we have $h(p\\cdot1+(1-p)q)\\ge(1-p)h(q)\\ge0.9h(q)$."
+    },
+    {
+      "id": "26",
+      "op": "Sum",
+      "text": "Including both orders, the mixed contribution is at least $2\\cdot0.9aD\\ge1.62D$.",
+      "cnl": "Counting both orders gives a mixed contribution of at least $2\\cdot0.9aD\\ge1.62D$."
+    },
+    {
+      "id": "27",
+      "op": "Bound",
+      "text": "Discard the nonnegative contribution from two high values.",
+      "cnl": "Omit the contribution of the high–high case since it is nonnegative."
+    },
+    {
+      "id": "28",
+      "op": "Derive",
+      "text": "Combining the events gives $\\mathbb E h(P+Q-PQ)\\ge1.26(L+D)=1.26H(A_i\\mid A_{<i})$.",
+      "cnl": "Add the event bounds to obtain $\\mathbb E h(P+Q-PQ)\\ge1.26(L+D)=1.26H(A_i\\mid A_{<i})$."
+    },
+    {
+      "id": "29",
+      "op": "Conclude",
+      "text": "Sum over $i$ and use the chain rule for $A$ to obtain $H(A\\cup B)\\ge1.26H(A)$.",
+      "cnl": "Sum these inequalities over $i$ and apply the chain rule to $A$ to conclude $H(A\\cup B)\\ge1.26H(A)$."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "For i.i.d. random sets with marginals at most $0.01$,",
+      "cnl": "For independent and identically distributed random sets whose marginal probabilities are at most $0.01$,"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "union entropy is at least $1.26$ times individual entropy.",
+      "cnl": "the entropy of their union is at least $1.26$ times the entropy of one set."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "02",
+      "op": "Explain",
+      "text": "The union bit $U_i$ is one exactly when at least one of the two membership bits is one.",
+      "cnl": "We have $U_i$ equal to one if and only if either membership bit is one or both are one."
+    },
+    {
+      "id": "X02",
+      "after": "06",
+      "op": "Apply",
+      "text": "Conditioning on the full histories can only decrease the uncertainty relative to conditioning on their union.",
+      "cnl": "Conditional entropy cannot increase when the union history is replaced by the two full histories."
+    },
+    {
+      "id": "X03",
+      "after": "09",
+      "op": "Compute",
+      "text": "The conditional probability of two zeros is $(1-P)(1-Q)$, whose complement is $P+Q-PQ$.",
+      "cnl": "Both bits vanish with conditional probability $(1-P)(1-Q)$, so their union is one with probability $P+Q-PQ$."
+    },
+    {
+      "id": "X04",
+      "after": "12",
+      "op": "Derive",
+      "text": "The upper tail satisfies $1-a=\\Pr(P>0.1)\\le\\mathbb E P/0.1\\le0.1$.",
+      "cnl": "Estimate the upper tail by $1-a=\\Pr(P>0.1)\\le\\mathbb E P/0.1\\le0.1$."
+    },
+    {
+      "id": "X05",
+      "after": "13",
+      "op": "Explain",
+      "text": "The two indicator functions partition all histories, including those for which $P=0.1$ in the low event.",
+      "cnl": "The indicators cover all histories disjointly and assign $P=0.1$ to the low case."
+    },
+    {
+      "id": "X06",
+      "after": "17",
+      "op": "Check",
+      "text": "Both arguments are in the increasing range because $0\\le1.8t\\le p+q-pq\\le0.2<1/2$.",
+      "cnl": "The inequalities $0\\le1.8t\\le p+q-pq\\le0.2<1/2$ put both arguments in the range of increase."
+    },
+    {
+      "id": "X07",
+      "after": "19",
+      "op": "Compute",
+      "text": "The binary entropy has second derivative $h''(u)=-1/(u(1-u)\\ln 2)$ for $0<u<1$.",
+      "cnl": "Differentiating binary entropy twice gives $h''(u)=-1/(u(1-u)\\ln 2)$ for $0<u<1$."
+    },
+    {
+      "id": "X08",
+      "after": "20",
+      "op": "Compute",
+      "text": "Evaluating the two terms gives $h(0.18)\\approx0.680077$ and $1.4h(0.1)\\approx0.656594$.",
+      "cnl": "The approximate values are $h(0.18)\\approx0.680077$ and $1.4h(0.1)\\approx0.656594$."
+    },
+    {
+      "id": "X09",
+      "after": "21",
+      "op": "Derive",
+      "text": "The graph of a concave function lies above the chord joining its endpoint values, which here are both nonnegative.",
+      "cnl": "By concavity the function is bounded below by the chord between its two nonnegative endpoint values."
+    },
+    {
+      "id": "X10",
+      "after": "22",
+      "op": "Derive",
+      "text": "Combining the inequalities yields $h(p+q-pq)\\ge0.7(h(p)+h(q))$ on the low–low event.",
+      "cnl": "When both probabilities are low, combine the preceding estimates to get $h(p+q-pq)\\ge0.7(h(p)+h(q))$."
+    },
+    {
+      "id": "X11",
+      "after": "23",
+      "op": "Compute",
+      "text": "On the low–low event the expectation of the first entropy term with its indicators equals $L\\Pr(Q\\le0.1)=aL$, and the second gives the same amount.",
+      "cnl": "Including both low indicators, the first entropy term has expectation $L\\Pr(Q\\le0.1)=aL$ and the second has equal expectation."
+    },
+    {
+      "id": "X12",
+      "after": "25",
+      "op": "Explain",
+      "text": "Here $p\\cdot1+(1-p)q$ is a convex combination of one and $q$, and the entropy at one vanishes.",
+      "cnl": "Express $p\\cdot1+(1-p)q$ as a convex combination of one and $q$ and use that one has zero binary entropy."
+    },
+    {
+      "id": "X13",
+      "after": "26",
+      "op": "Compute",
+      "text": "In one order the weighted contribution is at least $0.9\\Pr(P\\le0.1)\\mathbb E[h(Q)\\mathbf1_{Q>0.1}]=0.9aD$ by independence.",
+      "cnl": "For one ordering use independence to obtain the lower bound $0.9\\Pr(P\\le0.1)\\mathbb E[h(Q)\\mathbf1_{Q>0.1}]=0.9aD$."
+    },
+    {
+      "id": "X14",
+      "after": "28",
+      "op": "Derive",
+      "text": "The split gives $L+D=\\mathbb E h(P)=H(A_i\\mid A_{<i})$ because each conditional bit is Bernoulli.",
+      "cnl": "Since the bit given its history is Bernoulli, the two terms satisfy $L+D=\\mathbb E h(P)=H(A_i\\mid A_{<i})$."
+    }
+  ]
+}

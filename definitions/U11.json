@@ -35,11 +35,6 @@
     "lean": "def CodeDepth {A : Type} (c : A → List Bool) (s : A) : ℕ := (c s).length"
   },
   {
-    "name": "Sibling leaves",
-    "meaning": "Two leaves are siblings if they are distinct and have the same parent.",
-    "phrase": "{a} and {b} label sibling leaves in {T}."
-  },
-  {
     "name": "Symbol weight",
     "meaning": "The weight $w_s$ is a nonnegative number assigned to symbol $s$, such as its frequency.",
     "phrase": "{s} has weight {w}."
@@ -54,15 +49,5 @@
     "name": "Optimal code",
     "meaning": "A prefix code is optimal for the given weights if its weighted length is at most that of every other prefix code on the same alphabet.",
     "phrase": "{c} minimizes weighted length for {weights}."
-  },
-  {
-    "name": "Huffman merge",
-    "meaning": "A Huffman merge replaces two symbols of least weight by one fresh symbol with weight equal to their sum.",
-    "phrase": "Merge {a} and {b} into {z} with weight {wa} plus {wb}."
-  },
-  {
-    "name": "Expansion",
-    "meaning": "Expanding a merged leaf $z$ makes it an internal vertex with the two original symbols as its children. Each new leaf has depth $d_T(z)+1$.",
-    "phrase": "Expand {z} into sibling leaves {a} and {b}."
   }
 ]

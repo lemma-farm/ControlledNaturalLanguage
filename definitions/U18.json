@@ -5,11 +5,6 @@
     "phrase": "{X} is a compact metric space."
   },
   {
-    "name": "Open cover",
-    "meaning": "An open cover of $X$ is a family of open subsets of $X$ whose union is $X$. A subcover is a subfamily still covering $X$.",
-    "phrase": "{U} is an open cover of {X}."
-  },
-  {
     "name": "Continuous function space",
     "meaning": "The space $C(X,\\mathbb R)$ consists of continuous functions from $X$ to the real numbers.",
     "phrase": "{f} is a continuous real-valued function on {X}."
@@ -52,11 +47,6 @@
     "phrase": "{A} is uniformly dense in {space}."
   },
   {
-    "name": "Zero constant term",
-    "meaning": "A polynomial $p$ has zero constant term if $p(0)=0$. This allows evaluation in an algebra without a multiplicative identity.",
-    "phrase": "{p} has zero constant term."
-  },
-  {
     "name": "Pointwise maximum",
     "meaning": "The function $\\max(u,v)$ takes the value $\\max(u(x),v(x))$ at each $x$.",
     "phrase": "{h} is the pointwise maximum of {u} and {v}.",
@@ -67,16 +57,5 @@
     "meaning": "The function $\\min(u,v)$ takes the value $\\min(u(x),v(x))$ at each $x$.",
     "phrase": "{h} is the pointwise minimum of {u} and {v}.",
     "lean": "def pointwiseMin {X Y : Type} [Min Y] (u v : X → Y) (x : X) : Y := min (u x) (v x)"
-  },
-  {
-    "name": "Lattice property",
-    "meaning": "A family of functions has the lattice property when the pointwise maximum and minimum of any two members belong to the family.",
-    "phrase": "{B} is closed under pointwise maxima and minima."
-  },
-  {
-    "name": "Two-point interpolation",
-    "meaning": "A function $h$ interpolates $f$ at $x,y$ if $h(x)=f(x)$ and $h(y)=f(y)$.",
-    "phrase": "{h} interpolates {f} at {x} and {y}.",
-    "lean": "def matchesAtTwo {X Y : Type} (h f : X → Y) (x y : X) : Prop := h x = f x ∧ h y = f y"
   }
 ]

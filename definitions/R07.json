@@ -21,11 +21,6 @@
     "lean": "def InKernel {V W : Type} [Zero W] (L : V → W) (x : V) : Prop := L x = 0"
   },
   {
-    "name": "Kernel generator",
-    "meaning": "A nonzero vector $v$ generates a one-dimensional kernel when the kernel is exactly $\\{cv:c\\in\\mathbb F_p\\}$.",
-    "phrase": "{v} generates the kernel of {L}"
-  },
-  {
     "name": "Support of a vector",
     "meaning": "The support of $v$ is $S=\\{i:v_i\\ne0\\}$. These are the active coordinates. Every nonzero multiple of $v$ has the same support.",
     "phrase": "{i} is an active coordinate of {v}",
@@ -48,21 +43,5 @@
     "meaning": "For subsets $A,B$ of the field, $A+B=\\{u+v:u\\in A,\\ v\\in B\\}$.",
     "phrase": "{a} lies in the sumset of {A} and {B}",
     "lean": "def InSumset {K : Type} [Add K] (A B : K → Prop) (a : K) : Prop := ∃ u v, A u ∧ B v ∧ u + v = a"
-  },
-  {
-    "name": "Slice",
-    "meaning": "A slice is the subset of a product or image obtained by fixing specified coordinate values while leaving the others free.",
-    "phrase": "{C} is the slice of {B} at coordinate {i} equal to {a}"
-  },
-  {
-    "name": "Sum fiber",
-    "meaning": "For a fixed sum $a$, the possible last coordinates form $T_a=B_d\\cap(a-B_1)=\\{z\\in B_d:a-z\\in B_1\\}$. Its size is $t_a$.",
-    "phrase": "{z} belongs to the sum fiber of {B₁} and {Bᵈ} at {a}",
-    "lean": "def InSumFiber {K : Type} [Sub K] (first last : K → Prop) (a z : K) : Prop := last z ∧ first (a - z)"
-  },
-  {
-    "name": "Active size condition",
-    "meaning": "The corrected hypothesis used here is $\\min_{i\\in S}|A_i|+\\max_{i\\in S}|A_i|\\le p+1$, with $S$ the support of a kernel generator.",
-    "phrase": "{A} satisfies the active size condition on {S} for {p}"
   }
 ]

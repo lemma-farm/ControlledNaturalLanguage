@@ -1,227 +1,665 @@
 {
-  "kind": "adaptation",
-  "credit": "Adapted from Eric Lehman, F. Thomson Leighton and Albert R. Meyer, Mathematics for Computer Science (6 June 2018), © 2018 the authors. Source and adaptation under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Theorem 5.1.2, pp. 142–144. The two attempts are abridged and segmented, with the diagram described in words.",
+  "kind": "source",
+  "heading": "Theorem 5.1.2.",
+  "credit": "Eric Lehman, F. Thomson Leighton and Albert R. Meyer, Mathematics for Computer Science, 6 June 2018, © 2018 the authors. Source and controlled English adaptation under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Retypeset, segmented and annotated.",
   "imports": [
     "Ordinary induction on nonnegative integers",
-    "An L-tromino covers three of the four cells in a two-by-two square"
+    "The three-cell tile of Figure 5.2, included in the prelude"
   ],
-  "steps": [
+  "source": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf#page=150",
+  "distribution": "CC BY-SA 3.0",
+  "preludeSteps": [
     {
-      "id": "01",
+      "id": "P01",
+      "op": "Heading",
+      "text": "5.1.5 A More Challenging Example",
+      "cnl": "5.1.5 A More Challenging Example",
+      "paragraph": true,
+      "page": 149,
+      "sentence": "P01"
+    },
+    {
+      "id": "P02",
       "op": "Explain",
-      "text": "Bill is a statue occupying one cell of a square courtyard. We want to tile all the other cells with L-shaped tiles.",
-      "cnl": "The statue Bill occupies one cell of a square courtyard. The goal is to cover all remaining cells with L-shaped tiles."
+      "text": "During the development of MIT’s famous Stata Center, as costs rose further and further beyond budget, some radical fundraising ideas were proposed.",
+      "cnl": "During development of MIT’s Stata Center, rising costs over budget prompted some radical fundraising proposals.",
+      "paragraph": true,
+      "page": 149,
+      "sentence": "P02"
     },
     {
-      "id": "02",
-      "op": "Define",
-      "text": "First attempt. Let $P(n)$ assert that a $2^n\\times2^n$ courtyard can be tiled around Bill in a central square.",
-      "cnl": "First attempt. Let $P(n)$ mean that a $2^n\\times2^n$ courtyard admits a tiling around Bill in a central square."
-    },
-    {
-      "id": "03",
-      "op": "Derive",
-      "text": "The base case $P(0)$ holds because Bill fills the whole courtyard.",
-      "cnl": "The base case $P(0)$ holds since Bill occupies the entire courtyard."
-    },
-    {
-      "id": "04",
-      "op": "Assume",
-      "text": "Suppose $P(n)$ holds.",
-      "cnl": "Assume $P(n)$ holds."
-    },
-    {
-      "id": "05",
+      "id": "P03",
       "op": "Explain",
-      "text": "Dividing the larger courtyard into four quadrants puts its central squares at corners of the smaller courtyards.",
-      "cnl": "When the larger courtyard is divided into four quadrants, its central squares lie at corners of the smaller courtyards."
+      "text": "One rumored plan was to install a big square courtyard divided into unit squares.",
+      "cnl": "One reported plan called for a large square courtyard subdivided into unit squares.",
+      "paragraph": false,
+      "page": 149,
+      "sentence": "P03"
     },
     {
-      "id": "06",
-      "op": "Gap",
-      "text": "The hypothesis only promises central holes. It gives no general way to tile around a corner hole, so this attempt stops here.",
-      "cnl": "The hypothesis covers only central holes. It supplies no general tiling for a corner hole, so the first attempt ends here."
+      "id": "P04",
+      "op": "Explain",
+      "text": "The big square would be $2^n$ units on a side for some undetermined nonnegative integer $n$, and one of the unit squares in the center³ occupied by a statue of a wealthy potential donor—whom the fund raisers privately referred to as “Bill.”",
+      "cnl": "The side length would be $2^n$ for some unspecified nonnegative integer $n$, and a statue of a prospective donor privately called “Bill” would occupy one central unit square.",
+      "paragraph": false,
+      "page": 149,
+      "sentence": "P04"
     },
     {
-      "id": "07",
-      "op": "Define",
-      "text": "Successful attempt. Let $Q(n)$ say that for every location of Bill in a $2^n\\times2^n$ courtyard, there exists a tiling of the remainder.",
-      "cnl": "Successful attempt. Let $Q(n)$ assert that for each location of Bill in a $2^n\\times2^n$ courtyard, the remaining cells admit a tiling."
+      "id": "P05",
+      "op": "Explain",
+      "text": "The $n=3$ case is shown in Figure 5.1.",
+      "cnl": "Figure 5.1 shows the case $n=3$.",
+      "paragraph": false,
+      "page": 149,
+      "sentence": "P05"
     },
     {
-      "id": "08",
-      "op": "Derive",
-      "text": "For $n=0$, the empty tiling covers everything left after Bill takes the only square.",
-      "cnl": "If $n=0$, the empty tiling covers the remainder after Bill occupies the only square."
+      "id": "P06",
+      "op": "Footnote",
+      "text": "³In the special case $n=0$, the whole courtyard consists of a single central square; otherwise, there are four central squares.",
+      "cnl": "³For $n=0$ there is just one square, which is central, and in all other cases there are four central squares.",
+      "paragraph": true,
+      "page": 149,
+      "sentence": "P06"
     },
     {
-      "id": "09",
-      "op": "Assume",
-      "text": "Assume $Q(n)$ for some $n\\ge0$.",
-      "cnl": "Suppose $Q(n)$ holds for some $n\\ge0$."
+      "id": "P07",
+      "op": "Explain",
+      "text": "A complication was that the building’s unconventional architect, Frank Gehry, was alleged to require that only special L-shaped tiles (shown in Figure 5.2) be used for the courtyard.",
+      "cnl": "The building’s architect, Frank Gehry, was said to require the use of only the special L-shaped tiles shown in Figure 5.2.",
+      "paragraph": true,
+      "page": 149,
+      "sentence": "P07"
     },
     {
-      "id": "10",
-      "op": "Fix",
-      "text": "Consider any location of Bill in a $2^{n+1}\\times2^{n+1}$ courtyard.",
-      "cnl": "Fix an arbitrary location of Bill in a $2^{n+1}\\times2^{n+1}$ courtyard."
+      "id": "P08",
+      "op": "Caption",
+      "text": "Figure 5.1 A $2^n\\times2^n$ courtyard for $n=3$.",
+      "cnl": "Figure 5.1 A $2^n\\times2^n$ courtyard with $n=3$.",
+      "paragraph": true,
+      "page": 150,
+      "sentence": "P08",
+      "figure": "figures/U06-5-1.png",
+      "alt": "Square courtyard divided into eight rows and eight columns."
     },
     {
-      "id": "11",
-      "op": "Define",
-      "text": "Divide the courtyard into four quadrants, each $2^n\\times2^n$.",
-      "cnl": "Partition the courtyard into four quadrants of size $2^n\\times2^n$ each."
+      "id": "P09",
+      "op": "Caption",
+      "text": "Figure 5.2 The special L-shaped tile.",
+      "cnl": "Figure 5.2 The specified L-shaped tile.",
+      "paragraph": true,
+      "page": 150,
+      "sentence": "P09",
+      "figure": "figures/U06-5-2.png",
+      "alt": "Three unit squares in the shape of the letter L."
     },
     {
-      "id": "12",
-      "op": "Choose",
-      "text": "Identify the unique quadrant containing Bill.",
-      "cnl": "Choose the unique quadrant that contains Bill."
+      "id": "P10",
+      "op": "Explain",
+      "text": "For $n=2$, a courtyard meeting these constraints is shown in Figure 5.3.",
+      "cnl": "For $n=2$, Figure 5.3 shows a courtyard satisfying the constraints.",
+      "paragraph": true,
+      "page": 150,
+      "sentence": "P10"
     },
     {
-      "id": "13",
-      "op": "Choose",
-      "text": "Place a temporary Bill in each of the three central squares lying outside this quadrant.",
-      "cnl": "Put a temporary Bill in each of the three central squares outside this quadrant."
+      "id": "P11",
+      "op": "Question",
+      "text": "But what about for larger values of $n$?",
+      "cnl": "What happens for larger values of $n$?",
+      "paragraph": false,
+      "page": 150,
+      "sentence": "P11"
     },
     {
-      "id": "14",
-      "op": "Derive",
-      "text": "Each quadrant now has exactly one occupied square.",
-      "cnl": "There is now exactly one occupied square in each quadrant."
+      "id": "P12",
+      "op": "Question",
+      "text": "Is there a way to tile a $2^n\\times2^n$ courtyard with L-shaped tiles around a statue in the center?",
+      "cnl": "Can L-shaped tiles cover a $2^n\\times2^n$ courtyard around a central statue?",
+      "paragraph": false,
+      "page": 150,
+      "sentence": "P12"
     },
     {
-      "id": "15",
-      "op": "Apply",
-      "text": "By $Q(n)$, tile the remainder of each quadrant independently.",
-      "hint": {
-        "wording": "By $Q(n)$",
-        "field": "text"
-      },
-      "cnl": "By $Q(n)$, tile the remaining cells of each quadrant independently."
-    },
-    {
-      "id": "16",
-      "op": "Derive",
-      "text": "The three temporary statues occupy all but one square of the central $2\\times2$ block.",
-      "cnl": "The three temporary statues fill all but one square of the central $2\\times2$ block."
-    },
-    {
-      "id": "17",
-      "op": "Apply",
-      "text": "Replace those three statues with a single L-shaped tile.",
-      "cnl": "Replace the three temporary statues by one L-shaped tile."
-    },
-    {
-      "id": "18",
-      "op": "Conclude",
-      "text": "The four tilings and the added tile cover every square exactly once except Bill’s, proving $Q(n+1)$.",
-      "cnl": "Together the four tilings and the added tile cover each square exactly once except Bill’s, establishing $Q(n+1)$."
-    },
-    {
-      "id": "19",
-      "op": "Conclude",
-      "text": "Induction gives $Q(n)$ for every $n\\ge0$.",
-      "cnl": "By induction, $Q(n)$ holds for all $n\\ge0$."
-    },
-    {
-      "id": "20",
-      "op": "Apply",
-      "text": "Taking Bill’s location to be a central square yields the desired $P(n)$.",
-      "cnl": "Choosing a central square for Bill gives the required $P(n)$."
+      "id": "P13",
+      "op": "Explain",
+      "text": "Let’s try to prove that this is so.",
+      "cnl": "We will try to prove that such a tiling exists.",
+      "paragraph": false,
+      "page": 150,
+      "sentence": "P13"
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
-      "op": "Given",
-      "text": "A square of side $2^n$ with a central cell removed",
-      "cnl": "Each square of side $2^n$ with one central cell removed"
+      "op": "Fix",
+      "text": "For all $n\\ge0$",
+      "cnl": "For every $n\\ge0$",
+      "paragraph": true,
+      "page": 150,
+      "sentence": "H01"
     },
     {
       "id": "T02",
-      "op": "Conclusion",
-      "text": "can be tiled by L-trominoes.",
-      "cnl": "admits a tiling by L-trominoes."
+      "op": "Claim",
+      "text": "there exists a tiling of a $2^n\\times2^n$ courtyard with Bill in a central square.",
+      "cnl": "there is a tiling of a $2^n\\times2^n$ courtyard with Bill in a central square.",
+      "paragraph": false,
+      "page": 150,
+      "sentence": "H01"
+    }
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Induct",
+      "text": "Proof. (doomed attempt) The proof is by induction.",
+      "cnl": "Proof. (doomed attempt) Use induction.",
+      "paragraph": true,
+      "page": 150,
+      "sentence": "01"
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "Let $P(n)$ be the proposition that there exists a tiling of a $2^n\\times2^n$ courtyard with Bill in the center.",
+      "cnl": "Let $P(n)$ assert that there is a tiling of a $2^n\\times2^n$ courtyard with Bill in the center.",
+      "paragraph": false,
+      "page": 150,
+      "sentence": "02"
+    },
+    {
+      "id": "03",
+      "op": "Case",
+      "text": "Base case: $P(0)$ is true because Bill fills the whole courtyard.",
+      "cnl": "Base case: $P(0)$ holds because Bill occupies the entire courtyard.",
+      "paragraph": true,
+      "page": 150,
+      "sentence": "03"
+    },
+    {
+      "id": "04",
+      "op": "Assume",
+      "text": "Inductive step: Assume that there is a tiling of a $2^n\\times2^n$ courtyard with Bill in the center for some $n\\ge0$.",
+      "cnl": "Inductive step: Suppose that a $2^n\\times2^n$ courtyard with Bill in the center admits a tiling for some $n\\ge0$.",
+      "paragraph": true,
+      "page": 150,
+      "sentence": "04"
+    },
+    {
+      "id": "05",
+      "op": "Gap",
+      "text": "We must prove that there is a way to tile a $2^{n+1}\\times2^{n+1}$ courtyard with Bill in the center . . . .",
+      "cnl": "We must prove that a $2^{n+1}\\times2^{n+1}$ courtyard with Bill in the center admits a tiling . . . .",
+      "paragraph": false,
+      "page": 150,
+      "sentence": "05"
+    },
+    {
+      "id": "06",
+      "op": "Explain",
+      "text": "Now we’re in trouble!",
+      "cnl": "We now encounter a difficulty!",
+      "paragraph": true,
+      "page": 150,
+      "sentence": "06"
+    },
+    {
+      "id": "07",
+      "op": "Explain",
+      "text": "The ability to tile a smaller courtyard with Bill in the center isn’t much help in tiling a larger courtyard with Bill in the center.",
+      "cnl": "A tiling of a smaller courtyard with Bill in the center gives little help in tiling a larger courtyard with Bill in the center.",
+      "paragraph": false,
+      "page": 150,
+      "sentence": "07"
+    },
+    {
+      "id": "08",
+      "op": "Caption",
+      "text": "Figure 5.3 A tiling using L-shaped tiles for $n=2$ with Bill in a center square.",
+      "cnl": "Figure 5.3 A tiling by L-shaped tiles for $n=2$ with Bill in a central square.",
+      "paragraph": true,
+      "page": 151,
+      "sentence": "08",
+      "figure": "figures/U06-5-3.png",
+      "alt": "Four light tiles and a dark central tile surround the cell marked B."
+    },
+    {
+      "id": "09",
+      "op": "Explain",
+      "text": "We haven’t figured out how to bridge the gap between $P(n)$ and $P(n+1)$.",
+      "cnl": "We have not found a way to pass from $P(n)$ to $P(n+1)$.",
+      "paragraph": false,
+      "page": 151,
+      "sentence": "09"
+    },
+    {
+      "id": "10",
+      "op": "Explain",
+      "text": "So if we’re going to prove Theorem 5.1.2 by induction, we’re going to need some other induction hypothesis than simply the statement about $n$ that we’re trying to prove.",
+      "cnl": "An induction proof of Theorem 5.1.2 will therefore require a hypothesis different from the statement about $n$ that we wish to prove.",
+      "paragraph": true,
+      "page": 151,
+      "sentence": "10"
+    },
+    {
+      "id": "11",
+      "op": "Explain",
+      "text": "When this happens, your first fallback should be to look for a stronger induction hypothesis; that is, one which implies your previous hypothesis.",
+      "cnl": "In this situation first seek a stronger induction hypothesis, meaning one that implies the previous hypothesis.",
+      "paragraph": true,
+      "page": 151,
+      "sentence": "11"
+    },
+    {
+      "id": "12",
+      "op": "Example",
+      "text": "For example, we could make $P(n)$ the proposition that for every location of Bill in a $2^n\\times2^n$ courtyard, there exists a tiling of the remainder.",
+      "cnl": "For example, let $P(n)$ assert that for each location of Bill in a $2^n\\times2^n$ courtyard there is a tiling of the remaining squares.",
+      "paragraph": false,
+      "page": 151,
+      "sentence": "12"
+    },
+    {
+      "id": "13",
+      "op": "Explain",
+      "text": "This advice may sound bizarre: “If you can’t prove something, try to prove something grander!”",
+      "cnl": "This advice may seem strange: “If you cannot prove a claim, try to prove a stronger claim!”",
+      "paragraph": true,
+      "page": 151,
+      "sentence": "13"
+    },
+    {
+      "id": "14",
+      "op": "Explain",
+      "text": "But for induction arguments, this makes sense.",
+      "cnl": "This approach makes sense for induction.",
+      "paragraph": false,
+      "page": 151,
+      "sentence": "14"
+    },
+    {
+      "id": "15",
+      "op": "Explain",
+      "text": "In the inductive step, where you have to prove $P(n)\\ \\text{IMPLIES}\\ P(n+1)$, you’re in better shape because you can assume $P(n)$, which is now a more powerful statement.",
+      "cnl": "In the inductive step the goal is $P(n)\\ \\text{IMPLIES}\\ P(n+1)$, and one has the advantage of assuming the stronger assertion $P(n)$.",
+      "paragraph": false,
+      "page": 151,
+      "sentence": "15"
+    },
+    {
+      "id": "16",
+      "op": "Explain",
+      "text": "Let’s see how this plays out in the case of courtyard tiling.",
+      "cnl": "Apply this idea to the courtyard tiling problem.",
+      "paragraph": false,
+      "page": 151,
+      "sentence": "16"
+    },
+    {
+      "id": "17",
+      "op": "Induct",
+      "text": "Proof (successful attempt). The proof is by induction.",
+      "cnl": "Proof (successful attempt). Use induction.",
+      "paragraph": true,
+      "page": 151,
+      "sentence": "17"
+    },
+    {
+      "id": "18",
+      "op": "Define",
+      "text": "Let $P(n)$ be the proposition that for every location of Bill in a $2^n\\times2^n$ courtyard, there exists a tiling of the remainder.",
+      "cnl": "Let $P(n)$ assert that for every location of Bill in a $2^n\\times2^n$ courtyard, the remaining squares admit a tiling.",
+      "paragraph": false,
+      "page": 151,
+      "sentence": "18"
+    },
+    {
+      "id": "19",
+      "op": "Case",
+      "text": "Base case: $P(0)$ is true because Bill fills the whole courtyard.",
+      "cnl": "Base case: $P(0)$ holds because Bill occupies the entire courtyard.",
+      "paragraph": true,
+      "page": 151,
+      "sentence": "19"
+    },
+    {
+      "id": "20",
+      "op": "Assume",
+      "text": "Inductive step: Assume that $P(n)$ is true for some $n\\ge0$;",
+      "cnl": "Inductive step: Assume that $P(n)$ holds for some $n\\ge0$;",
+      "paragraph": true,
+      "page": 151,
+      "sentence": "20"
+    },
+    {
+      "id": "21",
+      "op": "Explain",
+      "text": "that is, for every location of Bill in a $2^n\\times2^n$ courtyard, there exists a tiling of the remainder.",
+      "cnl": "that is, for any position of Bill in a $2^n\\times2^n$ courtyard there is a tiling of the remaining squares.",
+      "paragraph": false,
+      "page": 151,
+      "sentence": "20"
+    },
+    {
+      "id": "22",
+      "op": "Define",
+      "text": "Divide the $2^{n+1}\\times2^{n+1}$ courtyard into four quadrants, each $2^n\\times2^n$.",
+      "cnl": "Partition the $2^{n+1}\\times2^{n+1}$ courtyard into four quadrants of size $2^n\\times2^n$ each.",
+      "paragraph": false,
+      "page": 151,
+      "sentence": "21"
+    },
+    {
+      "id": "23",
+      "op": "Derive",
+      "text": "One quadrant contains Bill (B in the diagram below).",
+      "cnl": "One quadrant contains Bill (labeled B in the diagram below).",
+      "paragraph": false,
+      "page": 151,
+      "sentence": "22"
+    },
+    {
+      "id": "24",
+      "op": "Choose",
+      "text": "Place a temporary Bill (X in the diagram) in each of the three central squares lying outside this quadrant as shown in Figure 5.4.",
+      "cnl": "As in Figure 5.4, place a temporary Bill (marked X) in each central square outside that quadrant, three in total.",
+      "paragraph": false,
+      "page": 151,
+      "sentence": "23"
+    },
+    {
+      "id": "25",
+      "op": "Caption",
+      "text": "Figure 5.4 Using a stronger inductive hypothesis to prove Theorem 5.1.2.",
+      "cnl": "Figure 5.4 A stronger induction hypothesis for the proof of Theorem 5.1.2.",
+      "paragraph": true,
+      "page": 152,
+      "sentence": "24",
+      "figure": "figures/U06-5-4.png",
+      "alt": "Bill is in the upper-right quadrant. The three cells marked X lie beside the center in the other three quadrants."
+    },
+    {
+      "id": "26",
+      "op": "Apply",
+      "text": "Now we can tile each of the four quadrants by the induction assumption.",
+      "cnl": "By the induction hypothesis, tile each of the four quadrants.",
+      "paragraph": true,
+      "page": 152,
+      "sentence": "25"
+    },
+    {
+      "id": "27",
+      "op": "Apply",
+      "text": "Replacing the three temporary Bills with a single L-shaped tile completes the job.",
+      "cnl": "Complete the tiling by replacing the three temporary Bills with one L-shaped tile.",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "26"
+    },
+    {
+      "id": "28",
+      "op": "Conclude",
+      "text": "This proves that $P(n)$ implies $P(n+1)$ for all $n\\ge0$.",
+      "cnl": "Thus $P(n)$ implies $P(n+1)$ for every $n\\ge0$.",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "27"
+    },
+    {
+      "id": "29",
+      "op": "Conclude",
+      "text": "Thus $P(m)$ is true for all $m\\in\\mathbb N$,",
+      "cnl": "Hence $P(m)$ holds for all $m\\in\\mathbb N$,",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "28"
+    },
+    {
+      "id": "30",
+      "op": "Apply",
+      "text": "and the theorem follows as a special case where we put Bill in a central square.",
+      "cnl": "and the theorem follows by choosing a central square for Bill.",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "28"
+    }
+  ],
+  "postludeSteps": [
+    {
+      "id": "E01",
+      "op": "Explain",
+      "text": "This proof has two nice properties.",
+      "cnl": "The proof has two useful properties.",
+      "paragraph": true,
+      "page": 152,
+      "sentence": "E01"
+    },
+    {
+      "id": "E02",
+      "op": "Explain",
+      "text": "First, not only does the argument guarantee that a tiling exists, but also it gives an algorithm for finding such a tiling.",
+      "cnl": "First, the proof establishes existence and gives an algorithm for constructing the tiling.",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "E02"
+    },
+    {
+      "id": "E03",
+      "op": "Explain",
+      "text": "Second, we have a stronger result: if Bill wanted a statue on the edge of the courtyard, away from the pigeons, we could accommodate him!",
+      "cnl": "Second, the stronger result allows Bill to choose a position on the edge of the courtyard, away from the pigeons!",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "E03"
+    },
+    {
+      "id": "E04",
+      "op": "Explain",
+      "text": "Strengthening the induction hypothesis is often a good move when an induction proof won’t go through.",
+      "cnl": "When an induction proof stalls, it often helps to strengthen the induction hypothesis.",
+      "paragraph": true,
+      "page": 152,
+      "sentence": "E04"
+    },
+    {
+      "id": "E05",
+      "op": "Explain",
+      "text": "But keep in mind that the stronger assertion must actually be true; otherwise, there isn’t much hope of constructing a valid proof.",
+      "cnl": "The stronger assertion must be true for a valid proof to be possible.",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "E05"
+    },
+    {
+      "id": "E06",
+      "op": "Explain",
+      "text": "Sometimes finding just the right induction hypothesis requires trial, error, and insight.",
+      "cnl": "Finding a suitable induction hypothesis may require trial, error and insight.",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "E06"
+    },
+    {
+      "id": "E07",
+      "op": "Example",
+      "text": "For example, mathematicians spent almost twenty years trying to prove or disprove the conjecture that every planar graph is 5-choosable.⁴",
+      "cnl": "For example, mathematicians spent almost twenty years trying to prove or refute the claim that every planar graph is 5-choosable.⁴",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "E07"
+    },
+    {
+      "id": "E08",
+      "op": "Explain",
+      "text": "Then, in 1994, Carsten Thomassen gave an induction proof simple enough to explain on a napkin.",
+      "cnl": "In 1994 Carsten Thomassen gave an induction proof that could be explained on a napkin.",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "E08"
+    },
+    {
+      "id": "E09",
+      "op": "Explain",
+      "text": "The key turned out to be finding an extremely clever induction hypothesis; with that in hand, completing the argument was easy!",
+      "cnl": "The key was a particularly clever induction hypothesis, after which the proof was easy to finish!",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "E09"
+    },
+    {
+      "id": "E10",
+      "op": "Footnote",
+      "text": "⁴5-choosability is a slight generalization of 5-colorability.",
+      "cnl": "⁴5-choosability slightly generalizes 5-colorability.",
+      "paragraph": true,
+      "page": 152,
+      "sentence": "E10"
+    },
+    {
+      "id": "E11",
+      "op": "Explain",
+      "text": "Although every planar graph is 4-colorable and therefore 5-colorable, not every planar graph is 4-choosable.",
+      "cnl": "Every planar graph is 4-colorable and hence 5-colorable, but some planar graphs are not 4-choosable.",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "E11"
+    },
+    {
+      "id": "E12",
+      "op": "Explain",
+      "text": "If this all sounds like nonsense, don’t panic.",
+      "cnl": "Do not worry if the terminology is unfamiliar.",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "E12"
+    },
+    {
+      "id": "E13",
+      "op": "Explain",
+      "text": "We’ll discuss graphs, planarity, and coloring in Part II of the text.",
+      "cnl": "Part II discusses graphs, planarity and coloring.",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "E13"
     }
   ],
   "insertions": [
     {
       "id": "X01",
-      "after": "02",
       "op": "Explain",
-      "text": "At positive $n$, the courtyard has even side length, so four cells share the center as a vertex.",
-      "cnl": "For positive $n$, the side length is even, so the center is a common vertex of four cells."
+      "text": "When the sole square is occupied, the empty family of tiles covers everything left.",
+      "cnl": "With the only square occupied, use the empty tiling for the remainder.",
+      "paragraph": false,
+      "page": 150,
+      "sentence": "X01",
+      "after": "03"
     },
     {
       "id": "X02",
-      "after": "05",
       "op": "Explain",
-      "text": "For example, the inner corner of a $4\\times4$ quadrant is outside its own central $2\\times2$ block.",
-      "cnl": "In a $4\\times4$ quadrant, for example, the inner corner lies outside the central $2\\times2$ block of that quadrant."
+      "text": "A central square in the larger courtyard lies at an inner corner of a quadrant, which generally is not a central square of that quadrant.",
+      "cnl": "A central cell of the larger courtyard is a corner cell in its quadrant and need not be central there.",
+      "paragraph": false,
+      "page": 150,
+      "sentence": "X02",
+      "after": "07"
     },
     {
       "id": "X03",
-      "after": "06",
-      "op": "Explain",
-      "text": "The failure concerns the induction step and does not disprove $P(n)$.",
-      "cnl": "This failure of the induction step does not refute $P(n)$."
+      "op": "Derive",
+      "text": "A statement valid for every position is valid in particular for any central position.",
+      "cnl": "The assertion for all locations includes every central location.",
+      "paragraph": false,
+      "page": 151,
+      "sentence": "X03",
+      "after": "12"
     },
     {
       "id": "X04",
-      "after": "07",
-      "op": "Derive",
-      "text": "In particular, $Q(n)$ implies $P(n)$ because a central location is among the allowed choices.",
-      "cnl": "Thus $Q(n)$ implies $P(n)$ since the permitted locations include a central location."
+      "op": "Explain",
+      "text": "The symbol $P(n)$ now denotes the strengthened assertion, replacing the one used in the abandoned attempt.",
+      "cnl": "Use $P(n)$ for the stronger assertion in place of its meaning in the first attempt.",
+      "paragraph": false,
+      "page": 151,
+      "sentence": "X04",
+      "after": "18"
     },
     {
       "id": "X05",
-      "after": "11",
       "op": "Derive",
-      "text": "Halving each side gives $2^{n+1}/2=2^n$, so every quadrant has the size required by the induction hypothesis.",
-      "cnl": "Since $2^{n+1}/2=2^n$ after halving each side, each quadrant has the size required by the induction hypothesis."
+      "text": "Halving each side gives $2^{n+1}/2=2^n$, the side length in the induction hypothesis.",
+      "cnl": "Each half-side has length $2^{n+1}/2=2^n$ as required by the induction hypothesis.",
+      "paragraph": false,
+      "page": 151,
+      "sentence": "X05",
+      "after": "22"
     },
     {
       "id": "X06",
-      "after": "12",
       "op": "Explain",
-      "text": "The four central cells have one representative in each quadrant, regardless of where Bill stands.",
-      "cnl": "Each quadrant contains one of the four central cells for every location of Bill."
+      "text": "The four cells meeting at the center lie in four different quadrants.",
+      "cnl": "Exactly one of the four central cells belongs to each quadrant.",
+      "paragraph": false,
+      "page": 151,
+      "sentence": "X06",
+      "after": "23"
     },
     {
       "id": "X07",
-      "after": "14",
       "op": "Derive",
-      "text": "The quadrant containing Bill needs no temporary statue, and each other quadrant has exactly one such statue.",
-      "cnl": "Use no temporary statue in Bill’s quadrant and exactly one in every other quadrant."
+      "text": "Each quadrant now contains exactly one reserved cell, whether marked B or X.",
+      "cnl": "Each quadrant now has exactly one reserved cell marked B or X.",
+      "paragraph": false,
+      "page": 151,
+      "sentence": "X07",
+      "after": "24"
     },
     {
       "id": "X08",
-      "after": "15",
-      "op": "Derive",
-      "text": "The four partial tilings cannot overlap because the quadrants share no cells.",
-      "cnl": "Since the quadrants are disjoint in cells, the four partial tilings are disjoint."
+      "op": "Explain",
+      "text": "The four partial tilings have disjoint sets of cells because the quadrants share no cells.",
+      "cnl": "The quadrants have disjoint cell sets, so their four partial tilings do not overlap.",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "X08",
+      "after": "26"
     },
     {
       "id": "X09",
-      "after": "16",
       "op": "Derive",
-      "text": "Removing any one cell from a $2\\times2$ block leaves an L-tromino in some orientation.",
-      "cnl": "A $2\\times2$ block with any one cell removed is an L-tromino in some orientation."
+      "text": "The three temporary markers occupy a $2\\times2$ block with one corner omitted, exactly the shape of the permitted tile.",
+      "cnl": "The temporary markers form a $2\\times2$ block missing one corner, which is precisely one allowed tile.",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "X09",
+      "after": "27"
     },
     {
       "id": "X10",
-      "after": "17",
-      "op": "Derive",
-      "text": "Only the temporarily reserved cells receive the new tile, so it avoids both Bill and all tiles already placed.",
-      "cnl": "The new tile occupies exactly the temporary cells and hence avoids Bill and all previous tiles."
+      "op": "Explain",
+      "text": "The new tile covers only previously reserved cells and leaves the original statue untouched.",
+      "cnl": "Only the temporary cells are covered by the new tile, so the original statue remains in place.",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "X10",
+      "after": "27"
     },
     {
       "id": "X11",
-      "after": "18",
       "op": "Explain",
-      "text": "The location fixed at the start of the step was arbitrary, as the universal quantifier in $Q(n+1)$ requires.",
-      "cnl": "The initial location was arbitrary, as required for the universal claim in $Q(n+1)$."
+      "text": "No restriction was placed on the original location of Bill within the larger courtyard.",
+      "cnl": "Bill’s original location in the larger courtyard was arbitrary.",
+      "paragraph": false,
+      "page": 152,
+      "sentence": "X11",
+      "after": "28"
     }
-  ]
+  ],
+  "flow": true,
+  "proofPrefix": false,
+  "theorem": "For all $n\\ge0$ there exists a tiling of a $2^n\\times2^n$ courtyard with Bill in a central square.",
+  "showHeading": true
 }

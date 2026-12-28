@@ -34,10 +34,5 @@
     "name": "Jordan decomposition",
     "meaning": "This is the expression $\\nu=\\nu^+-\\nu^-$ of a signed measure as the difference of mutually singular positive measures.",
     "phrase": "{p} and {m} are the positive and negative parts of {ν}."
-  },
-  {
-    "name": "Mutual singularity",
-    "meaning": "Two positive measures are mutually singular if some measurable $A$ satisfies $\\alpha(X\\setminus A)=\\beta(A)=0$.",
-    "phrase": "{α} and {β} are mutually singular."
   }
 ]

@@ -727,7 +727,7 @@
       "after": "31",
       "op": "Explain",
       "text": "The supremum is finite because the absolute difference is continuous on the compact interval $[-h,h]$.",
-      "cnl": "By continuity of the absolute difference on the compact interval $[-h,h]$, the supremum is finite."
+      "cnl": "Since the absolute difference is continuous on the compact interval $[-h,h]$, the supremum is finite."
     },
     {
       "id": "X15",

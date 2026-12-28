@@ -6,12 +6,6 @@
     "lean": "def isInjection {A B : Type} (f : A → B) : Prop := ∀ x y, f x = f y → x = y"
   },
   {
-    "name": "Surjection",
-    "meaning": "A function $f:A\\to B$ is surjective if each $b\\in B$ equals $f(a)$ for some $a\\in A$.",
-    "phrase": "{f} maps {A} onto {B}.",
-    "lean": "def isSurjection {A B : Type} (f : A → B) : Prop := ∀ b, ∃ a, f a = b"
-  },
-  {
     "name": "Bijection",
     "meaning": "A function $f:A\\to B$ is bijective if every $b\\in B$ has exactly one preimage in $A$.",
     "phrase": "{f} is a bijection from {A} to {B}.",
@@ -39,21 +33,5 @@
     "meaning": "The set $A\\setminus S$ consists of the members of $A$ that do not belong to $S$.",
     "phrase": "{x} belongs to {A} minus {S}.",
     "lean": "def inDifference {X : Type} (A S : X → Prop) (x : X) : Prop := A x ∧ ¬ S x"
-  },
-  {
-    "name": "Iterated image",
-    "meaning": "Starting from $A_0=A\\setminus g(B)$, define each next layer by $A_{n+1}=g(f(A_n))$.",
-    "phrase": "{T} is the next layer after {S} under {g} composed with {f}."
-  },
-  {
-    "name": "Indexed union",
-    "meaning": "An element belongs to $C=\\bigcup_{n\\ge0} A_n$ if it belongs to at least one $A_n$.",
-    "phrase": "{x} belongs to the union of the layers {A}.",
-    "lean": "def inLayerUnion {X : Type} (layers : Nat → X → Prop) (x : X) : Prop := ∃ n, layers n x"
-  },
-  {
-    "name": "Piecewise function",
-    "meaning": "The map $h$ agrees with $f$ on $C$ and with the inverse $j$ on $A\\setminus C$.",
-    "phrase": "{h} agrees with {f} on {C} and with {j} off {C}."
   }
 ]

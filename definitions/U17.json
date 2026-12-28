@@ -35,12 +35,6 @@
     "phrase": "{G} is the Galois group of {E} over {F}."
   },
   {
-    "name": "Pointwise stabilizer",
-    "meaning": "For $K$ intermediate, $H_K$ consists of the members of $G$ satisfying $\\sigma(x)=x$ for every $x\\in K$.",
-    "phrase": "{σ} fixes {K} pointwise.",
-    "lean": "def fixesPointwise {E : Type} (K : E → Prop) (σ : E → E) : Prop := ∀ x, K x → σ x = x"
-  },
-  {
     "name": "Fixed field",
     "meaning": "For $H\\le G$, the field $E^H$ consists of all $x\\in E$ fixed by each $\\sigma\\in H$.",
     "phrase": "{x} belongs to the fixed field of {H}.",
@@ -50,17 +44,6 @@
     "name": "Linear independence",
     "meaning": "The elements $x_1,\\ldots,x_n$ are linearly independent over $L$ when a relation $\\sum_j a_jx_j=0$ with $a_j\\in L$ forces every $a_j=0$.",
     "phrase": "{xs} are linearly independent over {L}."
-  },
-  {
-    "name": "Support",
-    "meaning": "The support of $a=(a_j)_j$ is the set of indices $j$ for which $a_j\\ne0$.",
-    "phrase": "{j} belongs to the support of {a}.",
-    "lean": "def inSupport {I E : Type} [Zero E] (a : I → E) (j : I) : Prop := a j ≠ 0"
-  },
-  {
-    "name": "Order-reversing correspondence",
-    "meaning": "A bijection between ordered collections reverses order in both directions if $K\\subseteq M$ holds exactly when $H_M\\subseteq H_K$.",
-    "phrase": "{map} reverses inclusion between {fields} and {subgroups}."
   },
   {
     "name": "Subgroup index",

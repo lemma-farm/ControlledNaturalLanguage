@@ -11,7 +11,7 @@ assert.equal(await cnt('.item'),50);assert.equal(await cnt('.context,.active'),0
 await loc('#search').fill('bezout');assert.equal(await cnt('.item'),1);await loc('#clear').click();
 for(const [id,value,n] of [['level','R',16],['length','short',8],['topic','Graph theory',2]]){
 await loc('#'+id).selectOption(value);assert.equal(await cnt('.item'),n);}
-await loc('#clear').click();await loc('#pilots').check();assert.equal(await cnt('.item'),2);await loc('#clear').click();
+await loc('#clear').click();await loc('#pilots').check();assert.equal(await cnt('.item'),require('../catalog.json').filter(x=>x.authorText).length);await loc('#clear').click();
 await loc('#about').click();assert.match(await loc('#details').innerText(),/What to tag/);await loc('#close').click();
 for(const i of [0,1]){
   for(const name of ['N','T01','T02','T03','T04','T05','T06','T07']){

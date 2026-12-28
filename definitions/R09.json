@@ -26,21 +26,6 @@
     "phrase": "{C} is a prefix-free code"
   },
   {
-    "name": "Unary code",
-    "meaning": "Encode $s\\ge0$ by $s$ ones followed by a zero. The length is $s+1$ bits.",
-    "phrase": "encode {s} in unary"
-  },
-  {
-    "name": "Rank code",
-    "meaning": "For a fixed ordered list of $N$ candidates, the zero-based rank of a candidate is its position from $0$ to $N-1$, representable in $\\lceil\\log_2N\\rceil$ bits.",
-    "phrase": "encode {x} by its rank in {L}"
-  },
-  {
-    "name": "Bit mask",
-    "meaning": "For $B\\subseteq A$ in a fixed order on $A$, the mask records one membership bit for each element of $A$.",
-    "phrase": "{M} is the mask of {B} on {A}"
-  },
-  {
     "name": "Expected code length",
     "meaning": "The expected length is $\\sum_x\\Pr(X=x)\\,|C(x)|$, where $|C(x)|$ counts the bits sent for outcome $x$.",
     "phrase": "{L} is the expected length of code {C} under {X}"

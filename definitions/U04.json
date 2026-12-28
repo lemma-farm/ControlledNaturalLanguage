@@ -36,12 +36,6 @@
     "lean": "def inImage {A B : Type} (f : A → B) (S : A → Prop) (b : B) : Prop := ∃ x, S x ∧ f x = b"
   },
   {
-    "name": "Diagonal subset",
-    "meaning": "Given $f:A\\to\\mathcal P(A)$, its diagonal subset is $D=\\{x\\in A:x\\notin f(x)\\}$.",
-    "phrase": "{D} is the diagonal subset for {f}.",
-    "lean": "def diagonalSubset {A : Type} (f : A → A → Prop) (x : A) : Prop := ¬ f x x"
-  },
-  {
     "name": "Strict cardinal inequality",
     "meaning": "The relation $|A|<|B|$ means that an injection $A\\to B$ exists and no bijection $A\\to B$ exists.",
     "phrase": "{A} has strictly smaller cardinality than {B}."

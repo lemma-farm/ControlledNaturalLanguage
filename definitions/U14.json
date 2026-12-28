@@ -5,11 +5,6 @@
     "phrase": "{G} is a flow network from {s} to {t} with capacities {c}."
   },
   {
-    "name": "Vertex balance",
-    "meaning": "The balance $b_f(v)$ is the sum of flows on arcs leaving $v$ minus the sum of flows on arcs entering $v$.",
-    "phrase": "{b} is the balance at {v} under {f}."
-  },
-  {
     "name": "Flow conservation",
     "meaning": "A flow conserves mass at $v$ if $b_f(v)=0$.",
     "phrase": "{f} conserves flow at {v}."
@@ -36,12 +31,6 @@
     "lean": "def isCut {V : Type} (S : V → Prop) (s t : V) : Prop := S s ∧ ¬ S t"
   },
   {
-    "name": "Cut boundary",
-    "meaning": "The set $\\delta^+(S)$ contains arcs with tail in $S$ and head outside $S$. The set $\\delta^-(S)$ contains arcs crossing in the opposite direction.",
-    "phrase": "The arc from {u} to {v} leaves {S}.",
-    "lean": "def leavesCut {V : Type} (S : V → Prop) (u v : V) : Prop := S u ∧ ¬ S v"
-  },
-  {
     "name": "Cut capacity",
     "meaning": "The capacity of $S$ is $C(S)=\\sum_{e\\in\\delta^+(S)}c_e$. Only outgoing arcs count.",
     "phrase": "{r} is the capacity of the cut {S}."
@@ -62,18 +51,8 @@
     "phrase": "{R} is the residual graph for {f}."
   },
   {
-    "name": "Reachability",
-    "meaning": "A vertex $v$ is reachable from $s$ when a finite directed path leads from $s$ to $v$. A path of length zero is allowed.",
-    "phrase": "{v} is reachable from {s} in {R}."
-  },
-  {
     "name": "Augmenting path",
     "meaning": "An augmenting path is a directed path from $s$ to $t$ in the residual graph. Its bottleneck is the smallest residual capacity on the path.",
     "phrase": "{P} is an augmenting path for {f} with bottleneck {r}."
-  },
-  {
-    "name": "Simple path",
-    "meaning": "A path is simple when no vertex occurs more than once.",
-    "phrase": "{P} is simple."
   }
 ]

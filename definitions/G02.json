@@ -16,23 +16,6 @@
     "lean": "def HasFiniteRange {X Y : Type*} (f : X → Y) : Prop := (Set.range f).Finite"
   },
   {
-    "name": "Truncation",
-    "meaning": "The magnitude truncated at $k$ equals $\\min\\{|f(x)|,k\\}$ at $x$.",
-    "phrase": "{u} is the magnitude of {f} truncated at {k}."
-  },
-  {
-    "name": "Dyadic grid",
-    "meaning": "The dyadic grid of order $k$ consists of the numbers $j/2^k$ for integers $j$.",
-    "phrase": "{y} lies on the dyadic grid of order {k}.",
-    "lean": "def OnDyadicGrid (y : ℝ) (k : ℕ) : Prop := ∃ j : ℤ, y = (j : ℝ) / 2 ^ k"
-  },
-  {
-    "name": "Floor",
-    "meaning": "The integer $\\lfloor t\\rfloor$ is characterized by $\\lfloor t\\rfloor\\le t<\\lfloor t\\rfloor+1$.",
-    "phrase": "{m} is the floor of {t}.",
-    "lean": "def IsFloorValue (m : ℤ) (t : ℝ) : Prop := (m : ℝ) ≤ t ∧ t < (m : ℝ) + 1"
-  },
-  {
     "name": "Pointwise convergence",
     "meaning": "For every $x$ and every neighborhood $U$ of $f(x)$, all sufficiently late $f_k(x)$ belong to $U$.",
     "phrase": "{s} converges pointwise to {f} on {X}."

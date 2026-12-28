@@ -16,20 +16,10 @@
     "phrase": "{M} is the centered maximal function of {h}."
   },
   {
-    "name": "Local mean oscillation",
-    "meaning": "At $x$ and scale $r$, this is the centered average of $t\\mapsto |f(t)-f(x)|$ over $[x-r,x+r]$.",
-    "phrase": "{a} is the mean deviation of {f} from its value at {x} at radius {r}."
-  },
-  {
     "name": "Lebesgue point",
     "meaning": "The point $x$ is a Lebesgue point of $f$ if the local mean deviation from $f(x)$ tends to zero as $r\\downarrow0$.",
     "phrase": "{x} is a Lebesgue point of {f}.",
     "lean": "def IsLebesguePointAt (avg : (ℝ → ℝ) → ℝ → ℝ → ℝ) (f : ℝ → ℝ) (x : ℝ) : Prop := ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ r : ℝ, 0 < r → r < δ → |avg (fun t => |f t - f x|) x r| < ε"
-  },
-  {
-    "name": "Compact support",
-    "meaning": "The closure of $\\{x:g(x)\\ne0\\}$ is compact.",
-    "phrase": "{g} has compact support."
   },
   {
     "name": "Almost everywhere",

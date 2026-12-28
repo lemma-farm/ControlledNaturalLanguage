@@ -51,21 +51,5 @@
     "name": "Through node",
     "meaning": "At a through node, each of the two straight diagonal lines has one incoming and one outgoing arrow, so travel continues without turning.",
     "phrase": "{v} is a through node in {F}"
-  },
-  {
-    "name": "Rim orientation",
-    "meaning": "An outward field directs every rim arrow toward the exterior node. An inward field directs every rim arrow toward the interior node.",
-    "phrase": "{F} points {direction} on the rim"
-  },
-  {
-    "name": "Fiber of a tiling map",
-    "meaning": "For the map $\\pi$ assigning an arrow field to a tiling, the fiber over $F$ is the set $\\{T:\\pi(T)=F\\}$ of all compatible tilings.",
-    "phrase": "{T} lies in the fiber of {π} over {F}",
-    "lean": "def InFiber {A B : Type} (π : A → B) (F : B) (T : A) : Prop := π T = F"
-  },
-  {
-    "name": "Arrow reversal",
-    "meaning": "The field $F^*$ replaces the head of every arrow by its tail and its tail by its head. Applying reversal twice returns $F$.",
-    "phrase": "{G} is the reversal of {F}"
   }
 ]
