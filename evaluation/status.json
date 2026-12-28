@@ -225,7 +225,7 @@
   {
     "label": "Test",
     "count": 16,
-    "summary": "Before typed annotation, 0 of 32 readings generated code. 0 emitted every operation. 0 of 16 documents met that condition in both readings. On the first typed attempt, 7 of 11 scored pairs passed both checks (14 readings). Remaining results are pending.",
+    "summary": "Before typed annotation, 0 of 32 readings generated code. 0 emitted every operation. 0 of 16 documents met that condition in both readings. On the first typed attempt, 9 of 16 scored pairs passed both checks (18 readings).",
     "files": [
       [
         "Original readings",
@@ -284,6 +284,20 @@
         ]
       },
       {
+        "id": "G13",
+        "readings": [
+          "Elaboration failed",
+          "Elaboration failed"
+        ]
+      },
+      {
+        "id": "G15",
+        "readings": [
+          "Passed · 183 open",
+          "Passed · 201 open"
+        ]
+      },
+      {
         "id": "G03",
         "readings": [
           "Passed · 21 open",
@@ -295,6 +309,13 @@
         "readings": [
           "Passed · 36 open",
           "Passed · 51 open"
+        ]
+      },
+      {
+        "id": "G11",
+        "readings": [
+          "Elaboration failed",
+          "Elaboration failed"
         ]
       },
       {
@@ -312,10 +333,24 @@
         ]
       },
       {
+        "id": "R10",
+        "readings": [
+          "Passed · 103 open",
+          "Passed · 122 open"
+        ]
+      },
+      {
         "id": "R05",
         "readings": [
           "Passed · 34 open",
           "Passed · 45 open"
+        ]
+      },
+      {
+        "id": "R14",
+        "readings": [
+          "Elaboration failed",
+          "Elaboration failed"
         ]
       }
     ]

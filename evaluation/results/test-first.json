@@ -2,10 +2,10 @@
   "stage": "test-first",
   "totals": {
     "documents": 16,
-    "bothCompiled": 7,
+    "bothCompiled": 9,
     "readings": 32,
-    "compiled": 14,
-    "goals": 723,
+    "compiled": 18,
+    "goals": 1332,
     "closed": 0
   },
   "documents": {
@@ -129,8 +129,50 @@
         "status": "invalid"
       }
     },
-    "G13": {},
-    "G15": {},
+    "G13": {
+      "base": {
+        "generated": true,
+        "compiled": false,
+        "sha256": "f57fde07070081a625f2eb890078be78125a696b88996f4ba89d12fc82e142ce",
+        "run": "blindG13",
+        "status": "invalid"
+      },
+      "expanded": {
+        "generated": true,
+        "compiled": false,
+        "sha256": "fd873cff337f2d19a742adadde9f67d2df39deb75658dbaf5ab22c6f881e22c2",
+        "run": "blindG13",
+        "status": "invalid"
+      }
+    },
+    "G15": {
+      "base": {
+        "sha256": "db7ab9936433b22e8ea1d304be99256ee3502716827eb938c695d12d2ce1dd4c",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 183,
+        "originSpans": 183,
+        "goalDisplaySha256": "5e815bbac18aa5f1e580e0e3cbf6c081c361ea881c59b94e69d3d4e7307bafe3",
+        "run": "blindG15",
+        "directory": "0000-base"
+      },
+      "expanded": {
+        "sha256": "70f9ef2440211e6ff7fa80b9f9e14aaed7f74aba2b4ed6ce73b2ef313472b5be",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 201,
+        "originSpans": 201,
+        "goalDisplaySha256": "113e2ccf60749fd40fc1673b097277f22f503c94a9c811364a7b67f810ad9ffa",
+        "run": "blindG15",
+        "directory": "0001-expanded"
+      }
+    },
     "G03": {
       "base": {
         "sha256": "338bdb102c485ffcd424f33b4f525915393e25324f576fdd997da0af0e824f19",
@@ -187,7 +229,22 @@
         "directory": "0001-expanded"
       }
     },
-    "G11": {},
+    "G11": {
+      "base": {
+        "generated": true,
+        "compiled": false,
+        "sha256": "4bc923d610613ff485e18ac1fde08a2c7f8107849ff5cff33834a6c1e0343894",
+        "run": "blindG11",
+        "status": "invalid"
+      },
+      "expanded": {
+        "generated": true,
+        "compiled": false,
+        "sha256": "57d7b88cb2954407eb7d4c7a83d1f82c8209336f6c17480dc839f2d3643aa454",
+        "run": "blindG11",
+        "status": "invalid"
+      }
+    },
     "R11": {
       "base": {
         "sha256": "e184c20764b881239e7a391333c843bc62cfcb1934bd71eccb961fa25552fd65",
@@ -244,7 +301,34 @@
         "directory": "0001-expanded"
       }
     },
-    "R10": {},
+    "R10": {
+      "base": {
+        "sha256": "4bbe5c9a2a5d90cc49a43c43afc054d250bdf79d6b6637612ee5f93ef60c3bfe",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 103,
+        "originSpans": 103,
+        "goalDisplaySha256": "1a2d98cff2cb7a01141b5984b728ed4af173fe30abeb323f9b017449caee996c",
+        "run": "blindR10",
+        "directory": "0000-base"
+      },
+      "expanded": {
+        "sha256": "e6c9069e4383c7f10bd35622e177dd37ee281aab9cb032e9560a56608287077d",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 122,
+        "originSpans": 122,
+        "goalDisplaySha256": "723026118edd8ec080b3d980dfb065b53a5dc2318009da00b30c34b77b91ce1d",
+        "run": "blindR10",
+        "directory": "0001-expanded"
+      }
+    },
     "R05": {
       "base": {
         "sha256": "6cd69e184208266a64fe605c2281362053b5daed9f24794859cbc7b3ebe92026",
@@ -273,7 +357,22 @@
         "directory": "0001-expanded"
       }
     },
-    "R14": {}
+    "R14": {
+      "base": {
+        "generated": true,
+        "compiled": false,
+        "sha256": "7e7c9add7d38093b59d4fb81b01544f9b0a53ede52f8f6c16df485d3acd8dee0",
+        "run": "blindR14",
+        "status": "invalid"
+      },
+      "expanded": {
+        "generated": true,
+        "compiled": false,
+        "sha256": "7bd6cba8af508f7944b4ecee489837bd800153562209ca2f7bccf808666c2b0b",
+        "run": "blindR14",
+        "status": "invalid"
+      }
+    }
   },
   "scoredPairs": [
     "U08",
@@ -282,10 +381,15 @@
     "U16",
     "U02",
     "U12",
+    "G13",
+    "G15",
     "G03",
     "G06",
+    "G11",
     "R11",
     "R03",
-    "R05"
+    "R10",
+    "R05",
+    "R14"
   ]
 }

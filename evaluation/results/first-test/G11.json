@@ -1,0 +1,19 @@
+{
+  "id": "G11",
+  "commit": "19edb42611311f3aacc85ade53efd15faa443025",
+  "annotation": "72194027171d3a1a72fb88c97d9d22a5641429ab701ba1d418544561dfe9aee4",
+  "base": {
+    "generated": true,
+    "sha256": "4bc923d610613ff485e18ac1fde08a2c7f8107849ff5cff33834a6c1e0343894",
+    "controlled": "dc36b81fc9d9061512196aea4159501a99926a6d7f0a983f8cf8b709170f1987",
+    "rows": 85,
+    "notes": 3
+  },
+  "expanded": {
+    "generated": true,
+    "sha256": "57d7b88cb2954407eb7d4c7a83d1f82c8209336f6c17480dc839f2d3643aa454",
+    "controlled": "0d9581a4c7c93ed8eb285b18951de40535fd8fdda4794d28eaaccd89d94e43eb",
+    "rows": 113,
+    "notes": 3
+  }
+}

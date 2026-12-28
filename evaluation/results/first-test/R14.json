@@ -1,0 +1,19 @@
+{
+  "id": "R14",
+  "commit": "19edb42611311f3aacc85ade53efd15faa443025",
+  "annotation": "60b9afa9f9b69a56d0a9f38097697515712abac5a5c7be4aa95fdf2132bfce5e",
+  "base": {
+    "generated": true,
+    "sha256": "7e7c9add7d38093b59d4fb81b01544f9b0a53ede52f8f6c16df485d3acd8dee0",
+    "controlled": "efaa310b416a56fd94a9329a5ed4b856dfc802e1ef9c6fd6146102e3ace47452",
+    "rows": 149,
+    "notes": 3
+  },
+  "expanded": {
+    "generated": true,
+    "sha256": "7bd6cba8af508f7944b4ecee489837bd800153562209ca2f7bccf808666c2b0b",
+    "controlled": "6160be7d1ce4e002955c629a77a0f832ac453dcac1409d3e04318f98aeef67fa",
+    "rows": 161,
+    "notes": 3
+  }
+}

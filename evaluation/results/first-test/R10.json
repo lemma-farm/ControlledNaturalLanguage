@@ -1,0 +1,19 @@
+{
+  "id": "R10",
+  "commit": "19edb42611311f3aacc85ade53efd15faa443025",
+  "annotation": "367c5719f912320ae649945306f7650bf5574c2c13ba9880f0eea6736f2f6b43",
+  "base": {
+    "generated": true,
+    "sha256": "4bbe5c9a2a5d90cc49a43c43afc054d250bdf79d6b6637612ee5f93ef60c3bfe",
+    "controlled": "2844ce040de55b201a8022e215ee96e19ef81d48317f79eafc6b2a82b978d5b2",
+    "rows": 100,
+    "notes": 3
+  },
+  "expanded": {
+    "generated": true,
+    "sha256": "e6c9069e4383c7f10bd35622e177dd37ee281aab9cb032e9560a56608287077d",
+    "controlled": "d3cf54b08dc12ae82bb58535894098ddc08be3f64eb9ff19849b712e5db8e5e8",
+    "rows": 116,
+    "notes": 3
+  }
+}
