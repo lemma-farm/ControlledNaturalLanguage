@@ -1,1 +1,1 @@
-globalThis.publishedEditions={"U07":true,"U03":true};
+globalThis.publishedEditions={"U10":true,"U06":true,"U07":true,"R09":true,"U18":true,"U03":true,"U15":true};

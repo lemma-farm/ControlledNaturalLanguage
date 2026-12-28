@@ -161,8 +161,8 @@ def main():
         record=dict(file=str(src), directory=f.name)
         records.append(record)
         try:
-            imports, companion=prepare(src,f)
             record['sha256']=hashlib.sha256(src.read_bytes()).hexdigest()
+            imports, companion=prepare(src,f)
             groups[imports].append((src,companion,f,record))
         except (ValueError,OSError) as exc:
             record.update(status='rejected',issues=[str(exc)])

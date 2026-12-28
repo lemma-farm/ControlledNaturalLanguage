@@ -1,0 +1,1412 @@
+[
+  {
+    "target": "∀ (x : D), T x = none ∨ ∃ l r, T x = some (l, r)",
+    "tag": "obligation.step_1",
+    "range": {
+      "end": {
+        "column": 63,
+        "line": 38
+      },
+      "start": {
+        "column": 4,
+        "line": 38
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D), Nonempty (Decidable (T x = none))",
+    "tag": "obligation.step_2",
+    "range": {
+      "end": {
+        "column": 60,
+        "line": 42
+      },
+      "start": {
+        "column": 4,
+        "line": 42
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D), x ∈ leafSet T ↔ isLeaf x",
+    "tag": "obligation.step_3",
+    "range": {
+      "end": {
+        "column": 51,
+        "line": 44
+      },
+      "start": {
+        "column": 4,
+        "line": 44
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "leafSet T = {x | isLeaf x}",
+    "tag": "obligation.step_4",
+    "range": {
+      "end": {
+        "column": 44,
+        "line": 45
+      },
+      "start": {
+        "column": 4,
+        "line": 45
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∉ leafSet T, ∃ l r, T x = some (l, r)",
+    "tag": "obligation.step_5",
+    "range": {
+      "end": {
+        "column": 66,
+        "line": 46
+      },
+      "start": {
+        "column": 4,
+        "line": 46
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : ↑(branchSet T)), T ↑x = some (leftTree T x, rightTree T x)",
+    "tag": "obligation.step_6",
+    "range": {
+      "end": {
+        "column": 84,
+        "line": 47
+      },
+      "start": {
+        "column": 4,
+        "line": 47
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "branchSet T = univ \\ leafSet T",
+    "tag": "obligation.step_7",
+    "range": {
+      "end": {
+        "column": 52,
+        "line": 48
+      },
+      "start": {
+        "column": 4,
+        "line": 48
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : ↑(branchSet T)), takeBranch T (↑x) false = some (left x) ∧ takeBranch T (↑x) true = some (right x)",
+    "tag": "obligation.step_8",
+    "range": {
+      "end": {
+        "column": 123,
+        "line": 51
+      },
+      "start": {
+        "column": 4,
+        "line": 51
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (B : ℝ → Option (ℝ × ℝ)) (x : ℝ), searchOrdered B x → ∀ y ∈ treesBelow B x, searchOrdered B y",
+    "tag": "obligation.step_9",
+    "range": {
+      "end": {
+        "column": 113,
+        "line": 53
+      },
+      "start": {
+        "column": 4,
+        "line": 53
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "demo.length = 3 ∧ (walkTree searchDiagram 6.8 demo).isSome = true",
+    "tag": "obligation.step_10",
+    "range": {
+      "end": {
+        "column": 84,
+        "line": 56
+      },
+      "start": {
+        "column": 4,
+        "line": 56
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "takeBranch searchDiagram 6.8 false = some Real.pi",
+    "tag": "obligation.step_11",
+    "range": {
+      "end": {
+        "column": 68,
+        "line": 57
+      },
+      "start": {
+        "column": 4,
+        "line": 57
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "takeBranch searchDiagram Real.pi false = some 3 ∧ takeBranch searchDiagram 3 true = some 3.1",
+    "tag": "obligation.step_12",
+    "range": {
+      "end": {
+        "column": 111,
+        "line": 58
+      },
+      "start": {
+        "column": 4,
+        "line": 58
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(((takeBranch searchDiagram 6.8 false).bind fun x => takeBranch searchDiagram x false).bind fun x =>\n    takeBranch searchDiagram x true) =\n  some 3.1",
+    "tag": "obligation.step_13",
+    "range": {
+      "end": {
+        "column": 165,
+        "line": 59
+      },
+      "start": {
+        "column": 4,
+        "line": 59
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D) (p : List Bool), walkTree T x p = List.foldr (fun f y => y.bind fun z => takeBranch T z f) (some x) p",
+    "tag": "obligation.step_14",
+    "range": {
+      "end": {
+        "column": 127,
+        "line": 60
+      },
+      "start": {
+        "column": 4,
+        "line": 60
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "walkTree searchDiagram 6.8 demo = some 3.1",
+    "tag": "obligation.step_15",
+    "range": {
+      "end": {
+        "column": 61,
+        "line": 61
+      },
+      "start": {
+        "column": 4,
+        "line": 61
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y : D) (p q : List Bool), walkTree T x p = some y → y ∈ leafSet T → q ≠ [] → walkTree T x (q ++ p) = none",
+    "tag": "obligation.step_16",
+    "range": {
+      "end": {
+        "column": 129,
+        "line": 62
+      },
+      "start": {
+        "column": 4,
+        "line": 62
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "walkTree searchDiagram 6.8 [true, true] = some 9 ∧\n  9 ∈ leafSet searchDiagram ∧ walkTree searchDiagram 6.8 [false, true, true] = none",
+    "tag": "obligation.step_17",
+    "range": {
+      "end": {
+        "column": 148,
+        "line": 63
+      },
+      "start": {
+        "column": 4,
+        "line": 63
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D), walkTree T x [] = some x",
+    "tag": "obligation.step_18",
+    "range": {
+      "end": {
+        "column": 52,
+        "line": 67
+      },
+      "start": {
+        "column": 4,
+        "line": 67
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y : D) (p : List Bool), walkTree T x p = some y → y ∈ treesBelow T x",
+    "tag": "obligation.step_19",
+    "range": {
+      "end": {
+        "column": 92,
+        "line": 68
+      },
+      "start": {
+        "column": 4,
+        "line": 68
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D) (p : List Bool) (f : Bool), walkTree T x (f :: p) = (walkTree T x p).bind fun z => takeBranch T z f",
+    "tag": "obligation.step_20",
+    "range": {
+      "end": {
+        "column": 128,
+        "line": 69
+      },
+      "start": {
+        "column": 4,
+        "line": 69
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (f : Bool) (p : List Bool), [f] ++ p = f :: p",
+    "tag": "obligation.step_21",
+    "range": {
+      "end": {
+        "column": 64,
+        "line": 70
+      },
+      "start": {
+        "column": 4,
+        "line": 70
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "true :: demo = [true, true, false, false]",
+    "tag": "obligation.step_22",
+    "range": {
+      "end": {
+        "column": 59,
+        "line": 71
+      },
+      "start": {
+        "column": 4,
+        "line": 71
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "demo ++ [true] = [true, false, false, true] ∧ (demo ++ [true]).length = 4",
+    "tag": "obligation.step_23",
+    "range": {
+      "end": {
+        "column": 89,
+        "line": 72
+      },
+      "start": {
+        "column": 4,
+        "line": 72
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D) (p : List Bool), walkTree T x p = none ∨ ∃ z, walkTree T x p = some z",
+    "tag": "obligation.step_24",
+    "range": {
+      "end": {
+        "column": 102,
+        "line": 73
+      },
+      "start": {
+        "column": 4,
+        "line": 73
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D), walkTree T x [] = some x",
+    "tag": "obligation.step_25",
+    "range": {
+      "end": {
+        "column": 52,
+        "line": 74
+      },
+      "start": {
+        "column": 4,
+        "line": 74
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y : D) (f : Bool) (p : List Bool),\n  walkTree T x p = some y → y ∈ branchSet T → walkTree T x (f :: p) = takeBranch T y f",
+    "tag": "obligation.step_26",
+    "range": {
+      "end": {
+        "column": 141,
+        "line": 75
+      },
+      "start": {
+        "column": 4,
+        "line": 75
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D) (f : Bool) (p : List Bool),\n  (walkTree T x p = none ∨ ∃ y ∈ leafSet T, walkTree T x p = some y) → walkTree T x (f :: p) = none",
+    "tag": "obligation.step_27",
+    "range": {
+      "end": {
+        "column": 152,
+        "line": 76
+      },
+      "start": {
+        "column": 4,
+        "line": 76
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D), treesBelow T x = range fun p => (walkTree T x ↑p).get ⋯",
+    "tag": "obligation.step_28",
+    "range": {
+      "end": {
+        "column": 153,
+        "line": 77
+      },
+      "start": {
+        "column": 4,
+        "line": 77
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D), treesBelow T x = {y | ∃ p, walkTree T x p = some y}",
+    "tag": "obligation.step_29",
+    "range": {
+      "end": {
+        "column": 91,
+        "line": 79
+      },
+      "start": {
+        "column": 4,
+        "line": 79
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : ↑(branchSet T)) (p : List Bool) (f : Bool),\n  walkTree T (↑x) (p ++ [f]) = walkTree T (if f = true then right x else left x) p",
+    "tag": "obligation.step_30",
+    "range": {
+      "end": {
+        "column": 144,
+        "line": 81
+      },
+      "start": {
+        "column": 4,
+        "line": 81
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D), properBelow T x = {y | ∃ p, p ≠ [] ∧ walkTree T x p = some y}",
+    "tag": "obligation.step_31",
+    "range": {
+      "end": {
+        "column": 101,
+        "line": 82
+      },
+      "start": {
+        "column": 4,
+        "line": 82
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D), treesBelow T x = properBelow T x ∪ {x}",
+    "tag": "obligation.step_32",
+    "range": {
+      "end": {
+        "column": 66,
+        "line": 83
+      },
+      "start": {
+        "column": 4,
+        "line": 83
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x l r : D), T x = some (l, r) → ∀ y ∈ properBelow T x, y ∈ treesBelow T l ∨ y ∈ treesBelow T r",
+    "tag": "obligation.step_33",
+    "range": {
+      "end": {
+        "column": 109,
+        "line": 85
+      },
+      "start": {
+        "column": 4,
+        "line": 85
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ leafSet T, properBelow T x = ∅",
+    "tag": "obligation.step_34",
+    "range": {
+      "end": {
+        "column": 55,
+        "line": 86
+      },
+      "start": {
+        "column": 4,
+        "line": 86
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x l r : D), T x = some (l, r) → properBelow T x = treesBelow T l ∪ treesBelow T r",
+    "tag": "obligation.step_35",
+    "range": {
+      "end": {
+        "column": 96,
+        "line": 87
+      },
+      "start": {
+        "column": 4,
+        "line": 87
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x l r : D), T x = some (l, r) → treesBelow T x = {x} ∪ treesBelow T l ∪ treesBelow T r",
+    "tag": "obligation.step_36",
+    "range": {
+      "end": {
+        "column": 101,
+        "line": 88
+      },
+      "start": {
+        "column": 4,
+        "line": 88
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y z : D) (f : Bool) (p : List Bool),\n  takeBranch T x f = some y → walkTree T x (p ++ [f]) = some z → z ∈ treesBelow T y",
+    "tag": "obligation.step_37",
+    "range": {
+      "end": {
+        "column": 113,
+        "line": 89
+      },
+      "start": {
+        "column": 4,
+        "line": 89
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y : D), y ∈ treesBelow T x → treesBelow T y ⊆ treesBelow T x",
+    "tag": "obligation.step_38",
+    "range": {
+      "end": {
+        "column": 81,
+        "line": 90
+      },
+      "start": {
+        "column": 4,
+        "line": 90
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y : D), y ∈ properBelow T x → treesBelow T y ⊆ properBelow T x",
+    "tag": "obligation.step_39",
+    "range": {
+      "end": {
+        "column": 83,
+        "line": 91
+      },
+      "start": {
+        "column": 4,
+        "line": 91
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y z : D) (p q : List Bool), walkTree T x p = some y → walkTree T y q = some z → walkTree T x (q ++ p) = some z",
+    "tag": "obligation.step_40",
+    "range": {
+      "end": {
+        "column": 114,
+        "line": 92
+      },
+      "start": {
+        "column": 4,
+        "line": 92
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "() ∈ properBelow loopTree ()",
+    "tag": "obligation.step_41",
+    "range": {
+      "end": {
+        "column": 47,
+        "line": 95
+      },
+      "start": {
+        "column": 4,
+        "line": 95
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (n : ℕ), n ∉ properBelow heapTree n) ∧ (treesBelow heapTree 0).Infinite",
+    "tag": "obligation.step_42",
+    "range": {
+      "end": {
+        "column": 91,
+        "line": 96
+      },
+      "start": {
+        "column": 4,
+        "line": 96
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), takeBranch heapTree n false = some (2 * n + 1) ∧ takeBranch heapTree n true = some (2 * n + 2)",
+    "tag": "obligation.step_43",
+    "range": {
+      "end": {
+        "column": 114,
+        "line": 97
+      },
+      "start": {
+        "column": 4,
+        "line": 97
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "treesBelow heapTree 0 = univ ∧ (treesBelow heapTree 0).Infinite",
+    "tag": "obligation.step_44",
+    "range": {
+      "end": {
+        "column": 86,
+        "line": 98
+      },
+      "start": {
+        "column": 4,
+        "line": 98
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D) (p q : List Bool), walkTree T x (q ++ p) = (walkTree T x p).bind fun y => walkTree T y q",
+    "tag": "obligation.step_45",
+    "range": {
+      "end": {
+        "column": 119,
+        "line": 99
+      },
+      "start": {
+        "column": 4,
+        "line": 99
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y z : D) (p q : List Bool),\n  p ≠ [] →\n    q ≠ [] →\n      walkTree T x p = some y →\n        walkTree T y q = some z → y ∈ properBelow T x ∧ z ∈ properBelow T y ∧ z ∈ properBelow T x",
+    "tag": "obligation.step_46",
+    "range": {
+      "end": {
+        "column": 165,
+        "line": 100
+      },
+      "start": {
+        "column": 4,
+        "line": 100
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "leafSet heapTree = ∅ ∧ isRoute heapTree 0 fun x => false",
+    "tag": "obligation.step_47",
+    "range": {
+      "end": {
+        "column": 77,
+        "line": 101
+      },
+      "start": {
+        "column": 4,
+        "line": 101
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D), x ∈ properBelow T x ∨ (treesBelow T x).Infinite → longRoute T x",
+    "tag": "obligation.step_48",
+    "range": {
+      "end": {
+        "column": 93,
+        "line": 102
+      },
+      "start": {
+        "column": 4,
+        "line": 102
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D),\n  ¬longRoute T x →\n    x ∉ properBelow T x ∧\n      (treesBelow T x).Finite ∧ ∀ (f : ℕ → Bool), ∃ n, ¬∃ y ∈ branchSet T, walkTree T x (finiteSuffix f n) = some y",
+    "tag": "obligation.step_49",
+    "range": {
+      "end": {
+        "column": 180,
+        "line": 103
+      },
+      "start": {
+        "column": 4,
+        "line": 103
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (f : ℕ → Bool) (n : ℕ), (finiteSuffix f n).length = n + 1",
+    "tag": "obligation.step_50",
+    "range": {
+      "end": {
+        "column": 76,
+        "line": 104
+      },
+      "start": {
+        "column": 4,
+        "line": 104
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D) (f : ℕ → Bool), isRoute T x f ↔ ∀ (n : ℕ), ∃ y ∈ branchSet T, walkTree T x (finiteSuffix f n) = some y",
+    "tag": "obligation.step_51",
+    "range": {
+      "end": {
+        "column": 129,
+        "line": 105
+      },
+      "start": {
+        "column": 4,
+        "line": 105
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "¬longRoute twinTree true ∧ sharedBelow twinTree true",
+    "tag": "obligation.step_52",
+    "range": {
+      "end": {
+        "column": 72,
+        "line": 107
+      },
+      "start": {
+        "column": 4,
+        "line": 107
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "takeBranch twinTree true false = some false ∧ takeBranch twinTree true true = some false",
+    "tag": "obligation.step_53",
+    "range": {
+      "end": {
+        "column": 107,
+        "line": 108
+      },
+      "start": {
+        "column": 4,
+        "line": 108
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D), sharedBelow T x ↔ ∃ p q y, p ≠ q ∧ walkTree T x p = some y ∧ walkTree T x q = some y",
+    "tag": "obligation.step_54",
+    "range": {
+      "end": {
+        "column": 132,
+        "line": 109
+      },
+      "start": {
+        "column": 4,
+        "line": 109
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ finTree T, ¬sharedBelow T x",
+    "tag": "obligation.step_55",
+    "range": {
+      "end": {
+        "column": 53,
+        "line": 111
+      },
+      "start": {
+        "column": 4,
+        "line": 111
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "finTree T = {x | ¬longRoute T x ∧ ¬sharedBelow T x}",
+    "tag": "obligation.step_56",
+    "range": {
+      "end": {
+        "column": 72,
+        "line": 112
+      },
+      "start": {
+        "column": 4,
+        "line": 112
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "treeClosed T (recTree T) ∧ ∀ (C : Set D), treeClosed T C → recTree T ⊆ C",
+    "tag": "obligation.step_57",
+    "range": {
+      "end": {
+        "column": 89,
+        "line": 114
+      },
+      "start": {
+        "column": 4,
+        "line": 114
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "leafSet T ⊆ recTree T",
+    "tag": "obligation.step_58",
+    "range": {
+      "end": {
+        "column": 40,
+        "line": 115
+      },
+      "start": {
+        "column": 4,
+        "line": 115
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x l r : D), T x = some (l, r) → l ∈ recTree T → r ∈ recTree T → treesBelow T l ∩ treesBelow T r = ∅ → x ∈ recTree T",
+    "tag": "obligation.step_59",
+    "range": {
+      "end": {
+        "column": 130,
+        "line": 116
+      },
+      "start": {
+        "column": 4,
+        "line": 116
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ x ∈ recTree T, (treesBelow T x).Finite) ↔ ∀ x ∈ recTree T, treeSize T x < ⊤",
+    "tag": "obligation.step_60",
+    "range": {
+      "end": {
+        "column": 97,
+        "line": 117
+      },
+      "start": {
+        "column": 4,
+        "line": 117
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D), treeSize T x = (treesBelow T x).encard",
+    "tag": "obligation.step_61",
+    "range": {
+      "end": {
+        "column": 66,
+        "line": 118
+      },
+      "start": {
+        "column": 4,
+        "line": 118
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "treeClosed T {x | treeSize T x < ⊤} → ∀ x ∈ recTree T, treeSize T x < ⊤",
+    "tag": "obligation.step_62",
+    "range": {
+      "end": {
+        "column": 92,
+        "line": 120
+      },
+      "start": {
+        "column": 6,
+        "line": 120
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ leafSet T, treesBelow T x = {x} ∧ treeSize T x = 1 ∧ treeSize T x < ⊤",
+    "tag": "obligation.step_63",
+    "range": {
+      "end": {
+        "column": 96,
+        "line": 121
+      },
+      "start": {
+        "column": 6,
+        "line": 121
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "treeSize T x ≤ 1 + treeSize T l + treeSize T r ∧ 1 + treeSize T l + treeSize T r < ⊤",
+    "tag": "obligation.step_64",
+    "range": {
+      "end": {
+        "column": 107,
+        "line": 124
+      },
+      "start": {
+        "column": 8,
+        "line": 124
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "treeSize T x < ⊤",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 125
+      },
+      "start": {
+        "column": 8,
+        "line": 125
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ recTree T, treeSize T x < ⊤",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 126
+      },
+      "start": {
+        "column": 6,
+        "line": 126
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : D), ¬longRoute T x ∧ ¬sharedBelow T x ↔ x ∈ recTree T",
+    "tag": "obligation.step_65",
+    "range": {
+      "end": {
+        "column": 81,
+        "line": 127
+      },
+      "start": {
+        "column": 4,
+        "line": 127
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "treeClosed T (recTree T ∩ finTree T) → recTree T ⊆ finTree T",
+    "tag": "obligation.step_66",
+    "range": {
+      "end": {
+        "column": 81,
+        "line": 130
+      },
+      "start": {
+        "column": 6,
+        "line": 130
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ leafSet T, properBelow T x = ∅ ∧ ¬longRoute T x ∧ ¬sharedBelow T x",
+    "tag": "obligation.step_67",
+    "range": {
+      "end": {
+        "column": 95,
+        "line": 131
+      },
+      "start": {
+        "column": 6,
+        "line": 131
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(¬longRoute T l ∧ ¬sharedBelow T l) ∧ ¬longRoute T r ∧ ¬sharedBelow T r",
+    "tag": "obligation.step_68",
+    "range": {
+      "end": {
+        "column": 100,
+        "line": 135
+      },
+      "start": {
+        "column": 8,
+        "line": 135
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "treeSize T x = 1 + treeSize T l + treeSize T r",
+    "tag": "obligation.step_69",
+    "range": {
+      "end": {
+        "column": 69,
+        "line": 136
+      },
+      "start": {
+        "column": 8,
+        "line": 136
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (f : ℕ → Bool), isRoute T x f → isRoute T (if f 0 = true then r else l) fun n => f (n + 1)",
+    "tag": "obligation.step_70",
+    "range": {
+      "end": {
+        "column": 106,
+        "line": 137
+      },
+      "start": {
+        "column": 8,
+        "line": 137
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "¬longRoute T x",
+    "tag": "obligation.step_71",
+    "range": {
+      "end": {
+        "column": 38,
+        "line": 138
+      },
+      "start": {
+        "column": 8,
+        "line": 138
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "x ∉ treesBelow T l ∧ x ∉ treesBelow T r ∧ x ∉ properBelow T x",
+    "tag": "obligation.step_72",
+    "range": {
+      "end": {
+        "column": 86,
+        "line": 140
+      },
+      "start": {
+        "column": 10,
+        "line": 140
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "sharedBelow T x → ¬Disjoint (treesBelow T l) (treesBelow T r)",
+    "tag": "obligation.step_73",
+    "range": {
+      "end": {
+        "column": 87,
+        "line": 141
+      },
+      "start": {
+        "column": 10,
+        "line": 141
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "¬sharedBelow T x",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 18,
+        "line": 142
+      },
+      "start": {
+        "column": 10,
+        "line": 142
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "x ∈ finTree T",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 143
+      },
+      "start": {
+        "column": 8,
+        "line": 143
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "recTree T ⊆ finTree T",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 144
+      },
+      "start": {
+        "column": 6,
+        "line": 144
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "x ∉ leafSet T",
+    "tag": "obligation.step_74",
+    "range": {
+      "end": {
+        "column": 36,
+        "line": 148
+      },
+      "start": {
+        "column": 8,
+        "line": 148
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ l r, T x = some (l, r)",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 51,
+        "line": 149
+      },
+      "start": {
+        "column": 8,
+        "line": 149
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "¬Disjoint (treesBelow T l) (treesBelow T r) → sharedBelow T x",
+    "tag": "obligation.step_75",
+    "range": {
+      "end": {
+        "column": 85,
+        "line": 150
+      },
+      "start": {
+        "column": 8,
+        "line": 150
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "l ∈ recTree T → r ∈ recTree T → x ∈ recTree T",
+    "tag": "obligation.step_76",
+    "range": {
+      "end": {
+        "column": 70,
+        "line": 153
+      },
+      "start": {
+        "column": 10,
+        "line": 153
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "¬(l ∈ recTree T ∧ r ∈ recTree T)",
+    "tag": "obligation.step_77",
+    "range": {
+      "end": {
+        "column": 58,
+        "line": 154
+      },
+      "start": {
+        "column": 10,
+        "line": 154
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ f₀ y, takeBranch T x f₀ = some y ∧ y ∉ recTree T",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 96,
+        "line": 155
+      },
+      "start": {
+        "column": 10,
+        "line": 155
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : D), T y = some (a, b) → ¬Disjoint (treesBelow T a) (treesBelow T b) → sharedBelow T x",
+    "tag": "obligation.step_78",
+    "range": {
+      "end": {
+        "column": 113,
+        "line": 156
+      },
+      "start": {
+        "column": 10,
+        "line": 156
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : D), T y = some (a, b) → ¬(a ∈ recTree T ∧ b ∈ recTree T)",
+    "tag": "obligation.step_79",
+    "range": {
+      "end": {
+        "column": 86,
+        "line": 159
+      },
+      "start": {
+        "column": 12,
+        "line": 159
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ f₁ z, takeBranch T y f₁ = some z ∧ z ∉ recTree T",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 98,
+        "line": 160
+      },
+      "start": {
+        "column": 12,
+        "line": 160
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "¬sharedBelow T z → ¬longRoute T z → ∃ f₂ u, takeBranch T z f₂ = some u ∧ u ∉ recTree T",
+    "tag": "obligation.step_80",
+    "range": {
+      "end": {
+        "column": 130,
+        "line": 161
+      },
+      "start": {
+        "column": 12,
+        "line": 161
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "isRoute T x f",
+    "tag": "obligation.step_81",
+    "range": {
+      "end": {
+        "column": 40,
+        "line": 163
+      },
+      "start": {
+        "column": 12,
+        "line": 163
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "longRoute T x",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 20,
+        "line": 164
+      },
+      "start": {
+        "column": 12,
+        "line": 164
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "longRoute T x ∨ sharedBelow T x",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 18,
+        "line": 165
+      },
+      "start": {
+        "column": 10,
+        "line": 165
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "longRoute T x ∨ sharedBelow T x",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 166
+      },
+      "start": {
+        "column": 8,
+        "line": 166
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "finTree T ⊆ recTree T",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 167
+      },
+      "start": {
+        "column": 6,
+        "line": 167
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "finTree T = recTree T",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 12,
+        "line": 168
+      },
+      "start": {
+        "column": 4,
+        "line": 168
+      }
+    },
+    "origin": "tactic"
+  }
+]

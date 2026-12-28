@@ -1,0 +1,214 @@
+Controlled mathematics 1.
+Use scope `BigOperators`.
+Use scope `Classical`.
+Structure `SpreadData`.
+Field `n : ℕ`.
+Field `k : ℕ`.
+Field `ell : ℕ`.
+Field `m : ℕ`.
+Field `u : ℕ`.
+Field `v : ℕ`.
+Field `x : ℕ`.
+Field `β : ℝ`.
+Field `γ : ℝ`.
+Field `ε : ℝ`.
+Field `κ : ℝ`.
+Field `ρ : ℝ`.
+Field `r : ℝ`.
+Field `S : ℕ → Finset ℕ`.
+Field `U : Finset ℕ`.
+Field `V : Finset ℕ`.
+End structure.
+Context.
+Define `bitsLog (z : ℝ) : ℝ` as `Real.log z / Real.log 2`.
+Define `meanF {α : Type} (s : Finset α) (f : α → ℝ) : ℝ` as `(∑ i ∈ s, f i) / s.card`.
+Define `rateF {α : Type} (s : Finset α) (p : α → Prop) : ℝ` as `meanF s (fun i => if p i then 1 else 0)`.
+Define `leastCost (I : Finset ℕ) (f : ℕ → ℕ) : ℕ` as `if h : ∃ i ∈ I, ∀ j ∈ I, f i ≤ f j then Nat.find h else 0`.
+Define `universeF (q : SpreadData) : Finset ℕ` as `Finset.range q.n`.
+Define `indicesF (q : SpreadData) : Finset ℕ` as `Finset.range q.ell`.
+Define `eligibleF (q : SpreadData) (x : ℕ) (W : Finset ℕ) : Finset ℕ` as `(indicesF q).filter (fun y => q.S y ⊆ q.S x ∪ W)`.
+Define `winnerF (q : SpreadData) (x : ℕ) (W : Finset ℕ) : ℕ` as `leastCost (eligibleF q x W) (fun y => (q.S y \ W).card)`.
+Define `chiF (q : SpreadData) (x : ℕ) (W : Finset ℕ) : Finset ℕ` as `q.S (winnerF q x W) \ W`.
+Define `spreadF (q : SpreadData) : Prop` as `(∀ i ∈ indicesF q, q.S i ⊆ universeF q ∧ (q.S i).card = q.k) ∧ ∀ z : Finset ℕ, z.Nonempty → (((indicesF q).filter (fun i => z ⊆ q.S i)).card : ℝ) ≤ q.r ^ (q.k - z.card : ℤ)`.
+Define `setupF (q : SpreadData) : Prop` as `0 < q.k ∧ 0 < q.γ ∧ q.γ < 1/2 ∧ 0 < q.ε ∧ q.ε < 1/2 ∧ q.r = q.β * (1/q.γ) * bitsLog (q.k / q.ε) ∧ q.r ^ q.k ≤ q.ell ∧ spreadF q`.
+Define `sizesF (q : SpreadData) (w : ℕ) : Finset (Finset ℕ)` as `(universeF q).powersetCard w`.
+Define `expectedAt (q : SpreadData) (W : Finset ℕ) : ℝ` as `meanF (indicesF q) (fun x => (chiF q x W).card)`.
+Define `expectedF (q : SpreadData) (w : ℕ) : ℝ` as `meanF (sizesF q w) (expectedAt q)`.
+Define `hitF (q : SpreadData) (w : ℕ) : ℝ` as `rateF (sizesF q w) (fun W => ∃ y ∈ indicesF q, q.S y ⊆ W)`.
+Define `targetF (β : ℝ) : Prop` as `∀ q : SpreadData, q.β = β → setupF q → ∀ w : ℕ, w ≤ q.n → q.γ*q.n ≤ w → expectedF q w < q.ε ∧ 1 - q.ε < hitF q w`.
+Define `prefixF {α : Type} (I : Finset α) (E : α → List Bool) : Prop` as `∀ i ∈ I, ∀ j ∈ I, i ≠ j → ¬ ∃ s : List Bool, E j = E i ++ s`.
+Define `canCode {α : Type} (I : Finset α) (b : ℝ) : Prop` as `∃ E : α → List Bool, prefixF I E ∧ ∀ i ∈ I, ((E i).length : ℝ) ≤ b`.
+Define `distF (t : ℕ) (p : ℕ → ℝ) : Prop` as `(∀ i < t, 0 < p i) ∧ (∑ i ∈ Finset.range t, p i) = 1`.
+Define `entropyF (t : ℕ) (p : ℕ → ℝ) : ℝ` as `- ∑ i ∈ Finset.range t, p i * bitsLog (p i)`.
+Define `kraftF (t : ℕ) (E : ℕ → List Bool) : ℝ` as `∑ i ∈ Finset.range t, (2:ℝ) ^ (-(E i).length : ℤ)`.
+Define `avgLengthF (t : ℕ) (E : ℕ → List Bool) : ℝ` as `meanF (Finset.range t) (fun i => (E i).length)`.
+Define `wordF (N : ℕ) (s : Finset ℕ) : List Bool` as `(List.range N).map (fun i => decide (i ∈ s))`.
+Define `prefixPrF (t N : ℕ) (E : ℕ → List Bool) : ℝ` as `rateF (Finset.range N).powerset (fun s => ∃ i < t, ∃ tail : List Bool, wordF N s = E i ++ tail)`.
+Define `shortenedF (q : SpreadData) (f : ℕ → ℕ) : SpreadData` as `{q with ell := ⌈q.r^q.k⌉₊, S := q.S ∘ f}`.
+Define `reductionF (q : SpreadData) (f : ℕ → ℕ) : Prop` as `Set.InjOn f (↑(Finset.range ⌈q.r^q.k⌉₊)) ∧ ∀ i < ⌈q.r^q.k⌉₊, f i < q.ell`.
+Define `scaleF (q : SpreadData) (i : ℕ) : ℝ` as `q.κ * i * q.n / q.r`.
+Define `decayF (q : SpreadData) (i w : ℕ) : Prop` as `expectedF q w ≤ q.k * (2/3:ℝ)^i`.
+Define `indF (q : SpreadData) : Prop` as `setupF q ∧ q.ell = ⌈q.r^q.k⌉₊ ∧ (q.m:ℝ) ≤ q.r*q.γ/q.κ`.
+Define `blockF (q : SpreadData) : Prop` as `indF q ∧ 0 < q.m ∧ q.u = ⌈scaleF q (q.m-1)⌉₊ ∧ scaleF q q.m ≤ q.u + (q.v:ℝ) ∧ q.u + q.v ≤ q.n`.
+Define `availF (q : SpreadData) : Finset (Finset ℕ)` as `(universeF q \ q.U).powersetCard q.v`.
+Define `pairF (q : SpreadData) : Finset (ℕ × Finset ℕ)` as `(indicesF q) ×ˢ (availF q)`.
+Define `meanNext (q : SpreadData) : ℝ` as `meanF (availF q) (fun V => expectedAt q (q.U ∪ V))`.
+Define `contractF (q : SpreadData) : Prop` as `meanNext q ≤ (2/3:ℝ)*expectedAt q q.U`.
+Define `fixedF (q : SpreadData) : Prop` as `blockF q ∧ q.U ∈ sizesF q q.u ∧ 6 < q.r ∧ 2 < q.κ ∧ 1 < q.β ∧ q.κ/2 ≤ q.r*q.v/q.n ∧ (q.n:ℝ)/3 ≤ (q.n:ℝ)-q.u-q.k`.
+Define `subF (q : SpreadData) (z : ℕ × Finset ℕ) : SpreadData` as `{q with x := z.1, V := z.2}`.
+Define `activeF (q : SpreadData) : Prop` as `fixedF q ∧ ∀ x ∈ indicesF q, (chiF q x q.U).Nonempty`.
+Define `pointF (q : SpreadData) : Prop` as `activeF q ∧ (q.x,q.V) ∈ pairF q`.
+Define `leftF (q : SpreadData) : Finset ℕ` as `chiF q q.x q.U`.
+Define `wholeF (q : SpreadData) : Finset ℕ` as `q.U ∪ q.V`.
+Define `rightF (q : SpreadData) : Finset ℕ` as `chiF q q.x (wholeF q)`.
+Define `overF (q : SpreadData) : Finset ℕ` as `wholeF q ∪ leftF q`.
+Define `lF (q : SpreadData) : ℕ` as `(leftF q).card`.
+Define `rF (q : SpreadData) : ℕ` as `(rightF q).card`.
+Define `binF (q : SpreadData) : ℝ` as `Nat.choose (q.n-q.u) q.v`.
+Define `baseF (q : SpreadData) : ℝ` as `bitsLog (q.r^q.k * binF q)`.
+Define `budgetF (q : SpreadData) (a b : ℝ) : ℝ` as `baseF q + a*lF q - b*rF q`.
+Define `savesF (q : SpreadData) (a b : ℝ) : Prop` as `∃ E : ℕ × Finset ℕ → List Bool, prefixF (pairF q) E ∧ ∀ z ∈ pairF q, ((E z).length : ℝ) ≤ budgetF (subF q z) a b`.
+Define `tauF (q : SpreadData) (A : Finset ℕ) : Finset ℕ` as `(indicesF q).filter (fun y => A ⊆ chiF q y q.U ∧ chiF q y q.U ⊆ q.V ∪ leftF q ∧ (chiF q y q.U).card = lF q)`.
+Define `thresholdF (q : SpreadData) (h : ℕ) : ℝ` as `q.r^q.k * (q.ρ*q.v/q.n)^lF q * ((q.v:ℝ)*q.r/q.n)^(-(h:ℤ))`.
+Define `phiF (q : SpreadData) : ℝ` as `thresholdF q (rF q)`.
+Define `smallF (q : SpreadData) : Prop` as `∀ A ∈ (leftF q).powersetCard (rF q), ((tauF q A).card : ℝ) ≤ phiF q`.
+Define `jSetF (q : SpreadData) : Finset ℕ` as `(indicesF q).filter (fun j => chiF q j q.U ⊆ overF q)`.
+Define `jF (q : SpreadData) : ℕ` as `leastCost (jSetF q) (fun j => (chiF q j q.U).card)`.
+Define `interF (q : SpreadData) : Finset ℕ` as `leftF q ∩ chiF q (jF q) q.U`.
+Define `lexAF (q : SpreadData) (A : Finset ℕ) : Prop` as `A ∈ (interF q).powersetCard (rF q) ∧ ∀ B ∈ (interF q).powersetCard (rF q), A = B ∨ ∃ i ∈ A, i ∉ B ∧ ∀ j ∈ B, j < i → j ∈ A`.
+Define `largeF (q : SpreadData) (A : Finset ℕ) : Prop` as `A ∈ (leftF q).powersetCard (rF q) ∧ phiF q < (tauF q A).card`.
+Define `betweenF (q : SpreadData) (A : Finset ℕ) : Finset (Finset ℕ)` as `(leftF q).powerset.filter (fun B => A ⊆ B)`.
+Define `fiberF (q : SpreadData) (A B : Finset ℕ) : Finset ℕ` as `(tauF q A).filter (fun y => B = chiF q y q.U ∩ leftF q)`.
+Define `averageNF (q : SpreadData) (A : Finset ℕ) : ℝ` as `meanF (betweenF q A) (fun B => meanF (availF q) (fun V => (fiberF {q with V := V} A B).card))`.
+Define `remainingF (q : SpreadData) (A : Finset ℕ) : Finset (Finset ℕ)` as `(availF q).filter (fun V => thresholdF q A.card < (tauF {q with V := V} A).card)`.
+Define `rareF (q : SpreadData) (A : Finset ℕ) : ℝ` as `(↑(remainingF q A).card : ℝ) / binF q`.
+Define `momentF (q : SpreadData) (A : Finset ℕ) (c : ℝ) : ℝ` as `meanF (betweenF q A) (fun B => q.r^(q.k-B.card) * c^(lF q-B.card))`.
+Define `coverF (q : SpreadData) : Finset (Finset ℕ)` as `(universeF q).powerset.filter (fun W => q.U ⊆ W ∧ q.v ≤ (W \ q.U).card ∧ (W \ q.U).card ≤ q.v + lF q)`.
+Define `unaryF (n : ℕ) : List Bool` as `List.replicate n false ++ [true]`.
+Define `longerF (t N : ℕ) (E : ℕ → List Bool) : Prop` as `∀ i < t, (E i).length < N`.
+Define `prefixLenF (t : ℕ) (p : ℕ → ℝ) (E : ℕ → List Bool) : ℝ` as `∑ i ∈ Finset.range t, p i * (E i).length`.
+Define `ancF (u v : List Bool) : Prop` as `∃ tail : List Bool, v = u ++ tail`.
+Define `reducedMeanF (q : SpreadData) (I : Finset ℕ) (w : ℕ) : ℝ` as `meanF I (fun i => meanF (sizesF q w) (fun W => (chiF q i W).card))`.
+Define `goalF (κ : ℝ) : Prop` as `∀ q : SpreadData, indF q → q.κ = κ → q.r > 6 → ∀ w ≤ q.n, scaleF q q.m ≤ w → decayF q q.m w`.
+Define `indStepF (q : SpreadData) : Prop` as `decayF q (q.m-1) q.u → decayF q q.m (q.u+q.v)`.
+Define `freqF (q : SpreadData) (x : ℕ) : ℝ` as `((indicesF q).filter (fun i => x ∈ q.S i)).card`.
+Define `ratioF (a b : ℝ) : Prop` as `0 < a ∧ 0 < b ∧ a/b ≤ 2/3`.
+Define `paddedF (q : SpreadData) (W : Finset ℕ) : Finset (Bool × ℕ)` as `((W \ q.U).image (fun x => (false,x))) ∪ ((Finset.range (q.v+lF q-(W \ q.U).card)).image (fun i => (true,i)))`.
+Define `coverCostF (q : SpreadData) : ℝ` as `bitsLog (binF q * ((q.n:ℝ)/q.v)^lF q) + 1`.
+Define `caseCostF (q : SpreadData) : ℝ` as `1 + (lF q + 1 : ℝ) + coverCostF q + lF q + (rF q + 1 : ℝ) + (bitsLog (phiF q) + 1) + lF q`.
+Define `otherCostF (q : SpreadData) : ℝ` as `1 + (bitsLog (q.r^q.k) + 1) + lF q + (bitsLog (binF q) + bitsLog (6/q.ρ)*lF q + 1)`.
+Define `tagF (q : SpreadData) : Bool` as `if smallF q then false else true`.
+Define `hitsBF (q : SpreadData) (B : Finset ℕ) : Finset ℕ` as `(indicesF q).filter (fun y => B = chiF q y q.U ∩ leftF q ∧ (chiF q y q.U).card = lF q)`.
+Define `possF (q : SpreadData) (A : Finset ℕ) : Prop` as `A ∈ (leftF q).powersetCard (rF q)`.
+Define `probF (q : SpreadData) (z : Finset ℕ) : ℝ` as `rateF (availF q) (fun V => z ⊆ V)`.
+Define `ratioVF (q : SpreadData) : ℝ` as `q.v / ((q.n:ℝ) - q.u - q.k)`.
+Argument.
+We have for every `q : SpreadData`, if `q.x ∈ indicesF q`, then for every `W : Finset ℕ`, if `W ⊆ universeF q`, then `winnerF q q.x W ∈ eligibleF q q.x W ∧ chiF q q.x W = q.S (winnerF q q.x W) \ W ∧ ∀ j ∈ eligibleF q q.x W, (chiF q q.x W).card ≤ (q.S j \ W).card`.
+We have for every `q : SpreadData`, if `q.x ∈ indicesF q`, then for every `W : Finset ℕ`, if `W ⊆ universeF q`, then for every `j ∈ eligibleF q q.x W`, if `(q.S j \ W).card = (chiF q q.x W).card`, then `winnerF q q.x W ≤ j`.
+We have for every `q : SpreadData`, if `q.x ∈ indicesF q`, then for every `W : Finset ℕ`, if `W ⊆ universeF q`, then `q.x ∈ eligibleF q q.x W`.
+We have for every `n : ℕ`, for every `S : Finset ℕ`, if `S ⊆ Finset.range n`, then there exists `q : SpreadData` such that `q.n = n ∧ q.ell = 2 ∧ q.S 0 = S ∧ q.S 1 = S`.
+We have for every `q : SpreadData`, if `q.x ∈ indicesF q`, then for every `W : Finset ℕ`, if `W ⊆ universeF q`, then if `q.U ⊆ W`, then `(chiF q q.x W).card ≤ (leftF q).card`.
+We have for every `q : SpreadData`, if `q.x ∈ indicesF q`, then for every `W : Finset ℕ`, if `W ⊆ universeF q`, then if `q.U ⊆ W`, then for every `j ∈ eligibleF q q.x q.U`, `j ∈ eligibleF q q.x W ∧ (q.S j \ W).card ≤ (q.S j \ q.U).card`.
+We have for every `q : SpreadData`, if `q.x ∈ indicesF q`, then for every `W : Finset ℕ`, if `W ⊆ universeF q`, then `chiF q q.x W ⊆ q.S q.x`.
+We have for every `q : SpreadData`, if `q.x ∈ indicesF q`, then for every `W : Finset ℕ`, if `W ⊆ universeF q`, then `chiF q q.x W = ∅ ↔ ∃ j ∈ indicesF q, q.S j ⊆ W`.
+We have for every `β : ℝ`, if `targetF β`, then for every `q : SpreadData`, if `q.β = β`, then if `setupF q`, then for every `w ≤ q.n`, if `q.γ*q.n ≤ w`, then `rateF ((indicesF q) ×ˢ (sizesF q w)) (fun z => 0 < (chiF q z.1 z.2).card) < q.ε`.
+We must show there exists `β : ℝ` such that `1 < β ∧ targetF β`.
+We have for every `t : ℕ`, for every `E : ℕ → List Bool`, `prefixF (Finset.range t) E ↔ ∀ i < t, ∀ j < t, i ≠ j → ¬ ancF (E i) (E j)`.
+We have for every `t : ℕ`, for every `E : ℕ → List Bool`, there exists `node : Fin t → List Bool` such that for every `i : Fin t`, `node i = E i.val`.
+We have for every `t : ℕ`, if `0 < t`, then for every `E : ℕ → List Bool`, if `prefixF (Finset.range t) E`, then for every `i < t`, for every `j < t`, if `ancF (E i) (E j)`, then `i = j`.
+We have for every `t : ℕ`, for every `p : ℕ → ℝ`, if `distF t p`, then there exists `E : ℕ → List Bool` such that `prefixF (Finset.range t) E ∧ prefixLenF t p E ≤ entropyF t p + 1`.
+We have for every `t : ℕ`, if `0 < t`, then for every `E : ℕ → List Bool`, if `prefixF (Finset.range t) E`, then for every `p : ℕ → ℝ`, if `distF t p`, then `entropyF t p ≤ prefixLenF t p E`.
+We have for every `t : ℕ`, if `0 < t`, then for every `E : ℕ → List Bool`, if `prefixF (Finset.range t) E`, then `entropyF t (fun _ => 1/(t:ℝ)) = bitsLog t ∧ prefixLenF t (fun _ => 1/(t:ℝ)) E = avgLengthF t E`.
+Explanation "The proof is short, so we include it here.".
+We have for every `z : ℝ`, `bitsLog z = Real.log z / Real.log 2`.
+We have for every `t : ℕ`, if `0 < t`, then for every `E : ℕ → List Bool`, if `prefixF (Finset.range t) E`, then there exists `len : ℕ → ℕ` such that for every `i < t`, `len i = (E i).length`.
+We have for every `t : ℕ`, if `0 < t`, then for every `E : ℕ → List Bool`, if `prefixF (Finset.range t) E`, then `bitsLog t ≤ avgLengthF t E`.
+We have for every `t : ℕ`, if `0 < t`, then for every `E : ℕ → List Bool`, if `prefixF (Finset.range t) E`, then `bitsLog t - avgLengthF t E = meanF (Finset.range t) (fun i => bitsLog (t * (2:ℝ)^(-(E i).length:ℤ))) ∧ bitsLog t - avgLengthF t E ≤ bitsLog (kraftF t E)`.
+We have for every `t : ℕ`, if `0 < t`, then for every `E : ℕ → List Bool`, if `prefixF (Finset.range t) E`, then `bitsLog (kraftF t E) ≤ 0`.
+We have for every `t : ℕ`, if `0 < t`, then for every `E : ℕ → List Bool`, if `prefixF (Finset.range t) E`, then there exists `N : ℕ` such that `longerF t N E ∧ ∀ s ∈ (Finset.range N).powerset, rateF (Finset.range N).powerset (fun u => u = s) = (2:ℝ)^(-(N:ℤ))`.
+We have for every `t : ℕ`, if `0 < t`, then for every `E : ℕ → List Bool`, if `prefixF (Finset.range t) E`, then for every `N : ℕ`, if `longerF t N E`, then `prefixPrF t N E = kraftF t E`.
+We have for every `t : ℕ`, if `0 < t`, then for every `E : ℕ → List Bool`, if `prefixF (Finset.range t) E`, then if `1 < t`, then `(2:ℝ)^(-(E (t-1)).length:ℤ) < kraftF t E`.
+We have for every `t : ℕ`, if `0 < t`, then for every `E : ℕ → List Bool`, if `prefixF (Finset.range t) E`, then for every `N : ℕ`, if `longerF t N E`, then `prefixPrF t N E ≤ 1 ∧ bitsLog t - avgLengthF t E ≤ 0`.
+We have for every `q : SpreadData`, if `setupF q`, then if `1 < q.β`, then for every `w ≤ q.n`, there exists `f : ℕ → ℕ` such that `reductionF q f ∧ spreadF (shortenedF q f) ∧ expectedF q w ≤ expectedF (shortenedF q f) w`.
+We have for every `q : SpreadData`, if `setupF q`, then if `1 < q.β`, then for every `w ≤ q.n`, for every `I : Finset (Finset ℕ)`, if `I = (indicesF q).powersetCard ⌈q.r^q.k⌉₊`, then `meanF I (fun J => reducedMeanF q J w) = expectedF q w ∧ ∃ J ∈ I, expectedF q w ≤ reducedMeanF q J w`.
+We have there exists `κ : ℝ` such that `1 < κ ∧ goalF κ`.
+We have for every `κ : ℝ`, if `1 < κ`, then if `goalF κ`, then there exists `α : ℝ` such that `1 < α ∧ ∀ q : SpreadData, setupF q → q.β = α → q.ell = ⌈q.r^q.k⌉₊ → q.κ = κ → ∀ w ≤ q.n, q.γ*q.n ≤ w → decayF q ⌊q.r*q.γ/κ⌋₊ w ∧ q.k * (2/3:ℝ)^⌊α*bitsLog (q.k/q.ε)/κ⌋₊ < q.ε`.
+We have for every `q : SpreadData`, if `setupF q`, then if `1 < q.β`, then for every `α : ℝ`, if `α = q.β`, then `⌊q.r*q.γ/q.κ⌋₊ = ⌊α*bitsLog (q.k/q.ε)/q.κ⌋₊`.
+We have for every `P : ℕ → Prop`, if `P 0`, then `(∀ m : ℕ, P m → P (m+1)) → ∀ m : ℕ, P m`.
+We have for every `q : SpreadData`, if `setupF q`, then if `1 < q.β`, then for every `w ≤ q.n`, `decayF q 0 w`.
+We have for every `q : SpreadData`, if `blockF q`, then if `6 < q.r`, then if `2 < q.κ`, then if `1 < q.β`, then `(q.κ*q.n/q.r - 1 ≤ q.v ∧ q.κ*q.n/(2*q.r) ≤ q.κ*q.n/q.r - 1) ∧ ∀ W ∈ sizesF q (q.u+q.v), meanF (sizesF q q.u) (fun U => rateF (availF {q with U := U}) (fun V => U ∪ V = W)) = 1 / ((sizesF q (q.u+q.v)).card:ℝ)`.
+We have for every `q : SpreadData`, if `blockF q`, then if `6 < q.r`, then if `2 < q.κ`, then if `1 < q.β`, then `q.κ/2 ≤ q.r*q.v/q.n`.
+We have for every `q : SpreadData`, if `setupF q`, then if `1 < q.β`, then if `6 < q.r`, then `6 < (q.n:ℝ)/q.k`.
+We have for every `q : SpreadData`, if `setupF q`, then if `1 < q.β`, then if `6 < q.r`, then if `(q.n:ℝ)/q.k ≤ 6`, then there exists `x ∈ universeF q` such that `q.r^(q.k-1) < q.r^q.k/6 ∧ q.r^q.k/6 ≤ q.r^q.k*q.k/q.n ∧ q.r^q.k*q.k/q.n ≤ freqF q x`.
+We have for every `q : SpreadData`, if `setupF q`, then if `1 < q.β`, then there exists `x ∈ universeF q` such that `q.r^q.k*q.k/q.n ≤ freqF q x`.
+We have for every `q : SpreadData`, if `blockF q`, then if `6 < q.r`, then if `2 < q.κ`, then if `1 < q.β`, then `(q.n:ℝ)/3 ≤ (q.n:ℝ)-q.u-q.k`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then for every `A : Finset ℕ`, if `possF q A`, then `(((tauF q A).image (fun y => chiF q y q.U)).card:ℝ) ≤ phiF q`.
+We have for every `q : SpreadData`, if `blockF q`, then if `6 < q.r`, then if `2 < q.κ`, then if `1 < q.β`, then `(∀ U ∈ sizesF q q.u, contractF {q with U := U}) → indStepF q`.
+We have for every `q : SpreadData`, if `blockF q`, then if `6 < q.r`, then if `2 < q.κ`, then if `1 < q.β`, then `expectedF q (q.u+q.v) = meanF (sizesF q q.u) (fun U => meanNext {q with U := U}) ∧ (expectedF q (q.u+q.v) ≤ (2/3:ℝ)*expectedF q q.u → indStepF q)`.
+We have for every `q : SpreadData`, if `blockF q`, then if `6 < q.r`, then if `2 < q.κ`, then if `1 < q.β`, then for every `U ∈ sizesF q q.u`, `fixedF {q with U := U}`.
+We have for every `q : SpreadData`, if `fixedF q`, then `(∃ i ∈ indicesF q, chiF q i q.U = ∅) → meanNext q = 0 ∧ expectedAt q q.U = 0 ∧ contractF q`.
+We have for every `q : SpreadData`, if `activeF q`, then `(∀ x ∈ indicesF q, 1 ≤ (chiF q x q.U).card) ∧ 1 ≤ expectedAt q q.U`.
+We have for every `q : SpreadData`, if `activeF q`, then `q.r^q.k * binF q ≤ (pairF q).card`.
+We have for every `q : SpreadData`, if `activeF q`, then for every `E : ℕ × Finset ℕ → List Bool`, if `prefixF (pairF q) E`, then `baseF q ≤ meanF (pairF q) (fun z => (E z).length)`.
+We have for every `q : SpreadData`, if `activeF q`, then there exists `E : ℕ × Finset ℕ → List Bool` such that `prefixF (pairF q) E`.
+We have for every `q : SpreadData`, if `pointF q`, then for every `a b : ℝ`, `budgetF q a b = baseF q + a*lF q - b*rF q`.
+We have there exists `a b : ℝ` such that `ratioF a b ∧ ∀ q : SpreadData, activeF q → q.κ ≥ 2*2^b → savesF q a b`.
+We have for every `q : SpreadData`, if `activeF q`, then for every `a b : ℝ`, if `ratioF a b`, then if `savesF q a b`, then `baseF q ≤ baseF q + a*expectedAt q q.U - b*meanNext q ∧ contractF q`.
+We have for every `q : SpreadData`, if `activeF q`, then for every `a b : ℝ`, if `0 < b`, then if `baseF q ≤ baseF q + a*expectedAt q q.U - b*meanNext q`, then `meanNext q ≤ a/b*expectedAt q q.U`.
+We have for every `q : SpreadData`, if `pointF q`, then for every `A : Finset ℕ`, if `possF q A`, then `(∀ y : ℕ, y ∈ tauF q A ↔ y ∈ indicesF q ∧ A ⊆ chiF q y q.U ∧ chiF q y q.U ⊆ q.V ∪ leftF q ∧ (chiF q y q.U).card = lF q) ∧ phiF q = thresholdF q (rF q)`.
+We have for every `q : SpreadData`, if `pointF q`, then `smallF q ↔ ∀ A : Finset ℕ, possF q A → ((tauF q A).card:ℝ) ≤ phiF q`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `tagF q = false`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then there exists `w : List Bool` such that `w = unaryF (lF q) ∧ w.count false = lF q`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `unaryF (lF q) = List.replicate (lF q) false ++ [true] ∧ (unaryF (lF q)).length = lF q + 1`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `overF q ∈ coverF q`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `((coverF q).card = ∑ i ∈ Finset.range (lF q+1), Nat.choose (q.n-q.u) (q.v+i)) ∧ (coverF q).card ≤ Nat.choose (q.n-q.u+lF q) (q.v+lF q) ∧ (Nat.choose (q.n-q.u+lF q) (q.v+lF q):ℝ) ≤ binF q * ((q.n:ℝ)/q.v)^lF q`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `Set.InjOn (paddedF q) (↑(coverF q)) ∧ ∀ W ∈ coverF q, (paddedF q W).card = q.v+lF q`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `canCode (coverF q) (coverCostF q)`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `jF q ∈ jSetF q ∧ ∀ j ∈ jSetF q, (chiF q (jF q) q.U).card ≤ (chiF q j q.U).card`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then for every `j ∈ jSetF q`, if `(chiF q j q.U).card = (chiF q (jF q) q.U).card`, then `jF q ≤ j`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `q.x ∈ jSetF q ∧ (chiF q (jF q) q.U).card ≤ lF q`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `interF q ∈ (chiF q (jF q) q.U).powerset`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `canCode (chiF q (jF q) q.U).powerset (lF q)`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `interF q ⊆ q.S q.x`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `rF q ≤ (interF q).card`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then there exists `h ∈ indicesF q` such that `chiF q (jF q) q.U = q.S h \ q.U`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then for every `h ∈ indicesF q`, if `chiF q (jF q) q.U = q.S h \ q.U`, then `(q.S h \ q.U) ⊆ leftF q ∪ wholeF q ∧ q.S h ⊆ leftF q ∪ wholeF q ∧ leftF q ∪ wholeF q ⊆ q.S q.x ∪ wholeF q`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then for every `h ∈ indicesF q`, if `chiF q (jF q) q.U = q.S h \ q.U`, then `rF q ≤ (q.S h \ wholeF q).card ∧ (q.S h \ wholeF q).card = ((q.S h \ wholeF q) ∩ (leftF q \ wholeF q)).card ∧ (q.S h \ wholeF q).card ≤ (interF q).card`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then there exists `A : Finset ℕ` such that `lexAF q A`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `(unaryF (rF q)).length = rF q + 1 ∧ rF q + 1 ≤ lF q + 1 ∧ lF q + 1 ≤ 2*lF q`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then for every `A : Finset ℕ`, if `lexAF q A`, then `q.x ∈ tauF q A ∧ canCode (tauF q A) (bitsLog (phiF q)+1) ∧ bitsLog (phiF q)+1 = bitsLog (q.r^q.k * (q.ρ*q.v/q.n)^lF q * ((q.v:ℝ)*q.r/q.n)^(-(rF q:ℤ)))+1`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then for every `V : Finset ℕ`, `leftF {q with V := V} = leftF q`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `wholeF q ∩ leftF q ∈ (leftF q).powerset`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then for every `V ∈ availF q`, if `q.U ∪ V ∪ leftF q = overF q`, then if `(q.U ∪ V) ∩ leftF q = wholeF q ∩ leftF q`, then `q.U ∪ V = wholeF q ∧ V = q.V`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `wholeF q = (overF q \ leftF q) ∪ (wholeF q ∩ leftF q)`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `canCode (leftF q).powerset (lF q)`.
+We have there exists `c : ℝ` such that for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `smallF q`, then `caseCostF q ≤ budgetF q (c + bitsLog q.ρ) (bitsLog (q.κ/2))`.
+We have for every `q : SpreadData`, if `pointF q`, then if `¬ smallF q`, then there exists `A : Finset ℕ` such that `largeF q A`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then `tagF q = true`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then `q.x ∈ indicesF q`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then `canCode (indicesF q) (bitsLog (q.r^q.k)+1)`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then for every `V ∈ availF q`, `chiF {q with V := V} q.x q.U = leftF q`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then `A ∈ (leftF q).powerset`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then `canCode (leftF q).powerset (lF q)`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then `q.V ∈ remainingF q A ∧ ∀ y ∈ tauF q A, (chiF q y q.U \ leftF q) ⊆ q.V`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then `phiF q = thresholdF q A.card`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then `((remainingF q A).card:ℝ) ≤ binF q * (6/q.ρ)^lF q`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then `((betweenF q A) ×ˢ (availF q)).Nonempty`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then for every `B ∈ betweenF q A`, for every `V ∈ availF q`, `rateF ((betweenF q A) ×ˢ (availF q)) (fun z => z = (B,V)) = (1/((betweenF q A).card:ℝ))*(1/binF q)`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then for every `B ∈ betweenF q A`, `fiberF q A B ⊆ tauF q A`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then for every `B ∈ betweenF q A`, `(fiberF q A B).card = ((indicesF q).filter (fun y => B = chiF q y q.U ∩ leftF q ∧ y ∈ tauF q A)).card`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then `averageNF q A ≤ momentF q A (ratioVF q)`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then for every `B ∈ betweenF q A`, `((hitsBF q B).card:ℝ) ≤ q.r^(q.k-B.card)`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then for every `B ∈ betweenF q A`, for every `y ∈ hitsBF q B`, `(chiF q y q.U \ leftF q) = (chiF q y q.U \ B) ∧ probF q (chiF q y q.U \ B) ≤ ratioVF q ^ (lF q-B.card)`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then for every `i < q.v`, `((q.v:ℝ)-i)/((q.n:ℝ)-q.u-i) ≤ (q.v:ℝ)/((q.n:ℝ)-q.u)`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then `(q.n:ℝ)/3 ≤ (q.n:ℝ)-q.u-q.k`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then `momentF q A (ratioVF q) ≤ momentF q A (3*q.v/(q.n:ℝ)) ∧ momentF q A (3*q.v/(q.n:ℝ)) ≤ q.r^q.k * (3*q.v/(q.n:ℝ))^lF q * ((q.v:ℝ)*q.r/q.n)^(-(rF q:ℤ))`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then for every `B ∈ betweenF q A`, `rF q ≤ B.card`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then `rareF q A * (2:ℝ)^(-(lF q:ℤ)) * phiF q ≤ averageNF q A`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then for every `V ∈ availF q`, for every `y ∈ tauF {q with V := V} A`, `(2:ℝ)^(-(lF q:ℤ)) ≤ rateF (betweenF q A) (fun B => y ∈ fiberF {q with V := V} A B)`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then `rareF q A ≤ (6/q.ρ)^lF q`.
+We have for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then for every `A : Finset ℕ`, if `largeF q A`, then `canCode (remainingF q A) (bitsLog (binF q) + bitsLog (6/q.ρ)*lF q+1)`.
+We have there exists `c' : ℝ` such that for every `c : ℝ`, for every `q : SpreadData`, if `pointF q`, then if `1 < q.ρ`, then if `¬ smallF q`, then if `0 ≤ 2*bitsLog q.ρ+c-c'`, then `otherCostF q ≤ baseF q + (bitsLog (1/q.ρ)+c')*lF q ∧ baseF q + (bitsLog (1/q.ρ)+c')*lF q ≤ budgetF q (bitsLog q.ρ+c) (2*bitsLog q.ρ+c-c')`.
+We have for every `c c' : ℝ`, there exists `ρ : ℝ` such that `1 < ρ ∧ ratioF (bitsLog ρ+c) (2*bitsLog ρ+c-c') ∧ ∃ κ : ℝ, 2 < κ ∧ 2*bitsLog ρ+c-c' ≤ bitsLog (κ/2)`.
+Conclude.
+End.

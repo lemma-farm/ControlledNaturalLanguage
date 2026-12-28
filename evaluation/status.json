@@ -2,7 +2,7 @@
   {
     "label": "Development",
     "count": 17,
-    "summary": "Before typed annotation, 0 of 34 readings generated code. 0 emitted every operation. 0 of 17 documents met that condition in both readings. With manually supplied typed CNL, 10 of 17 pairs have matching native and companion checks. The 20 checked readings have 1,172 open goals in total. 0 proofs closed.",
+    "summary": "Before typed annotation, 0 of 34 readings generated code. 0 emitted every operation. 0 of 17 documents met that condition in both readings. With manually supplied typed CNL, 17 of 17 pairs have matching native and companion checks. The 34 checked readings have 2,725 open goals in total. 0 proofs closed.",
     "files": [
       [
         "Original readings",
@@ -24,10 +24,16 @@
         "expanded": 67
       },
       {
-        "id": "U10"
+        "id": "U10",
+        "base": 68,
+        "expanded": 84,
+        "public": true
       },
       {
-        "id": "U06"
+        "id": "U06",
+        "base": 38,
+        "expanded": 49,
+        "public": true
       },
       {
         "id": "U07",
@@ -46,7 +52,9 @@
         "expanded": 34
       },
       {
-        "id": "G09"
+        "id": "G09",
+        "base": 97,
+        "expanded": 112
       },
       {
         "id": "G05",
@@ -64,10 +72,14 @@
         "expanded": 24
       },
       {
-        "id": "G08"
+        "id": "G08",
+        "base": 91,
+        "expanded": 118
       },
       {
-        "id": "G16"
+        "id": "G16",
+        "base": 135,
+        "expanded": 162
       },
       {
         "id": "R08",
@@ -75,7 +87,9 @@
         "expanded": 91
       },
       {
-        "id": "R13"
+        "id": "R13",
+        "base": 194,
+        "expanded": 206
       },
       {
         "id": "R12",
@@ -88,14 +102,17 @@
         "expanded": 42
       },
       {
-        "id": "R09"
+        "id": "R09",
+        "base": 93,
+        "expanded": 106,
+        "public": true
       }
     ]
   },
   {
     "label": "Validation",
     "count": 17,
-    "summary": "Before typed annotation, 2 of 34 readings generated code. 1 emitted every operation. 0 of 17 documents met that condition in both readings. With manually supplied typed CNL, 4 of 17 pairs have matching native and companion checks. The 8 checked readings have 219 open goals in total. 0 proofs closed.",
+    "summary": "Before typed annotation, 2 of 34 readings generated code. 1 emitted every operation. 0 of 17 documents met that condition in both readings. With manually supplied typed CNL, 16 of 17 pairs have matching native and companion checks. The 32 checked readings have 2,594 open goals in total. 0 proofs closed.",
     "files": [
       [
         "Original readings",
@@ -106,16 +123,25 @@
         "freeze-validation.json"
       ],
       [
+        "Typed input hashes",
+        "results/validation-inputs.json"
+      ],
+      [
         "Lean evidence",
         "results/validation.json"
       ]
     ],
     "rows": [
       {
-        "id": "U18"
+        "id": "U18",
+        "base": 148,
+        "expanded": 171,
+        "public": true
       },
       {
-        "id": "U09"
+        "id": "U09",
+        "base": 59,
+        "expanded": 73
       },
       {
         "id": "U03",
@@ -129,13 +155,20 @@
         "expanded": 53
       },
       {
-        "id": "U13"
+        "id": "U13",
+        "base": 103,
+        "expanded": 129
       },
       {
-        "id": "U15"
+        "id": "U15",
+        "base": 94,
+        "expanded": 110,
+        "public": true
       },
       {
-        "id": "G07"
+        "id": "G07",
+        "base": 58,
+        "expanded": 74
       },
       {
         "id": "G04",
@@ -143,16 +176,22 @@
         "expanded": 30
       },
       {
-        "id": "G10"
+        "id": "G10",
+        "base": 84,
+        "expanded": 101
       },
       {
-        "id": "G12"
+        "id": "G12",
+        "base": 96,
+        "expanded": 116
       },
       {
         "id": "G14"
       },
       {
-        "id": "R15"
+        "id": "R15",
+        "base": 119,
+        "expanded": 138
       },
       {
         "id": "R01",
@@ -160,16 +199,24 @@
         "expanded": 19
       },
       {
-        "id": "R02"
+        "id": "R02",
+        "base": 23,
+        "expanded": 32
       },
       {
-        "id": "R16"
+        "id": "R16",
+        "base": 187,
+        "expanded": 209
       },
       {
-        "id": "R06"
+        "id": "R06",
+        "base": 40,
+        "expanded": 54
       },
       {
-        "id": "R07"
+        "id": "R07",
+        "base": 72,
+        "expanded": 85
       }
     ]
   },

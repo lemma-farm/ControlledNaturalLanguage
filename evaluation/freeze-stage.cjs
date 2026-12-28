@@ -8,6 +8,7 @@ const git=(...args)=>execFileSync('git',args,{cwd:file(),encoding:'utf8'}).trim(
 const tracked=['alignment.js','vocabulary.json','parser','experiments/translate.cjs','experiments/ProseHint.lean',
  'experiments/extension/HumanCNL.lean','evaluation/split.json','evaluation/build.cjs','evaluation/language.cjs',
  'evaluation/map.cjs','evaluation/original.cjs','evaluation/lean/GapCheck.lean','evaluation/lean/Batch.lean','evaluation/lean/run.py'];
+if(stage==='test')tracked.push('evaluation/authoring.md','evaluation/lean/fast/GapCheck.lean','evaluation/blind.cjs','evaluation/collect.cjs','evaluation/test.cjs','evaluation/freeze.cjs','evaluation/protocol.md','evaluation/freeze-stage.cjs');
 const previous=stage==='test'?'validation':'development';
 assert(fs.existsSync(file('evaluation','results',previous+'-original.json')));
 if(!fs.existsSync(file('evaluation','results',previous+'-inputs.json')))throw Error('Missing previous input audit');

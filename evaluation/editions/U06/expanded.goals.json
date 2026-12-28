@@ -1,0 +1,737 @@
+[
+  {
+    "target": "∀ (s : ℕ), (yardSquare (0, 0) s).ncard = s ^ 2",
+    "tag": "obligation.step_1",
+    "range": {
+      "end": {
+        "column": 60,
+        "line": 35
+      },
+      "start": {
+        "column": 4,
+        "line": 35
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), yard n = yardSquare (0, 0) (2 ^ n) ∧ (centralCells n).Nonempty ∧ centralCells n ⊆ yard n",
+    "tag": "obligation.step_2",
+    "range": {
+      "end": {
+        "column": 112,
+        "line": 36
+      },
+      "start": {
+        "column": 4,
+        "line": 36
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "yard 3 = yardSquare (0, 0) 8",
+    "tag": "obligation.step_3",
+    "range": {
+      "end": {
+        "column": 45,
+        "line": 37
+      },
+      "start": {
+        "column": 4,
+        "line": 37
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "centralCells 0 = yard 0 ∧ (yard 0).ncard = 1 ∧ ∀ (n : ℕ), 0 < n → (centralCells n).ncard = 4",
+    "tag": "obligation.step_4",
+    "range": {
+      "end": {
+        "column": 108,
+        "line": 38
+      },
+      "start": {
+        "column": 4,
+        "line": 38
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (R : Set (ℕ × ℕ)) (C : Set (Set (ℕ × ℕ))), laysTiles R C → ∀ t ∈ C, ellTile t",
+    "tag": "obligation.step_5",
+    "range": {
+      "end": {
+        "column": 59,
+        "line": 39
+      },
+      "start": {
+        "column": 4,
+        "line": 39
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(yard 3).ncard = 8 * 8",
+    "tag": "obligation.step_6",
+    "range": {
+      "end": {
+        "column": 38,
+        "line": 40
+      },
+      "start": {
+        "column": 4,
+        "line": 40
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ellTile {(0, 0), (0, 1), (1, 0)} ∧ ∀ (t : Set (ℕ × ℕ)), ellTile t → t.ncard = 3",
+    "tag": "obligation.step_7",
+    "range": {
+      "end": {
+        "column": 76,
+        "line": 41
+      },
+      "start": {
+        "column": 4,
+        "line": 41
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "centerYard 2",
+    "tag": "obligation.step_8",
+    "range": {
+      "end": {
+        "column": 30,
+        "line": 42
+      },
+      "start": {
+        "column": 4,
+        "line": 42
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(centerYard 0 ∧ ∀ (n : ℕ), centerYard n → centerYard (n + 1)) → ∀ (n : ℕ), centerYard n",
+    "tag": "obligation.step_9",
+    "range": {
+      "end": {
+        "column": 101,
+        "line": 46
+      },
+      "start": {
+        "column": 4,
+        "line": 46
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), centerYard n ↔ ∃ b ∈ centralCells n, tileable (yard n \\ {b})",
+    "tag": "obligation.step_10",
+    "range": {
+      "end": {
+        "column": 88,
+        "line": 47
+      },
+      "start": {
+        "column": 4,
+        "line": 47
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "yard 0 = {(0, 0)} ∧ (0, 0) ∈ centralCells 0",
+    "tag": "obligation.step_11",
+    "range": {
+      "end": {
+        "column": 60,
+        "line": 48
+      },
+      "start": {
+        "column": 4,
+        "line": 48
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "centerYard 0",
+    "tag": "obligation.step_12",
+    "range": {
+      "end": {
+        "column": 31,
+        "line": 49
+      },
+      "start": {
+        "column": 4,
+        "line": 49
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "laysTiles (yard 0 \\ {(0, 0)}) ∅",
+    "tag": "obligation.step_13",
+    "range": {
+      "end": {
+        "column": 49,
+        "line": 50
+      },
+      "start": {
+        "column": 4,
+        "line": 50
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "centerYard (n + 1)",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 53
+      },
+      "start": {
+        "column": 6,
+        "line": 53
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ n, ∃ b ∈ centralCells (n + 1), holeInPart n b (quadrantOf n b) ∉ centralCells n",
+    "tag": "obligation.step_14",
+    "range": {
+      "end": {
+        "column": 102,
+        "line": 55
+      },
+      "start": {
+        "column": 4,
+        "line": 55
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (n : ℕ), ∀ b ∈ centralCells (n + 1), holeInPart n b (quadrantOf n b) = centralCorner n (quadrantOf n b)) ∧\n  (3, 3) ∈ centralCells 3 ∧ (3, 3) ∉ centralCells 2",
+    "tag": "obligation.step_15",
+    "range": {
+      "end": {
+        "column": 172,
+        "line": 56
+      },
+      "start": {
+        "column": 4,
+        "line": 56
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ b ∈ centralCells 2, ∃ C, laysTiles (yard 2 \\ {b}) C ∧ C.ncard = 5",
+    "tag": "obligation.step_16",
+    "range": {
+      "end": {
+        "column": 86,
+        "line": 57
+      },
+      "start": {
+        "column": 4,
+        "line": 57
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (Q : ℕ → Prop), (∀ (n : ℕ), Q n → centerYard n) → (∀ (n : ℕ), Q n) → ∀ (n : ℕ), centerYard n",
+    "tag": "obligation.step_17",
+    "range": {
+      "end": {
+        "column": 93,
+        "line": 60
+      },
+      "start": {
+        "column": 4,
+        "line": 60
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), anyYard n ↔ ∀ b ∈ yard n, tileable (yard n \\ {b})",
+    "tag": "obligation.step_18",
+    "range": {
+      "end": {
+        "column": 77,
+        "line": 61
+      },
+      "start": {
+        "column": 4,
+        "line": 61
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), anyYard n → ∀ b ∈ centralCells n, tileable (yard n \\ {b})",
+    "tag": "obligation.step_19",
+    "range": {
+      "end": {
+        "column": 85,
+        "line": 62
+      },
+      "start": {
+        "column": 4,
+        "line": 62
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (n : ℕ), anyYard n → anyYard (n + 1)) → ∀ (n : ℕ), anyYard n → centerYard (n + 1)",
+    "tag": "obligation.step_20",
+    "range": {
+      "end": {
+        "column": 95,
+        "line": 65
+      },
+      "start": {
+        "column": 4,
+        "line": 65
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(anyYard 0 ∧ ∀ (n : ℕ), anyYard n → anyYard (n + 1)) → ∀ (n : ℕ), anyYard n",
+    "tag": "obligation.step_21",
+    "range": {
+      "end": {
+        "column": 90,
+        "line": 67
+      },
+      "start": {
+        "column": 4,
+        "line": 67
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), (P n ↔ ∀ b ∈ yard n, tileable (yard n \\ {b})) ∧ (P n → centerYard n)",
+    "tag": "obligation.step_22",
+    "range": {
+      "end": {
+        "column": 96,
+        "line": 69
+      },
+      "start": {
+        "column": 4,
+        "line": 69
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ b ∈ yard 0, yard 0 \\ {b} = ∅) ∧ P 0",
+    "tag": "obligation.step_23",
+    "range": {
+      "end": {
+        "column": 57,
+        "line": 70
+      },
+      "start": {
+        "column": 4,
+        "line": 70
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ b ∈ yard n, tileable (yard n \\ {b})",
+    "tag": "obligation.step_24",
+    "range": {
+      "end": {
+        "column": 58,
+        "line": 73
+      },
+      "start": {
+        "column": 6,
+        "line": 73
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(origins n).ncard = 4 ∧ yard (n + 1) = ⋃ q ∈ origins n, partYard n q",
+    "tag": "obligation.step_25",
+    "range": {
+      "end": {
+        "column": 87,
+        "line": 75
+      },
+      "start": {
+        "column": 6,
+        "line": 75
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "2 ^ (n + 1) / 2 = 2 ^ n",
+    "tag": "obligation.step_26",
+    "range": {
+      "end": {
+        "column": 40,
+        "line": 76
+      },
+      "start": {
+        "column": 6,
+        "line": 76
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃! q, q ∈ origins n ∧ b ∈ partYard n q",
+    "tag": "obligation.step_27",
+    "range": {
+      "end": {
+        "column": 59,
+        "line": 77
+      },
+      "start": {
+        "column": 6,
+        "line": 77
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "quadrantOf n b ∈ origins n ∧ b ∈ partYard n (quadrantOf n b)",
+    "tag": "obligation.step_28",
+    "range": {
+      "end": {
+        "column": 81,
+        "line": 78
+      },
+      "start": {
+        "column": 6,
+        "line": 78
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ q ∈ origins n, (centralCells (n + 1) ∩ partYard n q).ncard = 1",
+    "tag": "obligation.step_29",
+    "range": {
+      "end": {
+        "column": 83,
+        "line": 79
+      },
+      "start": {
+        "column": 6,
+        "line": 79
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "X = centralCells (n + 1) \\ partYard n (quadrantOf n b) ∧ X.ncard = 3",
+    "tag": "obligation.step_30",
+    "range": {
+      "end": {
+        "column": 87,
+        "line": 81
+      },
+      "start": {
+        "column": 6,
+        "line": 81
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ q ∈ origins n, (reservedCells n b ∩ partYard n q).ncard = 1",
+    "tag": "obligation.step_31",
+    "range": {
+      "end": {
+        "column": 82,
+        "line": 82
+      },
+      "start": {
+        "column": 6,
+        "line": 82
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "quadrantOf n b = (2 ^ n, 2 ^ n) → X = {(2 ^ n - 1, 2 ^ n - 1), (2 ^ n - 1, 2 ^ n), (2 ^ n, 2 ^ n - 1)}",
+    "tag": "obligation.step_32",
+    "range": {
+      "end": {
+        "column": 93,
+        "line": 83
+      },
+      "start": {
+        "column": 6,
+        "line": 83
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ C, ∀ q ∈ origins n, laysTiles (tileRegion n b q) (C q)",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 109,
+        "line": 84
+      },
+      "start": {
+        "column": 6,
+        "line": 84
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ q ∈ origins n, ∀ r ∈ origins n, q ≠ r → Disjoint (partYard n q) (partYard n r) ∧ ∀ t ∈ C q, ∀ u ∈ C r, Disjoint t u",
+    "tag": "obligation.step_33",
+    "range": {
+      "end": {
+        "column": 138,
+        "line": 85
+      },
+      "start": {
+        "column": 6,
+        "line": 85
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "laysTiles (yard (n + 1) \\ {b}) (insert X (⋃ q ∈ origins n, C q))",
+    "tag": "obligation.step_34",
+    "range": {
+      "end": {
+        "column": 83,
+        "line": 86
+      },
+      "start": {
+        "column": 6,
+        "line": 86
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ z ∈ centralCells (n + 1), X = centralCells (n + 1) \\ {z} ∧ ellTile X",
+    "tag": "obligation.step_35",
+    "range": {
+      "end": {
+        "column": 87,
+        "line": 87
+      },
+      "start": {
+        "column": 6,
+        "line": 87
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "b ∉ X ∧ (yard (n + 1) \\ {b}) \\ ⋃ q ∈ origins n, tileRegion n b q = X",
+    "tag": "obligation.step_36",
+    "range": {
+      "end": {
+        "column": 89,
+        "line": 88
+      },
+      "start": {
+        "column": 6,
+        "line": 88
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "tileable (yard (n + 1) \\ {b})",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 89
+      },
+      "start": {
+        "column": 6,
+        "line": 89
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), P n → ∀ b ∈ yard (n + 1), tileable (yard (n + 1) \\ {b})",
+    "tag": "obligation.step_37",
+    "range": {
+      "end": {
+        "column": 79,
+        "line": 90
+      },
+      "start": {
+        "column": 4,
+        "line": 90
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (m : ℕ), P m",
+    "tag": "obligation.step_38",
+    "range": {
+      "end": {
+        "column": 31,
+        "line": 91
+      },
+      "start": {
+        "column": 4,
+        "line": 91
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), (centralCells n).Nonempty ∧ ∀ b ∈ centralCells n, tileable (yard n \\ {b})",
+    "tag": "obligation.step_39",
+    "range": {
+      "end": {
+        "column": 103,
+        "line": 92
+      },
+      "start": {
+        "column": 4,
+        "line": 92
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), ∀ b ∈ yard n, laysTiles (yard n \\ {b}) (yardAlgorithm n b)",
+    "tag": "obligation.step_40",
+    "range": {
+      "end": {
+        "column": 86,
+        "line": 94
+      },
+      "start": {
+        "column": 4,
+        "line": 94
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), ∀ b ∈ yardBoundary n, tileable (yard n \\ {b})",
+    "tag": "obligation.step_41",
+    "range": {
+      "end": {
+        "column": 73,
+        "line": 95
+      },
+      "start": {
+        "column": 4,
+        "line": 95
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (Q : ℕ → Prop), Q 0 → (∀ (n : ℕ), Q n → Q (n + 1)) → ∀ (n : ℕ), Q n",
+    "tag": "obligation.step_42",
+    "range": {
+      "end": {
+        "column": 72,
+        "line": 97
+      },
+      "start": {
+        "column": 4,
+        "line": 97
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (k : ℕ) (G : SimpleGraph (Fin k)), hasDrawing G → listColorable G 5",
+    "tag": "obligation.step_43",
+    "range": {
+      "end": {
+        "column": 87,
+        "line": 99
+      },
+      "start": {
+        "column": 4,
+        "line": 99
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (k : ℕ) (G : SimpleGraph (Fin k)), listColorable G 5 → G.Colorable 5",
+    "tag": "obligation.step_44",
+    "range": {
+      "end": {
+        "column": 88,
+        "line": 102
+      },
+      "start": {
+        "column": 4,
+        "line": 102
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (k : ℕ) (G : SimpleGraph (Fin k)), hasDrawing G → G.Colorable 4 ∧ G.Colorable 5) ∧\n  ∃ k G, hasDrawing G ∧ ¬listColorable G 4",
+    "tag": "obligation.step_45",
+    "range": {
+      "end": {
+        "column": 174,
+        "line": 103
+      },
+      "start": {
+        "column": 4,
+        "line": 103
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), ∃ b ∈ centralCells n, tileable (yard n \\ {b})",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 12,
+        "line": 106
+      },
+      "start": {
+        "column": 4,
+        "line": 106
+      }
+    },
+    "origin": "tactic"
+  }
+]

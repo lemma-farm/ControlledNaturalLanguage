@@ -1,0 +1,262 @@
+Controlled mathematics 1.
+Open `Set`.
+Open `Filter`.
+Open `Topology`.
+Open `MeasureTheory`.
+Use scope `BigOperators`.
+Context.
+Define `complexApprox (a b : ℝ) (f : ℝ → ℂ) : Prop` as `∃ P : ℕ → Polynomial ℂ, TendstoUniformlyOn (fun n (x : ℝ) => (P n).eval (x : ℂ)) f atTop (Icc a b) ∧ ((∀ x ∈ Icc a b, (f x).im = 0) → ∀ n k : ℕ, ((P n).coeff k).im = 0)`.
+Define `realApprox (a b : ℝ) (f : ℝ → ℝ) : Prop` as `∃ P : ℕ → Polynomial ℝ, TendstoUniformlyOn (fun n x => (P n).eval x) f atTop (Icc a b)`.
+Define `functionAlgebra (K : Type) [Field K] {B : Type} [Add B] [Mul B] [SMul K B] (A : Set B) : Prop` as `(∀ f ∈ A, ∀ g ∈ A, f + g ∈ A) ∧ (∀ f ∈ A, ∀ g ∈ A, f * g ∈ A) ∧ ∀ c : K, ∀ g ∈ A, c • g ∈ A`.
+Define `separatesOn {Y K : Type} (A : Set (Y → K)) : Prop` as `∀ x y : Y, x ≠ y → ∃ f ∈ A, f x ≠ f y`.
+Define `neverZeroTogether {Y K : Type} [Zero K] (A : Set (Y → K)) : Prop` as `∀ x : Y, ∃ f ∈ A, f x ≠ 0`.
+Define `restrictedPolys (a b : ℝ) : Set C(↥(Set.Icc a b), ℝ)` as `{f | ∃ p : Polynomial ℝ, ∀ x : ↥(Set.Icc a b), f x = p.eval x.val}`.
+Define `restrictedComplexPolys (a b : ℝ) : Set C(↥(Set.Icc a b), ℂ)` as `{f | ∃ p : Polynomial ℂ, ∀ x : ↥(Set.Icc a b), f x = p.eval (x.val : ℂ)}`.
+Define `ratPolys (a b : ℝ) : Set C(↥(Set.Icc a b), ℝ)` as `{f | ∃ p : Polynomial ℚ, ∀ x : ↥(Set.Icc a b), f x = (p.map (algebraMap ℚ ℝ)).eval x.val}`.
+Define `hasCountableDense (Y : Type) [TopologicalSpace Y] : Prop` as `∃ S : Set Y, S.Countable ∧ Dense S`.
+Define `solvesODE (d : ℕ) (b : Fin (d + 1) → ℝ → ℂ) (r u : ℝ → ℂ) : Prop` as `ContDiff ℝ d u ∧ ∀ x : ℝ, ∑ i, b i x * iteratedDeriv i.val u x = r x`.
+Define `peakFamily (Q : ℕ → ℝ → ℝ) : Prop` as `(∀ n : ℕ, (∫ t in (-1 : ℝ)..1, Q n t) = 1 ∧ ∀ t ∈ Icc (-1 : ℝ) 1, 0 ≤ Q n t) ∧ ∀ δ : ℝ, 0 < δ → δ < 1 → Tendsto (fun n => (∫ t in (-1 : ℝ)..(-δ), Q n t) + ∫ t in δ..1, Q n t) atTop (𝓝 0)`.
+Define `cosineFamily : Set (ℝ → ℝ)` as `{f | ∃ (k : ℕ) (a : ℕ → ℝ), ∀ t : ℝ, f t = a 0 + ∑ j ∈ Finset.Icc 1 k, a j * Real.cos (j * t)}`.
+Argument.
+Prove `weierstrass : ∀ (a b : ℝ) (f : ℝ → ℂ), a ≤ b → ContinuousOn f (Icc a b) → complexApprox a b f`.
+Introduce `a b f hab hf`.
+Define `g₀ : ℝ → ℂ` as `fun x => f ((b - a) * x + a) - f a - (x : ℂ) * (f b - f a)`.
+We have if `a < b`, then if `complexApprox 0 1 g₀`, then `complexApprox a b f`.
+We have if `a < b`, then for every `P : ℕ → Polynomial ℂ`, if `TendstoUniformlyOn (fun n (x : ℝ) => (P n).eval (x : ℂ)) g₀ atTop (Icc (0 : ℝ) 1)`, then there exists `R : ℕ → Polynomial ℂ` such that `(∀ (n : ℕ) (t : ℝ), (R n).eval (t : ℂ) = (P n).eval (((t - a) / (b - a) : ℝ) : ℂ) + f a + (((t - a) / (b - a) : ℝ) : ℂ) * (f b - f a)) ∧ TendstoUniformlyOn (fun n (x : ℝ) => (R n).eval (x : ℂ)) f atTop (Icc a b)`.
+We have `g₀ 0 = 0 ∧ g₀ 1 = 0`.
+Define `g : ℝ → ℂ` as `fun x => if 0 ≤ x ∧ x ≤ 1 then g₀ x else 0`.
+We have `Continuous g`.
+Define `c : ℕ → ℝ` as `fun n => (∫ x in (-1 : ℝ)..1, (1 - x ^ 2) ^ n)⁻¹`.
+Define `q : ℕ → ℝ → ℝ` as `fun n x => c n * (1 - x ^ 2) ^ n`.
+We have for every `n : ℕ`, if `1 ≤ n`, then `(∫ x in (-1 : ℝ)..1, q n x) = 1`.
+Explanation "See Figure 11.8.".
+Explanation "Figure 11.8: Plot of the approximate delta functions $q_n$ on $[-1,1]$ for $n=5,10,15,20,\\ldots,100$ with higher $n$ in lighter shade.".
+We have for every `n : ℕ`, if `1 ≤ n`, then `(∀ t ∈ Icc (-1 : ℝ) 1, q n t ≤ q n 0) ∧ q n 0 < q (n + 1) 0 ∧ (∫ x in (-1 : ℝ)..1, q n x) = 1`.
+We have `peakFamily q`.
+Define `p : ℕ → ℝ → ℂ` as `fun n x => ∫ t in (0 : ℝ)..1, g t * (q n (x - t) : ℂ)`.
+We have for every `n : ℕ`, if `1 ≤ n`, then for every `x ∈ (Icc (0 : ℝ) 1)`, `p n x = ∫ t : ℝ, g t * (q n (x - t) : ℂ)`.
+We have for every `n : ℕ`, if `1 ≤ n`, then for every `x ∈ (Icc (0 : ℝ) 1)`, `(∫ t in (x - 1)..(x + 1), q n (x - t)) = 1 ∧ p n x = ∫ t in (x - 1)..(x + 1), g t * (q n (x - t) : ℂ)`.
+Explanation "See Figure 11.9.".
+Explanation "Figure 11.9: For $x=0.3$, the plot of $q_{100}(x-t)$ (light gray peak centered at $x$), some continuous function $g(t)$ (the jagged line) and the product $g(t)q_{100}(x-t)$ (the bold line).".
+We have for every `δ : ℝ`, if `0 < δ`, then if `δ < 1`, then `Tendsto (fun n => ∫ t in (-δ)..δ, q n t) atTop (𝓝 1)`.
+We have for every `x ∈ (Icc (0 : ℝ) 1)`, `Tendsto (fun n => p n x) atTop (𝓝 (g x))`.
+We have for every `u : ℝ → ℝ`, if `Continuous u`, then `Tendsto (fun n => ∫ t in (-1 : ℝ)..1, u t * q n t) atTop (𝓝 (u 0))`.
+We have for every `P : ℕ → Polynomial ℝ`, if `peakFamily (fun n t => (P n).eval t)`, then `TendstoUniformlyOn (fun n (x : ℝ) => ∫ t in (0 : ℝ)..1, g t * Complex.ofReal ((P n).eval (x - t))) g atTop (Icc (0 : ℝ) 1)`.
+Explanation "These just happen to be the simplest ones.".
+We have for every `x ∈ (Icc (0 : ℝ) 1)`, for every `t : ℝ`, if `g t ≠ 0`, then `|x - t| ≤ 1`.
+Choose `⟨coeff, hcoeff⟩` such that there exists `coeff : ℕ → ℕ → Polynomial ℝ` such that for every `n : ℕ`, `(∀ x t : ℝ, q n (x - t) = ∑ k ∈ Finset.range (2 * n + 1), (coeff n k).eval t * x ^ k) ∧ ∀ k : ℕ, IntervalIntegrable (fun t => (coeff n k).eval t) volume 0 1`.
+Define `coefP : ℕ → ℕ → ℂ` as `fun n k => ∫ t in (0 : ℝ)..1, g t * Complex.ofReal ((coeff n k).eval t)`.
+We have for every `(n : ℕ) (x : ℝ)`, `p n x = ∑ k ∈ Finset.range (2 * n + 1), coefP n k * (x : ℂ) ^ k`.
+We have for every `x : ℝ`, `(∫ t, g t ∂Measure.dirac x) = g x`.
+We have for every `n : ℕ`, there exists `P : Polynomial ℂ` such that `P.natDegree ≤ 2 * n ∧ ∀ x : ℝ, p n x = P.eval (x : ℂ)`.
+We have `(∀ t : ℝ, (g t).im = 0) → (∀ (n k : ℕ) (t : ℝ), (g t * Complex.ofReal ((coeff n k).eval t)).im = 0) ∧ (∀ n k, (coefP n k).im = 0) ∧ ∀ n : ℕ, ∃ P : Polynomial ℝ, ∀ x : ℝ, p n x = Complex.ofReal (P.eval x)`.
+Prove `uniformKernel : TendstoUniformlyOn p g atTop (Icc (0 : ℝ) 1)`.
+We have for every `x ∈ (Icc (0 : ℝ) 1)`, `1 - x ≤ 1 - x ^ 2`.
+We have for every `n : ℕ`, if `1 ≤ n`, then `(c n)⁻¹ = (∫ x in (-1 : ℝ)..1, (1 - x ^ 2) ^ n) ∧ (∫ x in (-1 : ℝ)..1, (1 - x ^ 2) ^ n) = 2 * (∫ x in (0 : ℝ)..1, (1 - x ^ 2) ^ n) ∧ 2 * (∫ x in (0 : ℝ)..1, (1 - x ^ 2) ^ n) ≥ 2 * (∫ x in (0 : ℝ)..1, (1 - x) ^ n) ∧ 2 * (∫ x in (0 : ℝ)..1, (1 - x) ^ n) = 2 / ((n : ℝ) + 1)`.
+We have for every `n : ℕ`, if `1 ≤ n`, then `c n ≤ ((n : ℝ) + 1) / 2 ∧ ((n : ℝ) + 1) / 2 ≤ n`.
+We have for every `n : ℕ`, if `1 ≤ n`, then `MonotoneOn (q n) (Icc (-1 : ℝ) 0) ∧ AntitoneOn (q n) (Icc (0 : ℝ) 1) ∧ ∀ δ : ℝ, 0 < δ → δ < 1 → ∀ x : ℝ, δ ≤ |x| → |x| ≤ 1 → q n x ≤ c n * (1 - δ ^ 2) ^ n ∧ c n * (1 - δ ^ 2) ^ n ≤ n * (1 - δ ^ 2) ^ n`.
+We have for every `δ : ℝ`, if `0 < δ`, then if `δ < 1`, then `Tendsto (fun n : ℕ => (n : ℝ) * (1 - δ ^ 2) ^ n) atTop (𝓝 0)`.
+We have `(∀ (n : ℕ) (t : ℝ), q n t = q n (-t)) ∧ ∀ t : ℝ, t ∉ (Icc (0 : ℝ) 1) → g t = 0`.
+We have for every `n : ℕ`, if `1 ≤ n`, then for every `x ∈ (Icc (0 : ℝ) 1)`, `p n x = (∫ t in (-x)..(1 - x), g (x + t) * (q n (-t) : ℂ)) ∧ (∫ t in (-x)..(1 - x), g (x + t) * (q n (-t) : ℂ)) = (∫ t in (-1 : ℝ)..1, g (x + t) * (q n t : ℂ))`.
+Prove `eventualError : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ x ∈ (Icc (0 : ℝ) 1), ‖p n x - g x‖ < ε`.
+Introduce `ε hε`.
+We have `IsCompact (Icc (-1 : ℝ) 2) ∧ ContinuousOn g (Icc (-1 : ℝ) 2) ∧ UniformContinuousOn g (Icc (-1 : ℝ) 2)`.
+Choose `⟨δ, hδ⟩` such that there exists `δ : ℝ` such that `0 < δ ∧ δ < 1 ∧ ∀ x ∈ Icc (-1 : ℝ) 2, ∀ y ∈ Icc (-1 : ℝ) 2, |x - y| < δ → ‖g x - g y‖ < ε / 2`.
+Choose `⟨M, hM⟩` such that there exists `M : ℝ` such that `0 < M ∧ ∀ x : ℝ, ‖g x‖ ≤ M`.
+Choose `⟨N, hN⟩` such that there exists `N : ℕ` such that `1 ≤ N ∧ ∀ n ≥ N, 4 * M * n * (1 - δ ^ 2) ^ n < ε / 2`.
+We have for every `n : ℕ`, if `1 ≤ n`, then `(∫ x in (-1 : ℝ)..1, q n x) = 1 ∧ ∀ t ∈ (Icc (-1 : ℝ) 1), 0 ≤ q n t`.
+Prove `bound : ∀ n ≥ N, ∀ x ∈ (Icc (0 : ℝ) 1), ‖p n x - g x‖ < ε`.
+Introduce `n hn x hx`.
+Define `err : ℝ → ℝ` as `fun t => ‖g (x + t) - g x‖ * q n t`.
+We have `‖p n x - g x‖ = ‖(∫ t in (-1 : ℝ)..1, g (x + t) * (q n t : ℂ)) - g x * ((∫ t in (-1 : ℝ)..1, q n t) : ℂ)‖`.
+We have `‖p n x - g x‖ = ‖∫ t in (-1 : ℝ)..1, (g (x + t) - g x) * (q n t : ℂ)‖`.
+We have `‖p n x - g x‖ ≤ ∫ t in (-1 : ℝ)..1, err t`.
+We have `(∫ t in (-1 : ℝ)..1, err t) = (∫ t in (-1 : ℝ)..(-δ), err t) + (∫ t in (-δ)..δ, err t) + (∫ t in δ..1, err t)`.
+We have for every `m k : ℕ`, `coefP m k = ∫ t in (0 : ℝ)..1, g t * Complex.ofReal ((coeff m k).eval t)`.
+We have `(∫ t in (-1 : ℝ)..1, err t) ≤ 2 * M * (∫ t in (-1 : ℝ)..(-δ), q n t) + ε / 2 * (∫ t in (-δ)..δ, q n t) + 2 * M * (∫ t in δ..1, q n t)`.
+We have `2 * M * (∫ t in (-1 : ℝ)..(-δ), q n t) + ε / 2 * (∫ t in (-δ)..δ, q n t) + 2 * M * (∫ t in δ..1, q n t) ≤ 2 * M * n * (1 - δ ^ 2) ^ n * (1 - δ) + ε / 2 + 2 * M * n * (1 - δ ^ 2) ^ n * (1 - δ)`.
+We have `2 * M * n * (1 - δ ^ 2) ^ n * (1 - δ) + ε / 2 + 2 * M * n * (1 - δ ^ 2) ^ n * (1 - δ) < 4 * M * n * (1 - δ ^ 2) ^ n + ε / 2 ∧ 4 * M * n * (1 - δ ^ 2) ^ n + ε / 2 < ε`.
+Conclude.
+End proof.
+Conclude.
+End proof.
+Conclude.
+End proof.
+Explanation "A convolution often inherits some property of the functions we are convolving.".
+We have for every `n : ℕ`, `(∃ Q : Polynomial ℝ, ∀ x : ℝ, q n x = Q.eval x) → ∃ P : Polynomial ℂ, ∀ x : ℝ, p n x = P.eval (x : ℂ)`.
+Explanation "The same idea of the proof is often used to get other properties.".
+We have for every `n : ℕ`, `((∀ k : ℕ, ContDiff ℝ k (q n)) ∨ (∀ k : ℕ, ContDiff ℝ k g)) → ∀ k : ℕ, ContDiff ℝ k (p n)`.
+We have for every `(n d : ℕ) (b : Fin (d + 1) → ℝ → ℂ) (r : ℝ → ℂ)`, if `0 < d`, then if `b (Fin.last d) ≠ 0`, then if `(solvesODE d b r (fun x => (q n x : ℂ)) ∨ solvesODE d b r g)`, then `solvesODE d b r (p n)`.
+Conclude.
+End proof.
+Explanation "Etc.".
+Explanation "We have already seen that countable dense subsets can be very useful.".
+Prove `separableIntervals : ∀ a b : ℝ, a ≤ b → hasCountableDense C(↥(Set.Icc a b), ℝ) ∧ hasCountableDense C(↥(Set.Icc a b), ℂ)`.
+Introduce `a b hab`.
+We have `hasCountableDense C(↥(Set.Icc a b), ℝ) → hasCountableDense C(↥(Set.Icc a b), ℂ)`.
+We have `Dense (restrictedPolys a b)`.
+We have if `restrictedPolys a b ⊆ closure (ratPolys a b)`, then `Dense (ratPolys a b)`.
+We have `Countable ℚ ∧ Countable (Polynomial ℚ) ∧ (ratPolys a b).Countable`.
+We have `hasCountableDense C(↥(Set.Icc (0 : ℝ) 1), ℝ) → hasCountableDense C(↥(Set.Icc a b), ℝ)`.
+Prove `unitInterval : restrictedPolys 0 1 ⊆ closure (ratPolys 0 1)`.
+Prove `approximateCoeffs : ∀ (n : ℕ) (a : ℕ → ℝ) (ε : ℝ), 0 < ε → ∃ b : ℕ → ℚ, ∀ x ∈ Icc (0 : ℝ) 1, |(∑ k ∈ Finset.range (n + 1), a k * x ^ k) - ∑ k ∈ Finset.range (n + 1), (b k : ℝ) * x ^ k| < ε`.
+Introduce `n u ε hε`.
+Define `P : ℝ → ℝ` as `fun x => ∑ k ∈ Finset.range (n + 1), u k * x ^ k`.
+Choose `⟨v, hv⟩` such that there exists `v : ℕ → ℚ` such that for every `k ≤ n`, `|u k - (v k : ℝ)| < ε / ((n : ℝ) + 1)`.
+Define `Q : ℝ → ℝ` as `fun x => ∑ k ∈ Finset.range (n + 1), (v k : ℝ) * x ^ k`.
+We have for every `x ∈ (Icc (0 : ℝ) 1)`, `|P x - Q x| = |∑ k ∈ Finset.range (n + 1), (u k - (v k : ℝ)) * x ^ k| ∧ |∑ k ∈ Finset.range (n + 1), (u k - (v k : ℝ)) * x ^ k| ≤ (∑ k ∈ Finset.range (n + 1), |u k - (v k : ℝ)| * x ^ k) ∧ (∑ k ∈ Finset.range (n + 1), |u k - (v k : ℝ)| * x ^ k) ≤ (∑ k ∈ Finset.range (n + 1), |u k - (v k : ℝ)|) ∧ (∑ k ∈ Finset.range (n + 1), |u k - (v k : ℝ)|) < (∑ k ∈ Finset.range (n + 1), ε / ((n : ℝ) + 1)) ∧ (∑ k ∈ Finset.range (n + 1), ε / ((n : ℝ) + 1)) = ε`.
+Conclude.
+End proof.
+Conclude.
+End proof.
+Conclude.
+End proof.
+We have for every `a b : ℝ`, if `a ≤ b`, then `Cardinal.mk C(↥(Set.Icc a b), ℂ) = Cardinal.mk ℝ`.
+We have for every `a b : ℝ`, if `a < b`, then `Cardinal.mk ℝ < Cardinal.mk (↥(Set.Icc a b) → ℂ) ∧ Cardinal.mk (↥(Set.Icc a b) → ℂ) = Cardinal.mk (Set ℝ)`.
+We have for every `a b : ℝ`, if `a < b`, then `Cardinal.mk C(↥(Set.Icc a b), ℂ) < Cardinal.mk (↥(Set.Icc a b) → ℂ)`.
+Explanation "Warning!".
+We have `¬ (∀ f : ℝ → ℂ, ContinuousOn f (Icc (-1 : ℝ) 1) → complexApprox (-1) 1 f → ∃ c : ℕ → ℂ, ∀ x ∈ (Icc (-1 : ℝ) 1), HasSum (fun k : ℕ => c k * (x : ℂ) ^ k) (f x))`.
+We have for every `f : ℝ → ℂ`, if `AnalyticAt ℝ f 0`, then for every `k : ℕ`, `ContDiffAt ℝ k f 0`.
+We have `Continuous (fun x : ℝ => |x|) ∧ realApprox (-1) 1 (fun x => |x|) ∧ ¬ DifferentiableAt ℝ (fun x : ℝ => |x|) 0`.
+We have `¬ ∃ c : ℕ → ℝ, TendstoUniformlyOn (fun (n : ℕ) (x : ℝ) => ∑ k ∈ Finset.range (n + 1), c k * x ^ k) (fun x => |x|) atTop (Icc (-1 : ℝ) 1)`.
+We have there exists `P : ℕ → Polynomial ℝ` such that `TendstoUniformlyOn (fun n x => (P n).eval x) (fun x => |x|) atTop (Icc (-1 : ℝ) 1) ∧ ∃ m n k : ℕ, k ≤ m ∧ k ≤ n ∧ (P m).coeff k ≠ (P n).coeff k`.
+Prove `absApprox : ∀ a : ℝ, 0 ≤ a → ∃ P : ℕ → Polynomial ℝ, TendstoUniformlyOn (fun n x => (P n).eval x) (fun x => |x|) atTop (Icc (-a) a) ∧ ∀ n : ℕ, (P n).eval 0 = 0`.
+Introduce `a ha`.
+We have `ContinuousOn (fun x : ℝ => |x|) (Icc (-a) a)`.
+Choose `⟨Q, hQ⟩` such that there exists `Q : ℕ → Polynomial ℝ` such that `TendstoUniformlyOn (fun n x => (Q n).eval x) (fun x => |x|) atTop (Icc (-a) a)`.
+Define `P : ℕ → Polynomial ℝ` as `fun n => Q n - Polynomial.C ((Q n).eval 0)`.
+We have for every `n : ℕ`, `(P n).eval 0 = 0`.
+Prove `approx : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ x ∈ Icc (-a) a, |(P n).eval x - abs x| < ε`.
+Introduce `ε hε`.
+Choose `⟨N, hN⟩` such that there exists `N : ℕ` such that for every `n ≥ N`, for every `x ∈ Icc (-a) a`, `|(Q n).eval x - abs x| < ε / 2`.
+We have for every `n ≥ N`, `|(Q n).eval 0| < ε / 2`.
+We have for every `n ≥ N`, for every `x ∈ Icc (-a) a`, `|(P n).eval x - abs x| = |(Q n).eval x - (Q n).eval 0 - abs x| ∧ |(Q n).eval x - (Q n).eval 0 - abs x| ≤ |(Q n).eval x - abs x| + |(Q n).eval 0| ∧ |(Q n).eval x - abs x| + |(Q n).eval 0| < ε / 2 + ε / 2 ∧ ε / 2 + ε / 2 = ε`.
+Conclude.
+End proof.
+Conclude.
+End proof.
+We have for every `(a b : ℝ) (f : ℝ → ℂ)`, if `ContinuousOn f (Icc a b)`, then for every `t ∈ Icc a b`, there exists `P : ℕ → Polynomial ℂ` such that `TendstoUniformlyOn (fun n (x : ℝ) => (P n).eval (x : ℂ)) f atTop (Icc a b) ∧ ∀ n : ℕ, (P n).eval (t : ℂ) = f t`.
+We have for every `(a b : ℝ) (f : ℝ → ℂ) (S : Finset ℝ)`, if `ContinuousOn f (Icc a b)`, then if `(S : Set ℝ) ⊆ Icc a b`, then there exists `P : ℕ → Polynomial ℂ` such that `TendstoUniformlyOn (fun n (x : ℝ) => (P n).eval (x : ℂ)) f atTop (Icc a b) ∧ ∀ n : ℕ, ∀ t ∈ S, (P n).eval (t : ℂ) = f t`.
+Explanation "11.7.2 Stone–Weierstrass approximation".
+We have for every `a b : ℝ`, if `a ≤ b`, then `Dense (restrictedComplexPolys a b)`.
+Explanation "What other kinds of families of functions are also dense?".
+Explanation "And if the domain is an arbitrary metric space, then we no longer have polynomials to begin with.".
+Explanation "⁎ Named after the American mathematician Marshall Harvey Stone (1903–1989), and the German mathematician Karl Theodor Wilhelm Weierstrass (1815–1897).".
+Define `complexAlgebra : (Y : Type) → Set (Y → ℂ) → Prop` as `fun Y S => functionAlgebra ℂ S`.
+We have for every `(Y : Type) (S : Set (Y → ℂ))`, if `complexAlgebra Y S`, then for every `f ∈ S`, for every `g ∈ S`, `f + g ∈ S`.
+We have for every `(Y : Type) (S : Set (Y → ℂ))`, if `complexAlgebra Y S`, then for every `f ∈ S`, for every `g ∈ S`, `f * g ∈ S`.
+We have for every `(Y : Type) (S : Set (Y → ℂ))`, if `complexAlgebra Y S`, then for every `c : ℂ`, for every `g ∈ S`, `c • g ∈ S`.
+Define `realAlgebra : (Y : Type) → Set (Y → ℝ) → Prop` as `fun Y S => functionAlgebra ℝ S`.
+Fix `(X : Type) [MetricSpace X] [CompactSpace X]`.
+We have for every `f g : C(X, ℂ)`, `IsLeast {c : ℝ | 0 ≤ c ∧ ∀ x : X, dist (f x) (g x) ≤ c} (dist f g)`.
+We have for every `f g : C(X, ℝ)`, `IsLeast {c : ℝ | 0 ≤ c ∧ ∀ x : X, dist (f x) (g x) ≤ c} (dist f g)`.
+We have for every `(S : Set C(X, ℂ)) (f : C(X, ℂ))`, `f ∈ closure S ↔ ∃ u : ℕ → C(X, ℂ), (∀ n, u n ∈ S) ∧ TendstoUniformly (fun n x => u n x) f atTop`.
+Define `complexClosure : Set C(X, ℂ) → Set C(X, ℂ)` as `fun S => closure S`.
+Define `realClosure : Set C(X, ℝ) → Set C(X, ℝ)` as `fun S => closure S`.
+We have for every `a b : ℝ`, if `a ≤ b`, then `functionAlgebra ℂ (restrictedComplexPolys a b) ∧ closure (restrictedComplexPolys a b) = Set.univ`.
+We have for every `a b : ℝ`, if `a ≤ b`, then `Dense (restrictedComplexPolys a b)`.
+We have for every `S : Set C(X, ℂ)`, if `functionAlgebra ℂ S`, then `functionAlgebra ℂ (complexClosure S)`.
+We have for every `S : Set C(X, ℝ)`, if `functionAlgebra ℝ S`, then `functionAlgebra ℝ (realClosure S)`.
+Explanation "We distill the properties of polynomials that are sufficient for an approximation theorem.".
+We have for every `(Y : Type) (S : Set (Y → ℂ))`, `separatesOn S ↔ ∀ x y : Y, x ≠ y → ∃ f ∈ S, f x ≠ f y`.
+We have for every `(Y : Type) (S : Set (Y → ℂ))`, `neverZeroTogether S ↔ ∀ x : Y, ∃ f ∈ S, f x ≠ 0`.
+Define `polysOn : (K : Type) → [Field K] → (S : Set K) → Set (↥S → K)` as `fun K inst S => {f | ∃ p : Polynomial K, ∀ x : ↥S, f x = p.eval x.val}`.
+Prove `polynomialExample : ∀ (K : Type) [Field K] (S : Set K), separatesOn (polysOn K S) ∧ neverZeroTogether (polysOn K S)`.
+Introduce `K instK S`.
+We have `(fun _ : ↥S => (1 : K)) ∈ polysOn K S ∧ neverZeroTogether (polysOn K S)`.
+We have `(fun x : ↥S => x.val) ∈ polysOn K S ∧ ∀ x y : ↥S, x ≠ y → x.val ≠ y.val`.
+We have `separatesOn (polysOn K S)`.
+Conclude.
+End proof.
+We have for every `(m n : ℕ) (t : ℝ)`, `Real.cos (m * t) * Real.cos (n * t) = Real.cos (((n : ℝ) + m) * t) / 2 + Real.cos (((n : ℝ) - m) * t) / 2`.
+We have `functionAlgebra ℝ cosineFamily`.
+We have `(∃ c : ℝ, c ≠ 0 ∧ (fun _ : ℝ => c) ∈ cosineFamily) ∧ neverZeroTogether cosineFamily`.
+We have for every `f ∈ cosineFamily`, for every `t : ℝ`, `f (-t) = f t`.
+We have for every `a : ℝ`, if `0 < a`, then there exists `x ∈ Icc (-a) a` such that there exists `y ∈ Icc (-a) a` such that `x ≠ y ∧ ∀ f ∈ cosineFamily, f x = f y`.
+We have `Real.cos ∈ cosineFamily ∧ Set.InjOn Real.cos (Icc 0 Real.pi)`.
+We have for every `x ∈ Icc 0 Real.pi`, for every `y ∈ Icc 0 Real.pi`, if `x ≠ y`, then there exists `f ∈ cosineFamily` such that `f x ≠ f y`.
+Define `vanishing : Set C(↥(Set.Icc (0 : ℝ) 1), ℝ)` as `{f | ∃ p : Polynomial ℝ, p.coeff 0 = 0 ∧ ∀ x : ↥(Set.Icc (0 : ℝ) 1), f x = p.eval x.val}`.
+We have `functionAlgebra ℝ vanishing ∧ ∀ f ∈ vanishing, ∀ x : ↥(Set.Icc (0 : ℝ) 1), x.val = 0 → f x = 0`.
+We have `(∀ f ∈ closure vanishing, ∀ x : ↥(Set.Icc (0 : ℝ) 1), x.val = 0 → f x = 0) ∧ closure vanishing ≠ Set.univ`.
+Define `constants : Set C(↥(Set.Icc (0 : ℝ) 1), ℝ)` as `{f | ∃ c : ℝ, ∀ x, f x = c}`.
+We have `functionAlgebra ℝ constants ∧ ∃ x y : ↥(Set.Icc (0 : ℝ) 1), x ≠ y ∧ ∀ f ∈ constants, f x = f y`.
+We have `closure constants = constants ∧ closure constants ≠ Set.univ`.
+We have for every `(K Y : Type) [Field K] (S : Set (Y → K))`, if `functionAlgebra K S`, then if `separatesOn S`, then if `neverZeroTogether S`, then for every `(t : Finset Y) (v : Y → K)`, if `t.Nonempty`, then there exists `f ∈ S` such that for every `x ∈ t`, `f x = v x`.
+Prove `interpolate : ∀ (K Y : Type) [Field K] (S : Set (Y → K)), functionAlgebra K S → separatesOn S → neverZeroTogether S → ∀ x y : Y, x ≠ y → ∀ c d : K, ∃ f ∈ S, f x = c ∧ f y = d`.
+Introduce `K Y instK S hS hsep hnz x y hxy c d`.
+Choose `⟨g, hg⟩` such that there exists `g ∈ S` such that `g x ≠ g y`.
+Choose `⟨h, hh⟩` such that there exists `h ∈ S` such that `h x ≠ 0`.
+Choose `⟨k, hk⟩` such that there exists `k ∈ S` such that `k y ≠ 0`.
+Define `f : Y → K` as `fun t => c * ((g t - g y) * h t) / ((g x - g y) * h x) + d * ((g t - g x) * k t) / ((g y - g x) * k y)`.
+We have for every `t : Y`, `f t = c * (g t * h t - g y * h t) / (g x * h x - g y * h x) + d * (g t * k t - g x * k t) / (g y * k y - g x * k y)`.
+We have `(g x - g y) * h x ≠ 0 ∧ (g y - g x) * k y ≠ 0`.
+We have `f x = c ∧ f y = d`.
+We have `f ∈ S`.
+Conclude.
+End proof.
+Fix `(A : Set C(X, ℝ))`.
+We must show if `functionAlgebra ℝ A`, then `(∀ x y : X, x ≠ y → ∃ f ∈ A, f x ≠ f y) → (∀ x : X, ∃ f ∈ A, f x ≠ 0) → closure A = Set.univ`.
+Introduce `hA hsep hnonzero`.
+Explanation "The proof is divided into several claims.".
+Prove `absClosed : ∀ f ∈ closure A, |f| ∈ closure A`.
+Introduce `f hf`.
+Choose `⟨M, hM⟩` such that there exists `M : ℝ` such that `0 < M ∧ ∀ x : X, |f x| ≤ M`.
+Prove `approxAbs : ∀ ε : ℝ, 0 < ε → ∃ g ∈ closure A, ∀ x : X, |abs (f x) - g x| < ε`.
+Introduce `ε hε`.
+Choose `⟨n, c, hc⟩` such that there exists `(n : ℕ) (c : ℕ → ℝ)` such that `0 < n ∧ (∑ k ∈ Finset.Icc 1 n, c k * (0 : ℝ) ^ k) = 0 ∧ ∀ y ∈ Icc (-M) M, |abs y - (∑ k ∈ Finset.Icc 1 n, c k * y ^ k)| < ε`.
+We have `functionAlgebra ℝ (closure A) ∧ (∑ k ∈ Finset.Icc 1 n, c k • f ^ k) ∈ closure A`.
+We have for every `x : X`, `|f x| ≤ M ∧ |abs (f x) - (∑ k ∈ Finset.Icc 1 n, c k * (f x) ^ k)| < ε`.
+Conclude.
+End proof.
+We have `|f| ∈ closure (closure A) ∧ IsClosed (closure A)`.
+We have `|f| ∈ closure A`.
+Conclude.
+End proof.
+Prove `lattice : ∀ f ∈ closure A, ∀ g ∈ closure A, (f ⊔ g) ∈ closure A ∧ (f ⊓ g) ∈ closure A`.
+Introduce `f hf g hg`.
+We have for every `x : X`, `(f ⊔ g) x = max (f x) (g x) ∧ (f ⊓ g) x = min (f x) (g x)`.
+We have `f ⊔ g = ((1 : ℝ) / 2) • (f + g) + ((1 : ℝ) / 2) • |f - g| ∧ f ⊓ g = ((1 : ℝ) / 2) • (f + g) - ((1 : ℝ) / 2) • |f - g|`.
+We have `functionAlgebra ℝ (closure A) ∧ (f ⊔ g) ∈ closure A ∧ (f ⊓ g) ∈ closure A`.
+Conclude.
+End proof.
+We have for every `(Y : Type) (s : Finset Y) (hs : s.Nonempty) (u : Y → C(X, ℝ))`, `(∀ y ∈ s, u y ∈ closure A) → s.sup' hs u ∈ closure A ∧ s.inf' hs u ∈ closure A`.
+Prove `lowerAt : ∀ (f : C(X, ℝ)) (x : X) (ε : ℝ), 0 < ε → ∃ g ∈ closure A, g x = f x ∧ ∀ t : X, g t > f t - ε`.
+Introduce `f x ε hε`.
+Choose `⟨u, hu⟩` such that there exists `u : X → C(X, ℝ)` such that for every `y : X`, `u y ∈ A ∧ u y x = f x ∧ u y y = f y`.
+Define `U : X → Set X` as `fun y => {t | u y t > f t - ε}`.
+We have for every `y : X`, `Continuous (fun t => u y t - f t) ∧ U y = (fun t => u y t - f t) ⁻¹' Ioi (-ε) ∧ IsOpen (U y)`.
+We have for every `y : X`, `y ∈ U y`.
+We have `(⋃ y : X, U y) = Set.univ`.
+Choose `⟨s, hs⟩` such that there exists `s : Finset X` such that `s.Nonempty ∧ (⋃ y ∈ s, U y) = Set.univ`.
+Define `g : C(X, ℝ)` as `s.sup' hs.1 u`.
+We have `g ∈ closure A`.
+Explanation "See Figure 11.10.".
+We have for every `t : X`, `(∃ y ∈ s, t ∈ U y ∧ u y t > f t - ε) ∧ g t > f t - ε`.
+We have `(∀ y : X, u y x = f x) ∧ g x = f x`.
+Conclude.
+End proof.
+We have for every `(f : C(X, ℝ)) (x : X) (ε : ℝ)`, if `0 < ε`, then there exists `g ∈ closure A` such that `g x = f x ∧ (∀ t : X, f t - ε < g t) ∧ ∃ S : Set X, IsOpen S ∧ x ∈ S ∧ ∀ t ∈ S, |g t - f t| < ε`.
+Explanation "Figure 11.10: Construction of $g_x$ out of two $h_{y_1}$ (longer dashes) and $h_{y_2}$ (shorter dashes).".
+Prove `bothSides : ∀ (f : C(X, ℝ)) (ε : ℝ), 0 < ε → ∃ φ ∈ closure A, ∀ t : X, |f t - φ t| < ε`.
+Introduce `f ε hε`.
+Prove `nonemptyCover : Nonempty X → ∃ φ ∈ closure A, ∀ t : X, |f t - φ t| < ε`.
+Introduce `hX`.
+Choose `⟨g, hg⟩` such that there exists `g : X → C(X, ℝ)` such that for every `x : X`, `g x ∈ closure A ∧ g x x = f x ∧ ∀ t : X, g x t > f t - ε`.
+Define `V : X → Set X` as `fun x => {t | g x t < f t + ε}`.
+We have for every `x : X`, `IsOpen (V x)`.
+We have for every `x : X`, `g x x = f x ∧ x ∈ V x`.
+We have `(⋃ x : X, V x) = Set.univ`.
+Choose `⟨s, hs⟩` such that there exists `s : Finset X` such that `s.Nonempty ∧ (⋃ x ∈ s, V x) = Set.univ`.
+Define `φ : C(X, ℝ)` as `s.inf' hs.1 g`.
+We have `φ ∈ closure A`.
+We have for every `t : X`, `φ t < f t + ε`.
+We have for every `t : X`, `(∀ x : X, g x t > f t - ε) ∧ φ t > f t - ε`.
+We have for every `t : X`, `-ε < φ t - f t ∧ φ t - f t < ε`.
+Conclude.
+End proof.
+Conclude.
+End proof.
+We have `(∀ (f : C(X, ℝ)) (ε : ℝ), 0 < ε → ∃ φ ∈ closure A, ∀ t : X, |f t - φ t| < ε) → closure A = Set.univ`.
+We have `(∀ f : C(X, ℝ), f ∈ closure (closure A)) ∧ IsClosed (closure A) ∧ closure (closure A) = closure A`.
+Conclude.
+End.

@@ -5,12 +5,12 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {file,digest}=require('./build.cjs'),split=require('./split.json');
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const stage=process.argv[2]||'development';
-const group=stage.replace(/-repaired$/,'');
+const group=stage.replace(/-(repaired|first)$/,'');
 assert(Object.hasOwn(split,group)&&group!=='seed');
 assert(fs.existsSync(file('evaluation','results',group+'-original.json')));
 const base=file('.local','checks'),verified=new Map(),failures=new Map();
 for(const run of fs.readdirSync(base)){
- if(!run.startsWith({development:'dev',validation:'val','test-repaired':'post'}[stage]))continue;
+ if(!run.startsWith({development:'dev',validation:'val','test-first':'blind','test-repaired':'post'}[stage]))continue;
  const dir=path.join(base,run,'reports'),src=path.join(dir,'index.json');
  if(!fs.existsSync(src))continue;
  for(const entry of read(src)){
@@ -58,5 +58,33 @@ for(const id of split[group]){
 }
 const totals={documents:split[group].length,bothCompiled:complete,readings:2*split[group].length,compiled:passed,goals,closed};
 const result={stage,totals,documents};
+if(stage==='test-first'){
+ const coverage=[];
+ for(const id of split.test){
+  const first=file('evaluation','results','first-test',id+'.json');
+  if(!fs.existsSync(first))continue;
+  const rec=read(first);
+  for(const key of ['base','expanded']){
+   const item=rec[key];
+   if(!item.generated){documents[id][key]={generated:false,compiled:false};continue}
+   const r=documents[id][key];
+   if(r){assert.equal(r.sha256,item.sha256);continue}
+   const failure=failures.get(id+'/'+key+'@'+item.sha256);
+   if(failure&&['rejected','invalid'].includes(failure.status))
+    documents[id][key]={generated:true,compiled:false,sha256:item.sha256,...failure};
+  }
+  if(documents[id].base&&documents[id].expanded)coverage.push(id);
+ }
+ result.scoredPairs=coverage;
+}
 console.log(stage,totals,pending.join(', '));
-fs.writeFileSync(file('evaluation','results',stage+'.json'),JSON.stringify(result,null,2)+'\n');
+const dest=file('evaluation','results',stage+'.json');
+if(stage==='test-first'&&fs.existsSync(dest)){
+ const previous=read(dest);
+ for(const [id,pair] of Object.entries(previous.documents))for(const basis in pair){
+  if(documents[id][basis]?.sha256!==pair[basis].sha256)throw Error('Attempted to change an existing test score');
+  assert.equal(documents[id][basis]?.compiled,pair[basis].compiled);
+  documents[id][basis]=pair[basis];
+ }
+}
+fs.writeFileSync(dest,JSON.stringify(result,null,2)+'\n');

@@ -2,15 +2,69 @@
   "stage": "validation",
   "totals": {
     "documents": 17,
-    "bothCompiled": 4,
+    "bothCompiled": 16,
     "readings": 34,
-    "compiled": 8,
-    "goals": 219,
+    "compiled": 32,
+    "goals": 2594,
     "closed": 0
   },
   "documents": {
-    "U18": {},
-    "U09": {},
+    "U18": {
+      "base": {
+        "sha256": "c5c4e7fd004795dc7a3b1f28b683629dbae7738eb6eb3a994783d66308374160",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 148,
+        "originSpans": 148,
+        "goalDisplaySha256": "3013a43eae6717c07b8be833e5a51da2c2133bcc09aed2f22adc08d819c89058",
+        "run": "val07",
+        "directory": "0002-base"
+      },
+      "expanded": {
+        "sha256": "b16739ed4bcd2b8dbe0cd6923818934866dd4e8f96c5b25bf54d5623c1323650",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 171,
+        "originSpans": 171,
+        "goalDisplaySha256": "3b136e32349bdfd40fd69777d1d16b233d2fa3cc2b9d96a3b474f42fd1aca634",
+        "run": "val07",
+        "directory": "0003-expanded"
+      }
+    },
+    "U09": {
+      "base": {
+        "sha256": "2c39e8c8f658a138671489277940726d495627e0ef1233cdd91e8ddd2e607844",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 59,
+        "originSpans": 59,
+        "goalDisplaySha256": "7aabe390d3554c60c4358e358ec8d6068b65db5684ac455a17b557bc39e840a5",
+        "run": "val03",
+        "directory": "0002-base"
+      },
+      "expanded": {
+        "sha256": "f3a1e8f0bfd1379481d4c228985d0641cebffb412591e12286b4728eed210570",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 73,
+        "originSpans": 73,
+        "goalDisplaySha256": "4735a8025e8bbe25da173f9ecae693280669739277d3c51bcb89b68f5446f58c",
+        "run": "val03",
+        "directory": "0003-expanded"
+      }
+    },
     "U03": {
       "base": {
         "sha256": "97a998aabc3d5a9ef602c83c02013b2621490ff7615df65c41f097c33bd539ee",
@@ -67,9 +121,90 @@
         "directory": "0007-expanded"
       }
     },
-    "U13": {},
-    "U15": {},
-    "G07": {},
+    "U13": {
+      "base": {
+        "sha256": "ae00b8311e2af4224e26800e6540e1f4e27609f5ab6756aad2579a102ba24231",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 103,
+        "originSpans": 103,
+        "goalDisplaySha256": "9334c8cab2f9c2a80feed15189105c7839de365a22991236830d34a1d9607261",
+        "run": "val03",
+        "directory": "0004-base"
+      },
+      "expanded": {
+        "sha256": "ce63e07b1c0148c291a5dde495144106ac44510bbe502fb0a4d4143fb35d0b50",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 129,
+        "originSpans": 129,
+        "goalDisplaySha256": "46b117ceeff921eb78d9cd0bdae69a863166379fc1ee89daccc2871c5bd464c2",
+        "run": "val03",
+        "directory": "0005-expanded"
+      }
+    },
+    "U15": {
+      "base": {
+        "sha256": "2611821c9e3ec21c09ceb9439f8db66820cf10666f4eadb1a595eeba5f106e4c",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 94,
+        "originSpans": 94,
+        "goalDisplaySha256": "f279b2170cfdb12ea5d7d800b6e2dfcb9681afbc4a00be1163874978efb35b7c",
+        "run": "val04",
+        "directory": "0004-base"
+      },
+      "expanded": {
+        "sha256": "63b5184eb8e86b501d015aa55248768f4b7be55929d2eaacde4fa77edda4e1aa",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 110,
+        "originSpans": 110,
+        "goalDisplaySha256": "84e483222976456188fd3e84e621c775f7b4d1c5bd78740bd2de011bd8e04def",
+        "run": "val04",
+        "directory": "0005-expanded"
+      }
+    },
+    "G07": {
+      "base": {
+        "sha256": "641b715eefc83c7d35f48a5887465aa5fb7d5608505df406567baacb684956f2",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 58,
+        "originSpans": 58,
+        "goalDisplaySha256": "6506cc09b6d150d160e817c3db62e2cf04e8abc1a34953ed1481982f2a76eded",
+        "run": "val06",
+        "directory": "0000-base"
+      },
+      "expanded": {
+        "sha256": "eb35c61d977b21bed48c4654f0bd5212e909cb9571b17526193d21da0fa57b38",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 74,
+        "originSpans": 74,
+        "goalDisplaySha256": "09b62838f2f71bd4b7fb9b7d74ef7af21cc4ea76e6e511ac5dca8834bed78fec",
+        "run": "val06",
+        "directory": "0001-expanded"
+      }
+    },
     "G04": {
       "base": {
         "sha256": "b67319f8c4d3721effc06f94c261a868d320cf7915d6785148455e78b3e14fe8",
@@ -98,10 +233,91 @@
         "directory": "0001-expanded"
       }
     },
-    "G10": {},
-    "G12": {},
+    "G10": {
+      "base": {
+        "sha256": "269c6d3ff4fc143098bd42285b4d3b558860183264f2f92cbf90ba81133cca9c",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 84,
+        "originSpans": 84,
+        "goalDisplaySha256": "04c154eece15eb7f94b83223da552e9f3b691de54c7a0be18dd1906596c5002a",
+        "run": "val07",
+        "directory": "0000-base"
+      },
+      "expanded": {
+        "sha256": "1f0f221c27607ad5be4f9557cf672bdd3aa8b96db14261c6fd7395df09dcec10",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 101,
+        "originSpans": 101,
+        "goalDisplaySha256": "559a580b5c017278fb9f4b6b32da617496fcdcf2b66140991bb33beb7e987a2e",
+        "run": "val07",
+        "directory": "0001-expanded"
+      }
+    },
+    "G12": {
+      "base": {
+        "sha256": "78812b82285e5356e145f16e22c5ec10f98c26f44ca2c4f9a373dd8b9102a6c0",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 96,
+        "originSpans": 96,
+        "goalDisplaySha256": "b951685106eb7698c87bdd93d981fb63dfa420edb69e2c8f6e05902104248bf1",
+        "run": "val04",
+        "directory": "0000-base"
+      },
+      "expanded": {
+        "sha256": "1ff13b890e705d56ec22d88cf28309a0ca731b352feb077561e0d1a006086b53",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 116,
+        "originSpans": 116,
+        "goalDisplaySha256": "fbb939816b7d17a1fbb13eed9afa670e9803a7746080e558c55b8314221da234",
+        "run": "val04",
+        "directory": "0001-expanded"
+      }
+    },
     "G14": {},
-    "R15": {},
+    "R15": {
+      "base": {
+        "sha256": "a8a74416dfd4b54d9d19c56144aa2cc22e6e5b271ae65457cd09994298bcb845",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 119,
+        "originSpans": 119,
+        "goalDisplaySha256": "3c80c3601e18b0f59df89955fcb769d527b3507f92313a037505b565f8c02329",
+        "run": "val06",
+        "directory": "0002-base"
+      },
+      "expanded": {
+        "sha256": "3cc57b5100ee1faab38207bbe8ef5aede910e6172e5939a10384343f2355d4fb",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 138,
+        "originSpans": 138,
+        "goalDisplaySha256": "f97c59dbd3a4906593bfa8e12cfca17c87d8ea579fb1d154e57b73104c3d44d5",
+        "run": "val06",
+        "directory": "0003-expanded"
+      }
+    },
     "R01": {
       "base": {
         "sha256": "011a9b72e04a210501a375d5b00290d3e27cf8158375cb9e7e6b30235a55cc6c",
@@ -130,9 +346,117 @@
         "directory": "0003-expanded"
       }
     },
-    "R02": {},
-    "R16": {},
-    "R06": {},
-    "R07": {}
+    "R02": {
+      "base": {
+        "sha256": "fc65ee6340675cebce9aaf2ef9a509a031fcae9cb1360d7eeb4e7ab99f48ebb7",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 23,
+        "originSpans": 23,
+        "goalDisplaySha256": "d0e7db79836e02645ed4cc5d8adb8de80e6af7b2fa063ccc493616a969aa8a27",
+        "run": "val04",
+        "directory": "0002-base"
+      },
+      "expanded": {
+        "sha256": "b2fc0b7c98a7dc7930bfbe6f6cbcfdf8a4a9d3c65bc9a23aa568ed26522faa06",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 32,
+        "originSpans": 32,
+        "goalDisplaySha256": "bf82febc2ce9ead5cee9c6b8969717ef500cd363bd7962d1920b13c3e114b15b",
+        "run": "val04",
+        "directory": "0003-expanded"
+      }
+    },
+    "R16": {
+      "base": {
+        "sha256": "2ff4dafc3b139f3a488c9140aa2089cd2ac8afdd6f80ca30beb37f727076555e",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 187,
+        "originSpans": 187,
+        "goalDisplaySha256": "03a4564d7c8bff36810530607f2c1a840fa81ab6243c1aba9c6f786bf1baf99a",
+        "run": "val06",
+        "directory": "0004-base"
+      },
+      "expanded": {
+        "sha256": "fed0bac277c1425527a6bd92da7a3b90355655ec57885e72aaa7e32eb057e8c1",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 209,
+        "originSpans": 209,
+        "goalDisplaySha256": "17feb4fcb5f7827b437edfa4f984bd3e217c56d2fdc277fbb043890c7ecac13c",
+        "run": "val06",
+        "directory": "0005-expanded"
+      }
+    },
+    "R06": {
+      "base": {
+        "sha256": "00e1f0746fab52061136386d8d5d60a0cc108714b3f6d33adf1d50a54037b427",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 40,
+        "originSpans": 40,
+        "goalDisplaySha256": "ec6fef84a3a0980016e52f1a6efefcef58ec978c73316c1e33166be7aa2e241a",
+        "run": "val03",
+        "directory": "0000-base"
+      },
+      "expanded": {
+        "sha256": "b9c65f9fb6f4c16c5a61ba867d6c23fca908c7a1db138493a4b8acdf06a28007",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 54,
+        "originSpans": 54,
+        "goalDisplaySha256": "a63a17ac35b0429c537d3bc4d04ff85fcfef6f57bdf73b93e11e9e3b2a091017",
+        "run": "val03",
+        "directory": "0001-expanded"
+      }
+    },
+    "R07": {
+      "base": {
+        "sha256": "435b236d51db745e8bc7005461d8a4b78907d592c321cc36b747b3c15c2ae45d",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 72,
+        "originSpans": 72,
+        "goalDisplaySha256": "38a3519b5867d42924b81918de5dd6fa39619bd7a4a4bc6cf8593070b83d0426",
+        "run": "valR07",
+        "directory": "0000-base"
+      },
+      "expanded": {
+        "sha256": "4c85b1c80e7c463d35023bae5dcc43356ca2cc42abb797f29d9b6b8b1d87502a",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 85,
+        "originSpans": 85,
+        "goalDisplaySha256": "4433cf00d87fa69c2b30050bcc662d247b4fca8cdda0b748049685b22bce1a96",
+        "run": "valR07",
+        "directory": "0001-expanded"
+      }
+    }
   }
 }

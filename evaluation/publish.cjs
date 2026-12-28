@@ -18,6 +18,14 @@ for(const [i,group] of groups.entries()){
  status.files.push(['Original readings','results/'+group+'-original.json']);
  if(fs.existsSync(file('evaluation','freeze-'+group+'.json')))status.files.push(['Frozen code','freeze-'+group+'.json']);
  if(fs.existsSync(file('evaluation','results',stage+'-inputs.json')))status.files.push(['Typed input hashes','results/'+stage+'-inputs.json']);
+ if(group==='test'){
+  const first=file('evaluation','results','test-first.json');
+  if(fs.existsSync(first)){
+   const study=read(first);
+   status.summary+=' The independent first typed submissions have '+study.totals.bothCompiled+' verified pairs among '+study.scoredPairs.length+' scored. Remaining results are pending.';
+   status.files.push(['First typed test','results/test-first.json']);
+  }
+ }
  const scored=file('evaluation','results',stage+'.json');
  if(!fs.existsSync(scored))continue;
  const {documents,totals}=read(scored);
@@ -33,6 +41,8 @@ for(const [i,group] of groups.entries()){
   const doc=A.prepare(pub);
   const edition=pack(id,stage,pair);
   const dir=file('evaluation','editions',id);
+  fs.mkdirSync(dir,{recursive:true});
+  fs.writeFileSync(path.join(dir,'source.md'),'# '+id+'\n\n'+pub.credit+'\n\n[Original source]('+cat.find(t=>t.id===id).url+') · [Aligned reading](../../../proofs/'+id+'.json)\n\nThe controlled files are editorial adaptations. Their mathematical interpretations require review. The Human Lean files are drafts with open goals. The companion files record outstanding goals without asserting an incomplete theorem.\n');
   for(const [basis,reading] of Object.entries(edition)){
    const original=A.project(doc,basis==='base'?'cnl':'expandedCnl');
    assert.equal(original.length,reading.rows.length);
@@ -59,5 +69,8 @@ for(const [i,group] of groups.entries()){
  }
 }
 fs.writeFileSync(file('evaluation','status.json'),JSON.stringify(statuses,null,2)+'\n');
-fs.writeFileSync(file('evaluation','published.js'),'globalThis.publishedEditions='+JSON.stringify(available)+';\n');
+const manifest='globalThis.publishedEditions='+JSON.stringify(available)+';\n';
+fs.writeFileSync(file('evaluation','published.js'),manifest);
+const html=file('index.html');
+fs.writeFileSync(html,fs.readFileSync(html,'utf8').replace(/published\.js\?v=[a-z0-9]+/,'published.js?v='+require('./build.cjs').digest(manifest).slice(0,10)));
 console.log('Public checked pairs',Object.keys(available).join(', '));

@@ -31,3 +31,5 @@ const scoped=run(text.replace('We have `x < z`.','When `h : x = 1`, show `x < z`
 assert.match(scoped,/claim step_3 : \(x = 1\) → \(x < z\) :=\n      intro h\n      have h2 : z = 2/);
 assert.throws(()=>run(text.replace('We have `x < z`.','When `x < 1`, show `x < z`.')));
 assert.throws(()=>run(text.replace('We have `x < z`.','When `h : x < 1`, show `x < z`.')));
+assert.match(run(text.replace('x < z','true::demo = [true]')),/have step_3 : true::demo = /);
+assert.match(run(text.replace('x < z','isSmall : x < z')),/have isSmall : x < z/);

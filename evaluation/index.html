@@ -13,6 +13,8 @@
 <p>Automatic generation uses existing controlled English. A second track adds manually authored terms and binders in a standalone controlled file. A successful build on that track measures the compiler and those annotations together.</p>
 <div id="results"></div>
 <p><small>An open draft may report only unsolved goals. Each companion build registers the remaining goals, checks their contexts against the draft and creates no theorem from the gaps. A proof counts as closed only if the original declaration also succeeds with no obligations.</small></p></section>
+<section><h2>Why an open goal matters</h2>
+<p>R07 illustrates the distinction between compiling a statement and proving it. Over the field of seven elements, take the surjective linear map (x, y, z) ↦ (x, y + z) and the sets {0}, {0, 1, 2, 3, 4}, {0, 1, 2, 3, 4}. The global size condition holds. The kernel support is the last two coordinates. The claimed lower bound is 25 − 16 = 9, but all 25 inputs produce only 7 distinct outputs. The expansion records the counterexample. <a href="check-counterexample.cjs">Verify by enumeration</a>.</p></section>
 <section><h2>The executable map</h2>
 <p>The compiler reads a sequence of typed declarations and argument steps. It has no proof IDs or lookup table of translations. The source alignment is applied separately. Mathematical terms use Lean notation and are typechecked by Lean. The following example illustrates how the controlled language handles scope.</p>
 <pre>We have for every `k : ℕ`, if `0 &lt; k`, then `k &lt; k + k`.</pre>

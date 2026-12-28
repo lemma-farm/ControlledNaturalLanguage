@@ -1,0 +1,1022 @@
+[
+  {
+    "target": "(fderiv ℝ f p).IsInvertible ↔ LinearMap.det ↑(fderiv ℝ f p) ≠ 0",
+    "tag": "obligation.step_1",
+    "range": {
+      "end": {
+        "column": 92,
+        "line": 14
+      },
+      "start": {
+        "column": 4,
+        "line": 14
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (X Y : Type) [inst : MetricSpace X] [inst_1 : MetricSpace Y] (u : X → Y),\n  contractsBetween u ↔ ∃ c < 1, ∀ (x z : X), dist (u x) (u z) ≤ c * dist x z",
+    "tag": "obligation.step_2",
+    "range": {
+      "end": {
+        "column": 158,
+        "line": 17
+      },
+      "start": {
+        "column": 4,
+        "line": 17
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (X : Type) [inst : MetricSpace X] [Nonempty X] [CompleteSpace X] (u : X → X), contractsBetween u → ∃! x, u x = x",
+    "tag": "obligation.step_3",
+    "range": {
+      "end": {
+        "column": 129,
+        "line": 20
+      },
+      "start": {
+        "column": 4,
+        "line": 20
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn (fderiv ℝ f) U",
+    "tag": "obligation.step_4",
+    "range": {
+      "end": {
+        "column": 45,
+        "line": 24
+      },
+      "start": {
+        "column": 4,
+        "line": 24
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ V, (∃ ρ, 0 < ρ ∧ V = Metric.ball p ρ) ∧ V ⊆ U ∧ ∀ x ∈ V, ‖A - fderiv ℝ f x‖ < 1 / (2 * ‖R‖)",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 126,
+        "line": 25
+      },
+      "start": {
+        "column": 4,
+        "line": 25
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ V, (fderiv ℝ f x).IsInvertible",
+    "tag": "obligation.step_5",
+    "range": {
+      "end": {
+        "column": 54,
+        "line": 26
+      },
+      "start": {
+        "column": 4,
+        "line": 26
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "Function.Injective ⇑R",
+    "tag": "obligation.step_6",
+    "range": {
+      "end": {
+        "column": 38,
+        "line": 28
+      },
+      "start": {
+        "column": 4,
+        "line": 28
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y x : E), x ∈ V → (phi y x = x ↔ y - f x = 0)",
+    "tag": "obligation.step_7",
+    "range": {
+      "end": {
+        "column": 61,
+        "line": 29
+      },
+      "start": {
+        "column": 4,
+        "line": 29
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y x : E), x ∈ V → (phi y x = x ↔ f x = y)",
+    "tag": "obligation.step_8",
+    "range": {
+      "end": {
+        "column": 57,
+        "line": 30
+      },
+      "start": {
+        "column": 4,
+        "line": 30
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y x : E),\n  x ∈ V →\n    HasFDerivAt (phi y) (ContinuousLinearMap.id ℝ E - R ∘SL fderiv ℝ f x) x ∧\n      ContinuousLinearMap.id ℝ E - R ∘SL fderiv ℝ f x = R ∘SL (A - fderiv ℝ f x)",
+    "tag": "obligation.step_9",
+    "range": {
+      "end": {
+        "column": 191,
+        "line": 31
+      },
+      "start": {
+        "column": 4,
+        "line": 31
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y x : E), x ∈ V → ‖fderiv ℝ (phi y) x‖ ≤ ‖R‖ * ‖A - fderiv ℝ f x‖ ∧ ‖R‖ * ‖A - fderiv ℝ f x‖ < 1 / 2",
+    "tag": "obligation.step_10",
+    "range": {
+      "end": {
+        "column": 125,
+        "line": 32
+      },
+      "start": {
+        "column": 4,
+        "line": 32
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "Convex ℝ V",
+    "tag": "obligation.step_11",
+    "range": {
+      "end": {
+        "column": 29,
+        "line": 33
+      },
+      "start": {
+        "column": 4,
+        "line": 33
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y x₁ : E), x₁ ∈ V → ∀ x₂ ∈ V, ‖phi y x₁ - phi y x₂‖ ≤ 1 / 2 * ‖x₁ - x₂‖",
+    "tag": "obligation.step_12",
+    "range": {
+      "end": {
+        "column": 95,
+        "line": 34
+      },
+      "start": {
+        "column": 4,
+        "line": 34
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y : E), contracts (phi y) V",
+    "tag": "obligation.step_13",
+    "range": {
+      "end": {
+        "column": 47,
+        "line": 35
+      },
+      "start": {
+        "column": 4,
+        "line": 35
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y x₁ : E),\n  x₁ ∈ V →\n    ∀ x₂ ∈ V,\n      phi y x₁ = x₁ → phi y x₂ = x₂ → ‖x₁ - x₂‖ = ‖phi y x₁ - phi y x₂‖ ∧ ‖phi y x₁ - phi y x₂‖ ≤ 1 / 2 * ‖x₁ - x₂‖",
+    "tag": "obligation.step_14",
+    "range": {
+      "end": {
+        "column": 165,
+        "line": 39
+      },
+      "start": {
+        "column": 6,
+        "line": 39
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y x₁ : E), x₁ ∈ V → ∀ x₂ ∈ V, phi y x₁ = x₁ → phi y x₂ = x₂ → x₁ = x₂",
+    "tag": "obligation.step_15",
+    "range": {
+      "end": {
+        "column": 89,
+        "line": 40
+      },
+      "start": {
+        "column": 6,
+        "line": 40
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y : E), {x | x ∈ V ∧ phi y x = x}.Subsingleton",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 41
+      },
+      "start": {
+        "column": 6,
+        "line": 41
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y : E), {x | x ∈ V ∧ f x = y}.Subsingleton",
+    "tag": "obligation.step_16",
+    "range": {
+      "end": {
+        "column": 62,
+        "line": 42
+      },
+      "start": {
+        "column": 4,
+        "line": 42
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "InjOn f V",
+    "tag": "obligation.step_17",
+    "range": {
+      "end": {
+        "column": 28,
+        "line": 43
+      },
+      "start": {
+        "column": 4,
+        "line": 43
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ g, MapsTo g W V ∧ InvOn g f V W",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 62,
+        "line": 45
+      },
+      "start": {
+        "column": 4,
+        "line": 45
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y₀ ∈ W, ∃! x₀, x₀ ∈ V ∧ f x₀ = y₀",
+    "tag": "obligation.step_18",
+    "range": {
+      "end": {
+        "column": 60,
+        "line": 47
+      },
+      "start": {
+        "column": 6,
+        "line": 47
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y₀ ∈ W, ∃ r, 0 < r ∧ C y₀ r ⊆ V",
+    "tag": "obligation.step_19",
+    "range": {
+      "end": {
+        "column": 58,
+        "line": 49
+      },
+      "start": {
+        "column": 6,
+        "line": 49
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ y₀ ∈ W, ∃ r, 0 < r ∧ C y₀ r ⊆ V ∧ ∀ (y : E), near y₀ r y → y ∈ W) → IsOpen W",
+    "tag": "obligation.step_20",
+    "range": {
+      "end": {
+        "column": 102,
+        "line": 51
+      },
+      "start": {
+        "column": 6,
+        "line": 51
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y₀ ∈ W,\n  ∀ (r : ℝ),\n    0 < r →\n      C y₀ r ⊆ V →\n        ∀ (y : E), near y₀ r y → ∀ x₁ ∈ C y₀ r, ‖phi y x₁ - g y₀‖ ≤ ‖phi y x₁ - phi y (g y₀)‖ + ‖phi y (g y₀) - g y₀‖",
+    "tag": "obligation.step_21",
+    "range": {
+      "end": {
+        "column": 172,
+        "line": 52
+      },
+      "start": {
+        "column": 6,
+        "line": 52
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y₀ ∈ W,\n  ∀ (r : ℝ),\n    0 < r →\n      C y₀ r ⊆ V →\n        ∀ (y : E),\n          near y₀ r y →\n            ∀ x₁ ∈ C y₀ r, ‖phi y x₁ - phi y (g y₀)‖ + ‖phi y (g y₀) - g y₀‖ ≤ 1 / 2 * ‖x₁ - g y₀‖ + ‖R (y - y₀)‖",
+    "tag": "obligation.step_22",
+    "range": {
+      "end": {
+        "column": 195,
+        "line": 53
+      },
+      "start": {
+        "column": 6,
+        "line": 53
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y₀ ∈ W,\n  ∀ (r : ℝ),\n    0 < r →\n      C y₀ r ⊆ V →\n        ∀ (y : E), near y₀ r y → ∀ x₁ ∈ C y₀ r, 1 / 2 * ‖x₁ - g y₀‖ + ‖R (y - y₀)‖ ≤ 1 / 2 * r + ‖R‖ * ‖y - y₀‖",
+    "tag": "obligation.step_23",
+    "range": {
+      "end": {
+        "column": 176,
+        "line": 54
+      },
+      "start": {
+        "column": 6,
+        "line": 54
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y₀ ∈ W,\n  ∀ (r : ℝ),\n    0 < r →\n      C y₀ r ⊆ V →\n        ∀ (y : E),\n          near y₀ r y →\n            ∀ x₁ ∈ C y₀ r,\n              1 / 2 * r + ‖R‖ * ‖y - y₀‖ < 1 / 2 * r + ‖R‖ * (r / (2 * ‖R‖)) ∧ 1 / 2 * r + ‖R‖ * (r / (2 * ‖R‖)) = r",
+    "tag": "obligation.step_24",
+    "range": {
+      "end": {
+        "column": 219,
+        "line": 55
+      },
+      "start": {
+        "column": 6,
+        "line": 55
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y₀ ∈ W,\n  ∀ (r : ℝ),\n    0 < r →\n      C y₀ r ⊆ V →\n        ∀ (y : E), near y₀ r y → MapsTo (phi y) (C y₀ r) (Metric.ball (g y₀) r) ∧ Metric.ball (g y₀) r ⊆ C y₀ r",
+    "tag": "obligation.step_25",
+    "range": {
+      "end": {
+        "column": 162,
+        "line": 56
+      },
+      "start": {
+        "column": 6,
+        "line": 56
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y₀ ∈ W, ∀ (r : ℝ), 0 < r → C y₀ r ⊆ V → ∀ (y : E), near y₀ r y → contracts (phi y) (C y₀ r)",
+    "tag": "obligation.step_26",
+    "range": {
+      "end": {
+        "column": 110,
+        "line": 57
+      },
+      "start": {
+        "column": 6,
+        "line": 57
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (S : Set E), IsClosed S → IsComplete S",
+    "tag": "obligation.step_27",
+    "range": {
+      "end": {
+        "column": 59,
+        "line": 58
+      },
+      "start": {
+        "column": 6,
+        "line": 58
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y₀ ∈ W, ∀ (r : ℝ), IsComplete (C y₀ r)",
+    "tag": "obligation.step_28",
+    "range": {
+      "end": {
+        "column": 59,
+        "line": 59
+      },
+      "start": {
+        "column": 6,
+        "line": 59
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y₀ ∈ W, ∀ (r : ℝ), 0 < r → C y₀ r ⊆ V → ∀ (y : E), near y₀ r y → ∃ x ∈ C y₀ r, phi y x = x",
+    "tag": "obligation.step_29",
+    "range": {
+      "end": {
+        "column": 109,
+        "line": 60
+      },
+      "start": {
+        "column": 6,
+        "line": 60
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y₀ ∈ W, ∀ (r : ℝ), 0 < r → C y₀ r ⊆ V → ∀ (y : E), near y₀ r y → ∀ x ∈ C y₀ r, phi y x = x → f x = y",
+    "tag": "obligation.step_30",
+    "range": {
+      "end": {
+        "column": 119,
+        "line": 61
+      },
+      "start": {
+        "column": 6,
+        "line": 61
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y₀ ∈ W, ∀ (r : ℝ), 0 < r → C y₀ r ⊆ V → ∀ (y : E), near y₀ r y → y ∈ f '' C y₀ r ∧ f '' C y₀ r ⊆ f '' V ∧ f '' V = W",
+    "tag": "obligation.step_31",
+    "range": {
+      "end": {
+        "column": 139,
+        "line": 62
+      },
+      "start": {
+        "column": 6,
+        "line": 62
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "IsOpen W",
+    "tag": "obligation.step_32",
+    "range": {
+      "end": {
+        "column": 29,
+        "line": 63
+      },
+      "start": {
+        "column": 6,
+        "line": 63
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "IsOpen W",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 64
+      },
+      "start": {
+        "column": 6,
+        "line": 64
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "BijOn f V W",
+    "tag": "obligation.step_33",
+    "range": {
+      "end": {
+        "column": 36,
+        "line": 69
+      },
+      "start": {
+        "column": 10,
+        "line": 69
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y k : E), valid y k → ∃! x, x ∈ V ∧ f x = y",
+    "tag": "obligation.step_34",
+    "range": {
+      "end": {
+        "column": 73,
+        "line": 70
+      },
+      "start": {
+        "column": 10,
+        "line": 70
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y k : E), valid y k → ∃! h, h ≠ 0 ∧ g y + h ∈ V ∧ f (g y + h) = y + k",
+    "tag": "obligation.step_35",
+    "range": {
+      "end": {
+        "column": 99,
+        "line": 72
+      },
+      "start": {
+        "column": 10,
+        "line": 72
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y k : E), valid y k → f (g y) = y ∧ f (g y + inc y k) = y + k",
+    "tag": "obligation.step_36",
+    "range": {
+      "end": {
+        "column": 91,
+        "line": 73
+      },
+      "start": {
+        "column": 10,
+        "line": 73
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y k : E), valid y k → g y = g y ∧ g (y + k) = g y + inc y k",
+    "tag": "obligation.step_37",
+    "range": {
+      "end": {
+        "column": 91,
+        "line": 74
+      },
+      "start": {
+        "column": 10,
+        "line": 74
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y ∈ W, contracts (phi y) V",
+    "tag": "obligation.step_38",
+    "range": {
+      "end": {
+        "column": 53,
+        "line": 77
+      },
+      "start": {
+        "column": 10,
+        "line": 77
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y k : E),\n  valid y k →\n    phi y (g y + inc y k) - phi y (g y) = inc y k + R (f (g y) - f (g y + inc y k)) ∧\n      inc y k + R (f (g y) - f (g y + inc y k)) = inc y k - R k",
+    "tag": "obligation.step_39",
+    "range": {
+      "end": {
+        "column": 205,
+        "line": 78
+      },
+      "start": {
+        "column": 10,
+        "line": 78
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y k : E),\n  valid y k →\n    ‖inc y k - R k‖ = ‖phi y (g y + inc y k) - phi y (g y)‖ ∧\n      ‖phi y (g y + inc y k) - phi y (g y)‖ ≤ 1 / 2 * ‖g y + inc y k - g y‖ ∧\n        1 / 2 * ‖g y + inc y k - g y‖ = ‖inc y k‖ / 2",
+    "tag": "obligation.step_40",
+    "range": {
+      "end": {
+        "column": 259,
+        "line": 79
+      },
+      "start": {
+        "column": 10,
+        "line": 79
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y k : E), valid y k → ‖inc y k‖ - ‖R k‖ ≤ 1 / 2 * ‖inc y k‖",
+    "tag": "obligation.step_41",
+    "range": {
+      "end": {
+        "column": 95,
+        "line": 80
+      },
+      "start": {
+        "column": 10,
+        "line": 80
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y k : E), valid y k → ‖inc y k‖ ≤ 2 * ‖R k‖ ∧ 2 * ‖R k‖ ≤ 2 * ‖R‖ * ‖k‖",
+    "tag": "obligation.step_42",
+    "range": {
+      "end": {
+        "column": 99,
+        "line": 81
+      },
+      "start": {
+        "column": 10,
+        "line": 81
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y ∈ W, Tendsto (inc y) (𝓝[≠] 0) (𝓝 0)",
+    "tag": "obligation.step_43",
+    "range": {
+      "end": {
+        "column": 76,
+        "line": 82
+      },
+      "start": {
+        "column": 10,
+        "line": 82
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y ∈ W, g y ∈ V ∧ (fderiv ℝ f (g y)).IsInvertible",
+    "tag": "obligation.step_44",
+    "range": {
+      "end": {
+        "column": 75,
+        "line": 83
+      },
+      "start": {
+        "column": 10,
+        "line": 83
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y k : E), valid y k → ‖g (y + k) - g y - (B y) k‖ / ‖k‖ = ‖inc y k - (B y) k‖ / ‖k‖",
+    "tag": "obligation.step_45",
+    "range": {
+      "end": {
+        "column": 113,
+        "line": 86
+      },
+      "start": {
+        "column": 12,
+        "line": 86
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y k : E), valid y k → ‖inc y k - (B y) k‖ / ‖k‖ = ‖inc y k - (B y) (f (g y + inc y k) - f (g y))‖ / ‖k‖",
+    "tag": "obligation.step_46",
+    "range": {
+      "end": {
+        "column": 139,
+        "line": 87
+      },
+      "start": {
+        "column": 12,
+        "line": 87
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y k : E),\n  valid y k →\n    ‖inc y k - (B y) (f (g y + inc y k) - f (g y))‖ / ‖k‖ =\n      ‖(B y) (f (g y + inc y k) - f (g y) - (fderiv ℝ f (g y)) (inc y k))‖ / ‖k‖",
+    "tag": "obligation.step_47",
+    "range": {
+      "end": {
+        "column": 190,
+        "line": 88
+      },
+      "start": {
+        "column": 12,
+        "line": 88
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y k : E),\n  valid y k →\n    ‖(B y) (f (g y + inc y k) - f (g y) - (fderiv ℝ f (g y)) (inc y k))‖ / ‖k‖ ≤\n      ‖B y‖ * (‖inc y k‖ / ‖k‖) * (‖f (g y + inc y k) - f (g y) - (fderiv ℝ f (g y)) (inc y k)‖ / ‖inc y k‖)",
+    "tag": "obligation.step_48",
+    "range": {
+      "end": {
+        "column": 245,
+        "line": 89
+      },
+      "start": {
+        "column": 12,
+        "line": 89
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y k : E),\n  valid y k →\n    ‖B y‖ * (‖inc y k‖ / ‖k‖) * (‖f (g y + inc y k) - f (g y) - (fderiv ℝ f (g y)) (inc y k)‖ / ‖inc y k‖) ≤\n      2 * ‖B y‖ * ‖R‖ * (‖f (g y + inc y k) - f (g y) - (fderiv ℝ f (g y)) (inc y k)‖ / ‖inc y k‖)",
+    "tag": "obligation.step_49",
+    "range": {
+      "end": {
+        "column": 269,
+        "line": 90
+      },
+      "start": {
+        "column": 12,
+        "line": 90
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y ∈ W, Tendsto (inc y) (𝓝[≠] 0) (𝓝 0)",
+    "tag": "obligation.step_50",
+    "range": {
+      "end": {
+        "column": 78,
+        "line": 91
+      },
+      "start": {
+        "column": 12,
+        "line": 91
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y ∈ W,\n  Tendsto (fun k => 2 * ‖B y‖ * ‖R‖ * (‖f (g y + inc y k) - f (g y) - (fderiv ℝ f (g y)) (inc y k)‖ / ‖inc y k‖))\n    (𝓝[≠] 0) (𝓝 0)",
+    "tag": "obligation.step_51",
+    "range": {
+      "end": {
+        "column": 188,
+        "line": 92
+      },
+      "start": {
+        "column": 12,
+        "line": 92
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y ∈ W, Tendsto (fun k => ‖g (y + k) - g y - (B y) k‖ / ‖k‖) (𝓝[≠] 0) (𝓝 0)",
+    "tag": "obligation.step_52",
+    "range": {
+      "end": {
+        "column": 119,
+        "line": 93
+      },
+      "start": {
+        "column": 12,
+        "line": 93
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y ∈ W, HasFDerivAt g (B y) y",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 20,
+        "line": 94
+      },
+      "start": {
+        "column": 12,
+        "line": 94
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y ∈ W, fderiv ℝ g y = B y",
+    "tag": "obligation.step_53",
+    "range": {
+      "end": {
+        "column": 52,
+        "line": 95
+      },
+      "start": {
+        "column": 10,
+        "line": 95
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ y ∈ W, DifferentiableAt ℝ g y ∧ fderiv ℝ g y = (fderiv ℝ f (g y)).inverse",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 18,
+        "line": 96
+      },
+      "start": {
+        "column": 10,
+        "line": 96
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ V, fderiv ℝ g (f x) = (fderiv ℝ f x).inverse",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 97
+      },
+      "start": {
+        "column": 8,
+        "line": 97
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "DifferentiableOn ℝ g W",
+    "tag": "obligation.step_54",
+    "range": {
+      "end": {
+        "column": 43,
+        "line": 98
+      },
+      "start": {
+        "column": 6,
+        "line": 98
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn g W ∧ MapsTo g W V",
+    "tag": "obligation.step_55",
+    "range": {
+      "end": {
+        "column": 54,
+        "line": 100
+      },
+      "start": {
+        "column": 8,
+        "line": 100
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn (fderiv ℝ f) V",
+    "tag": "obligation.step_56",
+    "range": {
+      "end": {
+        "column": 50,
+        "line": 101
+      },
+      "start": {
+        "column": 8,
+        "line": 101
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn (fun X => X.inverse) {X | X.IsInvertible}",
+    "tag": "obligation.step_57",
+    "range": {
+      "end": {
+        "column": 101,
+        "line": 102
+      },
+      "start": {
+        "column": 8,
+        "line": 102
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ y ∈ W, fderiv ℝ g y = (fderiv ℝ f (g y)).inverse) ∧ ContinuousOn (fderiv ℝ g) W",
+    "tag": "obligation.step_58",
+    "range": {
+      "end": {
+        "column": 105,
+        "line": 103
+      },
+      "start": {
+        "column": 8,
+        "line": 103
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "DifferentiableOn ℝ g W ∧ ContinuousOn (fderiv ℝ g) W",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 104
+      },
+      "start": {
+        "column": 8,
+        "line": 104
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContDiffOn ℝ 1 g W",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 105
+      },
+      "start": {
+        "column": 6,
+        "line": 105
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ V W,\n  IsOpen V ∧\n    IsOpen W ∧\n      p ∈ V ∧\n        V ⊆ U ∧\n          f '' V = W ∧\n            InjOn f V ∧\n              ∃ g,\n                MapsTo g W V ∧ InvOn g f V W ∧ ContDiffOn ℝ 1 g W ∧ ∀ x ∈ V, fderiv ℝ g (f x) = (fderiv ℝ f x).inverse",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 12,
+        "line": 106
+      },
+      "start": {
+        "column": 4,
+        "line": 106
+      }
+    },
+    "origin": "tactic"
+  }
+]

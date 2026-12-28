@@ -1,0 +1,104 @@
+Controlled mathematics 1.
+Open `Set`.
+Open `Function`.
+Open `Classical`.
+Context.
+Define `yardSquare (o : ℕ × ℕ) (s : ℕ) : Set (ℕ × ℕ)` as `{z | o.1 ≤ z.1 ∧ z.1 < o.1 + s ∧ o.2 ≤ z.2 ∧ z.2 < o.2 + s}`.
+Define `yard (n : ℕ) : Set (ℕ × ℕ)` as `yardSquare (0, 0) (2^n)`.
+Define `centralCells (n : ℕ) : Set (ℕ × ℕ)` as `if n = 0 then {(0, 0)} else yardSquare (2^(n-1)-1, 2^(n-1)-1) 2`.
+Define `ellTile (t : Set (ℕ × ℕ)) : Prop` as `∃ o z : ℕ × ℕ, z ∈ yardSquare o 2 ∧ t = yardSquare o 2 \ {z}`.
+Define `laysTiles (R : Set (ℕ × ℕ)) (C : Set (Set (ℕ × ℕ))) : Prop` as `(∀ t ∈ C, ellTile t ∧ t ⊆ R) ∧ (∀ z ∈ R, ∃! t, t ∈ C ∧ z ∈ t)`.
+Define `tileable (R : Set (ℕ × ℕ)) : Prop` as `∃ C, laysTiles R C`.
+Define `centerYard (n : ℕ) : Prop` as `∃ b ∈ centralCells n, tileable (yard n \ {b})`.
+Define `anyYard (n : ℕ) : Prop` as `∀ b ∈ yard n, tileable (yard n \ {b})`.
+Define `origins (n : ℕ) : Set (ℕ × ℕ)` as `{q | (q.1 = 0 ∨ q.1 = 2^n) ∧ (q.2 = 0 ∨ q.2 = 2^n)}`.
+Define `partYard (n : ℕ) (q : ℕ × ℕ) : Set (ℕ × ℕ)` as `yardSquare q (2^n)`.
+Define `quadrantOf (n : ℕ) (b : ℕ × ℕ) : ℕ × ℕ` as `(if b.1 < 2^n then 0 else 2^n, if b.2 < 2^n then 0 else 2^n)`.
+Define `tempCells (n : ℕ) (b : ℕ × ℕ) : Set (ℕ × ℕ)` as `centralCells (n+1) \ partYard n (quadrantOf n b)`.
+Define `reservedCells (n : ℕ) (b : ℕ × ℕ) : Set (ℕ × ℕ)` as `insert b (tempCells n b)`.
+Define `tileRegion (n : ℕ) (b q : ℕ × ℕ) : Set (ℕ × ℕ)` as `partYard n q \ reservedCells n b`.
+Define `centralCorner (n : ℕ) (q : ℕ × ℕ) : ℕ × ℕ` as `(if q.1 = 0 then 2^n-1 else 0, if q.2 = 0 then 2^n-1 else 0)`.
+Define `holeInPart (n : ℕ) (b q : ℕ × ℕ) : ℕ × ℕ` as `if q = quadrantOf n b then (b.1-q.1,b.2-q.2) else centralCorner n q`.
+Define `moveTiles (q : ℕ × ℕ) (C : Set (Set (ℕ × ℕ))) : Set (Set (ℕ × ℕ))` as `(fun t : Set (ℕ × ℕ) => (fun z : ℕ × ℕ => (q.1+z.1, q.2+z.2)) '' t) '' C`.
+Define `yardAlgorithm : ℕ → (ℕ × ℕ) → Set (Set (ℕ × ℕ))` as `Nat.rec (motive := fun _ => (ℕ × ℕ) → Set (Set (ℕ × ℕ))) (fun _ => ∅) (fun n recFn b => insert (tempCells n b) (⋃ q ∈ origins n, moveTiles q (recFn (holeInPart n b q))))`.
+Define `yardBoundary (n : ℕ) : Set (ℕ × ℕ)` as `{b ∈ yard n | b.1 = 0 ∨ b.2 = 0 ∨ b.1+1 = 2^n ∨ b.2+1 = 2^n}`.
+Define `hasDrawing {k : ℕ} (G : SimpleGraph (Fin k)) : Prop` as `∃ (v : Fin k → ℝ × ℝ) (e : Fin k → Fin k → ℝ → ℝ × ℝ), Function.Injective v ∧ (∀ i j, G.Adj i j → i < j → ContinuousOn (e i j) (Set.Icc 0 1) ∧ Set.InjOn (e i j) (Set.Icc 0 1) ∧ e i j 0 = v i ∧ e i j 1 = v j ∧ (∀ l t, t ∈ Set.Ioo (0 : ℝ) 1 → e i j t ≠ v l)) ∧ ∀ i j l m, G.Adj i j → i < j → G.Adj l m → l < m → (i,j) ≠ (l,m) → Disjoint (e i j '' Set.Ioo 0 1) (e l m '' Set.Ioo 0 1)`.
+Define `listColorable {k : ℕ} (G : SimpleGraph (Fin k)) (r : ℕ) : Prop` as `∀ L : Fin k → Finset ℕ, (∀ i, (L i).card = r) → ∃ f : Fin k → ℕ, (∀ i, f i ∈ L i) ∧ (∀ i j, G.Adj i j → f i ≠ f j)`.
+Argument.
+Explanation "5.1.5 A More Challenging Example".
+Explanation "During the development of MIT’s famous Stata Center, as costs rose further and further beyond budget, some radical fundraising ideas were proposed.".
+We have for every `s : ℕ`, `(yardSquare (0, 0) s).ncard = s^2`.
+We have for every `n : ℕ`, `yard n = yardSquare (0,0) (2^n) ∧ (centralCells n).Nonempty ∧ centralCells n ⊆ yard n`.
+We have `yard 3 = yardSquare (0,0) 8`.
+We have `centralCells 0 = yard 0 ∧ (yard 0).ncard = 1 ∧ ∀ n : ℕ, 0 < n → (centralCells n).ncard = 4`.
+We have for every `R C`, if `laysTiles R C`, then for every `t ∈ C`, `ellTile t`.
+We have `(yard 3).ncard = 8*8`.
+We have `ellTile {(0,0),(0,1),(1,0)} ∧ ∀ t, ellTile t → t.ncard = 3`.
+We have `centerYard 2`.
+Explanation "But what about for larger values of $n$?".
+Explanation "Is there a way to tile a $2^n\\times2^n$ courtyard with L-shaped tiles around a statue in the center?".
+Explanation "Let’s try to prove that this is so.".
+We must show for every `n : ℕ`, there exists `b ∈ centralCells n` such that `tileable (yard n \ {b})`.
+We have `(centerYard 0 ∧ (∀ n : ℕ, centerYard n → centerYard (n+1))) → ∀ n : ℕ, centerYard n`.
+We have for every `n : ℕ`, `centerYard n ↔ ∃ b ∈ centralCells n, tileable (yard n \ {b})`.
+We have `yard 0 = {(0,0)} ∧ (0,0) ∈ centralCells 0`.
+We have `centerYard 0`.
+We have `laysTiles (yard 0 \ {(0,0)}) ∅`.
+Prove `weakStep : ∀ n : ℕ, centerYard n → centerYard (n+1)`.
+Introduce `n ih`.
+Conclude.
+End proof.
+Explanation "Now we’re in trouble!".
+We have there exists `n : ℕ` such that there exists `b ∈ centralCells (n+1)` such that `holeInPart n b (quadrantOf n b) ∉ centralCells n`.
+We have `(∀ n : ℕ, ∀ b ∈ centralCells (n+1), holeInPart n b (quadrantOf n b) = centralCorner n (quadrantOf n b)) ∧ (3,3) ∈ centralCells 3 ∧ (3,3) ∉ centralCells 2`.
+We have there exists `b ∈ centralCells 2` such that there exists `C` such that `laysTiles (yard 2 \ {b}) C ∧ C.ncard = 5`.
+Explanation "We haven’t figured out how to bridge the gap between $P(n)$ and $P(n+1)$.".
+Explanation "So if we’re going to prove Theorem 5.1.2 by induction, we’re going to need some other induction hypothesis than simply the statement about $n$ that we’re trying to prove.".
+We have for every `Q : ℕ → Prop`, `(∀ n, Q n → centerYard n) → (∀ n, Q n) → ∀ n, centerYard n`.
+We have for every `n : ℕ`, `anyYard n ↔ ∀ b ∈ yard n, tileable (yard n \ {b})`.
+We have for every `n : ℕ`, if `anyYard n`, then for every `b ∈ centralCells n`, `tileable (yard n \ {b})`.
+Explanation "This advice may sound bizarre: “If you can’t prove something, try to prove something grander!”".
+Explanation "But for induction arguments, this makes sense.".
+We have `(∀ n : ℕ, anyYard n → anyYard (n+1)) → ∀ n : ℕ, anyYard n → centerYard (n+1)`.
+Explanation "Let’s see how this plays out in the case of courtyard tiling.".
+We have `(anyYard 0 ∧ (∀ n : ℕ, anyYard n → anyYard (n+1))) → ∀ n : ℕ, anyYard n`.
+Define `P : ℕ → Prop` as `anyYard`.
+We have for every `n : ℕ`, `(P n ↔ ∀ b ∈ yard n, tileable (yard n \ {b})) ∧ (P n → centerYard n)`.
+We have `(∀ b ∈ yard 0, yard 0 \ {b} = ∅) ∧ P 0`.
+Prove `strongStep : ∀ n : ℕ, P n → P (n+1)`.
+Introduce `n ih`.
+We have for every `b ∈ yard n`, `tileable (yard n \ {b})`.
+Introduce `b hb`.
+We have `(origins n).ncard = 4 ∧ yard (n+1) = ⋃ q ∈ origins n, partYard n q`.
+We have `(2:ℕ)^(n+1)/2 = 2^n`.
+We have `∃! q, q ∈ origins n ∧ b ∈ partYard n q`.
+We have `quadrantOf n b ∈ origins n ∧ b ∈ partYard n (quadrantOf n b)`.
+We have for every `q ∈ origins n`, `(centralCells (n+1) ∩ partYard n q).ncard = 1`.
+Define `X : Set (ℕ × ℕ)` as `tempCells n b`.
+We have `X = centralCells (n+1) \ partYard n (quadrantOf n b) ∧ X.ncard = 3`.
+We have for every `q ∈ origins n`, `(reservedCells n b ∩ partYard n q).ncard = 1`.
+We have `quadrantOf n b = (2^n,2^n) → X = {(2^n-1,2^n-1),(2^n-1,2^n),(2^n,2^n-1)}`.
+Choose `⟨C, hC⟩` such that there exists `C : (ℕ × ℕ) → Set (Set (ℕ × ℕ))` such that for every `q ∈ origins n`, `laysTiles (tileRegion n b q) (C q)`.
+We have for every `q ∈ origins n`, for every `r ∈ origins n`, if `q ≠ r`, then `Disjoint (partYard n q) (partYard n r) ∧ ∀ t ∈ C q, ∀ u ∈ C r, Disjoint t u`.
+We have `laysTiles (yard (n+1) \ {b}) (insert X (⋃ q ∈ origins n, C q))`.
+We have there exists `z ∈ centralCells (n+1)` such that `X = centralCells (n+1) \ {z} ∧ ellTile X`.
+We have `b ∉ X ∧ (yard (n+1) \ {b}) \ (⋃ q ∈ origins n, tileRegion n b q) = X`.
+Conclude.
+End proof.
+We have for every `n : ℕ`, if `P n`, then for every `b ∈ yard (n+1)`, `tileable (yard (n+1) \ {b})`.
+We have for every `m : ℕ`, `P m`.
+We have for every `n : ℕ`, `(centralCells n).Nonempty ∧ (∀ b ∈ centralCells n, tileable (yard n \ {b}))`.
+Explanation "This proof has two nice properties.".
+We have for every `n : ℕ`, for every `b ∈ yard n`, `laysTiles (yard n \ {b}) (yardAlgorithm n b)`.
+We have for every `n : ℕ`, for every `b ∈ yardBoundary n`, `tileable (yard n \ {b})`.
+Explanation "Strengthening the induction hypothesis is often a good move when an induction proof won’t go through.".
+We have for every `Q : ℕ → Prop`, if `Q 0`, then `(∀ n, Q n → Q (n+1)) → ∀ n, Q n`.
+Explanation "Sometimes finding just the right induction hypothesis requires trial, error, and insight.".
+We have for every `k : ℕ`, for every `G : SimpleGraph (Fin k)`, if `hasDrawing G`, then `listColorable G 5`.
+Explanation "Then, in 1994, Carsten Thomassen gave an induction proof simple enough to explain on a napkin.".
+Explanation "The key turned out to be finding an extremely clever induction hypothesis; with that in hand, completing the argument was easy!".
+We have for every `k : ℕ`, for every `G : SimpleGraph (Fin k)`, if `listColorable G 5`, then `G.Colorable 5`.
+We have `(∀ k : ℕ, ∀ G : SimpleGraph (Fin k), hasDrawing G → G.Colorable 4 ∧ G.Colorable 5) ∧ ∃ k : ℕ, ∃ G : SimpleGraph (Fin k), hasDrawing G ∧ ¬ listColorable G 4`.
+Explanation "If this all sounds like nonsense, don’t panic.".
+Explanation "We’ll discuss graphs, planarity, and coloring in Part II of the text.".
+End.

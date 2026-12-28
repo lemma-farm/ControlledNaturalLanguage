@@ -1,0 +1,190 @@
+Controlled mathematics 1.
+Open `Set`.
+Open `Function`.
+Open `Classical`.
+Context.
+Define `leafSet {D : Type} (T : D → Option (D × D)) : Set D` as `{x | T x = none}`.
+Define `branchSet {D : Type} (T : D → Option (D × D)) : Set D` as `{x | (T x).isSome = true}`.
+Define `leftTree {D : Type} (T : D → Option (D × D)) (x : ↥(branchSet T)) : D` as `((T x.val).get x.property).1`.
+Define `rightTree {D : Type} (T : D → Option (D × D)) (x : ↥(branchSet T)) : D` as `((T x.val).get x.property).2`.
+Define `takeBranch {D : Type} (T : D → Option (D × D)) (x : D) (f : Bool) : Option D` as `(T x).map (fun c => if f then c.2 else c.1)`.
+Define `walkTree {D : Type} (T : D → Option (D × D)) (x : D) (p : List Bool) : Option D` as `p.foldr (fun f y => y.bind (fun z => takeBranch T z f)) (some x)`.
+Define `treesBelow {D : Type} (T : D → Option (D × D)) (x : D) : Set D` as `{z | ∃ p : List Bool, walkTree T x p = some z}`.
+Define `properBelow {D : Type} (T : D → Option (D × D)) (x : D) : Set D` as `{z | ∃ p : List Bool, p ≠ [] ∧ walkTree T x p = some z}`.
+Define `finiteSuffix (f : ℕ → Bool) (n : ℕ) : List Bool` as `(List.range (n+1)).reverse.map f`.
+Define `isRoute {D : Type} (T : D → Option (D × D)) (x : D) (f : ℕ → Bool) : Prop` as `∀ n : ℕ, ∃ z ∈ branchSet T, walkTree T x (finiteSuffix f n) = some z`.
+Define `longRoute {D : Type} (T : D → Option (D × D)) (x : D) : Prop` as `∃ f : ℕ → Bool, isRoute T x f`.
+Define `sharedBelow {D : Type} (T : D → Option (D × D)) (x : D) : Prop` as `∃ (p q : List Bool) (y : D), p ≠ q ∧ walkTree T x p = some y ∧ walkTree T x q = some y`.
+Define `finTree {D : Type} (T : D → Option (D × D)) : Set D` as `{x | ¬ longRoute T x ∧ ¬ sharedBelow T x}`.
+Define `treeClosed {D : Type} (T : D → Option (D × D)) (C : Set D) : Prop` as `leafSet T ⊆ C ∧ ∀ x l r, T x = some (l,r) → l ∈ C → r ∈ C → Disjoint (treesBelow T l) (treesBelow T r) → x ∈ C`.
+Define `recTree {D : Type} (T : D → Option (D × D)) : Set D` as `{x | ∀ C : Set D, treeClosed T C → x ∈ C}`.
+Define `treeSize {D : Type} (T : D → Option (D × D)) (x : D) : ℕ∞` as `(treesBelow T x).encard`.
+Define `preferLeft {D : Type} (T : D → Option (D × D)) (x : D) : Bool` as `if ∃ y, takeBranch T x false = some y ∧ y ∉ recTree T then false else true`.
+Define `descendTree {D : Type} (T : D → Option (D × D)) (x : D) : D` as `(takeBranch T x (preferLeft T x)).getD x`.
+Define `searchDiagram : ℝ → Option (ℝ × ℝ)` as `fun x => if x = 6.8 then some (Real.pi, 8) else if x = Real.pi then some (3, 4.9) else if x = 8 then some (7, 9) else if x = 3 then some (0.5, 3.1) else if x = 4.9 then some (3.7, 5) else if x = 0.5 then some (0.4, 0.6) else if x = 3.7 then some (3.2, 4) else none`.
+Define `searchOrdered (B : ℝ → Option (ℝ × ℝ)) (x : ℝ) : Prop` as `∀ z ∈ treesBelow B x, ∀ l r, B z = some (l,r) → (∀ y ∈ treesBelow B l, y < z) ∧ (∀ y ∈ treesBelow B r, z < y)`.
+Define `skewDiagram (n : ℕ) (u : ℕ × Bool) : Option ((ℕ × Bool) × (ℕ × Bool))` as `if u.2 = false ∧ u.1 < n then some ((u.1,true),(u.1+1,false)) else none`.
+Define `skewLabel (u : ℕ × Bool) : ℝ` as `(u.1 : ℝ) + (if u.2 then 1/2 else 0)`.
+Define `heapTree (n : ℕ) : Option (ℕ × ℕ)` as `some (2*n+1, 2*n+2)`.
+Define `loopTree (_x : Unit) : Option (Unit × Unit)` as `some ((),())`.
+Define `twinTree (x : Bool) : Option (Bool × Bool)` as `if x then some (false,false) else none`.
+Argument.
+Explanation "7.6.1 Binary Branching".
+We have for every `x : D`, `T x = none ∨ ∃ l r, T x = some (l,r)`.
+Explanation "Allowing more than two branches is important in some applications, but binary branching is most common and is enough to illustrate all the important ideas.".
+Explanation "There are lots of ways to represent trees as a computer data structure—or a mathematical set—but we will take an abstract approach that will enable us, largely, to understand binary trees without worrying about how they are represented.".
+Fix `(D : Type) (T : D → Option (D × D))`.
+Explanation "A crucial property of a binary branching tree is whether or not it is a leaf.".
+We have for every `x : D`, `Nonempty (Decidable (T x = none))`.
+Define `isLeaf : D → Prop` as `fun x => T x = none`.
+We have for every `x : D`, `x ∈ leafSet T ↔ isLeaf x`.
+We have `leafSet T = {x | isLeaf x}`.
+We have for every `x : D`, if `x ∉ leafSet T`, then there exists `l r` such that `T x = some (l,r)`.
+We have for every `x : ↥(branchSet T)`, `T x.val = some (leftTree T x, rightTree T x)`.
+We have `branchSet T = Set.univ \ leafSet T`.
+Define `left : ↥(branchSet T) → D` as `leftTree T`.
+Define `right : ↥(branchSet T) → D` as `rightTree T`.
+We have for every `x : ↥(branchSet T)`, `takeBranch T x.val false = some (left x) ∧ takeBranch T x.val true = some (right x)`.
+Explanation "Subtrees".
+We have for every `(B : ℝ → Option (ℝ × ℝ)) (x : ℝ)`, if `searchOrdered B x`, then for every `y ∈ treesBelow B x`, `searchOrdered B y`.
+Define `selectors : Type` as `List Bool`.
+We have `searchOrdered searchDiagram 6.8 ∧ (treesBelow searchDiagram 6.8).ncard = 15`.
+Define `demo : List Bool` as `[true,false,false]`.
+We have `demo.length = 3 ∧ (walkTree searchDiagram 6.8 demo).isSome = true`.
+We have `takeBranch searchDiagram 6.8 false = some Real.pi`.
+We have `takeBranch searchDiagram Real.pi false = some 3 ∧ takeBranch searchDiagram 3 true = some 3.1`.
+We have `((takeBranch searchDiagram 6.8 false).bind (fun x => takeBranch searchDiagram x false)).bind (fun x => takeBranch searchDiagram x true) = some 3.1`.
+We have for every `(x y : D) (p : List Bool) (f : Bool)`, if `takeBranch T x f = some y`, then `walkTree T x (p ++ [f]) = walkTree T y p`.
+We have for every `(x : D) (p : List Bool)`, `walkTree T x p = p.foldr (fun f y => y.bind (fun z => takeBranch T z f)) (some x)`.
+We have `walkTree searchDiagram 6.8 demo = some 3.1`.
+We have for every `(x y : D) (p q : List Bool)`, if `walkTree T x p = some y`, then if `y ∈ leafSet T`, then if `q ≠ []`, then `walkTree T x (q ++ p) = none`.
+We have `walkTree searchDiagram 6.8 [true,true] = some 9 ∧ 9 ∈ leafSet searchDiagram ∧ walkTree searchDiagram 6.8 [false,true,true] = none`.
+We have for every `x ∈ leafSet T`, `takeBranch T x false = none ∧ takeBranch T x true = none`.
+Explanation "There’s a technicality worth noting here that can be confusing.".
+Explanation "When people talk about trees they normally mean the whole tree structure of the kind shown in Figures 7.1 and 7.2 above.".
+We have for every `n : ℕ`, `(∀ i : ℕ, i < n → skewDiagram n (i,false) = some ((i,true),(i+1,false)) ∧ skewDiagram n (i,true) = none ∧ skewLabel (i,true) = (i : ℝ) + 1/2) ∧ walkTree (skewDiagram n) (0,false) (List.replicate n true) = some (n,false) ∧ skewDiagram n (n,false) = none`.
+Explanation "In this section, that’s not what “tree” means.".
+We have for every `x : D`, `walkTree T x [] = some x`.
+We have for every `(x y : D) (p : List Bool)`, if `walkTree T x p = some y`, then `y ∈ treesBelow T x`.
+We have for every `x : D`, for every `p : List Bool`, for every `f : Bool`, `walkTree T x (f::p) = (walkTree T x p).bind (fun z => takeBranch T z f)`.
+We have for every `(f : Bool) (p : List Bool)`, `[f] ++ p = f::p`.
+We have `(true :: demo) = [true,true,false,false]`.
+We have `demo ++ [true] = [true,false,false,true] ∧ (demo ++ [true]).length = 4`.
+We have for every `(x : D) (p : List Bool)`, `walkTree T x p = none ∨ ∃ z : D, walkTree T x p = some z`.
+We have for every `x : D`, `walkTree T x [] = some x`.
+We have for every `x : D`, `([] : List Bool).length = 0 ∧ walkTree T x [] = some x`.
+We have for every `(x y : D) (f : Bool) (p : List Bool)`, if `walkTree T x p = some y`, then if `y ∈ branchSet T`, then `walkTree T x (f::p) = takeBranch T y f`.
+We have for every `(x : D) (f : Bool) (p : List Bool)`, `(walkTree T x p = none ∨ ∃ y ∈ leafSet T, walkTree T x p = some y) → walkTree T x (f::p) = none`.
+We have for every `x : D`, `treesBelow T x = Set.range (fun p : {q : List Bool // (walkTree T x q).isSome = true} => (walkTree T x p.val).get p.property)`.
+Explanation "More precisely,".
+We have for every `x : D`, `treesBelow T x = {y | ∃ p : List Bool, walkTree T x p = some y}`.
+Explanation "⁶ An alternative Constructor case could have been".
+We have for every `(x : ↥(branchSet T)) (p : List Bool) (f : Bool)`, `walkTree T x.val (p ++ [f]) = walkTree T (if f then right x else left x) p`.
+We have for every `x : D`, `properBelow T x = {y | ∃ p : List Bool, p ≠ [] ∧ walkTree T x p = some y}`.
+We have for every `x : D`, `treesBelow T x = properBelow T x ∪ {x}`.
+We have for every `(x : D) (p : List Bool)`, if `p ≠ []`, then if `walkTree T x p = some x`, then `x ∈ properBelow T x ∩ ({x} : Set D)`.
+Explanation "There are a couple of obvious facts about paths and subtrees that we might just take for granted but are worth saying explicitly.".
+We have for every `x l r`, `T x = some (l,r) → ∀ y ∈ properBelow T x, y ∈ treesBelow T l ∨ y ∈ treesBelow T r`.
+We have for every `x ∈ leafSet T`, `properBelow T x = ∅`.
+We have for every `x l r`, `T x = some (l,r) → properBelow T x = treesBelow T l ∪ treesBelow T r`.
+We have for every `x l r`, `T x = some (l,r) → treesBelow T x = {x} ∪ treesBelow T l ∪ treesBelow T r`.
+We have for every `x y z f p`, if `takeBranch T x f = some y`, then if `walkTree T x (p ++ [f]) = some z`, then `z ∈ treesBelow T y`.
+We have for every `x : D`, for every `y ∈ treesBelow T x`, `treesBelow T y ⊆ treesBelow T x`.
+We have for every `x : D`, for every `y ∈ properBelow T x`, `treesBelow T y ⊆ properBelow T x`.
+We have for every `x y z p q`, if `walkTree T x p = some y`, then if `walkTree T y q = some z`, then `walkTree T x (q ++ p) = some z`.
+We have for every `p q : List Bool`, if `0 < p.length`, then `0 < (q ++ p).length`.
+Explanation "7.6.2 Binary Trees".
+Explanation "Although we’ve called the elements of $\\mathrm{BBTr}$ binary branching “trees,” the abstract way we defined $\\mathrm{BBTr}$ allows some weird stuff to happen.".
+We have `() ∈ properBelow loopTree ()`.
+We have `(∀ n : ℕ, n ∉ properBelow heapTree n) ∧ (treesBelow heapTree 0).Infinite`.
+We have for every `n : ℕ`, `takeBranch heapTree n false = some (2*n+1) ∧ takeBranch heapTree n true = some (2*n+2)`.
+We have `treesBelow heapTree 0 = Set.univ ∧ (treesBelow heapTree 0).Infinite`.
+We have for every `(x : D) (p q : List Bool)`, `walkTree T x (q ++ p) = (walkTree T x p).bind (fun y => walkTree T y q)`.
+We have for every `x y z p q`, if `p ≠ []`, then if `q ≠ []`, then if `walkTree T x p = some y`, then if `walkTree T y q = some z`, then `y ∈ properBelow T x ∧ z ∈ properBelow T y ∧ z ∈ properBelow T x`.
+We have `leafSet heapTree = ∅ ∧ isRoute heapTree 0 (fun _ => false)`.
+We have for every `x : D`, if `(x ∈ properBelow T x ∨ (treesBelow T x).Infinite)`, then `longRoute T x`.
+We have for every `x : D`, if `¬ longRoute T x`, then `x ∉ properBelow T x ∧ (treesBelow T x).Finite ∧ ∀ f : ℕ → Bool, ∃ n : ℕ, ¬ ∃ y ∈ branchSet T, walkTree T x (finiteSuffix f n) = some y`.
+We have for every `(f : ℕ → Bool) (n : ℕ)`, `(finiteSuffix f n).length = n+1`.
+We have for every `(x : D) (f : ℕ → Bool)`, `isRoute T x f ↔ ∀ n : ℕ, ∃ y ∈ branchSet T, walkTree T x (finiteSuffix f n) = some y`.
+Explanation "But there’s still a problem.".
+We have `¬ longRoute twinTree true ∧ sharedBelow twinTree true`.
+We have `takeBranch twinTree true false = some false ∧ takeBranch twinTree true true = some false`.
+We have for every `x : D`, `sharedBelow T x ↔ ∃ (p q : List Bool) (y : D), p ≠ q ∧ walkTree T x p = some y ∧ walkTree T x q = some y`.
+We have `(∀ p : List Bool, (walkTree searchDiagram 7 p).isSome = (walkTree searchDiagram 9 p).isSome) ∧ (7 : ℝ) ≠ 9 ∧ ¬ sharedBelow searchDiagram 8`.
+Explanation "Sharing of subtrees can be very useful in getting a compact representation of a tree, but it seriously complicates adding or removing values from search trees, so we will forbid sharing as well.".
+We have for every `x ∈ finTree T`, `¬ sharedBelow T x`.
+We have `finTree T = {x | ¬ longRoute T x ∧ ¬ sharedBelow T x}`.
+Explanation "There is also a simple way to define trees recursively.".
+We have `treeClosed T (recTree T) ∧ ∀ C : Set D, treeClosed T C → recTree T ⊆ C`.
+We have `leafSet T ⊆ recTree T`.
+We have for every `x l r`, `T x = some (l,r) → l ∈ recTree T → r ∈ recTree T → treesBelow T l ∩ treesBelow T r = ∅ → x ∈ recTree T`.
+We have `(∀ x ∈ recTree T, (treesBelow T x).Finite) ↔ ∀ x ∈ recTree T, treeSize T x < ⊤`.
+We have for every `x : D`, `treeSize T x = (treesBelow T x).encard`.
+Prove `finiteRec : ∀ x ∈ recTree T, treeSize T x < ⊤`.
+We have if `treeClosed T {x | treeSize T x < ⊤}`, then for every `x ∈ recTree T`, `treeSize T x < ⊤`.
+We have for every `x ∈ leafSet T`, `treesBelow T x = {x} ∧ treeSize T x = 1 ∧ treeSize T x < ⊤`.
+Prove `finiteJoin : ∀ x l r, T x = some (l,r) → treeSize T l < ⊤ → treeSize T r < ⊤ → treeSize T x < ⊤`.
+Introduce `x l r hx hl hr`.
+We have `treeSize T x ≤ 1 + treeSize T l + treeSize T r ∧ 1 + treeSize T l + treeSize T r < ⊤`.
+Conclude.
+End proof.
+Conclude.
+End proof.
+We have for every `x l r`, `T x = some (l,r) → (({x} : Set D) ∪ treesBelow T l ∪ treesBelow T r).encard ≤ 1 + (treesBelow T l).encard + (treesBelow T r).encard`.
+We have for every `x : D`, `(¬ longRoute T x ∧ ¬ sharedBelow T x) ↔ x ∈ recTree T`.
+Explanation "It takes a bit of ingenuity to prove this.".
+We must show `finTree T = recTree T`.
+Prove `recursiveSound : recTree T ⊆ finTree T`.
+We have if `treeClosed T (recTree T ∩ finTree T)`, then `recTree T ⊆ finTree T`.
+We have for every `x ∈ leafSet T`, `properBelow T x = ∅ ∧ ¬ longRoute T x ∧ ¬ sharedBelow T x`.
+Prove `joinSound : ∀ x l r, T x = some (l,r) → l ∈ recTree T → r ∈ recTree T → Disjoint (treesBelow T l) (treesBelow T r) → l ∈ finTree T → r ∈ finTree T → x ∈ finTree T`.
+Introduce `x l r hx hl hr hd`.
+Introduce `ihl ihr`.
+We have `(¬ longRoute T l ∧ ¬ sharedBelow T l) ∧ (¬ longRoute T r ∧ ¬ sharedBelow T r)`.
+We have `treeSize T x = 1 + treeSize T l + treeSize T r`.
+We have for every `f : ℕ → Bool`, if `isRoute T x f`, then `isRoute T (if f 0 then r else l) (fun n => f (n+1))`.
+We have for every `(f : ℕ → Bool) (n : ℕ)`, `finiteSuffix f (n+1) = finiteSuffix (fun i => f (i+1)) n ++ [f 0]`.
+We have `¬ longRoute T x`.
+Prove `noSharing : ¬ sharedBelow T x`.
+We have `x ∉ treesBelow T l ∧ x ∉ treesBelow T r ∧ x ∉ properBelow T x`.
+We have `(∃ p : List Bool, p ≠ [] ∧ walkTree T x p = some x) → longRoute T x`.
+We have if `sharedBelow T x`, then `¬ Disjoint (treesBelow T l) (treesBelow T r)`.
+Conclude.
+End proof.
+Conclude.
+End proof.
+Conclude.
+End proof.
+We have for every `x y f p q z`, if `takeBranch T x f = some y`, then if `p ++ [f] ≠ q ++ [f]`, then if `walkTree T x (p ++ [f]) = some z`, then if `walkTree T x (q ++ [f]) = some z`, then `p ≠ q ∧ walkTree T y p = some z ∧ walkTree T y q = some z`.
+Prove `recursiveComplete : finTree T ⊆ recTree T`.
+Prove `contrapositive : ∀ x : D, x ∉ recTree T → longRoute T x ∨ sharedBelow T x`.
+Introduce `x hn`.
+We have `x ∉ leafSet T`.
+Choose `⟨l, r, hx⟩` such that there exists `l r` such that `T x = some (l,r)`.
+We have if `¬ Disjoint (treesBelow T l) (treesBelow T r)`, then `sharedBelow T x`.
+We have for every `p q : List Bool`, for every `y : D`, if `walkTree T l p = some y`, then if `walkTree T r q = some y`, then `p ++ [false] ≠ q ++ [true] ∧ walkTree T x (p ++ [false]) = some y ∧ walkTree T x (q ++ [true]) = some y`.
+Prove `separated : Disjoint (treesBelow T l) (treesBelow T r) → longRoute T x ∨ sharedBelow T x`.
+Introduce `hd`.
+We have if `l ∈ recTree T`, then if `r ∈ recTree T`, then `x ∈ recTree T`.
+We have `¬ (l ∈ recTree T ∧ r ∈ recTree T)`.
+Choose `⟨f₀, y, hy⟩` such that there exists `(f₀ : Bool) (y : D)` such that `takeBranch T x f₀ = some y ∧ y ∉ recTree T`.
+We have for every `a b`, `T y = some (a,b) → ¬ Disjoint (treesBelow T a) (treesBelow T b) → sharedBelow T x`.
+We have for every `(p q : List Bool) (z : D)`, if `p ≠ q`, then if `walkTree T y p = some z`, then if `walkTree T y q = some z`, then `p ++ [f₀] ≠ q ++ [f₀] ∧ walkTree T x (p ++ [f₀]) = some z ∧ walkTree T x (q ++ [f₀]) = some z`.
+Prove `noSharedRoute : ¬ sharedBelow T x → longRoute T x`.
+Introduce `hns`.
+We have for every `a b`, `T y = some (a,b) → ¬ (a ∈ recTree T ∧ b ∈ recTree T)`.
+Choose `⟨f₁, z, hz⟩` such that there exists `(f₁ : Bool) (z : D)` such that `takeBranch T y f₁ = some z ∧ z ∉ recTree T`.
+We have if `¬ sharedBelow T z`, then if `¬ longRoute T z`, then there exists `(f₂ : Bool) (u : D)` such that `takeBranch T z f₂ = some u ∧ u ∉ recTree T`.
+We have for every `w : D`, if `w ∉ recTree T`, then if `¬ sharedBelow T w`, then `(∃ v, takeBranch T w (preferLeft T w) = some v ∧ v ∉ recTree T) ∧ ((∃ v, takeBranch T w false = some v ∧ v ∉ recTree T) → preferLeft T w = false)`.
+Define `f : ℕ → Bool` as `fun n => if n = 0 then f₀ else if n = 1 then f₁ else preferLeft T ((descendTree T)^[n-2] z)`.
+We have `isRoute T x f`.
+Conclude.
+End proof.
+Conclude.
+End proof.
+Conclude.
+End proof.
+Conclude.
+End proof.
+We have for every `x : D`, if `x ∉ recTree T`, then if `¬ sharedBelow T x`, then for every `n : ℕ`, `(descendTree T)^[n] x ∉ recTree T ∧ (descendTree T)^[n] x ∈ branchSet T`.
+End.

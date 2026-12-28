@@ -1,0 +1,2222 @@
+[
+  {
+    "target": "a < b → complexApprox 0 1 g₀ → complexApprox a b f",
+    "tag": "obligation.step_1",
+    "range": {
+      "end": {
+        "column": 70,
+        "line": 28
+      },
+      "start": {
+        "column": 6,
+        "line": 28
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "a < b →\n  ∀ (P : ℕ → Polynomial ℂ),\n    TendstoUniformlyOn (fun n x => Polynomial.eval (↑x) (P n)) g₀ atTop (Icc 0 1) →\n      ∃ R,\n        (∀ (n : ℕ) (t : ℝ),\n            Polynomial.eval (↑t) (R n) =\n              Polynomial.eval (↑((t - a) / (b - a))) (P n) + f a + ↑((t - a) / (b - a)) * (f b - f a)) ∧\n          TendstoUniformlyOn (fun n x => Polynomial.eval (↑x) (R n)) f atTop (Icc a b)",
+    "tag": "obligation.step_2",
+    "range": {
+      "end": {
+        "column": 371,
+        "line": 29
+      },
+      "start": {
+        "column": 6,
+        "line": 29
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g₀ 0 = 0 ∧ g₀ 1 = 0",
+    "tag": "obligation.step_3",
+    "range": {
+      "end": {
+        "column": 39,
+        "line": 30
+      },
+      "start": {
+        "column": 6,
+        "line": 30
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "Continuous g",
+    "tag": "obligation.step_4",
+    "range": {
+      "end": {
+        "column": 32,
+        "line": 32
+      },
+      "start": {
+        "column": 6,
+        "line": 32
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), 1 ≤ n → ∫ (x : ℝ) in -1..1, q n x = 1",
+    "tag": "obligation.step_5",
+    "range": {
+      "end": {
+        "column": 68,
+        "line": 35
+      },
+      "start": {
+        "column": 6,
+        "line": 35
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), 1 ≤ n → (∀ t ∈ Icc (-1) 1, q n t ≤ q n 0) ∧ q n 0 < q (n + 1) 0 ∧ ∫ (x : ℝ) in -1..1, q n x = 1",
+    "tag": "obligation.step_6",
+    "range": {
+      "end": {
+        "column": 130,
+        "line": 38
+      },
+      "start": {
+        "column": 6,
+        "line": 38
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "peakFamily q",
+    "tag": "obligation.step_7",
+    "range": {
+      "end": {
+        "column": 32,
+        "line": 39
+      },
+      "start": {
+        "column": 6,
+        "line": 39
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), 1 ≤ n → ∀ x ∈ Icc 0 1, p n x = ∫ (t : ℝ), g t * ↑(q n (x - t))",
+    "tag": "obligation.step_8",
+    "range": {
+      "end": {
+        "column": 100,
+        "line": 41
+      },
+      "start": {
+        "column": 6,
+        "line": 41
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ),\n  1 ≤ n →\n    ∀ x ∈ Icc 0 1, ∫ (t : ℝ) in x - 1..x + 1, q n (x - t) = 1 ∧ p n x = ∫ (t : ℝ) in x - 1..x + 1, g t * ↑(q n (x - t))",
+    "tag": "obligation.step_9",
+    "range": {
+      "end": {
+        "column": 161,
+        "line": 42
+      },
+      "start": {
+        "column": 6,
+        "line": 42
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (δ : ℝ), 0 < δ → δ < 1 → Tendsto (fun n => ∫ (t : ℝ) in -δ..δ, q n t) atTop (𝓝 1)",
+    "tag": "obligation.step_10",
+    "range": {
+      "end": {
+        "column": 98,
+        "line": 45
+      },
+      "start": {
+        "column": 6,
+        "line": 45
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ Icc 0 1, Tendsto (fun n => p n x) atTop (𝓝 (g x))",
+    "tag": "obligation.step_11",
+    "range": {
+      "end": {
+        "column": 84,
+        "line": 46
+      },
+      "start": {
+        "column": 6,
+        "line": 46
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (u : ℝ → ℝ), Continuous u → Tendsto (fun n => ∫ (t : ℝ) in -1..1, u t * q n t) atTop (𝓝 (u 0))",
+    "tag": "obligation.step_12",
+    "range": {
+      "end": {
+        "column": 115,
+        "line": 47
+      },
+      "start": {
+        "column": 6,
+        "line": 47
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (P : ℕ → Polynomial ℝ),\n  (peakFamily fun n t => Polynomial.eval t (P n)) →\n    TendstoUniformlyOn (fun n x => ∫ (t : ℝ) in 0..1, g t * ↑(Polynomial.eval (x - t) (P n))) g atTop (Icc 0 1)",
+    "tag": "obligation.step_13",
+    "range": {
+      "end": {
+        "column": 206,
+        "line": 48
+      },
+      "start": {
+        "column": 6,
+        "line": 48
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ Icc 0 1, ∀ (t : ℝ), g t ≠ 0 → |x - t| ≤ 1",
+    "tag": "obligation.step_14",
+    "range": {
+      "end": {
+        "column": 74,
+        "line": 50
+      },
+      "start": {
+        "column": 6,
+        "line": 50
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ coeff,\n  ∀ (n : ℕ),\n    (∀ (x t : ℝ), q n (x - t) = ∑ k ∈ Finset.range (2 * n + 1), Polynomial.eval t (coeff n k) * x ^ k) ∧\n      ∀ (k : ℕ), IntervalIntegrable (fun t => Polynomial.eval t (coeff n k)) volume 0 1",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 228,
+        "line": 51
+      },
+      "start": {
+        "column": 6,
+        "line": 51
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ) (x : ℝ), p n x = ∑ k ∈ Finset.range (2 * n + 1), coefP n k * ↑x ^ k",
+    "tag": "obligation.step_15",
+    "range": {
+      "end": {
+        "column": 103,
+        "line": 53
+      },
+      "start": {
+        "column": 6,
+        "line": 53
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : ℝ), ∫ (t : ℝ), g t ∂Measure.dirac x = g x",
+    "tag": "obligation.step_16",
+    "range": {
+      "end": {
+        "column": 63,
+        "line": 54
+      },
+      "start": {
+        "column": 6,
+        "line": 54
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), ∃ P, P.natDegree ≤ 2 * n ∧ ∀ (x : ℝ), p n x = Polynomial.eval (↑x) P",
+    "tag": "obligation.step_17",
+    "range": {
+      "end": {
+        "column": 103,
+        "line": 55
+      },
+      "start": {
+        "column": 6,
+        "line": 55
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (t : ℝ), (g t).im = 0) →\n  (∀ (n k : ℕ) (t : ℝ), (g t * ↑(Polynomial.eval t (coeff n k))).im = 0) ∧\n    (∀ (n k : ℕ), (coefP n k).im = 0) ∧ ∀ (n : ℕ), ∃ P, ∀ (x : ℝ), p n x = ↑(Polynomial.eval x P)",
+    "tag": "obligation.step_18",
+    "range": {
+      "end": {
+        "column": 224,
+        "line": 56
+      },
+      "start": {
+        "column": 6,
+        "line": 56
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ Icc 0 1, 1 - x ≤ 1 - x ^ 2",
+    "tag": "obligation.step_19",
+    "range": {
+      "end": {
+        "column": 63,
+        "line": 58
+      },
+      "start": {
+        "column": 8,
+        "line": 58
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ),\n  1 ≤ n →\n    (c n)⁻¹ = ∫ (x : ℝ) in -1..1, (1 - x ^ 2) ^ n ∧\n      ∫ (x : ℝ) in -1..1, (1 - x ^ 2) ^ n = 2 * ∫ (x : ℝ) in 0..1, (1 - x ^ 2) ^ n ∧\n        2 * ∫ (x : ℝ) in 0..1, (1 - x ^ 2) ^ n ≥ 2 * ∫ (x : ℝ) in 0..1, (1 - x) ^ n ∧\n          2 * ∫ (x : ℝ) in 0..1, (1 - x) ^ n = 2 / (↑n + 1)",
+    "tag": "obligation.step_20",
+    "range": {
+      "end": {
+        "column": 311,
+        "line": 59
+      },
+      "start": {
+        "column": 8,
+        "line": 59
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), 1 ≤ n → c n ≤ (↑n + 1) / 2 ∧ (↑n + 1) / 2 ≤ ↑n",
+    "tag": "obligation.step_21",
+    "range": {
+      "end": {
+        "column": 87,
+        "line": 60
+      },
+      "start": {
+        "column": 8,
+        "line": 60
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ),\n  1 ≤ n →\n    MonotoneOn (q n) (Icc (-1) 0) ∧\n      AntitoneOn (q n) (Icc 0 1) ∧\n        ∀ (δ : ℝ),\n          0 < δ →\n            δ < 1 →\n              ∀ (x : ℝ),\n                δ ≤ |x| → |x| ≤ 1 → q n x ≤ c n * (1 - δ ^ 2) ^ n ∧ c n * (1 - δ ^ 2) ^ n ≤ ↑n * (1 - δ ^ 2) ^ n",
+    "tag": "obligation.step_22",
+    "range": {
+      "end": {
+        "column": 240,
+        "line": 61
+      },
+      "start": {
+        "column": 8,
+        "line": 61
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (δ : ℝ), 0 < δ → δ < 1 → Tendsto (fun n => ↑n * (1 - δ ^ 2) ^ n) atTop (𝓝 0)",
+    "tag": "obligation.step_23",
+    "range": {
+      "end": {
+        "column": 108,
+        "line": 62
+      },
+      "start": {
+        "column": 8,
+        "line": 62
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (n : ℕ) (t : ℝ), q n t = q n (-t)) ∧ ∀ t ∉ Icc 0 1, g t = 0",
+    "tag": "obligation.step_24",
+    "range": {
+      "end": {
+        "column": 101,
+        "line": 63
+      },
+      "start": {
+        "column": 8,
+        "line": 63
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ),\n  1 ≤ n →\n    ∀ x ∈ Icc 0 1,\n      p n x = ∫ (t : ℝ) in -x..1 - x, g (x + t) * ↑(q n (-t)) ∧\n        ∫ (t : ℝ) in -x..1 - x, g (x + t) * ↑(q n (-t)) = ∫ (t : ℝ) in -1..1, g (x + t) * ↑(q n t)",
+    "tag": "obligation.step_25",
+    "range": {
+      "end": {
+        "column": 222,
+        "line": 64
+      },
+      "start": {
+        "column": 8,
+        "line": 64
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "IsCompact (Icc (-1) 2) ∧ ContinuousOn g (Icc (-1) 2) ∧ UniformContinuousOn g (Icc (-1) 2)",
+    "tag": "obligation.step_26",
+    "range": {
+      "end": {
+        "column": 126,
+        "line": 67
+      },
+      "start": {
+        "column": 10,
+        "line": 67
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ δ, 0 < δ ∧ δ < 1 ∧ ∀ x ∈ Icc (-1) 2, ∀ y ∈ Icc (-1) 2, |x - y| < δ → ‖g x - g y‖ < ε / 2",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 129,
+        "line": 68
+      },
+      "start": {
+        "column": 10,
+        "line": 68
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ M, 0 < M ∧ ∀ (x : ℝ), ‖g x‖ ≤ M",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 62,
+        "line": 69
+      },
+      "start": {
+        "column": 10,
+        "line": 69
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ N, 1 ≤ N ∧ ∀ n ≥ N, 4 * M * ↑n * (1 - δ ^ 2) ^ n < ε / 2",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 88,
+        "line": 70
+      },
+      "start": {
+        "column": 10,
+        "line": 70
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), 1 ≤ n → ∫ (x : ℝ) in -1..1, q n x = 1 ∧ ∀ t ∈ Icc (-1) 1, 0 ≤ q n t",
+    "tag": "obligation.step_27",
+    "range": {
+      "end": {
+        "column": 109,
+        "line": 71
+      },
+      "start": {
+        "column": 10,
+        "line": 71
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "‖p n x - g x‖ = ‖(∫ (t : ℝ) in -1..1, g (x + t) * ↑(q n t)) - g x * ∫ (t : ℝ) in -1..1, ↑(q n t)‖",
+    "tag": "obligation.step_28",
+    "range": {
+      "end": {
+        "column": 132,
+        "line": 75
+      },
+      "start": {
+        "column": 12,
+        "line": 75
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "‖p n x - g x‖ = ‖∫ (t : ℝ) in -1..1, (g (x + t) - g x) * ↑(q n t)‖",
+    "tag": "obligation.step_29",
+    "range": {
+      "end": {
+        "column": 96,
+        "line": 76
+      },
+      "start": {
+        "column": 12,
+        "line": 76
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "‖p n x - g x‖ ≤ ∫ (t : ℝ) in -1..1, err t",
+    "tag": "obligation.step_30",
+    "range": {
+      "end": {
+        "column": 68,
+        "line": 77
+      },
+      "start": {
+        "column": 12,
+        "line": 77
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∫ (t : ℝ) in -1..1, err t = ((∫ (t : ℝ) in -1..-δ, err t) + ∫ (t : ℝ) in -δ..δ, err t) + ∫ (t : ℝ) in δ..1, err t",
+    "tag": "obligation.step_31",
+    "range": {
+      "end": {
+        "column": 136,
+        "line": 78
+      },
+      "start": {
+        "column": 12,
+        "line": 78
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (m k : ℕ), coefP m k = ∫ (t : ℝ) in 0..1, g t * ↑(Polynomial.eval t (coeff m k))",
+    "tag": "obligation.step_32",
+    "range": {
+      "end": {
+        "column": 110,
+        "line": 79
+      },
+      "start": {
+        "column": 12,
+        "line": 79
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∫ (t : ℝ) in -1..1, err t ≤\n  ((2 * M * ∫ (t : ℝ) in -1..-δ, q n t) + ε / 2 * ∫ (t : ℝ) in -δ..δ, q n t) + 2 * M * ∫ (t : ℝ) in δ..1, q n t",
+    "tag": "obligation.step_33",
+    "range": {
+      "end": {
+        "column": 160,
+        "line": 80
+      },
+      "start": {
+        "column": 12,
+        "line": 80
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "((2 * M * ∫ (t : ℝ) in -1..-δ, q n t) + ε / 2 * ∫ (t : ℝ) in -δ..δ, q n t) + 2 * M * ∫ (t : ℝ) in δ..1, q n t ≤\n  2 * M * ↑n * (1 - δ ^ 2) ^ n * (1 - δ) + ε / 2 + 2 * M * ↑n * (1 - δ ^ 2) ^ n * (1 - δ)",
+    "tag": "obligation.step_34",
+    "range": {
+      "end": {
+        "column": 218,
+        "line": 81
+      },
+      "start": {
+        "column": 12,
+        "line": 81
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "2 * M * ↑n * (1 - δ ^ 2) ^ n * (1 - δ) + ε / 2 + 2 * M * ↑n * (1 - δ ^ 2) ^ n * (1 - δ) <\n    4 * M * ↑n * (1 - δ ^ 2) ^ n + ε / 2 ∧\n  4 * M * ↑n * (1 - δ ^ 2) ^ n + ε / 2 < ε",
+    "tag": "obligation.step_35",
+    "range": {
+      "end": {
+        "column": 192,
+        "line": 82
+      },
+      "start": {
+        "column": 12,
+        "line": 82
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "‖p n x - g x‖ < ε",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 20,
+        "line": 83
+      },
+      "start": {
+        "column": 12,
+        "line": 83
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ N, ∀ n ≥ N, ∀ x ∈ Icc 0 1, ‖p n x - g x‖ < ε",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 18,
+        "line": 84
+      },
+      "start": {
+        "column": 10,
+        "line": 84
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "TendstoUniformlyOn p g atTop (Icc 0 1)",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 85
+      },
+      "start": {
+        "column": 8,
+        "line": 85
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), (∃ Q, ∀ (x : ℝ), q n x = Polynomial.eval x Q) → ∃ P, ∀ (x : ℝ), p n x = Polynomial.eval (↑x) P",
+    "tag": "obligation.step_36",
+    "range": {
+      "end": {
+        "column": 131,
+        "line": 87
+      },
+      "start": {
+        "column": 6,
+        "line": 87
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), ((∀ (k : ℕ), ContDiff ℝ (↑k) (q n)) ∨ ∀ (k : ℕ), ContDiff ℝ (↑k) g) → ∀ (k : ℕ), ContDiff ℝ (↑k) (p n)",
+    "tag": "obligation.step_37",
+    "range": {
+      "end": {
+        "column": 119,
+        "line": 89
+      },
+      "start": {
+        "column": 6,
+        "line": 89
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n d : ℕ) (b : Fin (d + 1) → ℝ → ℂ) (r : ℝ → ℂ),\n  0 < d → b (Fin.last d) ≠ 0 → (solvesODE d b r fun x => ↑(q n x)) ∨ solvesODE d b r g → solvesODE d b r (p n)",
+    "tag": "obligation.step_38",
+    "range": {
+      "end": {
+        "column": 185,
+        "line": 90
+      },
+      "start": {
+        "column": 6,
+        "line": 90
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "complexApprox a b f",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 91
+      },
+      "start": {
+        "column": 6,
+        "line": 91
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "hasCountableDense C(↑(Icc a b), ℝ) → hasCountableDense C(↑(Icc a b), ℂ)",
+    "tag": "obligation.step_39",
+    "range": {
+      "end": {
+        "column": 100,
+        "line": 96
+      },
+      "start": {
+        "column": 6,
+        "line": 96
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "Dense (restrictedPolys a b)",
+    "tag": "obligation.step_40",
+    "range": {
+      "end": {
+        "column": 48,
+        "line": 97
+      },
+      "start": {
+        "column": 6,
+        "line": 97
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "restrictedPolys a b ⊆ closure (ratPolys a b) → Dense (ratPolys a b)",
+    "tag": "obligation.step_41",
+    "range": {
+      "end": {
+        "column": 88,
+        "line": 98
+      },
+      "start": {
+        "column": 6,
+        "line": 98
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "Countable ℚ ∧ Countable (Polynomial ℚ) ∧ (ratPolys a b).Countable",
+    "tag": "obligation.step_42",
+    "range": {
+      "end": {
+        "column": 86,
+        "line": 99
+      },
+      "start": {
+        "column": 6,
+        "line": 99
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "hasCountableDense C(↑(Icc 0 1), ℝ) → hasCountableDense C(↑(Icc a b), ℝ)",
+    "tag": "obligation.step_43",
+    "range": {
+      "end": {
+        "column": 106,
+        "line": 100
+      },
+      "start": {
+        "column": 6,
+        "line": 100
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ v, ∀ k ≤ n, |u k - ↑(v k)| < ε / (↑n + 1)",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 86,
+        "line": 105
+      },
+      "start": {
+        "column": 10,
+        "line": 105
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ Icc 0 1,\n  |P x - Q x| = |∑ k ∈ Finset.range (n + 1), (u k - ↑(v k)) * x ^ k| ∧\n    |∑ k ∈ Finset.range (n + 1), (u k - ↑(v k)) * x ^ k| ≤ ∑ k ∈ Finset.range (n + 1), |u k - ↑(v k)| * x ^ k ∧\n      ∑ k ∈ Finset.range (n + 1), |u k - ↑(v k)| * x ^ k ≤ ∑ k ∈ Finset.range (n + 1), |u k - ↑(v k)| ∧\n        ∑ k ∈ Finset.range (n + 1), |u k - ↑(v k)| < ∑ k ∈ Finset.range (n + 1), ε / (↑n + 1) ∧\n          ∑ k ∈ Finset.range (n + 1), ε / (↑n + 1) = ε",
+    "tag": "obligation.step_44",
+    "range": {
+      "end": {
+        "column": 495,
+        "line": 107
+      },
+      "start": {
+        "column": 10,
+        "line": 107
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ b, ∀ x ∈ Icc 0 1, |∑ k ∈ Finset.range (n + 1), u k * x ^ k - ∑ k ∈ Finset.range (n + 1), ↑(b k) * x ^ k| < ε",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 18,
+        "line": 108
+      },
+      "start": {
+        "column": 10,
+        "line": 108
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "restrictedPolys 0 1 ⊆ closure (ratPolys 0 1)",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 109
+      },
+      "start": {
+        "column": 8,
+        "line": 109
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "hasCountableDense C(↑(Icc a b), ℝ) ∧ hasCountableDense C(↑(Icc a b), ℂ)",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 110
+      },
+      "start": {
+        "column": 6,
+        "line": 110
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℝ), a ≤ b → Cardinal.mk C(↑(Icc a b), ℂ) = Cardinal.mk ℝ",
+    "tag": "obligation.step_45",
+    "range": {
+      "end": {
+        "column": 86,
+        "line": 111
+      },
+      "start": {
+        "column": 4,
+        "line": 111
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℝ), a < b → Cardinal.mk ℝ < Cardinal.mk (↑(Icc a b) → ℂ) ∧ Cardinal.mk (↑(Icc a b) → ℂ) = Cardinal.mk (Set ℝ)",
+    "tag": "obligation.step_46",
+    "range": {
+      "end": {
+        "column": 143,
+        "line": 112
+      },
+      "start": {
+        "column": 4,
+        "line": 112
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℝ), a < b → Cardinal.mk C(↑(Icc a b), ℂ) < Cardinal.mk (↑(Icc a b) → ℂ)",
+    "tag": "obligation.step_47",
+    "range": {
+      "end": {
+        "column": 105,
+        "line": 113
+      },
+      "start": {
+        "column": 4,
+        "line": 113
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "¬∀ (f : ℝ → ℂ),\n    ContinuousOn f (Icc (-1) 1) → complexApprox (-1) 1 f → ∃ c, ∀ x ∈ Icc (-1) 1, HasSum (fun k => c k * ↑x ^ k) (f x)",
+    "tag": "obligation.step_48",
+    "range": {
+      "end": {
+        "column": 177,
+        "line": 115
+      },
+      "start": {
+        "column": 4,
+        "line": 115
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (f : ℝ → ℂ), AnalyticAt ℝ f 0 → ∀ (k : ℕ), ContDiffAt ℝ (↑k) f 0",
+    "tag": "obligation.step_49",
+    "range": {
+      "end": {
+        "column": 78,
+        "line": 116
+      },
+      "start": {
+        "column": 4,
+        "line": 116
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(Continuous fun x => |x|) ∧ (realApprox (-1) 1 fun x => |x|) ∧ ¬DifferentiableAt ℝ (fun x => |x|) 0",
+    "tag": "obligation.step_50",
+    "range": {
+      "end": {
+        "column": 127,
+        "line": 117
+      },
+      "start": {
+        "column": 4,
+        "line": 117
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "¬∃ c, TendstoUniformlyOn (fun n x => ∑ k ∈ Finset.range (n + 1), c k * x ^ k) (fun x => |x|) atTop (Icc (-1) 1)",
+    "tag": "obligation.step_51",
+    "range": {
+      "end": {
+        "column": 155,
+        "line": 118
+      },
+      "start": {
+        "column": 4,
+        "line": 118
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ P,\n  TendstoUniformlyOn (fun n x => Polynomial.eval x (P n)) (fun x => |x|) atTop (Icc (-1) 1) ∧\n    ∃ m n, ∃ k ≤ m, k ≤ n ∧ (P m).coeff k ≠ (P n).coeff k",
+    "tag": "obligation.step_52",
+    "range": {
+      "end": {
+        "column": 186,
+        "line": 119
+      },
+      "start": {
+        "column": 4,
+        "line": 119
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn (fun x => |x|) (Icc (-a) a)",
+    "tag": "obligation.step_53",
+    "range": {
+      "end": {
+        "column": 65,
+        "line": 122
+      },
+      "start": {
+        "column": 6,
+        "line": 122
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ Q, TendstoUniformlyOn (fun n x => Polynomial.eval x (Q n)) (fun x => |x|) atTop (Icc (-a) a)",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 125,
+        "line": 123
+      },
+      "start": {
+        "column": 6,
+        "line": 123
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), Polynomial.eval 0 (P n) = 0",
+    "tag": "obligation.step_54",
+    "range": {
+      "end": {
+        "column": 46,
+        "line": 125
+      },
+      "start": {
+        "column": 6,
+        "line": 125
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ N, ∀ n ≥ N, ∀ x ∈ Icc (-a) a, |Polynomial.eval x (Q n) - |x|| < ε / 2",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 91,
+        "line": 128
+      },
+      "start": {
+        "column": 8,
+        "line": 128
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ n ≥ N, |Polynomial.eval 0 (Q n)| < ε / 2",
+    "tag": "obligation.step_55",
+    "range": {
+      "end": {
+        "column": 54,
+        "line": 129
+      },
+      "start": {
+        "column": 8,
+        "line": 129
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ n ≥ N,\n  ∀ x ∈ Icc (-a) a,\n    |Polynomial.eval x (P n) - |x|| = |Polynomial.eval x (Q n) - Polynomial.eval 0 (Q n) - |x|| ∧\n      |Polynomial.eval x (Q n) - Polynomial.eval 0 (Q n) - |x|| ≤\n          |Polynomial.eval x (Q n) - |x|| + |Polynomial.eval 0 (Q n)| ∧\n        |Polynomial.eval x (Q n) - |x|| + |Polynomial.eval 0 (Q n)| < ε / 2 + ε / 2 ∧ ε / 2 + ε / 2 = ε",
+    "tag": "obligation.step_56",
+    "range": {
+      "end": {
+        "column": 272,
+        "line": 130
+      },
+      "start": {
+        "column": 8,
+        "line": 130
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ N, ∀ n ≥ N, ∀ x ∈ Icc (-a) a, |Polynomial.eval x (P n) - |x|| < ε",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 131
+      },
+      "start": {
+        "column": 8,
+        "line": 131
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ P,\n  TendstoUniformlyOn (fun n x => Polynomial.eval x (P n)) (fun x => |x|) atTop (Icc (-a) a) ∧\n    ∀ (n : ℕ), Polynomial.eval 0 (P n) = 0",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 132
+      },
+      "start": {
+        "column": 6,
+        "line": 132
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℝ) (f : ℝ → ℂ),\n  ContinuousOn f (Icc a b) →\n    ∀ t ∈ Icc a b,\n      ∃ P,\n        TendstoUniformlyOn (fun n x => Polynomial.eval (↑x) (P n)) f atTop (Icc a b) ∧\n          ∀ (n : ℕ), Polynomial.eval (↑t) (P n) = f t",
+    "tag": "obligation.step_57",
+    "range": {
+      "end": {
+        "column": 220,
+        "line": 133
+      },
+      "start": {
+        "column": 4,
+        "line": 133
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℝ) (f : ℝ → ℂ) (S : Finset ℝ),\n  ContinuousOn f (Icc a b) →\n    ↑S ⊆ Icc a b →\n      ∃ P,\n        TendstoUniformlyOn (fun n x => Polynomial.eval (↑x) (P n)) f atTop (Icc a b) ∧\n          ∀ (n : ℕ), ∀ t ∈ S, Polynomial.eval (↑t) (P n) = f t",
+    "tag": "obligation.step_58",
+    "range": {
+      "end": {
+        "column": 253,
+        "line": 134
+      },
+      "start": {
+        "column": 4,
+        "line": 134
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℝ), a ≤ b → Dense (restrictedComplexPolys a b)",
+    "tag": "obligation.step_59",
+    "range": {
+      "end": {
+        "column": 72,
+        "line": 136
+      },
+      "start": {
+        "column": 4,
+        "line": 136
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (Y : Type) (S : Set (Y → ℂ)), complexAlgebra Y S → ∀ f ∈ S, ∀ g ∈ S, f + g ∈ S",
+    "tag": "obligation.step_60",
+    "range": {
+      "end": {
+        "column": 99,
+        "line": 141
+      },
+      "start": {
+        "column": 4,
+        "line": 141
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (Y : Type) (S : Set (Y → ℂ)), complexAlgebra Y S → ∀ f ∈ S, ∀ g ∈ S, f * g ∈ S",
+    "tag": "obligation.step_61",
+    "range": {
+      "end": {
+        "column": 99,
+        "line": 142
+      },
+      "start": {
+        "column": 4,
+        "line": 142
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (Y : Type) (S : Set (Y → ℂ)), complexAlgebra Y S → ∀ (c : ℂ), ∀ g ∈ S, c • g ∈ S",
+    "tag": "obligation.step_62",
+    "range": {
+      "end": {
+        "column": 99,
+        "line": 143
+      },
+      "start": {
+        "column": 4,
+        "line": 143
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (f g : C(X, ℂ)), IsLeast {c | 0 ≤ c ∧ ∀ (x : X), dist (f x) (g x) ≤ c} (dist f g)",
+    "tag": "obligation.step_63",
+    "range": {
+      "end": {
+        "column": 102,
+        "line": 145
+      },
+      "start": {
+        "column": 4,
+        "line": 145
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (f g : C(X, ℝ)), IsLeast {c | 0 ≤ c ∧ ∀ (x : X), dist (f x) (g x) ≤ c} (dist f g)",
+    "tag": "obligation.step_64",
+    "range": {
+      "end": {
+        "column": 102,
+        "line": 146
+      },
+      "start": {
+        "column": 4,
+        "line": 146
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (S : Set C(X, ℂ)) (f : C(X, ℂ)),\n  f ∈ closure S ↔ ∃ u, (∀ (n : ℕ), u n ∈ S) ∧ TendstoUniformly (fun n x => (u n) x) (⇑f) atTop",
+    "tag": "obligation.step_65",
+    "range": {
+      "end": {
+        "column": 149,
+        "line": 147
+      },
+      "start": {
+        "column": 4,
+        "line": 147
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℝ), a ≤ b → functionAlgebra ℂ (restrictedComplexPolys a b) ∧ closure (restrictedComplexPolys a b) = univ",
+    "tag": "obligation.step_66",
+    "range": {
+      "end": {
+        "column": 134,
+        "line": 150
+      },
+      "start": {
+        "column": 4,
+        "line": 150
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℝ), a ≤ b → Dense (restrictedComplexPolys a b)",
+    "tag": "obligation.step_67",
+    "range": {
+      "end": {
+        "column": 72,
+        "line": 151
+      },
+      "start": {
+        "column": 4,
+        "line": 151
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (S : Set C(X, ℂ)), functionAlgebra ℂ S → functionAlgebra ℂ (complexClosure S)",
+    "tag": "obligation.step_68",
+    "range": {
+      "end": {
+        "column": 96,
+        "line": 152
+      },
+      "start": {
+        "column": 4,
+        "line": 152
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (S : Set C(X, ℝ)), functionAlgebra ℝ S → functionAlgebra ℝ (realClosure S)",
+    "tag": "obligation.step_69",
+    "range": {
+      "end": {
+        "column": 93,
+        "line": 153
+      },
+      "start": {
+        "column": 4,
+        "line": 153
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (Y : Type) (S : Set (Y → ℂ)), separatesOn S ↔ ∀ (x y : Y), x ≠ y → ∃ f ∈ S, f x ≠ f y",
+    "tag": "obligation.step_70",
+    "range": {
+      "end": {
+        "column": 104,
+        "line": 155
+      },
+      "start": {
+        "column": 4,
+        "line": 155
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (Y : Type) (S : Set (Y → ℂ)), neverZeroTogether S ↔ ∀ (x : Y), ∃ f ∈ S, f x ≠ 0",
+    "tag": "obligation.step_71",
+    "range": {
+      "end": {
+        "column": 98,
+        "line": 156
+      },
+      "start": {
+        "column": 4,
+        "line": 156
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(fun x => 1) ∈ polysOn K S ∧ neverZeroTogether (polysOn K S)",
+    "tag": "obligation.step_72",
+    "range": {
+      "end": {
+        "column": 92,
+        "line": 160
+      },
+      "start": {
+        "column": 6,
+        "line": 160
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(fun x => ↑x) ∈ polysOn K S ∧ ∀ (x y : ↑S), x ≠ y → ↑x ≠ ↑y",
+    "tag": "obligation.step_73",
+    "range": {
+      "end": {
+        "column": 92,
+        "line": 161
+      },
+      "start": {
+        "column": 6,
+        "line": 161
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "separatesOn (polysOn K S)",
+    "tag": "obligation.step_74",
+    "range": {
+      "end": {
+        "column": 46,
+        "line": 162
+      },
+      "start": {
+        "column": 6,
+        "line": 162
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "separatesOn (polysOn K S) ∧ neverZeroTogether (polysOn K S)",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 163
+      },
+      "start": {
+        "column": 6,
+        "line": 163
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (m n : ℕ) (t : ℝ), Real.cos (↑m * t) * Real.cos (↑n * t) = Real.cos ((↑n + ↑m) * t) / 2 + Real.cos ((↑n - ↑m) * t) / 2",
+    "tag": "obligation.step_75",
+    "range": {
+      "end": {
+        "column": 145,
+        "line": 164
+      },
+      "start": {
+        "column": 4,
+        "line": 164
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "functionAlgebra ℝ cosineFamily",
+    "tag": "obligation.step_76",
+    "range": {
+      "end": {
+        "column": 49,
+        "line": 165
+      },
+      "start": {
+        "column": 4,
+        "line": 165
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∃ c, c ≠ 0 ∧ (fun x => c) ∈ cosineFamily) ∧ neverZeroTogether cosineFamily",
+    "tag": "obligation.step_77",
+    "range": {
+      "end": {
+        "column": 102,
+        "line": 166
+      },
+      "start": {
+        "column": 4,
+        "line": 166
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ f ∈ cosineFamily, ∀ (t : ℝ), f (-t) = f t",
+    "tag": "obligation.step_78",
+    "range": {
+      "end": {
+        "column": 60,
+        "line": 167
+      },
+      "start": {
+        "column": 4,
+        "line": 167
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a : ℝ), 0 < a → ∃ x ∈ Icc (-a) a, ∃ y ∈ Icc (-a) a, x ≠ y ∧ ∀ f ∈ cosineFamily, f x = f y",
+    "tag": "obligation.step_79",
+    "range": {
+      "end": {
+        "column": 109,
+        "line": 168
+      },
+      "start": {
+        "column": 4,
+        "line": 168
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "Real.cos ∈ cosineFamily ∧ InjOn Real.cos (Icc 0 Real.pi)",
+    "tag": "obligation.step_80",
+    "range": {
+      "end": {
+        "column": 79,
+        "line": 169
+      },
+      "start": {
+        "column": 4,
+        "line": 169
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ Icc 0 Real.pi, ∀ y ∈ Icc 0 Real.pi, x ≠ y → ∃ f ∈ cosineFamily, f x ≠ f y",
+    "tag": "obligation.step_81",
+    "range": {
+      "end": {
+        "column": 98,
+        "line": 170
+      },
+      "start": {
+        "column": 4,
+        "line": 170
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "functionAlgebra ℝ vanishing ∧ ∀ f ∈ vanishing, ∀ (x : ↑(Icc 0 1)), ↑x = 0 → f x = 0",
+    "tag": "obligation.step_82",
+    "range": {
+      "end": {
+        "column": 113,
+        "line": 172
+      },
+      "start": {
+        "column": 4,
+        "line": 172
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ f ∈ closure vanishing, ∀ (x : ↑(Icc 0 1)), ↑x = 0 → f x = 0) ∧ closure vanishing ≠ univ",
+    "tag": "obligation.step_83",
+    "range": {
+      "end": {
+        "column": 124,
+        "line": 173
+      },
+      "start": {
+        "column": 4,
+        "line": 173
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "functionAlgebra ℝ constants ∧ ∃ x y, x ≠ y ∧ ∀ f ∈ constants, f x = f y",
+    "tag": "obligation.step_84",
+    "range": {
+      "end": {
+        "column": 113,
+        "line": 175
+      },
+      "start": {
+        "column": 4,
+        "line": 175
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "closure constants = constants ∧ closure constants ≠ univ",
+    "tag": "obligation.step_85",
+    "range": {
+      "end": {
+        "column": 79,
+        "line": 176
+      },
+      "start": {
+        "column": 4,
+        "line": 176
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (K Y : Type) [inst : Field K] (S : Set (Y → K)),\n  functionAlgebra K S →\n    separatesOn S → neverZeroTogether S → ∀ (t : Finset Y) (v : Y → K), t.Nonempty → ∃ f ∈ S, ∀ x ∈ t, f x = v x",
+    "tag": "obligation.step_86",
+    "range": {
+      "end": {
+        "column": 193,
+        "line": 177
+      },
+      "start": {
+        "column": 4,
+        "line": 177
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ g ∈ S, g x ≠ g y",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 41,
+        "line": 180
+      },
+      "start": {
+        "column": 6,
+        "line": 180
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ h ∈ S, h x ≠ 0",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 39,
+        "line": 181
+      },
+      "start": {
+        "column": 6,
+        "line": 181
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ k ∈ S, k y ≠ 0",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 39,
+        "line": 182
+      },
+      "start": {
+        "column": 6,
+        "line": 182
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : Y),\n  f t = c * (g t * h t - g y * h t) / (g x * h x - g y * h x) + d * (g t * k t - g x * k t) / (g y * k y - g x * k y)",
+    "tag": "obligation.step_87",
+    "range": {
+      "end": {
+        "column": 145,
+        "line": 184
+      },
+      "start": {
+        "column": 6,
+        "line": 184
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(g x - g y) * h x ≠ 0 ∧ (g y - g x) * k y ≠ 0",
+    "tag": "obligation.step_88",
+    "range": {
+      "end": {
+        "column": 66,
+        "line": 185
+      },
+      "start": {
+        "column": 6,
+        "line": 185
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "f x = c ∧ f y = d",
+    "tag": "obligation.step_89",
+    "range": {
+      "end": {
+        "column": 38,
+        "line": 186
+      },
+      "start": {
+        "column": 6,
+        "line": 186
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "f ∈ S",
+    "tag": "obligation.step_90",
+    "range": {
+      "end": {
+        "column": 26,
+        "line": 187
+      },
+      "start": {
+        "column": 6,
+        "line": 187
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ f ∈ S, f x = c ∧ f y = d",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 188
+      },
+      "start": {
+        "column": 6,
+        "line": 188
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ M, 0 < M ∧ ∀ (x : X), |f x| ≤ M",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 58,
+        "line": 193
+      },
+      "start": {
+        "column": 6,
+        "line": 193
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ n c, 0 < n ∧ ∑ k ∈ Finset.Icc 1 n, c k * 0 ^ k = 0 ∧ ∀ y ∈ Icc (-M) M, ||y| - ∑ k ∈ Finset.Icc 1 n, c k * y ^ k| < ε",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 174,
+        "line": 196
+      },
+      "start": {
+        "column": 8,
+        "line": 196
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "functionAlgebra ℝ (closure A) ∧ ∑ k ∈ Finset.Icc 1 n, c k • f ^ k ∈ closure A",
+    "tag": "obligation.step_91",
+    "range": {
+      "end": {
+        "column": 102,
+        "line": 197
+      },
+      "start": {
+        "column": 8,
+        "line": 197
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : X), |f x| ≤ M ∧ ||f x| - ∑ k ∈ Finset.Icc 1 n, c k * f x ^ k| < ε",
+    "tag": "obligation.step_92",
+    "range": {
+      "end": {
+        "column": 101,
+        "line": 198
+      },
+      "start": {
+        "column": 8,
+        "line": 198
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ g ∈ closure A, ∀ (x : X), ||f x| - g x| < ε",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 199
+      },
+      "start": {
+        "column": 8,
+        "line": 199
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "|f| ∈ closure (closure A) ∧ IsClosed (closure A)",
+    "tag": "obligation.step_93",
+    "range": {
+      "end": {
+        "column": 69,
+        "line": 200
+      },
+      "start": {
+        "column": 6,
+        "line": 200
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "|f| ∈ closure A",
+    "tag": "obligation.step_94",
+    "range": {
+      "end": {
+        "column": 36,
+        "line": 201
+      },
+      "start": {
+        "column": 6,
+        "line": 201
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "|f| ∈ closure A",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 202
+      },
+      "start": {
+        "column": 6,
+        "line": 202
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : X), (f ⊔ g) x = max (f x) (g x) ∧ (f ⊓ g) x = min (f x) (g x)",
+    "tag": "obligation.step_95",
+    "range": {
+      "end": {
+        "column": 87,
+        "line": 205
+      },
+      "start": {
+        "column": 6,
+        "line": 205
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "f ⊔ g = (1 / 2) • (f + g) + (1 / 2) • |f - g| ∧ f ⊓ g = (1 / 2) • (f + g) - (1 / 2) • |f - g|",
+    "tag": "obligation.step_96",
+    "range": {
+      "end": {
+        "column": 138,
+        "line": 206
+      },
+      "start": {
+        "column": 6,
+        "line": 206
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "functionAlgebra ℝ (closure A) ∧ f ⊔ g ∈ closure A ∧ f ⊓ g ∈ closure A",
+    "tag": "obligation.step_97",
+    "range": {
+      "end": {
+        "column": 94,
+        "line": 207
+      },
+      "start": {
+        "column": 6,
+        "line": 207
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "f ⊔ g ∈ closure A ∧ f ⊓ g ∈ closure A",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 208
+      },
+      "start": {
+        "column": 6,
+        "line": 208
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (Y : Type) (s : Finset Y) (hs : s.Nonempty) (u : Y → C(X, ℝ)),\n  (∀ y ∈ s, u y ∈ closure A) → s.sup' hs u ∈ closure A ∧ s.inf' hs u ∈ closure A",
+    "tag": "obligation.step_98",
+    "range": {
+      "end": {
+        "column": 162,
+        "line": 209
+      },
+      "start": {
+        "column": 4,
+        "line": 209
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ u, ∀ (y : X), u y ∈ A ∧ (u y) x = f x ∧ (u y) y = f y",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 86,
+        "line": 212
+      },
+      "start": {
+        "column": 6,
+        "line": 212
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y : X),\n  (Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, _] fun t => (u y) t - f t) ∧\n    U y = (fun t => (u y) t - f t) ⁻¹' Ioi (-ε) ∧ IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (U y)",
+    "tag": "obligation.step_99",
+    "range": {
+      "end": {
+        "column": 122,
+        "line": 214
+      },
+      "start": {
+        "column": 6,
+        "line": 214
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y : X), y ∈ U y",
+    "tag": "obligation.step_100",
+    "range": {
+      "end": {
+        "column": 38,
+        "line": 215
+      },
+      "start": {
+        "column": 6,
+        "line": 215
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "⋃ y, U y = univ",
+    "tag": "obligation.step_101",
+    "range": {
+      "end": {
+        "column": 47,
+        "line": 216
+      },
+      "start": {
+        "column": 6,
+        "line": 216
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ s, s.Nonempty ∧ ⋃ y ∈ s, U y = univ",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 77,
+        "line": 217
+      },
+      "start": {
+        "column": 6,
+        "line": 217
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g ∈ closure A",
+    "tag": "obligation.step_102",
+    "range": {
+      "end": {
+        "column": 35,
+        "line": 219
+      },
+      "start": {
+        "column": 6,
+        "line": 219
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : X), (∃ y ∈ s, t ∈ U y ∧ (u y) t > f t - ε) ∧ g t > f t - ε",
+    "tag": "obligation.step_103",
+    "range": {
+      "end": {
+        "column": 83,
+        "line": 221
+      },
+      "start": {
+        "column": 6,
+        "line": 221
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (y : X), (u y) x = f x) ∧ g x = f x",
+    "tag": "obligation.step_104",
+    "range": {
+      "end": {
+        "column": 56,
+        "line": 222
+      },
+      "start": {
+        "column": 6,
+        "line": 222
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ g ∈ closure A, g x = f x ∧ ∀ (t : X), g t > f t - ε",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 223
+      },
+      "start": {
+        "column": 6,
+        "line": 223
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (f : C(X, ℝ)) (x : X) (ε : ℝ),\n  0 < ε →\n    ∃ g ∈ closure A,\n      g x = f x ∧\n        (∀ (t : X), f t - ε < g t) ∧\n          ∃ S, IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] S ∧ x ∈ S ∧ ∀ t ∈ S, |g t - f t| < ε",
+    "tag": "obligation.step_105",
+    "range": {
+      "end": {
+        "column": 173,
+        "line": 224
+      },
+      "start": {
+        "column": 4,
+        "line": 224
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ g, ∀ (x : X), g x ∈ closure A ∧ (g x) x = f x ∧ ∀ (t : X), (g x) t > f t - ε",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 109,
+        "line": 230
+      },
+      "start": {
+        "column": 8,
+        "line": 230
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : X), IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (V x)",
+    "tag": "obligation.step_106",
+    "range": {
+      "end": {
+        "column": 45,
+        "line": 232
+      },
+      "start": {
+        "column": 8,
+        "line": 232
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : X), (g x) x = f x ∧ x ∈ V x",
+    "tag": "obligation.step_107",
+    "range": {
+      "end": {
+        "column": 54,
+        "line": 233
+      },
+      "start": {
+        "column": 8,
+        "line": 233
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "⋃ x, V x = univ",
+    "tag": "obligation.step_108",
+    "range": {
+      "end": {
+        "column": 49,
+        "line": 234
+      },
+      "start": {
+        "column": 8,
+        "line": 234
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ s, s.Nonempty ∧ ⋃ x ∈ s, V x = univ",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 79,
+        "line": 235
+      },
+      "start": {
+        "column": 8,
+        "line": 235
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "φ ∈ closure A",
+    "tag": "obligation.step_109",
+    "range": {
+      "end": {
+        "column": 37,
+        "line": 237
+      },
+      "start": {
+        "column": 8,
+        "line": 237
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : X), φ t < f t + ε",
+    "tag": "obligation.step_110",
+    "range": {
+      "end": {
+        "column": 46,
+        "line": 238
+      },
+      "start": {
+        "column": 8,
+        "line": 238
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : X), (∀ (x : X), (g x) t > f t - ε) ∧ φ t > f t - ε",
+    "tag": "obligation.step_111",
+    "range": {
+      "end": {
+        "column": 75,
+        "line": 239
+      },
+      "start": {
+        "column": 8,
+        "line": 239
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : X), -ε < φ t - f t ∧ φ t - f t < ε",
+    "tag": "obligation.step_112",
+    "range": {
+      "end": {
+        "column": 63,
+        "line": 240
+      },
+      "start": {
+        "column": 8,
+        "line": 240
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ φ ∈ closure A, ∀ (t : X), |f t - φ t| < ε",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 241
+      },
+      "start": {
+        "column": 8,
+        "line": 241
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ φ ∈ closure A, ∀ (t : X), |f t - φ t| < ε",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 242
+      },
+      "start": {
+        "column": 6,
+        "line": 242
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (f : C(X, ℝ)) (ε : ℝ), 0 < ε → ∃ φ ∈ closure A, ∀ (t : X), |f t - φ t| < ε) → closure A = univ",
+    "tag": "obligation.step_113",
+    "range": {
+      "end": {
+        "column": 119,
+        "line": 243
+      },
+      "start": {
+        "column": 4,
+        "line": 243
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (f : C(X, ℝ)), f ∈ closure (closure A)) ∧ IsClosed (closure A) ∧ closure (closure A) = closure A",
+    "tag": "obligation.step_114",
+    "range": {
+      "end": {
+        "column": 117,
+        "line": 244
+      },
+      "start": {
+        "column": 4,
+        "line": 244
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "closure A = univ",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 12,
+        "line": 245
+      },
+      "start": {
+        "column": 4,
+        "line": 245
+      }
+    },
+    "origin": "tactic"
+  }
+]

@@ -1,0 +1,1397 @@
+[
+  {
+    "target": "∀ (q : SpreadData),\n  q.x ∈ indicesF q →\n    ∀ W ⊆ universeF q,\n      winnerF q q.x W ∈ eligibleF q q.x W ∧\n        chiF q q.x W = q.S (winnerF q q.x W) \\ W ∧ ∀ j ∈ eligibleF q q.x W, (chiF q q.x W).card ≤ (q.S j \\ W).card",
+    "tag": "obligation.step_1",
+    "range": {
+      "end": {
+        "column": 233,
+        "line": 111
+      },
+      "start": {
+        "column": 4,
+        "line": 111
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  q.x ∈ indicesF q →\n    ∀ W ⊆ universeF q, ∀ j ∈ eligibleF q q.x W, (q.S j \\ W).card = (chiF q q.x W).card → winnerF q q.x W ≤ j",
+    "tag": "obligation.step_2",
+    "range": {
+      "end": {
+        "column": 174,
+        "line": 112
+      },
+      "start": {
+        "column": 4,
+        "line": 112
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), ∀ S ⊆ Finset.range n, ∃ q, q.n = n ∧ q.ell = 2 ∧ q.S 0 = S ∧ q.S 1 = S",
+    "tag": "obligation.step_3",
+    "range": {
+      "end": {
+        "column": 125,
+        "line": 113
+      },
+      "start": {
+        "column": 4,
+        "line": 113
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), q.x ∈ indicesF q → ∀ W ⊆ universeF q, q.U ⊆ W → (chiF q q.x W).card ≤ (leftF q).card",
+    "tag": "obligation.step_4",
+    "range": {
+      "end": {
+        "column": 135,
+        "line": 114
+      },
+      "start": {
+        "column": 4,
+        "line": 114
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), q.x ∈ indicesF q → ∀ W ⊆ universeF q, chiF q q.x W ⊆ q.S q.x",
+    "tag": "obligation.step_5",
+    "range": {
+      "end": {
+        "column": 111,
+        "line": 115
+      },
+      "start": {
+        "column": 4,
+        "line": 115
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  q.x ∈ indicesF q → ∀ (W : Finset ℕ), W ⊆ universeF q → chiF q q.x W = ∅ ↔ ∃ j ∈ indicesF q, q.S j ⊆ W",
+    "tag": "obligation.step_6",
+    "range": {
+      "end": {
+        "column": 135,
+        "line": 116
+      },
+      "start": {
+        "column": 4,
+        "line": 116
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (β : ℝ),\n  targetF β →\n    ∀ (q : SpreadData),\n      q.β = β →\n        setupF q →\n          ∀ w ≤ q.n, q.γ * ↑q.n ≤ ↑w → (rateF (indicesF q ×ˢ sizesF q w) fun z => 0 < (chiF q z.1 z.2).card) < q.ε",
+    "tag": "obligation.step_7",
+    "range": {
+      "end": {
+        "column": 182,
+        "line": 117
+      },
+      "start": {
+        "column": 4,
+        "line": 117
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : ℕ) (E : ℕ → List Bool), prefixF (Finset.range t) E ↔ ∀ i < t, ∀ j < t, i ≠ j → ¬ancF (E i) (E j)",
+    "tag": "obligation.step_8",
+    "range": {
+      "end": {
+        "column": 121,
+        "line": 118
+      },
+      "start": {
+        "column": 4,
+        "line": 118
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : ℕ) (E : ℕ → List Bool), ∃ node, ∀ (i : Fin t), node i = E ↑i",
+    "tag": "obligation.step_9",
+    "range": {
+      "end": {
+        "column": 105,
+        "line": 119
+      },
+      "start": {
+        "column": 4,
+        "line": 119
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : ℕ), 0 < t → ∀ (E : ℕ → List Bool), prefixF (Finset.range t) E → ∀ i < t, ∀ j < t, ancF (E i) (E j) → i = j",
+    "tag": "obligation.step_10",
+    "range": {
+      "end": {
+        "column": 128,
+        "line": 120
+      },
+      "start": {
+        "column": 4,
+        "line": 120
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : ℕ) (p : ℕ → ℝ), distF t p → ∃ E, prefixF (Finset.range t) E ∧ prefixLenF t p E ≤ entropyF t p + 1",
+    "tag": "obligation.step_11",
+    "range": {
+      "end": {
+        "column": 138,
+        "line": 121
+      },
+      "start": {
+        "column": 4,
+        "line": 121
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : ℕ),\n  0 < t → ∀ (E : ℕ → List Bool), prefixF (Finset.range t) E → ∀ (p : ℕ → ℝ), distF t p → entropyF t p ≤ prefixLenF t p E",
+    "tag": "obligation.step_12",
+    "range": {
+      "end": {
+        "column": 142,
+        "line": 122
+      },
+      "start": {
+        "column": 4,
+        "line": 122
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : ℕ),\n  0 < t →\n    ∀ (E : ℕ → List Bool),\n      prefixF (Finset.range t) E →\n        (entropyF t fun x => 1 / ↑t) = bitsLog ↑t ∧ prefixLenF t (fun x => 1 / ↑t) E = avgLengthF t E",
+    "tag": "obligation.step_13",
+    "range": {
+      "end": {
+        "column": 180,
+        "line": 123
+      },
+      "start": {
+        "column": 4,
+        "line": 123
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (z : ℝ), bitsLog z = Real.log z / Real.log 2",
+    "tag": "obligation.step_14",
+    "range": {
+      "end": {
+        "column": 63,
+        "line": 125
+      },
+      "start": {
+        "column": 4,
+        "line": 125
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : ℕ), 0 < t → ∀ (E : ℕ → List Bool), prefixF (Finset.range t) E → ∃ len, ∀ i < t, len i = (E i).length",
+    "tag": "obligation.step_15",
+    "range": {
+      "end": {
+        "column": 130,
+        "line": 126
+      },
+      "start": {
+        "column": 4,
+        "line": 126
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : ℕ), 0 < t → ∀ (E : ℕ → List Bool), prefixF (Finset.range t) E → bitsLog ↑t ≤ avgLengthF t E",
+    "tag": "obligation.step_16",
+    "range": {
+      "end": {
+        "column": 112,
+        "line": 127
+      },
+      "start": {
+        "column": 4,
+        "line": 127
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : ℕ),\n  0 < t →\n    ∀ (E : ℕ → List Bool),\n      prefixF (Finset.range t) E →\n        (bitsLog ↑t - avgLengthF t E = meanF (Finset.range t) fun i => bitsLog (↑t * 2 ^ (-↑(E i).length))) ∧\n          bitsLog ↑t - avgLengthF t E ≤ bitsLog (kraftF t E)",
+    "tag": "obligation.step_17",
+    "range": {
+      "end": {
+        "column": 238,
+        "line": 128
+      },
+      "start": {
+        "column": 4,
+        "line": 128
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : ℕ), 0 < t → ∀ (E : ℕ → List Bool), prefixF (Finset.range t) E → bitsLog (kraftF t E) ≤ 0",
+    "tag": "obligation.step_18",
+    "range": {
+      "end": {
+        "column": 110,
+        "line": 129
+      },
+      "start": {
+        "column": 4,
+        "line": 129
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : ℕ),\n  0 < t →\n    ∀ (E : ℕ → List Bool),\n      prefixF (Finset.range t) E →\n        ∃ N,\n          longerF t N E ∧ ∀ s ∈ (Finset.range N).powerset, (rateF (Finset.range N).powerset fun u => u = s) = 2 ^ (-↑N)",
+    "tag": "obligation.step_19",
+    "range": {
+      "end": {
+        "column": 209,
+        "line": 130
+      },
+      "start": {
+        "column": 4,
+        "line": 130
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : ℕ),\n  0 < t → ∀ (E : ℕ → List Bool), prefixF (Finset.range t) E → ∀ (N : ℕ), longerF t N E → prefixPrF t N E = kraftF t E",
+    "tag": "obligation.step_20",
+    "range": {
+      "end": {
+        "column": 139,
+        "line": 131
+      },
+      "start": {
+        "column": 4,
+        "line": 131
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : ℕ),\n  0 < t →\n    ∀ (E : ℕ → List Bool),\n      prefixF (Finset.range t) E → ∀ (N : ℕ), longerF t N E → prefixPrF t N E ≤ 1 ∧ bitsLog ↑t - avgLengthF t E ≤ 0",
+    "tag": "obligation.step_21",
+    "range": {
+      "end": {
+        "column": 163,
+        "line": 132
+      },
+      "start": {
+        "column": 4,
+        "line": 132
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  setupF q →\n    1 < q.β → ∀ w ≤ q.n, ∃ f, reductionF q f ∧ spreadF (shortenedF q f) ∧ expectedF q w ≤ expectedF (shortenedF q f) w",
+    "tag": "obligation.step_22",
+    "range": {
+      "end": {
+        "column": 170,
+        "line": 133
+      },
+      "start": {
+        "column": 4,
+        "line": 133
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ κ, 1 < κ ∧ goalF κ",
+    "tag": "obligation.step_23",
+    "range": {
+      "end": {
+        "column": 43,
+        "line": 134
+      },
+      "start": {
+        "column": 4,
+        "line": 134
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (κ : ℝ),\n  1 < κ →\n    goalF κ →\n      ∃ α,\n        1 < α ∧\n          ∀ (q : SpreadData),\n            setupF q →\n              q.β = α →\n                q.ell = ⌈q.r ^ q.k⌉₊ →\n                  q.κ = κ →\n                    ∀ w ≤ q.n,\n                      q.γ * ↑q.n ≤ ↑w →\n                        decayF q ⌊q.r * q.γ / κ⌋₊ w ∧ ↑q.k * (2 / 3) ^ ⌊α * bitsLog (↑q.k / q.ε) / κ⌋₊ < q.ε",
+    "tag": "obligation.step_24",
+    "range": {
+      "end": {
+        "column": 228,
+        "line": 135
+      },
+      "start": {
+        "column": 4,
+        "line": 135
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (P : ℕ → Prop), P 0 → (∀ (m : ℕ), P m → P (m + 1)) → ∀ (m : ℕ), P m",
+    "tag": "obligation.step_25",
+    "range": {
+      "end": {
+        "column": 80,
+        "line": 136
+      },
+      "start": {
+        "column": 4,
+        "line": 136
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), setupF q → 1 < q.β → ∀ w ≤ q.n, decayF q 0 w",
+    "tag": "obligation.step_26",
+    "range": {
+      "end": {
+        "column": 81,
+        "line": 137
+      },
+      "start": {
+        "column": 4,
+        "line": 137
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  blockF q →\n    6 < q.r →\n      2 < q.κ →\n        1 < q.β →\n          (q.κ * ↑q.n / q.r - 1 ≤ ↑q.v ∧ q.κ * ↑q.n / (2 * q.r) ≤ q.κ * ↑q.n / q.r - 1) ∧\n            ∀ W ∈ sizesF q (q.u + q.v),\n              (meanF (sizesF q q.u) fun U =>\n                  rateF\n                    (availF\n                      { n := q.n, k := q.k, ell := q.ell, m := q.m, u := q.u, v := q.v, x := q.x, β := q.β, γ := q.γ,\n                        ε := q.ε, κ := q.κ, ρ := q.ρ, r := q.r, S := q.S, U := U, V := q.V })\n                    fun V => U ∪ V = W) =\n                1 / ↑(sizesF q (q.u + q.v)).card",
+    "tag": "obligation.step_27",
+    "range": {
+      "end": {
+        "column": 285,
+        "line": 138
+      },
+      "start": {
+        "column": 4,
+        "line": 138
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), blockF q → 6 < q.r → 2 < q.κ → 1 < q.β → q.κ / 2 ≤ q.r * ↑q.v / ↑q.n",
+    "tag": "obligation.step_28",
+    "range": {
+      "end": {
+        "column": 97,
+        "line": 139
+      },
+      "start": {
+        "column": 4,
+        "line": 139
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), setupF q → 1 < q.β → 6 < q.r → 6 < ↑q.n / ↑q.k",
+    "tag": "obligation.step_29",
+    "range": {
+      "end": {
+        "column": 83,
+        "line": 140
+      },
+      "start": {
+        "column": 4,
+        "line": 140
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  setupF q →\n    1 < q.β →\n      6 < q.r →\n        ↑q.n / ↑q.k ≤ 6 →\n          ∃ x ∈ universeF q,\n            q.r ^ (q.k - 1) < q.r ^ q.k / 6 ∧\n              q.r ^ q.k / 6 ≤ q.r ^ q.k * ↑q.k / ↑q.n ∧ q.r ^ q.k * ↑q.k / ↑q.n ≤ freqF q x",
+    "tag": "obligation.step_30",
+    "range": {
+      "end": {
+        "column": 188,
+        "line": 141
+      },
+      "start": {
+        "column": 4,
+        "line": 141
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), blockF q → 6 < q.r → 2 < q.κ → 1 < q.β → ↑q.n / 3 ≤ ↑q.n - ↑q.u - ↑q.k",
+    "tag": "obligation.step_31",
+    "range": {
+      "end": {
+        "column": 105,
+        "line": 142
+      },
+      "start": {
+        "column": 4,
+        "line": 142
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q →\n    1 < q.ρ → smallF q → ∀ (A : Finset ℕ), possF q A → ↑(Finset.image (fun y => chiF q y q.U) (tauF q A)).card ≤ phiF q",
+    "tag": "obligation.step_32",
+    "range": {
+      "end": {
+        "column": 157,
+        "line": 143
+      },
+      "start": {
+        "column": 4,
+        "line": 143
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  blockF q →\n    6 < q.r →\n      2 < q.κ →\n        1 < q.β →\n          (∀ U ∈ sizesF q q.u,\n              contractF\n                { n := q.n, k := q.k, ell := q.ell, m := q.m, u := q.u, v := q.v, x := q.x, β := q.β, γ := q.γ,\n                  ε := q.ε, κ := q.κ, ρ := q.ρ, r := q.r, S := q.S, U := U, V := q.V }) →\n            indStepF q",
+    "tag": "obligation.step_33",
+    "range": {
+      "end": {
+        "column": 138,
+        "line": 144
+      },
+      "start": {
+        "column": 4,
+        "line": 144
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  blockF q →\n    6 < q.r →\n      2 < q.κ →\n        1 < q.β →\n          ∀ U ∈ sizesF q q.u,\n            fixedF\n              { n := q.n, k := q.k, ell := q.ell, m := q.m, u := q.u, v := q.v, x := q.x, β := q.β, γ := q.γ, ε := q.ε,\n                κ := q.κ, ρ := q.ρ, r := q.r, S := q.S, U := U, V := q.V }",
+    "tag": "obligation.step_34",
+    "range": {
+      "end": {
+        "column": 120,
+        "line": 145
+      },
+      "start": {
+        "column": 4,
+        "line": 145
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  fixedF q → (∃ i ∈ indicesF q, chiF q i q.U = ∅) → meanNext q = 0 ∧ expectedAt q q.U = 0 ∧ contractF q",
+    "tag": "obligation.step_35",
+    "range": {
+      "end": {
+        "column": 138,
+        "line": 146
+      },
+      "start": {
+        "column": 4,
+        "line": 146
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), activeF q → (∀ x ∈ indicesF q, 1 ≤ (chiF q x q.U).card) ∧ 1 ≤ expectedAt q q.U",
+    "tag": "obligation.step_36",
+    "range": {
+      "end": {
+        "column": 115,
+        "line": 147
+      },
+      "start": {
+        "column": 4,
+        "line": 147
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), activeF q → q.r ^ q.k * binF q ≤ ↑(pairF q).card",
+    "tag": "obligation.step_37",
+    "range": {
+      "end": {
+        "column": 82,
+        "line": 148
+      },
+      "start": {
+        "column": 4,
+        "line": 148
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  activeF q → ∀ (E : ℕ × Finset ℕ → List Bool), prefixF (pairF q) E → baseF q ≤ meanF (pairF q) fun z => ↑(E z).length",
+    "tag": "obligation.step_38",
+    "range": {
+      "end": {
+        "column": 152,
+        "line": 149
+      },
+      "start": {
+        "column": 4,
+        "line": 149
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), activeF q → ∃ E, prefixF (pairF q) E",
+    "tag": "obligation.step_39",
+    "range": {
+      "end": {
+        "column": 100,
+        "line": 150
+      },
+      "start": {
+        "column": 4,
+        "line": 150
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → ∀ (a b : ℝ), budgetF q a b = baseF q + a * ↑(lF q) - b * ↑(rF q)",
+    "tag": "obligation.step_40",
+    "range": {
+      "end": {
+        "column": 100,
+        "line": 151
+      },
+      "start": {
+        "column": 4,
+        "line": 151
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ a b, ratioF a b ∧ ∀ (q : SpreadData), activeF q → q.κ ≥ 2 * 2 ^ b → savesF q a b",
+    "tag": "obligation.step_41",
+    "range": {
+      "end": {
+        "column": 99,
+        "line": 152
+      },
+      "start": {
+        "column": 4,
+        "line": 152
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  activeF q →\n    ∀ (a b : ℝ), ratioF a b → savesF q a b → baseF q ≤ baseF q + a * expectedAt q q.U - b * meanNext q ∧ contractF q",
+    "tag": "obligation.step_42",
+    "range": {
+      "end": {
+        "column": 155,
+        "line": 153
+      },
+      "start": {
+        "column": 4,
+        "line": 153
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q →\n    ∀ (A : Finset ℕ),\n      possF q A →\n        (∀ (y : ℕ),\n            y ∈ tauF q A ↔\n              y ∈ indicesF q ∧ A ⊆ chiF q y q.U ∧ chiF q y q.U ⊆ q.V ∪ leftF q ∧ (chiF q y q.U).card = lF q) ∧\n          phiF q = thresholdF q (rF q)",
+    "tag": "obligation.step_43",
+    "range": {
+      "end": {
+        "column": 226,
+        "line": 154
+      },
+      "start": {
+        "column": 4,
+        "line": 154
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → smallF q ↔ ∀ (A : Finset ℕ), possF q A → ↑(tauF q A).card ≤ phiF q",
+    "tag": "obligation.step_44",
+    "range": {
+      "end": {
+        "column": 115,
+        "line": 155
+      },
+      "start": {
+        "column": 4,
+        "line": 155
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → smallF q → tagF q = false",
+    "tag": "obligation.step_45",
+    "range": {
+      "end": {
+        "column": 83,
+        "line": 156
+      },
+      "start": {
+        "column": 4,
+        "line": 156
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → smallF q → ∃ w, w = unaryF (lF q) ∧ List.count false w = lF q",
+    "tag": "obligation.step_46",
+    "range": {
+      "end": {
+        "column": 126,
+        "line": 157
+      },
+      "start": {
+        "column": 4,
+        "line": 157
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q →\n    1 < q.ρ → smallF q → unaryF (lF q) = List.replicate (lF q) false ++ [true] ∧ (unaryF (lF q)).length = lF q + 1",
+    "tag": "obligation.step_47",
+    "range": {
+      "end": {
+        "column": 158,
+        "line": 158
+      },
+      "start": {
+        "column": 4,
+        "line": 158
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → smallF q → overF q ∈ coverF q",
+    "tag": "obligation.step_48",
+    "range": {
+      "end": {
+        "column": 87,
+        "line": 159
+      },
+      "start": {
+        "column": 4,
+        "line": 159
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q →\n    1 < q.ρ →\n      smallF q →\n        (coverF q).card = ∑ i ∈ Finset.range (lF q + 1), (q.n - q.u).choose (q.v + i) ∧\n          (coverF q).card ≤ (q.n - q.u + lF q).choose (q.v + lF q) ∧\n            ↑((q.n - q.u + lF q).choose (q.v + lF q)) ≤ binF q * (↑q.n / ↑q.v) ^ lF q",
+    "tag": "obligation.step_49",
+    "range": {
+      "end": {
+        "column": 276,
+        "line": 160
+      },
+      "start": {
+        "column": 4,
+        "line": 160
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → smallF q → canCode (coverF q) (coverCostF q)",
+    "tag": "obligation.step_50",
+    "range": {
+      "end": {
+        "column": 102,
+        "line": 161
+      },
+      "start": {
+        "column": 4,
+        "line": 161
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q → 1 < q.ρ → smallF q → jF q ∈ jSetF q ∧ ∀ j ∈ jSetF q, (chiF q (jF q) q.U).card ≤ (chiF q j q.U).card",
+    "tag": "obligation.step_51",
+    "range": {
+      "end": {
+        "column": 147,
+        "line": 162
+      },
+      "start": {
+        "column": 4,
+        "line": 162
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q → 1 < q.ρ → smallF q → ∀ j ∈ jSetF q, (chiF q j q.U).card = (chiF q (jF q) q.U).card → jF q ≤ j",
+    "tag": "obligation.step_52",
+    "range": {
+      "end": {
+        "column": 141,
+        "line": 163
+      },
+      "start": {
+        "column": 4,
+        "line": 163
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → smallF q → q.x ∈ jSetF q ∧ (chiF q (jF q) q.U).card ≤ lF q",
+    "tag": "obligation.step_53",
+    "range": {
+      "end": {
+        "column": 116,
+        "line": 164
+      },
+      "start": {
+        "column": 4,
+        "line": 164
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → smallF q → interF q ∈ (chiF q (jF q) q.U).powerset",
+    "tag": "obligation.step_54",
+    "range": {
+      "end": {
+        "column": 108,
+        "line": 165
+      },
+      "start": {
+        "column": 4,
+        "line": 165
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → smallF q → canCode (chiF q (jF q) q.U).powerset ↑(lF q)",
+    "tag": "obligation.step_55",
+    "range": {
+      "end": {
+        "column": 112,
+        "line": 166
+      },
+      "start": {
+        "column": 4,
+        "line": 166
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → smallF q → interF q ⊆ q.S q.x",
+    "tag": "obligation.step_56",
+    "range": {
+      "end": {
+        "column": 87,
+        "line": 167
+      },
+      "start": {
+        "column": 4,
+        "line": 167
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → smallF q → rF q ≤ (interF q).card",
+    "tag": "obligation.step_57",
+    "range": {
+      "end": {
+        "column": 91,
+        "line": 168
+      },
+      "start": {
+        "column": 4,
+        "line": 168
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → smallF q → ∃ h ∈ indicesF q, chiF q (jF q) q.U = q.S h \\ q.U",
+    "tag": "obligation.step_58",
+    "range": {
+      "end": {
+        "column": 118,
+        "line": 169
+      },
+      "start": {
+        "column": 4,
+        "line": 169
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q →\n    1 < q.ρ →\n      smallF q →\n        ∀ h ∈ indicesF q,\n          chiF q (jF q) q.U = q.S h \\ q.U →\n            q.S h \\ q.U ⊆ leftF q ∪ wholeF q ∧ q.S h ⊆ leftF q ∪ wholeF q ∧ leftF q ∪ wholeF q ⊆ q.S q.x ∪ wholeF q",
+    "tag": "obligation.step_59",
+    "range": {
+      "end": {
+        "column": 226,
+        "line": 170
+      },
+      "start": {
+        "column": 4,
+        "line": 170
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q →\n    1 < q.ρ →\n      smallF q →\n        ∀ h ∈ indicesF q,\n          chiF q (jF q) q.U = q.S h \\ q.U →\n            rF q ≤ (q.S h \\ wholeF q).card ∧\n              (q.S h \\ wholeF q).card = (q.S h \\ wholeF q ∩ (leftF q \\ wholeF q)).card ∧\n                (q.S h \\ wholeF q).card ≤ (interF q).card",
+    "tag": "obligation.step_60",
+    "range": {
+      "end": {
+        "column": 272,
+        "line": 171
+      },
+      "start": {
+        "column": 4,
+        "line": 171
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → smallF q → ∃ A, lexAF q A",
+    "tag": "obligation.step_61",
+    "range": {
+      "end": {
+        "column": 94,
+        "line": 172
+      },
+      "start": {
+        "column": 4,
+        "line": 172
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q →\n    1 < q.ρ →\n      smallF q →\n        ∀ (A : Finset ℕ),\n          lexAF q A →\n            q.x ∈ tauF q A ∧\n              canCode (tauF q A) (bitsLog (phiF q) + 1) ∧\n                bitsLog (phiF q) + 1 =\n                  bitsLog (q.r ^ q.k * (q.ρ * ↑q.v / ↑q.n) ^ lF q * (↑q.v * q.r / ↑q.n) ^ (-↑(rF q))) + 1",
+    "tag": "obligation.step_62",
+    "range": {
+      "end": {
+        "column": 249,
+        "line": 173
+      },
+      "start": {
+        "column": 4,
+        "line": 173
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q →\n    1 < q.ρ →\n      smallF q →\n        ∀ (V : Finset ℕ),\n          leftF\n              { n := q.n, k := q.k, ell := q.ell, m := q.m, u := q.u, v := q.v, x := q.x, β := q.β, γ := q.γ, ε := q.ε,\n                κ := q.κ, ρ := q.ρ, r := q.r, S := q.S, U := q.U, V := V } =\n            leftF q",
+    "tag": "obligation.step_63",
+    "range": {
+      "end": {
+        "column": 116,
+        "line": 174
+      },
+      "start": {
+        "column": 4,
+        "line": 174
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → smallF q → wholeF q ∩ leftF q ∈ (leftF q).powerset",
+    "tag": "obligation.step_64",
+    "range": {
+      "end": {
+        "column": 108,
+        "line": 175
+      },
+      "start": {
+        "column": 4,
+        "line": 175
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q →\n    1 < q.ρ →\n      smallF q →\n        ∀ V ∈ availF q,\n          q.U ∪ V ∪ leftF q = overF q → (q.U ∪ V) ∩ leftF q = wholeF q ∩ leftF q → q.U ∪ V = wholeF q ∧ V = q.V",
+    "tag": "obligation.step_65",
+    "range": {
+      "end": {
+        "column": 186,
+        "line": 176
+      },
+      "start": {
+        "column": 4,
+        "line": 176
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → smallF q → canCode (leftF q).powerset ↑(lF q)",
+    "tag": "obligation.step_66",
+    "range": {
+      "end": {
+        "column": 102,
+        "line": 177
+      },
+      "start": {
+        "column": 4,
+        "line": 177
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ c, ∀ (q : SpreadData), pointF q → 1 < q.ρ → smallF q → caseCostF q ≤ budgetF q (c + bitsLog q.ρ) (bitsLog (q.κ / 2))",
+    "tag": "obligation.step_67",
+    "range": {
+      "end": {
+        "column": 137,
+        "line": 178
+      },
+      "start": {
+        "column": 4,
+        "line": 178
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → ¬smallF q → ∃ A, largeF q A",
+    "tag": "obligation.step_68",
+    "range": {
+      "end": {
+        "column": 87,
+        "line": 179
+      },
+      "start": {
+        "column": 4,
+        "line": 179
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → ∀ (A : Finset ℕ), largeF q A → tagF q = true",
+    "tag": "obligation.step_69",
+    "range": {
+      "end": {
+        "column": 100,
+        "line": 180
+      },
+      "start": {
+        "column": 4,
+        "line": 180
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → ∀ (A : Finset ℕ), largeF q A → q.x ∈ indicesF q",
+    "tag": "obligation.step_70",
+    "range": {
+      "end": {
+        "column": 103,
+        "line": 181
+      },
+      "start": {
+        "column": 4,
+        "line": 181
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → ∀ (A : Finset ℕ), largeF q A → canCode (indicesF q) (bitsLog (q.r ^ q.k) + 1)",
+    "tag": "obligation.step_71",
+    "range": {
+      "end": {
+        "column": 129,
+        "line": 182
+      },
+      "start": {
+        "column": 4,
+        "line": 182
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q →\n    1 < q.ρ →\n      ∀ (A : Finset ℕ),\n        largeF q A →\n          ∀ V ∈ availF q,\n            chiF\n                { n := q.n, k := q.k, ell := q.ell, m := q.m, u := q.u, v := q.v, x := q.x, β := q.β, γ := q.γ,\n                  ε := q.ε, κ := q.κ, ρ := q.ρ, r := q.r, S := q.S, U := q.U, V := V }\n                q.x q.U =\n              leftF q",
+    "tag": "obligation.step_72",
+    "range": {
+      "end": {
+        "column": 141,
+        "line": 183
+      },
+      "start": {
+        "column": 4,
+        "line": 183
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → ∀ (A : Finset ℕ), largeF q A → A ∈ (leftF q).powerset",
+    "tag": "obligation.step_73",
+    "range": {
+      "end": {
+        "column": 109,
+        "line": 184
+      },
+      "start": {
+        "column": 4,
+        "line": 184
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → ∀ (A : Finset ℕ), largeF q A → canCode (leftF q).powerset ↑(lF q)",
+    "tag": "obligation.step_74",
+    "range": {
+      "end": {
+        "column": 120,
+        "line": 185
+      },
+      "start": {
+        "column": 4,
+        "line": 185
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q →\n    1 < q.ρ → ∀ (A : Finset ℕ), largeF q A → q.V ∈ remainingF q A ∧ ∀ y ∈ tauF q A, chiF q y q.U \\ leftF q ⊆ q.V",
+    "tag": "obligation.step_75",
+    "range": {
+      "end": {
+        "column": 156,
+        "line": 186
+      },
+      "start": {
+        "column": 4,
+        "line": 186
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → ∀ (A : Finset ℕ), largeF q A → phiF q = thresholdF q A.card",
+    "tag": "obligation.step_76",
+    "range": {
+      "end": {
+        "column": 115,
+        "line": 187
+      },
+      "start": {
+        "column": 4,
+        "line": 187
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q → 1 < q.ρ → ∀ (A : Finset ℕ), largeF q A → ↑(remainingF q A).card ≤ binF q * (6 / q.ρ) ^ lF q",
+    "tag": "obligation.step_77",
+    "range": {
+      "end": {
+        "column": 136,
+        "line": 188
+      },
+      "start": {
+        "column": 4,
+        "line": 188
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → ∀ (A : Finset ℕ), largeF q A → (betweenF q A ×ˢ availF q).Nonempty",
+    "tag": "obligation.step_78",
+    "range": {
+      "end": {
+        "column": 126,
+        "line": 189
+      },
+      "start": {
+        "column": 4,
+        "line": 189
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q →\n    1 < q.ρ →\n      ∀ (A : Finset ℕ),\n        largeF q A →\n          ∀ B ∈ betweenF q A,\n            ∀ V ∈ availF q,\n              (rateF (betweenF q A ×ˢ availF q) fun z => z = (B, V)) = 1 / ↑(betweenF q A).card * (1 / binF q)",
+    "tag": "obligation.step_79",
+    "range": {
+      "end": {
+        "column": 221,
+        "line": 190
+      },
+      "start": {
+        "column": 4,
+        "line": 190
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → ∀ (A : Finset ℕ), largeF q A → ∀ B ∈ betweenF q A, fiberF q A B ⊆ tauF q A",
+    "tag": "obligation.step_80",
+    "range": {
+      "end": {
+        "column": 130,
+        "line": 191
+      },
+      "start": {
+        "column": 4,
+        "line": 191
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q →\n    1 < q.ρ →\n      ∀ (A : Finset ℕ),\n        largeF q A →\n          ∀ B ∈ betweenF q A, (fiberF q A B).card = {y ∈ indicesF q | B = chiF q y q.U ∩ leftF q ∧ y ∈ tauF q A}.card",
+    "tag": "obligation.step_81",
+    "range": {
+      "end": {
+        "column": 208,
+        "line": 192
+      },
+      "start": {
+        "column": 4,
+        "line": 192
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → ∀ (A : Finset ℕ), largeF q A → averageNF q A ≤ momentF q A (ratioVF q)",
+    "tag": "obligation.step_82",
+    "range": {
+      "end": {
+        "column": 126,
+        "line": 193
+      },
+      "start": {
+        "column": 4,
+        "line": 193
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q → 1 < q.ρ → ∀ (A : Finset ℕ), largeF q A → ∀ B ∈ betweenF q A, ↑(hitsBF q B).card ≤ q.r ^ (q.k - B.card)",
+    "tag": "obligation.step_83",
+    "range": {
+      "end": {
+        "column": 147,
+        "line": 194
+      },
+      "start": {
+        "column": 4,
+        "line": 194
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q →\n    1 < q.ρ →\n      ∀ (A : Finset ℕ),\n        largeF q A →\n          ∀ B ∈ betweenF q A,\n            ∀ y ∈ hitsBF q B,\n              chiF q y q.U \\ leftF q = chiF q y q.U \\ B ∧ probF q (chiF q y q.U \\ B) ≤ ratioVF q ^ (lF q - B.card)",
+    "tag": "obligation.step_84",
+    "range": {
+      "end": {
+        "column": 227,
+        "line": 195
+      },
+      "start": {
+        "column": 4,
+        "line": 195
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → ∀ (A : Finset ℕ), largeF q A → ↑q.n / 3 ≤ ↑q.n - ↑q.u - ↑q.k",
+    "tag": "obligation.step_85",
+    "range": {
+      "end": {
+        "column": 114,
+        "line": 196
+      },
+      "start": {
+        "column": 4,
+        "line": 196
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q →\n    1 < q.ρ →\n      ∀ (A : Finset ℕ),\n        largeF q A →\n          momentF q A (ratioVF q) ≤ momentF q A (3 * ↑q.v / ↑q.n) ∧\n            momentF q A (3 * ↑q.v / ↑q.n) ≤ q.r ^ q.k * (3 * ↑q.v / ↑q.n) ^ lF q * (↑q.v * q.r / ↑q.n) ^ (-↑(rF q))",
+    "tag": "obligation.step_86",
+    "range": {
+      "end": {
+        "column": 235,
+        "line": 197
+      },
+      "start": {
+        "column": 4,
+        "line": 197
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → ∀ (A : Finset ℕ), largeF q A → ∀ B ∈ betweenF q A, rF q ≤ B.card",
+    "tag": "obligation.step_87",
+    "range": {
+      "end": {
+        "column": 120,
+        "line": 198
+      },
+      "start": {
+        "column": 4,
+        "line": 198
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q → 1 < q.ρ → ∀ (A : Finset ℕ), largeF q A → rareF q A * 2 ^ (-↑(lF q)) * phiF q ≤ averageNF q A",
+    "tag": "obligation.step_88",
+    "range": {
+      "end": {
+        "column": 141,
+        "line": 199
+      },
+      "start": {
+        "column": 4,
+        "line": 199
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData), pointF q → 1 < q.ρ → ∀ (A : Finset ℕ), largeF q A → rareF q A ≤ (6 / q.ρ) ^ lF q",
+    "tag": "obligation.step_89",
+    "range": {
+      "end": {
+        "column": 111,
+        "line": 200
+      },
+      "start": {
+        "column": 4,
+        "line": 200
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (q : SpreadData),\n  pointF q →\n    1 < q.ρ →\n      ∀ (A : Finset ℕ), largeF q A → canCode (remainingF q A) (bitsLog (binF q) + bitsLog (6 / q.ρ) * ↑(lF q) + 1)",
+    "tag": "obligation.step_90",
+    "range": {
+      "end": {
+        "column": 155,
+        "line": 201
+      },
+      "start": {
+        "column": 4,
+        "line": 201
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ c',\n  ∀ (c : ℝ) (q : SpreadData),\n    pointF q →\n      1 < q.ρ →\n        ¬smallF q →\n          0 ≤ 2 * bitsLog q.ρ + c - c' →\n            otherCostF q ≤ baseF q + (bitsLog (1 / q.ρ) + c') * ↑(lF q) ∧\n              baseF q + (bitsLog (1 / q.ρ) + c') * ↑(lF q) ≤ budgetF q (bitsLog q.ρ + c) (2 * bitsLog q.ρ + c - c')",
+    "tag": "obligation.step_91",
+    "range": {
+      "end": {
+        "column": 252,
+        "line": 202
+      },
+      "start": {
+        "column": 4,
+        "line": 202
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (c c' : ℝ),\n  ∃ ρ, 1 < ρ ∧ ratioF (bitsLog ρ + c) (2 * bitsLog ρ + c - c') ∧ ∃ κ, 2 < κ ∧ 2 * bitsLog ρ + c - c' ≤ bitsLog (κ / 2)",
+    "tag": "obligation.step_92",
+    "range": {
+      "end": {
+        "column": 139,
+        "line": 203
+      },
+      "start": {
+        "column": 4,
+        "line": 203
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ β, 1 < β ∧ targetF β",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 12,
+        "line": 204
+      },
+      "start": {
+        "column": 4,
+        "line": 204
+      }
+    },
+    "origin": "tactic"
+  }
+]

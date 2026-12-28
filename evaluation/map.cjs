@@ -79,7 +79,7 @@ function compile(input){
   if(['Fix','Assume','Show'].includes(a.kind))continue;
   check(!finished,'Step after final conclusion');
   const [x,y]=a.values;
-  const named=typeof x==='string'&&/^([\p{L}_][\p{L}\p{N}_']*)\s*:(?!=)/u.test(x);
+  const named=typeof x==='string'&&/^([\p{L}_][\p{L}\p{N}_']*)\s*:(?![:=])/u.test(x);
   let command;
   switch(a.kind){
    case 'When':{

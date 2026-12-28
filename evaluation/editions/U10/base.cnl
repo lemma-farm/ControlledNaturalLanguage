@@ -1,0 +1,116 @@
+Controlled mathematics 1.
+Open `Set`.
+Open `Filter`.
+Open `Topology`.
+Use scope `BigOperators`.
+Context.
+Define `contractsBetween {X Y : Type} [MetricSpace X] [MetricSpace Y] (u : X → Y) : Prop` as `∃ c : ℝ, c < 1 ∧ ∀ x z : X, dist (u x) (u z) ≤ c * dist x z`.
+Argument.
+Fix `(n : ℕ) [NeZero n] (U : Set (EuclideanSpace ℝ (Fin n)))`.
+Assume `(hU : IsOpen U)`.
+Fix `(f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))`.
+Assume `(hf : ContDiffOn ℝ 1 f U)`.
+Fix `(p : EuclideanSpace ℝ (Fin n))`.
+Assume `(hp : p ∈ U)`.
+Assume `(hinv : (fderiv ℝ f p).IsInvertible)`.
+We have `(fderiv ℝ f p).IsInvertible ↔ LinearMap.det (fderiv ℝ f p).toLinearMap ≠ 0`.
+We must show there exists `V W : Set (EuclideanSpace ℝ (Fin n))` such that `IsOpen V ∧ IsOpen W ∧ p ∈ V ∧ V ⊆ U ∧ f '' V = W ∧ InjOn f V ∧ ∃ g : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n), MapsTo g W V ∧ InvOn g f V W ∧ ContDiffOn ℝ 1 g W ∧ ∀ x ∈ V, fderiv ℝ g (f x) = (fderiv ℝ f x).inverse`.
+Explanation "See Figure 8.11.".
+Explanation "Figure 8.11: Setup of the inverse function theorem in $\\mathbb{R}^n$.".
+We have for every `(X Y : Type) [MetricSpace X] [MetricSpace Y] (u : X → Y)`, `contractsBetween u ↔ ∃ c : ℝ, c < 1 ∧ ∀ x z : X, dist (u x) (u z) ≤ c * dist x z`.
+Define `E : Type` as `EuclideanSpace ℝ (Fin n)`.
+Define `contracts : (E → E) → Set E → Prop` as `fun u S => ∃ c : ℝ, c < 1 ∧ ∀ x ∈ S, ∀ z ∈ S, dist (u x) (u z) ≤ c * dist x z`.
+We have for every `(X : Type) [MetricSpace X] [Nonempty X] [CompleteSpace X] (u : X → X)`, if `contractsBetween u`, then `∃! x : X, u x = x`.
+Explanation "Proof.".
+Define `A : E →L[ℝ] E` as `fderiv ℝ f p`.
+Define `R : E →L[ℝ] E` as `A.inverse`.
+We have `ContinuousOn (fderiv ℝ f) U`.
+Choose `⟨V, hV⟩` such that there exists `V : Set E` such that `(∃ ρ : ℝ, 0 < ρ ∧ V = Metric.ball p ρ) ∧ V ⊆ U ∧ ∀ x ∈ V, ‖A - fderiv ℝ f x‖ < 1 / (2 * ‖R‖)`.
+We have for every `x ∈ V`, `(fderiv ℝ f x).IsInvertible`.
+Define `phi : E → E → E` as `fun y x => x + R (y - f x)`.
+We have `Function.Injective R`.
+We have for every `y : E`, for every `x ∈ V`, `phi y x = x ↔ y - f x = 0`.
+We have for every `y : E`, for every `x ∈ V`, `phi y x = x ↔ f x = y`.
+We have for every `y : E`, for every `x ∈ V`, `HasFDerivAt (phi y) (ContinuousLinearMap.id ℝ E - R.comp (fderiv ℝ f x)) x ∧ ContinuousLinearMap.id ℝ E - R.comp (fderiv ℝ f x) = R.comp (A - fderiv ℝ f x)`.
+We have for every `y : E`, for every `x ∈ V`, `‖fderiv ℝ (phi y) x‖ ≤ ‖R‖ * ‖A - fderiv ℝ f x‖ ∧ ‖R‖ * ‖A - fderiv ℝ f x‖ < (1 : ℝ) / 2`.
+We have `Convex ℝ V`.
+We have for every `y : E`, for every `x₁ ∈ V`, for every `x₂ ∈ V`, `‖phi y x₁ - phi y x₂‖ ≤ (1 : ℝ) / 2 * ‖x₁ - x₂‖`.
+We have for every `y : E`, `contracts (phi y) V`.
+Explanation "though we so far do not know what is the range of $\\varphi_y$.".
+Explanation "We cannot yet apply the fixed point theorem,".
+Prove `uniqueFixed : ∀ y : E, Set.Subsingleton {x ∈ V | phi y x = x}`.
+We have for every `y : E`, for every `x₁ ∈ V`, for every `x₂ ∈ V`, if `phi y x₁ = x₁`, then if `phi y x₂ = x₂`, then `‖x₁ - x₂‖ = ‖phi y x₁ - phi y x₂‖ ∧ ‖phi y x₁ - phi y x₂‖ ≤ (1 : ℝ) / 2 * ‖x₁ - x₂‖`.
+We have for every `y : E`, for every `x₁ ∈ V`, for every `x₂ ∈ V`, if `phi y x₁ = x₁`, then if `phi y x₂ = x₂`, then `x₁ = x₂`.
+Conclude.
+End proof.
+We have for every `y : E`, `Set.Subsingleton {x ∈ V | f x = y}`.
+We have `InjOn f V`.
+Define `W : Set E` as `f '' V`.
+Choose `⟨g, hg⟩` such that there exists `g : E → E` such that `MapsTo g W V ∧ InvOn g f V W`.
+Prove `openImage : IsOpen W`.
+We have for every `y₀ ∈ W`, `∃! x₀ : E, x₀ ∈ V ∧ f x₀ = y₀`.
+Define `C : E → ℝ → Set E` as `fun y₀ r => Metric.closedBall (g y₀) r`.
+We have for every `y₀ ∈ W`, there exists `r : ℝ` such that `0 < r ∧ C y₀ r ⊆ V`.
+Define `near : E → ℝ → E → Prop` as `fun y₀ r y => ‖y - y₀‖ < r / (2 * ‖R‖)`.
+We have `(∀ y₀ ∈ W, ∃ r : ℝ, 0 < r ∧ C y₀ r ⊆ V ∧ ∀ y : E, near y₀ r y → y ∈ W) → IsOpen W`.
+We have for every `y₀ ∈ W`, for every `r : ℝ`, if `0 < r`, then if `C y₀ r ⊆ V`, then for every `y : E`, if `near y₀ r y`, then for every `x₁ ∈ C y₀ r`, `‖phi y x₁ - (g y₀)‖ ≤ ‖phi y x₁ - phi y (g y₀)‖ + ‖phi y (g y₀) - (g y₀)‖`.
+We have for every `y₀ ∈ W`, for every `r : ℝ`, if `0 < r`, then if `C y₀ r ⊆ V`, then for every `y : E`, if `near y₀ r y`, then for every `x₁ ∈ C y₀ r`, `‖phi y x₁ - phi y (g y₀)‖ + ‖phi y (g y₀) - (g y₀)‖ ≤ (1 : ℝ) / 2 * ‖x₁ - (g y₀)‖ + ‖R (y - y₀)‖`.
+We have for every `y₀ ∈ W`, for every `r : ℝ`, if `0 < r`, then if `C y₀ r ⊆ V`, then for every `y : E`, if `near y₀ r y`, then for every `x₁ ∈ C y₀ r`, `(1 : ℝ) / 2 * ‖x₁ - (g y₀)‖ + ‖R (y - y₀)‖ ≤ (1 : ℝ) / 2 * r + ‖R‖ * ‖y - y₀‖`.
+We have for every `y₀ ∈ W`, for every `r : ℝ`, if `0 < r`, then if `C y₀ r ⊆ V`, then for every `y : E`, if `near y₀ r y`, then for every `x₁ ∈ C y₀ r`, `(1 : ℝ) / 2 * r + ‖R‖ * ‖y - y₀‖ < (1 : ℝ) / 2 * r + ‖R‖ * (r / (2 * ‖R‖)) ∧ (1 : ℝ) / 2 * r + ‖R‖ * (r / (2 * ‖R‖)) = r`.
+We have for every `y₀ ∈ W`, for every `r : ℝ`, if `0 < r`, then if `C y₀ r ⊆ V`, then for every `y : E`, if `near y₀ r y`, then `MapsTo (phi y) (C y₀ r) (Metric.ball (g y₀) r) ∧ Metric.ball (g y₀) r ⊆ C y₀ r`.
+We have for every `y₀ ∈ W`, for every `r : ℝ`, if `0 < r`, then if `C y₀ r ⊆ V`, then for every `y : E`, if `near y₀ r y`, then `contracts (phi y) (C y₀ r)`.
+We have for every `S : Set E`, if `IsClosed S`, then `IsComplete S`.
+We have for every `y₀ ∈ W`, for every `r : ℝ`, `IsComplete (C y₀ r)`.
+We have for every `y₀ ∈ W`, for every `r : ℝ`, if `0 < r`, then if `C y₀ r ⊆ V`, then for every `y : E`, if `near y₀ r y`, then there exists `x ∈ C y₀ r` such that `phi y x = x`.
+We have for every `y₀ ∈ W`, for every `r : ℝ`, if `0 < r`, then if `C y₀ r ⊆ V`, then for every `y : E`, if `near y₀ r y`, then for every `x ∈ C y₀ r`, if `phi y x = x`, then `f x = y`.
+We have for every `y₀ ∈ W`, for every `r : ℝ`, if `0 < r`, then if `C y₀ r ⊆ V`, then for every `y : E`, if `near y₀ r y`, then `y ∈ f '' (C y₀ r) ∧ f '' (C y₀ r) ⊆ f '' V ∧ f '' V = W`.
+We have `IsOpen W`.
+Conclude.
+End proof.
+Prove `smoothInverse : ContDiffOn ℝ 1 g W`.
+Prove `inverseFormula : ∀ x ∈ V, fderiv ℝ g (f x) = (fderiv ℝ f x).inverse`.
+Prove `diffInverse : ∀ y ∈ W, DifferentiableAt ℝ g y ∧ fderiv ℝ g y = (fderiv ℝ f (g y)).inverse`.
+Define `valid : E → E → Prop` as `fun y k => y ∈ W ∧ k ≠ 0 ∧ y + k ∈ W`.
+We have `BijOn f V W`.
+We have for every `y k : E`, if `valid y k`, then `∃! x : E, x ∈ V ∧ f x = y`.
+Define `inc : E → E → E` as `fun y k => g (y + k) - g y`.
+We have for every `y k : E`, if `valid y k`, then `∃! h : E, h ≠ 0 ∧ g y + h ∈ V ∧ f (g y + h) = y + k`.
+We have for every `y k : E`, if `valid y k`, then `f (g y) = y ∧ f ((g y) + (inc y k)) = y + k`.
+We have for every `y k : E`, if `valid y k`, then `g y = (g y) ∧ g (y + k) = (g y) + (inc y k)`.
+Explanation "See Figure 8.12.".
+Explanation "Figure 8.12: Proving that $g$ is differentiable.".
+We have for every `y ∈ W`, `contracts (phi y) V`.
+We have for every `y k : E`, if `valid y k`, then `phi y ((g y) + (inc y k)) - phi y (g y) = (inc y k) + R (f (g y) - f ((g y) + (inc y k))) ∧ (inc y k) + R (f (g y) - f ((g y) + (inc y k))) = (inc y k) - R k`.
+We have for every `y k : E`, if `valid y k`, then `‖(inc y k) - R k‖ = ‖phi y ((g y) + (inc y k)) - phi y (g y)‖ ∧ ‖phi y ((g y) + (inc y k)) - phi y (g y)‖ ≤ (1 : ℝ) / 2 * ‖(g y) + (inc y k) - (g y)‖ ∧ (1 : ℝ) / 2 * ‖(g y) + (inc y k) - (g y)‖ = ‖(inc y k)‖ / 2`.
+We have for every `y k : E`, if `valid y k`, then `‖(inc y k)‖ - ‖R k‖ ≤ (1 : ℝ) / 2 * ‖(inc y k)‖`.
+We have for every `y k : E`, if `valid y k`, then `‖(inc y k)‖ ≤ 2 * ‖R k‖ ∧ 2 * ‖R k‖ ≤ 2 * ‖R‖ * ‖k‖`.
+We have for every `y ∈ W`, `Tendsto (inc y) (𝓝[≠] (0 : E)) (𝓝 (0 : E))`.
+We have for every `y ∈ W`, `g y ∈ V ∧ (fderiv ℝ f (g y)).IsInvertible`.
+Define `B : E → E →L[ℝ] E` as `fun y => (fderiv ℝ f (g y)).inverse`.
+Prove `candidate : ∀ y ∈ W, HasFDerivAt g (B y) y`.
+We have for every `y k : E`, if `valid y k`, then `‖g (y + k) - g y - (B y) k‖ / ‖k‖ = ‖(inc y k) - (B y) k‖ / ‖k‖`.
+We have for every `y k : E`, if `valid y k`, then `‖(inc y k) - (B y) k‖ / ‖k‖ = ‖(inc y k) - (B y) (f ((g y) + (inc y k)) - f (g y))‖ / ‖k‖`.
+We have for every `y k : E`, if `valid y k`, then `‖(inc y k) - (B y) (f ((g y) + (inc y k)) - f (g y))‖ / ‖k‖ = ‖(B y) (f ((g y) + (inc y k)) - f (g y) - (fderiv ℝ f (g y)) (inc y k))‖ / ‖k‖`.
+We have for every `y k : E`, if `valid y k`, then `‖(B y) (f ((g y) + (inc y k)) - f (g y) - (fderiv ℝ f (g y)) (inc y k))‖ / ‖k‖ ≤ ‖(B y)‖ * (‖(inc y k)‖ / ‖k‖) * (‖(f ((g y) + (inc y k)) - f (g y) - (fderiv ℝ f (g y)) (inc y k))‖ / ‖(inc y k)‖)`.
+We have for every `y k : E`, if `valid y k`, then `‖(B y)‖ * (‖(inc y k)‖ / ‖k‖) * (‖(f ((g y) + (inc y k)) - f (g y) - (fderiv ℝ f (g y)) (inc y k))‖ / ‖(inc y k)‖) ≤ 2 * ‖(B y)‖ * ‖R‖ * (‖(f ((g y) + (inc y k)) - f (g y) - (fderiv ℝ f (g y)) (inc y k))‖ / ‖(inc y k)‖)`.
+We have for every `y ∈ W`, `Tendsto (inc y) (𝓝[≠] (0 : E)) (𝓝 (0 : E))`.
+We have for every `y ∈ W`, `Tendsto (fun k : E => 2 * ‖(B y)‖ * ‖R‖ * (‖(f ((g y) + (inc y k)) - f (g y) - (fderiv ℝ f (g y)) (inc y k))‖ / ‖(inc y k)‖)) (𝓝[≠] (0 : E)) (𝓝 (0 : ℝ))`.
+We have for every `y ∈ W`, `Tendsto (fun k : E => ‖g (y + k) - g y - (B y) k‖ / ‖k‖) (𝓝[≠] (0 : E)) (𝓝 (0 : ℝ))`.
+Conclude.
+End proof.
+We have for every `y ∈ W`, `fderiv ℝ g y = B y`.
+Conclude.
+End proof.
+Conclude.
+End proof.
+We have `DifferentiableOn ℝ g W`.
+Prove `smoothFromDerivative : DifferentiableOn ℝ g W ∧ ContinuousOn (fderiv ℝ g) W`.
+We have `ContinuousOn g W ∧ MapsTo g W V`.
+We have `ContinuousOn (fderiv ℝ f) V`.
+We have `ContinuousOn (fun X : E →L[ℝ] E => X.inverse) {X : E →L[ℝ] E | X.IsInvertible}`.
+We have `(∀ y ∈ W, fderiv ℝ g y = (fderiv ℝ f (g y)).inverse) ∧ ContinuousOn (fderiv ℝ g) W`.
+Conclude.
+End proof.
+Conclude.
+End proof.
+End.
