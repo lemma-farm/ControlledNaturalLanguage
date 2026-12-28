@@ -137,7 +137,10 @@ function meta(){
     button.textContent='Open typed CNL and Human Lean';
     button.onclick=()=>{switchView(0,'cnl');switchView(1,'lean');};
     const note=document.createElement('span');note.textContent=' · '+edition.base.stage+' · manually annotated formulas';
-    wrap.append(button,note);
+    const review=document.createElement('button');review.type='button';review.className='edition-switch';review.id='review-goals';
+    review.textContent='Goals & model notes'+(edition.base.gaps.length?' · '+edition.base.gaps.length+' caveats':'');
+    review.onclick=()=>reviewGoals(basis());
+    wrap.append(button,review,note);
     const report=document.createElement('a');report.href='evaluation/';report.textContent='Evaluation';wrap.append(report);
     if(!offline&&globalThis.publishedEditions?.[x.id]){
       for(const [key,label] of [['base.cnl','CNL'],['expanded.cnl','Expanded CNL'],['base.lean','Lean'],['expanded.lean','Expanded Lean'],['base.goals.json','Goals'],['expanded.goals.json','Expanded goals']]){
@@ -149,6 +152,40 @@ function meta(){
   $('about').onclick=()=>$('info').showModal();
   $('details').innerHTML='<h2>'+x.id+' · '+escapeHTML(x.title)+'</h2><p>'+escapeHTML(x.author+' · '+x.source)+'</p><p>'+escapeHTML(pageLabel(x)+' · '+x.section)+'</p><p>'+ext(x.url,'Original PDF')+(proof.tex?'　'+ext(proof.tex,'Author’s TeX'):'')+'</p><h3>Statement</h3><p>'+typeset(x.statement)+'</p><h3>What to tag</h3><p>'+escapeHTML(x.tag)+'</p><h3>'+kinds[proof.kind]+'</h3><p>'+escapeHTML(proof.credit).replace(/https:\/\/creativecommons.org\/licenses\/[\w./-]+/g,url=>ext(url,'License'))+'</p><h3>Imported results and prerequisites</h3><ul>'+proof.imports.map(t=>'<li>'+typeset(t)+'</li>').join('')+'</ul><p class="fine">Lengths count inclusive printed pages, including supporting results. Controlled English is manually aligned. Expanded views add editorial reasoning in green. The grammar covers a subset of the corpus. Dotted underlines identify draft clauses. Only linked Lean examples have separate test results.</p>';
   document.title=x.id+' · '+x.title+' — Controlled Natural Language';
+}
+function reviewGoals(key){
+  const dialog=$('goal-review'),reading=edition[key];
+  const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el};
+  dialog.replaceChildren();
+  const header=add(dialog,'div','');header.className='review-header';
+  add(header,'strong',entry.id+' · '+entry.title);
+  const close=add(header,'button','Close');close.onclick=()=>dialog.close();
+  for(const [which,title] of [['base','Base'],['expanded','Expanded']]){
+    const tab=add(dialog,'button',title+' · '+(edition[which].check?.goals??'unchecked'));
+    tab.setAttribute('aria-pressed',String(key===which));tab.onclick=()=>reviewGoals(which);
+  }
+  for(const [list,title] of [[reading.gaps,'Model caveats'],[reading.notes,'Interpretation']]){
+    if(!list?.length)continue;
+    add(dialog,'h3',title);const ul=add(dialog,'ul','');
+    for(const text of list)add(ul,'li',text);
+  }
+  add(dialog,'h3','Open goals');
+  add(dialog,'p',reading.check?.compiled?'Lean checked the companion. Each target below remains to be proved. The location is the originating tactic or, when unavailable, the whole proof body.':'This edition has no recorded compilation result.');
+  for(const g of reading.obligations||[]){
+    const item=add(dialog,'div','');item.className='goal-item';
+    const line=g.range.start.line;
+    const atoms=g.origin==='tactic'?reading.rows.filter(r=>r.lines.includes(line)):[];
+    add(item,'small',g.tag+' · '+(g.origin==='tactic'?'Lean line '+line:'Proof body'));
+    for(const r of atoms){
+      const jump=add(item,'button',entry.id+'.'+r.id+' ↗');
+      jump.onclick=()=>{
+        dialog.close();switchView(0,key==='base'?'cnl':'expandedCnl');switchView(1,'lean');
+        const i=proof.byId.get(r.id).index;selectAtom(i);reveal(0,i);reveal(1,i);
+      };
+    }
+    add(item,'code',g.target);
+  }
+  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
 }
 const expanded=i=>isLean(i)?(edition?basis()==='expanded':entry.id==='U03'):Boolean(modes[views[i]].expanded);
 const visibleSteps=()=>Alignment.project(proof,expanded(0)||expanded(1)?'expanded':'text');

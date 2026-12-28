@@ -1,0 +1,19 @@
+{
+  "id": "U11",
+  "commit": "19edb42611311f3aacc85ade53efd15faa443025",
+  "annotation": "b238596e32c62f22952078db66a8cf2782af97a83579d6c4a8f104a35816ce1c",
+  "base": {
+    "generated": true,
+    "sha256": "dfc301f05ddbb52e970c4b9d57105cd1763727d4a5c3b47a8f279b84b410e282",
+    "controlled": "dd341b0c7e45902db4ef6174d432b2ca91e2780df5bff12d4dcbdbe274e6c9b0",
+    "rows": 104,
+    "notes": 0
+  },
+  "expanded": {
+    "generated": true,
+    "sha256": "5075f76c87a79d0592e310121a588934bb93bc85f19ebd8dc5e41a4e6f76dfc8",
+    "controlled": "c667550b2f190c46d8d42302784a0bf1da0dec3eb7d44ff4dc74448b77019fa5",
+    "rows": 119,
+    "notes": 0
+  }
+}

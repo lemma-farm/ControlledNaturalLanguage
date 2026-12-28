@@ -16,8 +16,15 @@ function pack(id,stage,summary={}){
    return {...r,formal,text:slice('natural'),cnl:slice('controlled'),verified:true,lines:[...new Set(r.ranges.map(x=>x.line))]};
   });
   const result=summary[basis];
-  if(result)assert.equal(result.sha256,data.sha256);
-  byMode[basis]={rows,code:lean,document:cnl,notes:data.notes,gaps:data.gaps,stage,basis,version:data.version,sha256:data.sha256,check:result||null};
+  let obligations=[];
+  if(result){
+   assert.equal(result.sha256,data.sha256);
+   const p=file('.local','checks',result.run,'reports',result.directory,'report.json');
+   const report=JSON.parse(fs.readFileSync(p,'utf8'));
+   obligations=report.gaps.goals.map(({target,tag,range,origin})=>({target,tag,range,origin}));
+   assert.equal(obligations.length,result.goals);
+  }
+  byMode[basis]={rows,obligations,code:lean,document:cnl,notes:data.notes,gaps:data.gaps,stage,basis,version:data.version,sha256:data.sha256,check:result||null};
  }
  return byMode;
 }

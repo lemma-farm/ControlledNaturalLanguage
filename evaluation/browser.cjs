@@ -35,6 +35,20 @@ assert(ids.length&&ids.every(id=>require('./split.json')[stage.replace(/-repaire
      assert(await p.locator('#paper0 .chosen').count());
     }
    }
+   await p.locator('#review-goals').click();
+   const checks=require('./results/'+stage+'.json').documents[id];
+   for(const [index,key] of [[0,'base'],[1,'expanded']]){
+    await p.locator('#goal-review button[aria-pressed]').nth(index).click();
+    assert.equal(await p.locator('#goal-review .goal-item').count(),checks[key].goals);
+   }
+   const jumps=p.locator('#goal-review .goal-item button');
+   if(await jumps.count()){
+    const atom=(await jumps.first().innerText()).split(' ')[0];
+    await jumps.first().click();
+    assert(!await p.locator('#goal-review').isVisible());
+    assert.equal(new URL(p.url()).hash,'#'+atom);
+    assert(await p.locator('#paper1 .chosen').count()>0);
+   }else await p.keyboard.press('Escape');
    console.log(id,'base and expanded typed CNL, Human Lean, reverse links');
   }
   assert.deepEqual(errors,[]);

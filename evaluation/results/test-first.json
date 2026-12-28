@@ -1,0 +1,143 @@
+{
+  "stage": "test-first",
+  "totals": {
+    "documents": 16,
+    "bothCompiled": 4,
+    "readings": 32,
+    "compiled": 8,
+    "goals": 296,
+    "closed": 0
+  },
+  "documents": {
+    "U08": {},
+    "U11": {},
+    "U14": {},
+    "U16": {},
+    "U02": {
+      "base": {
+        "sha256": "f0cb65e8acee5c3add74331b29945600552a656f132b3a6652270f6e64c6c54e",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 31,
+        "originSpans": 31,
+        "goalDisplaySha256": "b0bfa0a3d76a1a755bcc1888df442ee9f818c23fa08a3e8b6318d774cb603811",
+        "run": "blindU02",
+        "directory": "0002-base"
+      },
+      "expanded": {
+        "sha256": "17d5b411a1ef8f1e553988b26230cedbdd36b13fd2a95f1bbc027e453f74d9a0",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 40,
+        "originSpans": 40,
+        "goalDisplaySha256": "2eeabf9826be429908336d4df448b269ba127c82576bceca8e34cab96e178560",
+        "run": "blindU02",
+        "directory": "0003-expanded"
+      }
+    },
+    "U12": {},
+    "G13": {},
+    "G15": {},
+    "G03": {
+      "base": {
+        "sha256": "338bdb102c485ffcd424f33b4f525915393e25324f576fdd997da0af0e824f19",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 21,
+        "originSpans": 21,
+        "goalDisplaySha256": "cd211743ecccd8ef4435b48ecb572adac304c0516d7dbf61c6c08f7a77bd65f5",
+        "run": "blindU02",
+        "directory": "0000-base"
+      },
+      "expanded": {
+        "sha256": "6d089000d37ee66d26e23dd965c0b67272dcc950a25503af650705da584677df",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 32,
+        "originSpans": 32,
+        "goalDisplaySha256": "869541c9daa66ddbaf2b24caea8d9f74ddd740f300a746b863a2876a3da56f1b",
+        "run": "blindU02",
+        "directory": "0001-expanded"
+      }
+    },
+    "G06": {},
+    "G11": {},
+    "R11": {},
+    "R03": {
+      "base": {
+        "sha256": "4afcef15a73a06c1b75d86ab9e48adddc94f4352d05ef8afa7f9ce433b475518",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 40,
+        "originSpans": 40,
+        "goalDisplaySha256": "39c145f2aebc2ad207da975ee177618a907c86686ad2c201aa556aa8c172039a",
+        "run": "blindR03",
+        "directory": "0000-base"
+      },
+      "expanded": {
+        "sha256": "1f6064d7ecaf574921925a16e331d9ccf06e5ebd6f44713d0db71f3921d38764",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 53,
+        "originSpans": 53,
+        "goalDisplaySha256": "09c2533aaa6572a0cbcd47d64ab6491d270e1a219832afc6ae8b59eaa2fc41d4",
+        "run": "blindR03",
+        "directory": "0001-expanded"
+      }
+    },
+    "R10": {},
+    "R05": {
+      "base": {
+        "sha256": "6cd69e184208266a64fe605c2281362053b5daed9f24794859cbc7b3ebe92026",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 34,
+        "originSpans": 34,
+        "goalDisplaySha256": "1502920d772a6ba6858b629a033c5312e6d69a113290d96ad0f7ffa6b7d9c03f",
+        "run": "blindR05",
+        "directory": "0000-base"
+      },
+      "expanded": {
+        "sha256": "e2cc628e04767c6e9b66bce8386da65eeb275eeb8a287e51d9638927207cbedc",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 45,
+        "originSpans": 45,
+        "goalDisplaySha256": "0b151698494d554f6a3a5810e448aabc14725acd9443c14070a8f259de9d16ca",
+        "run": "blindR05",
+        "directory": "0001-expanded"
+      }
+    },
+    "R14": {}
+  },
+  "scoredPairs": [
+    "U02",
+    "G03",
+    "R03",
+    "R05"
+  ]
+}

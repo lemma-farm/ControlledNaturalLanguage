@@ -2,10 +2,10 @@
   "stage": "validation",
   "totals": {
     "documents": 17,
-    "bothCompiled": 16,
+    "bothCompiled": 17,
     "readings": 34,
-    "compiled": 32,
-    "goals": 2594,
+    "compiled": 34,
+    "goals": 3195,
     "closed": 0
   },
   "documents": {
@@ -289,7 +289,34 @@
         "directory": "0001-expanded"
       }
     },
-    "G14": {},
+    "G14": {
+      "base": {
+        "sha256": "93e0c9087d999ac136c8b0b8c56ed9a1afe2e63fdd04a8ffb1699e06f6ed7c7e",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 278,
+        "originSpans": 278,
+        "goalDisplaySha256": "52e09019af5900f45df13f4d7ba64adad3ffe1f2ff9ba66a0b9d3996fd656f4c",
+        "run": "val08",
+        "directory": "0000-base"
+      },
+      "expanded": {
+        "sha256": "f92d7be20c8c2a9360bdce68a0e6e0c8dee4ae5852ab6d3be3aa9bb8d3f2ac98",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "lean",
+        "goals": 323,
+        "originSpans": 323,
+        "goalDisplaySha256": "2c07eb0294cf304c2de0f713bb95cc72487ca990d09d078feea4709655a456f7",
+        "run": "val08",
+        "directory": "0001-expanded"
+      }
+    },
     "R15": {
       "base": {
         "sha256": "a8a74416dfd4b54d9d19c56144aa2cc22e6e5b271ae65457cd09994298bcb845",

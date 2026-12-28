@@ -59,3 +59,10 @@ dialog{max-width:min(580px,94vw);padding:28px;border:none;border-radius:12px;bac
 .unit.active .typed-cnl,.unit.chosen .typed-cnl{background:transparent;color:inherit}
 .edition-switch{color:#155950;font:600 12px system-ui;border:0;background:transparent;padding:0;cursor:pointer;text-decoration:underline}
 .formal-note code{overflow-wrap:anywhere}
+#goal-review{width:760px;max-width:94vw;max-height:85dvh;font:15px/1.55 system-ui;overflow-wrap:anywhere;padding-top:0}
+#goal-review .review-header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--paper);padding:16px 0;border-bottom:1px solid var(--rule);margin:0 0 16px}
+#goal-review button{font:600 13px system-ui;padding:6px 10px;margin-right:6px;background:#e6eeeb;color:var(--pine)}
+#goal-review button[aria-pressed=true]{background:var(--pine);color:white}
+#goal-review li{margin-bottom:8px}#goal-review ul{padding-left:20px}
+.goal-item{border-top:1px solid var(--rule);padding:12px 0}
+.goal-item small{margin-right:12px;color:var(--pine)}.goal-item code{display:block;white-space:pre-wrap;margin:8px 0;font:14px/1.5 ui-monospace,Menlo,monospace}

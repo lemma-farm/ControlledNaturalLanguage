@@ -1,0 +1,19 @@
+{
+  "id": "G06",
+  "commit": "19edb42611311f3aacc85ade53efd15faa443025",
+  "annotation": "a3989549431a0e82f0459803b73684bdbc82659cf58783f3f62cda17b3eee3e8",
+  "base": {
+    "generated": true,
+    "sha256": "b88766a07396e85f57b1d330583d8e6a7392027032c27bbe2b4949c845a1d64c",
+    "controlled": "faa3eed89c19da664a2bf3f04f301b39dbefc9dca7147a742d2c8388fbde76ff",
+    "rows": 36,
+    "notes": 0
+  },
+  "expanded": {
+    "generated": true,
+    "sha256": "ad66a27f1e33f8c00f1fc8abfba7fdd8dabae161e44d010778e49a8bef0e258a",
+    "controlled": "4a36c68b7b7a19cc9fb1e0a8c4688f0e0b3fa74a42ba43db604abd22e280cbcd",
+    "rows": 51,
+    "notes": 0
+  }
+}

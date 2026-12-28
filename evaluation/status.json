@@ -112,7 +112,7 @@
   {
     "label": "Validation",
     "count": 17,
-    "summary": "Before typed annotation, 2 of 34 readings generated code. 1 emitted every operation. 0 of 17 documents met that condition in both readings. With manually supplied typed CNL, 16 of 17 pairs have matching native and companion checks. The 32 checked readings have 2,594 open goals in total. 0 proofs closed.",
+    "summary": "Before typed annotation, 2 of 34 readings generated code. 1 emitted every operation. 0 of 17 documents met that condition in both readings. With manually supplied typed CNL, 17 of 17 pairs have matching native and companion checks. The 34 checked readings have 3,195 open goals in total. 0 proofs closed.",
     "files": [
       [
         "Original readings",
@@ -186,7 +186,9 @@
         "expanded": 116
       },
       {
-        "id": "G14"
+        "id": "G14",
+        "base": 278,
+        "expanded": 323
       },
       {
         "id": "R15",
@@ -223,7 +225,7 @@
   {
     "label": "Test",
     "count": 16,
-    "summary": "Before typed annotation, 0 of 32 readings generated code. 0 emitted every operation. 0 of 16 documents met that condition in both readings.",
+    "summary": "Before typed annotation, 0 of 32 readings generated code. 0 emitted every operation. 0 of 16 documents met that condition in both readings. The independent first typed submissions have 4 verified pairs among 4 scored. Remaining results are pending.",
     "files": [
       [
         "Original readings",
@@ -232,6 +234,10 @@
       [
         "Frozen code",
         "freeze-test.json"
+      ],
+      [
+        "First typed test",
+        "results/test-first.json"
       ]
     ]
   }
