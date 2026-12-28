@@ -9,42 +9,50 @@
     {
       "id": "01",
       "op": "Explain",
-      "text": "In a Jordan chain the operator, after subtraction of a scalar, sends each vector to its predecessor and kills the first vector."
+      "text": "In a Jordan chain the operator, after subtraction of a scalar, sends each vector to its predecessor and kills the first vector.",
+      "cnl": "In a Jordan chain, subtracting a scalar from the operator gives a map that sends each vector after the first to its predecessor and the first vector to zero."
     },
     {
       "id": "02",
       "op": "Assume",
-      "text": "First let $N$ be a nilpotent operator on a finite-dimensional space $E$."
+      "text": "First let $N$ be a nilpotent operator on a finite-dimensional space $E$.",
+      "cnl": "First suppose that $N$ is a nilpotent operator on a finite-dimensional space $E$."
     },
     {
       "id": "03",
       "op": "Induct",
-      "text": "We construct a basis of chains for $N$ by induction on $\\dim E$."
+      "text": "We construct a basis of chains for $N$ by induction on $\\dim E$.",
+      "cnl": "We construct a basis of chains for $N$ by induction on $\\dim E$."
     },
     {
       "id": "04",
       "op": "Case",
-      "text": "If $N=0$, any basis consists of one-vector chains, including the empty basis when $E=0$."
+      "text": "If $N=0$, any basis consists of one-vector chains, including the empty basis when $E=0$.",
+      "cnl": "If $N=0$, every basis is a union of one-vector chains, including the empty basis for $E=0$."
     },
     {
       "id": "05",
       "op": "Assume",
-      "text": "Suppose now that $N\\ne 0$."
+      "text": "Suppose now that $N\\ne 0$.",
+      "cnl": "Now assume $N\\ne 0$."
     },
     {
       "id": "06",
       "op": "Define",
-      "text": "Set $W=N(E)$."
+      "text": "Set $W=N(E)$.",
+      "cnl": "Define $W=N(E)$."
     },
     {
       "id": "07",
       "op": "Derive",
-      "text": "We have $W\\ne E$, since surjectivity of $N$ would make every power surjective, although $N^m$ is the zero map for large $m$."
+      "text": "We have $W\\ne E$, since surjectivity of $N$ would make every power surjective, although $N^m$ is the zero map for large $m$.",
+      "cnl": "We have $W\\ne E$, since if $N$ were surjective then all its powers would be surjective, whereas $N^m$ is zero for large $m$."
     },
     {
       "id": "08",
       "op": "Derive",
-      "text": "The restriction $N|_W$ is a nilpotent endomorphism because $N(W)\\subseteq W$ and $N^m|_W=0$."
+      "text": "The restriction $N|_W$ is a nilpotent endomorphism because $N(W)\\subseteq W$ and $N^m|_W=0$.",
+      "cnl": "The restriction $N|_W$ is a nilpotent endomorphism since $N(W)\\subseteq W$ and $N^m|_W=0$."
     },
     {
       "id": "09",
@@ -53,124 +61,227 @@
       "hint": {
         "wording": "By induction",
         "field": "text"
-      }
+      },
+      "cnl": "By induction, choose a basis of $W$ formed by the chains $(w_{i,1},\\ldots,w_{i,\\ell_i})$ for $1\\le i\\le s$."
     },
     {
       "id": "10",
       "op": "Explain",
-      "text": "Thus $Nw_{i,1}=0$ and $Nw_{i,j}=w_{i,j-1}$ for $2\\le j\\le\\ell_i$."
+      "text": "Thus $Nw_{i,1}=0$ and $Nw_{i,j}=w_{i,j-1}$ for $2\\le j\\le\\ell_i$.",
+      "cnl": "These chains satisfy $Nw_{i,1}=0$ and $Nw_{i,j}=w_{i,j-1}$ for $2\\le j\\le\\ell_i$."
     },
     {
       "id": "11",
       "op": "Choose",
-      "text": "For each $i$, take $u_i\\in E$ with $Nu_i=w_{i,\\ell_i}$, possible because $w_{i,\\ell_i}\\in W$."
+      "text": "For each $i$, take $u_i\\in E$ with $Nu_i=w_{i,\\ell_i}$, possible because $w_{i,\\ell_i}\\in W$.",
+      "cnl": "For each $i$, choose $u_i\\in E$ such that $Nu_i=w_{i,\\ell_i}$, since $w_{i,\\ell_i}\\in W$."
     },
     {
       "id": "12",
       "op": "Derive",
-      "text": "The space $N(W)$ is spanned by exactly the nonterminal members of the chosen chains."
+      "text": "The space $N(W)$ is spanned by exactly the nonterminal members of the chosen chains.",
+      "cnl": "The space $N(W)$ is spanned precisely by the nonterminal vectors of the chosen chains."
     },
     {
       "id": "13",
       "op": "Derive",
-      "text": "Consequently the terminal vectors are independent modulo $N(W)$, since the entire list is a basis of $W$."
+      "text": "Consequently the terminal vectors are independent modulo $N(W)$, since the entire list is a basis of $W$.",
+      "cnl": "Hence the terminal vectors are independent modulo $N(W)$ because the full list is a basis of $W$."
     },
     {
       "id": "14",
       "op": "Assume",
-      "text": "Consider a relation $w+\\sum_i a_i u_i=0$ with $w\\in W$."
+      "text": "Consider a relation $w+\\sum_i a_i u_i=0$ with $w\\in W$.",
+      "cnl": "Suppose that $w+\\sum_i a_i u_i=0$ where $w\\in W$."
     },
     {
       "id": "15",
       "op": "Apply",
-      "text": "Applying $N$ gives $Nw+\\sum_i a_i w_{i,\\ell_i}=0$."
+      "text": "Applying $N$ gives $Nw+\\sum_i a_i w_{i,\\ell_i}=0$.",
+      "cnl": "Apply $N$ to this relation to obtain $Nw+\\sum_i a_i w_{i,\\ell_i}=0$."
     },
     {
       "id": "16",
       "op": "Derive",
-      "text": "Reducing modulo $N(W)$ forces every $a_i=0$."
+      "text": "Reducing modulo $N(W)$ forces every $a_i=0$.",
+      "cnl": "Modulo $N(W)$, the relation implies that every coefficient satisfies $a_i=0$."
     },
     {
       "id": "17",
       "op": "Conclude",
-      "text": "The extended chains obtained by appending $u_i$ are independent."
+      "text": "The extended chains obtained by appending $u_i$ are independent.",
+      "cnl": "Thus the chains extended by the vectors $u_i$ are linearly independent."
     },
     {
       "id": "18",
       "op": "Define",
-      "text": "Let $L$ be their span."
+      "text": "Let $L$ be their span.",
+      "cnl": "Define $L$ to be the span of these extended chains."
     },
     {
       "id": "19",
       "op": "Derive",
-      "text": "We have $N(L)=W$, since the images of the extended chains include every original basis vector of $W$."
+      "text": "We have $N(L)=W$, since the images of the extended chains include every original basis vector of $W$.",
+      "cnl": "We have $N(L)=W$ because the images of the extended chains contain each original basis vector of $W$."
     },
     {
       "id": "20",
       "op": "Choose",
-      "text": "For any $v\\in E$, pick $z\\in L$ such that $Nz=Nv$."
+      "text": "For any $v\\in E$, pick $z\\in L$ such that $Nz=Nv$.",
+      "cnl": "For each $v\\in E$, choose $z\\in L$ with $Nz=Nv$."
     },
     {
       "id": "21",
       "op": "Derive",
-      "text": "Since $v-z\\in\\ker N$, we have $E=L+\\ker N$."
+      "text": "Since $v-z\\in\\ker N$, we have $E=L+\\ker N$.",
+      "cnl": "Since $v-z\\in\\ker N$, it follows that $E=L+\\ker N$."
     },
     {
       "id": "22",
       "op": "Choose",
-      "text": "Take a basis of a complement of $L\\cap\\ker N$ in $\\ker N$."
+      "text": "Take a basis of a complement of $L\\cap\\ker N$ in $\\ker N$.",
+      "cnl": "Choose a basis of a subspace complementary to $L\\cap\\ker N$ in $\\ker N$."
     },
     {
       "id": "23",
       "op": "Conclude",
-      "text": "Appending those basis vectors as singleton chains gives a basis of $E$, completing the induction."
+      "text": "Appending those basis vectors as singleton chains gives a basis of $E$, completing the induction.",
+      "cnl": "Adding these basis vectors as chains of length one gives a basis of $E$ and completes the induction."
     },
     {
       "id": "24",
       "op": "Assume",
-      "text": "Now let $T$ act on an $n$-dimensional complex vector space $V$."
+      "text": "Now let $T$ act on an $n$-dimensional complex vector space $V$.",
+      "cnl": "Now suppose that $T$ is an operator on an $n$-dimensional complex vector space $V$."
     },
     {
       "id": "25",
       "op": "Apply",
-      "text": "The generalized eigenspace theorem gives $V=\\bigoplus_{\\lambda} E_\\lambda$, where $E_\\lambda=\\ker (T-\\lambda I)^n$ and $\\lambda$ runs over the distinct eigenvalues."
+      "text": "The generalized eigenspace theorem gives $V=\\bigoplus_{\\lambda} E_\\lambda$, where $E_\\lambda=\\ker (T-\\lambda I)^n$ and $\\lambda$ runs over the distinct eigenvalues.",
+      "cnl": "By the generalized eigenspace theorem, $V=\\bigoplus_{\\lambda} E_\\lambda$ where $E_\\lambda=\\ker (T-\\lambda I)^n$ and $\\lambda$ ranges over the distinct eigenvalues."
     },
     {
       "id": "26",
       "op": "Derive",
-      "text": "Each $E_\\lambda$ is invariant under $T$ because $T$ commutes with $(T-\\lambda I)^n$."
+      "text": "Each $E_\\lambda$ is invariant under $T$ because $T$ commutes with $(T-\\lambda I)^n$.",
+      "cnl": "Each $E_\\lambda$ is invariant under $T$ since $T$ commutes with $(T-\\lambda I)^n$."
     },
     {
       "id": "27",
       "op": "Define",
-      "text": "On $E_\\lambda$ put $N_\\lambda=(T-\\lambda I)|_{E_\\lambda}$."
+      "text": "On $E_\\lambda$ put $N_\\lambda=(T-\\lambda I)|_{E_\\lambda}$.",
+      "cnl": "On $E_\\lambda$ define $N_\\lambda=(T-\\lambda I)|_{E_\\lambda}$."
     },
     {
       "id": "28",
       "op": "Apply",
-      "text": "Since $N_\\lambda^n=0$, choose the chain basis just constructed on each summand."
+      "text": "Since $N_\\lambda^n=0$, choose the chain basis just constructed on each summand.",
+      "cnl": "Since $N_\\lambda^n=0$, choose a basis of chains on each summand by the preceding construction."
     },
     {
       "id": "29",
       "op": "Derive",
-      "text": "On a chain $(v_1,\\ldots,v_k)$ we have $Tv_1=\\lambda v_1$ and $Tv_j=\\lambda v_j+v_{j-1}$ for $j>1$."
+      "text": "On a chain $(v_1,\\ldots,v_k)$ we have $Tv_1=\\lambda v_1$ and $Tv_j=\\lambda v_j+v_{j-1}$ for $j>1$.",
+      "cnl": "For each chain $(v_1,\\ldots,v_k)$ we have $Tv_1=\\lambda v_1$ and $Tv_j=\\lambda v_j+v_{j-1}$ for $j>1$."
     },
     {
       "id": "30",
       "op": "Conclude",
-      "text": "Concatenating the bases gives Jordan blocks with diagonal $\\lambda$ and superdiagonal $1$, as required."
+      "text": "Concatenating the bases gives Jordan blocks with diagonal $\\lambda$ and superdiagonal $1$, as required.",
+      "cnl": "Combining these bases gives Jordan blocks with diagonal entries $\\lambda$ and superdiagonal entries $1$, as required."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "A finite-dimensional complex operator"
+      "text": "A finite-dimensional complex operator",
+      "cnl": "Every operator on a finite-dimensional complex vector space"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "admits Jordan form."
+      "text": "admits Jordan form.",
+      "cnl": "has a Jordan form."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "07",
+      "op": "Derive",
+      "text": "The proper subspace $W$ has dimension strictly less than $\\dim E$.",
+      "cnl": "Since $W$ is a proper subspace, its dimension is less than $\\dim E$."
+    },
+    {
+      "id": "X02",
+      "after": "08",
+      "op": "Explain",
+      "text": "The equality $N(Nv)=N^2v$ puts the image of every generator of $W$ back in $W$.",
+      "cnl": "By $N(Nv)=N^2v$, the image of each generator of $W$ belongs to $W$."
+    },
+    {
+      "id": "X03",
+      "after": "12",
+      "op": "Explain",
+      "text": "A vector $w_{i,j}$ with $j<\\ell_i$ is the image of the next vector $w_{i,j+1}$.",
+      "cnl": "Each $w_{i,j}$ with $j<\\ell_i$ is the image of $w_{i,j+1}$ under the operator."
+    },
+    {
+      "id": "X04",
+      "after": "13",
+      "op": "Derive",
+      "text": "A linear combination of terminal vectors in $N(W)$ would therefore have both a terminal and a nonterminal expansion in the same basis.",
+      "cnl": "If a linear combination of terminal vectors belongs to $N(W)$, it also has an expansion using only nonterminal vectors of this basis."
+    },
+    {
+      "id": "X05",
+      "after": "16",
+      "op": "Derive",
+      "text": "With all $a_i=0$, the original relation reduces to $w=0$, and the coefficients of $w$ in the basis of $W$ vanish as well.",
+      "cnl": "Since all $a_i=0$, the relation gives $w=0$, so every coefficient of $w$ in the basis of $W$ is zero."
+    },
+    {
+      "id": "X06",
+      "after": "19",
+      "op": "Explain",
+      "text": "The new endpoint $u_i$ supplies the image $w_{i,\\ell_i}$ missing from the shorter chain.",
+      "cnl": "The appended vector $u_i$ has image $w_{i,\\ell_i}$, the missing terminal vector of the original chain."
+    },
+    {
+      "id": "X07",
+      "after": "20",
+      "op": "Derive",
+      "text": "The decomposition $v=z+(v-z)$ has a first term in $L$ and a second term killed by $N$.",
+      "cnl": "In $v=z+(v-z)$, the first summand belongs to $L$ and the second lies in the kernel of $N$."
+    },
+    {
+      "id": "X08",
+      "after": "22",
+      "op": "Define",
+      "text": "Call this complementary subspace $K$, so $\\ker N=(L\\cap\\ker N)\\oplus K$.",
+      "cnl": "Denote the complement by $K$, so that $\\ker N=(L\\cap\\ker N)\\oplus K$."
+    },
+    {
+      "id": "X09",
+      "after": "22",
+      "op": "Derive",
+      "text": "Substituting the decomposition gives $E=L+K$, and $L\\cap K=(L\\cap\\ker N)\\cap K=0$ by complementarity.",
+      "cnl": "Substitute the kernel decomposition to get $E=L+K$, with $L\\cap K=(L\\cap\\ker N)\\cap K=0$ by the choice of complement."
+    },
+    {
+      "id": "X10",
+      "after": "27",
+      "op": "Derive",
+      "text": "For $v\\in E_\\lambda$, applying the restricted operator $n$ times gives $N_\\lambda^n v=(T-\\lambda I)^n v=0$.",
+      "cnl": "For $v\\in E_\\lambda$, the $n$-fold restriction satisfies $N_\\lambda^n v=(T-\\lambda I)^n v=0$."
+    },
+    {
+      "id": "X11",
+      "after": "29",
+      "op": "Explain",
+      "text": "In the column for $v_j$ with $j>1$, the coefficient of $v_{j-1}$ occupies the row immediately above the diagonal.",
+      "cnl": "In the column of $v_j$ for $j>1$, the coefficient of $v_{j-1}$ lies immediately above the diagonal."
     }
   ]
 }

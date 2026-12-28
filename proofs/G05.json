@@ -12,189 +12,347 @@
     {
       "id": "01",
       "op": "Assume",
-      "text": "Let $\\mu$ be a positive $\\sigma$-finite measure and let the complex measure $\\nu$ satisfy $\\nu\\ll\\mu$."
+      "text": "Let $\\mu$ be a positive $\\sigma$-finite measure and let the complex measure $\\nu$ satisfy $\\nu\\ll\\mu$.",
+      "cnl": "Fix a positive measure $\\mu$ that is $\\sigma$-finite and a complex measure $\\nu$ such that $\\nu\\ll\\mu$."
     },
     {
       "id": "02",
       "op": "Case",
-      "text": "First suppose both measures are positive and finite."
+      "text": "First suppose both measures are positive and finite.",
+      "cnl": "Consider first the case of two finite positive measures."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "Put $\\rho=\\mu+\\nu$."
+      "text": "Put $\\rho=\\mu+\\nu$.",
+      "cnl": "Define $\\rho=\\mu+\\nu$."
     },
     {
       "id": "04",
       "op": "Define",
-      "text": "On real $L^2(\\rho)$ consider $T(u)=\\int u\\,d\\nu$."
+      "text": "On real $L^2(\\rho)$ consider $T(u)=\\int u\\,d\\nu$.",
+      "cnl": "On the real space $L^2(\\rho)$ define the functional $T(u)=\\int u\\,d\\nu$."
     },
     {
       "id": "05",
       "op": "Derive",
-      "text": "This expression is independent of the representative since every $\\rho$-null set is $\\nu$-null."
+      "text": "This expression is independent of the representative since every $\\rho$-null set is $\\nu$-null.",
+      "cnl": "Each $\\rho$-null set is $\\nu$-null, so the value is independent of the representative."
     },
     {
       "id": "06",
       "op": "Derive",
-      "text": "Cauchy–Schwarz gives $\\int |u|\\,d\\nu\\le \\rho(X)^{1/2}\\|u\\|_{L^2(\\rho)}$, so the linear functional is bounded."
+      "text": "Cauchy–Schwarz gives $\\int |u|\\,d\\nu\\le \\rho(X)^{1/2}\\|u\\|_{L^2(\\rho)}$, so the linear functional is bounded.",
+      "cnl": "By Cauchy–Schwarz, $\\int |u|\\,d\\nu\\le \\rho(X)^{1/2}\\|u\\|_{L^2(\\rho)}$ and hence the linear functional is bounded."
     },
     {
       "id": "07",
       "op": "Apply",
-      "text": "Riesz representation yields $g\\in L^2(\\rho)$ such that $T(u)=\\int ug\\,d\\rho$ for all $u$."
+      "text": "Riesz representation yields $g\\in L^2(\\rho)$ such that $T(u)=\\int ug\\,d\\rho$ for all $u$.",
+      "cnl": "By Riesz representation choose $g\\in L^2(\\rho)$ with $T(u)=\\int ug\\,d\\rho$ for every $u$."
     },
     {
       "id": "08",
       "op": "Derive",
-      "text": "Expanding $\\rho$ gives $$\\int u(1-g)\\,d\\nu=\\int ug\\,d\\mu.$$"
+      "text": "Expanding $\\rho$ gives $$\\int u(1-g)\\,d\\nu=\\int ug\\,d\\mu.$$",
+      "cnl": "Expand the measure $\\rho$ to obtain $$\\int u(1-g)\\,d\\nu=\\int ug\\,d\\mu.$$"
     },
     {
       "id": "09",
       "op": "Apply",
-      "text": "Test the identity with $u=\\mathbf1_{\\{g<0\\}}$ to get $\\mu\\{g<0\\}=0$, since the left side is nonnegative while the integrand on the right is strictly negative on that set."
+      "text": "Test the identity with $u=\\mathbf1_{\\{g<0\\}}$ to get $\\mu\\{g<0\\}=0$, since the left side is nonnegative while the integrand on the right is strictly negative on that set.",
+      "cnl": "Substitute $u=\\mathbf1_{\\{g<0\\}}$ to infer $\\mu\\{g<0\\}=0$ because the left side is nonnegative and the right integrand is strictly negative on the indicated set."
     },
     {
       "id": "10",
       "op": "Apply",
-      "text": "Test with $u=\\mathbf1_{\\{g\\ge1\\}}$ to get $\\mu\\{g\\ge1\\}=0$, since the left side is nonpositive and the right side is at least this measure."
+      "text": "Test with $u=\\mathbf1_{\\{g\\ge1\\}}$ to get $\\mu\\{g\\ge1\\}=0$, since the left side is nonpositive and the right side is at least this measure.",
+      "cnl": "Substitute $u=\\mathbf1_{\\{g\\ge1\\}}$ to infer $\\mu\\{g\\ge1\\}=0$ because the left side is nonpositive and the right side is at least the measure of that set."
     },
     {
       "id": "11",
       "op": "Derive",
-      "text": "Absolute continuity makes the union of these exceptional sets $\\nu$-null as well."
+      "text": "Absolute continuity makes the union of these exceptional sets $\\nu$-null as well.",
+      "cnl": "By absolute continuity the union of the two exceptional sets is also $\\nu$-null."
     },
     {
       "id": "12",
       "op": "Define",
-      "text": "Change $g$ to zero there, so $0\\le g<1$ everywhere."
+      "text": "Change $g$ to zero there, so $0\\le g<1$ everywhere.",
+      "cnl": "Redefine $g$ to equal zero on that union, giving $0\\le g<1$ at every point."
     },
     {
       "id": "13",
       "op": "Define",
-      "text": "Set $h=g/(1-g)$."
+      "text": "Set $h=g/(1-g)$.",
+      "cnl": "Define $h=g/(1-g)$."
     },
     {
       "id": "14",
       "op": "Fix",
-      "text": "Let $E$ be any measurable set."
+      "text": "Let $E$ be any measurable set.",
+      "cnl": "Fix an arbitrary measurable set $E$."
     },
     {
       "id": "15",
       "op": "Define",
-      "text": "For $j\\ge1$ put $u_j=\\mathbf1_E\\min\\{j,(1-g)^{-1}\\}$."
+      "text": "For $j\\ge1$ put $u_j=\\mathbf1_E\\min\\{j,(1-g)^{-1}\\}$.",
+      "cnl": "For each $j\\ge1$ define $u_j=\\mathbf1_E\\min\\{j,(1-g)^{-1}\\}$."
     },
     {
       "id": "16",
       "op": "Derive",
-      "text": "These bounded functions belong to $L^2(\\rho)$ because $\\rho$ is finite."
+      "text": "These bounded functions belong to $L^2(\\rho)$ because $\\rho$ is finite.",
+      "cnl": "The functions are bounded and lie in $L^2(\\rho)$ since $\\rho$ is finite."
     },
     {
       "id": "17",
       "op": "Apply",
-      "text": "Substituting $u_j$ gives $\\int u_j(1-g)\\,d\\nu=\\int u_j g\\,d\\mu$."
+      "text": "Substituting $u_j$ gives $\\int u_j(1-g)\\,d\\nu=\\int u_j g\\,d\\mu$.",
+      "cnl": "Test the identity at $u_j$ to obtain $\\int u_j(1-g)\\,d\\nu=\\int u_j g\\,d\\mu$."
     },
     {
       "id": "18",
       "op": "Apply",
-      "text": "Monotone convergence on both sides gives $\\nu(E)=\\int_E h\\,d\\mu$."
+      "text": "Monotone convergence on both sides gives $\\nu(E)=\\int_E h\\,d\\mu$.",
+      "cnl": "Apply monotone convergence to each integral and obtain $\\nu(E)=\\int_E h\\,d\\mu$."
     },
     {
       "id": "19",
       "op": "Conclude",
-      "text": "Taking $E=X$ proves integrability since $h\\ge0$ and $\\nu(X)<\\infty$."
+      "text": "Taking $E=X$ proves integrability since $h\\ge0$ and $\\nu(X)<\\infty$.",
+      "cnl": "Set $E=X$ to deduce integrability from $h\\ge0$ and $\\nu(X)<\\infty$."
     },
     {
       "id": "20",
       "op": "Case",
-      "text": "Now allow $\\mu$ to be $\\sigma$-finite while $\\nu$ stays positive and finite."
+      "text": "Now allow $\\mu$ to be $\\sigma$-finite while $\\nu$ stays positive and finite.",
+      "cnl": "Now suppose $\\mu$ is $\\sigma$-finite and keep $\\nu$ positive and finite."
     },
     {
       "id": "21",
       "op": "Choose",
-      "text": "Partition $X$ into disjoint measurable sets $X_j$ of finite $\\mu$-measure by removing earlier members from a countable finite-measure cover."
+      "text": "Partition $X$ into disjoint measurable sets $X_j$ of finite $\\mu$-measure by removing earlier members from a countable finite-measure cover.",
+      "cnl": "Partition $X$ into pairwise disjoint measurable sets $X_j$ of finite $\\mu$-measure by subtracting all earlier sets from each member of a countable finite-measure cover."
     },
     {
       "id": "22",
       "op": "Apply",
-      "text": "On each $X_j$ the finite case gives a nonnegative density $h_j$ for the restricted measures."
+      "text": "On each $X_j$ the finite case gives a nonnegative density $h_j$ for the restricted measures.",
+      "cnl": "Apply the finite case on each $X_j$ to obtain a nonnegative density $h_j$ for the restrictions."
     },
     {
       "id": "23",
       "op": "Define",
-      "text": "Set $h(x)=h_j(x)$ on $X_j$, a measurable definition on a countable partition."
+      "text": "Set $h(x)=h_j(x)$ on $X_j$, a measurable definition on a countable partition.",
+      "cnl": "Define $h(x)=h_j(x)$ on $X_j$, which is measurable by countability of the partition."
     },
     {
       "id": "24",
       "op": "Derive",
-      "text": "For every $E$, countable additivity gives $\\int_E h\\,d\\mu=\\sum_j\\nu(E\\cap X_j)=\\nu(E)$."
+      "text": "For every $E$, countable additivity gives $\\int_E h\\,d\\mu=\\sum_j\\nu(E\\cap X_j)=\\nu(E)$.",
+      "cnl": "For each $E$ use countable additivity to obtain $\\int_E h\\,d\\mu=\\sum_j\\nu(E\\cap X_j)=\\nu(E)$."
     },
     {
       "id": "25",
       "op": "Conclude",
-      "text": "Again $E=X$ gives $h\\in L^1(\\mu)$."
+      "text": "Again $E=X$ gives $h\\in L^1(\\mu)$.",
+      "cnl": "Set $E=X$ again and deduce $h\\in L^1(\\mu)$."
     },
     {
       "id": "26",
       "op": "Case",
-      "text": "Next let $\\nu$ be a finite signed measure."
+      "text": "Next let $\\nu$ be a finite signed measure.",
+      "cnl": "Consider the case of a finite signed measure $\\nu$."
     },
     {
       "id": "27",
       "op": "Apply",
-      "text": "Write $\\nu=\\nu^+-\\nu^-$ using the Jordan decomposition."
+      "text": "Write $\\nu=\\nu^+-\\nu^-$ using the Jordan decomposition.",
+      "cnl": "Apply Jordan decomposition to write $\\nu=\\nu^+-\\nu^-$."
     },
     {
       "id": "28",
       "op": "Derive",
-      "text": "Each part vanishes on a $\\mu$-null set because $\\nu$ vanishes on every measurable subset of that set."
+      "text": "Each part vanishes on a $\\mu$-null set because $\\nu$ vanishes on every measurable subset of that set.",
+      "cnl": "On each $\\mu$-null set both parts vanish since $\\nu$ vanishes on all its measurable subsets."
     },
     {
       "id": "29",
       "op": "Apply",
-      "text": "The positive case gives integrable densities $h^+$ and $h^-$ for the two parts."
+      "text": "The positive case gives integrable densities $h^+$ and $h^-$ for the two parts.",
+      "cnl": "Apply the positive case to obtain integrable densities $h^+$ and $h^-$ for the respective parts."
     },
     {
       "id": "30",
       "op": "Conclude",
-      "text": "Their difference is an integrable density for $\\nu$ by linearity."
+      "text": "Their difference is an integrable density for $\\nu$ by linearity.",
+      "cnl": "By linearity their difference is an integrable density of $\\nu$."
     },
     {
       "id": "31",
       "op": "Case",
-      "text": "Finally take the original complex measure $\\nu$."
+      "text": "Finally take the original complex measure $\\nu$.",
+      "cnl": "Return to the complex measure $\\nu$."
     },
     {
       "id": "32",
       "op": "Derive",
-      "text": "Its real and imaginary parts are finite signed measures absolutely continuous with respect to $\\mu$."
+      "text": "Its real and imaginary parts are finite signed measures absolutely continuous with respect to $\\mu$.",
+      "cnl": "Its real and imaginary parts are finite signed measures, each absolutely continuous relative to $\\mu$."
     },
     {
       "id": "33",
       "op": "Apply",
-      "text": "Obtain their respective integrable densities $u$ and $v$ by the signed case."
+      "text": "Obtain their respective integrable densities $u$ and $v$ by the signed case.",
+      "cnl": "Use the signed case to choose their integrable densities $u$ and $v$, respectively."
     },
     {
       "id": "34",
       "op": "Conclude",
-      "text": "Then $h=u+iv\\in L^1(\\mu)$ satisfies $\\nu(E)=\\int_E h\\,d\\mu$ for all measurable $E$."
+      "text": "Then $h=u+iv\\in L^1(\\mu)$ satisfies $\\nu(E)=\\int_E h\\,d\\mu$ for all measurable $E$.",
+      "cnl": "Conclude that $h=u+iv\\in L^1(\\mu)$ and that $\\nu(E)=\\int_E h\\,d\\mu$ for each measurable $E$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "A complex measure"
+      "text": "A complex measure",
+      "cnl": "Every complex measure"
     },
     {
       "id": "T02",
       "op": "Condition",
-      "text": "absolutely continuous with respect to a positive $\\sigma$-finite measure"
+      "text": "absolutely continuous with respect to a positive $\\sigma$-finite measure",
+      "cnl": "that is absolutely continuous relative to a positive $\\sigma$-finite measure"
     },
     {
       "id": "T03",
       "op": "Conclusion",
-      "text": "has a density."
+      "text": "has a density.",
+      "cnl": "admits a density."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "03",
+      "op": "Derive",
+      "text": "Both component measures are dominated by $\\rho$, since $\\rho(E)=\\mu(E)+\\nu(E)$ for every measurable set.",
+      "cnl": "Each measure is bounded by $\\rho$ on measurable sets because $\\rho(E)=\\mu(E)+\\nu(E)$."
+    },
+    {
+      "id": "X02",
+      "after": "05",
+      "op": "Explain",
+      "text": "Representatives that agree outside a $\\rho$-null set therefore yield the same integral against $\\nu$.",
+      "cnl": "If representatives agree almost everywhere for $\\rho$, their integrals against $\\nu$ coincide."
+    },
+    {
+      "id": "X03",
+      "after": "06",
+      "op": "Derive",
+      "text": "Specifically $\\int |u|\\,d\\nu\\le \\int |u|\\,d\\rho$ and the constant function $1$ has norm $\\rho(X)^{1/2}$ in this Hilbert space.",
+      "cnl": "Use $\\int |u|\\,d\\nu\\le \\int |u|\\,d\\rho$ and the fact that $1$ has Hilbert space norm $\\rho(X)^{1/2}$."
+    },
+    {
+      "id": "X04",
+      "after": "08",
+      "op": "Derive",
+      "text": "Every indicator is a permissible test since $\\|\\mathbf1_E\\|_{L^2(\\rho)}^2=\\rho(E)<\\infty$.",
+      "cnl": "Test with any indicator because $\\|\\mathbf1_E\\|_{L^2(\\rho)}^2=\\rho(E)<\\infty$."
+    },
+    {
+      "id": "X05",
+      "after": "09",
+      "op": "Explain",
+      "text": "A strictly negative integrable function on a set of positive $\\mu$-measure would have strictly negative integral there.",
+      "cnl": "If a set had positive $\\mu$-measure, a strictly negative integrable function would have negative integral on it."
+    },
+    {
+      "id": "X06",
+      "after": "12",
+      "op": "Derive",
+      "text": "The altered representative still satisfies the integral identity since the change is supported on a $\\rho$-null set.",
+      "cnl": "The identity is unchanged because the modification is confined to a $\\rho$-null set."
+    },
+    {
+      "id": "X07",
+      "after": "13",
+      "op": "Explain",
+      "text": "The numerator is measurable and nonnegative and the denominator is measurable and strictly positive, so $h$ is a well-defined nonnegative measurable function.",
+      "cnl": "The quotient $h$ is measurable and nonnegative everywhere because the two functions are measurable, the numerator is nonnegative and the denominator is strictly positive."
+    },
+    {
+      "id": "X08",
+      "after": "15",
+      "op": "Explain",
+      "text": "Direct use of $\\mathbf1_E/(1-g)$ as a test is unjustified because its square need not be integrable.",
+      "cnl": "The function $\\mathbf1_E/(1-g)$ is not yet a valid test since square integrability has not been established."
+    },
+    {
+      "id": "X09",
+      "after": "17",
+      "op": "Derive",
+      "text": "Pointwise, $u_j(1-g)\\uparrow\\mathbf1_E$ because the truncated reciprocal increases to the full reciprocal.",
+      "cnl": "As the truncated reciprocal increases to its limit, $u_j(1-g)\\uparrow\\mathbf1_E$ pointwise."
+    },
+    {
+      "id": "X10",
+      "after": "17",
+      "op": "Derive",
+      "text": "The other integrand satisfies $u_jg\\uparrow\\mathbf1_E h$ since $g$ is nonnegative.",
+      "cnl": "We have $u_jg\\uparrow\\mathbf1_E h$ pointwise by nonnegativity of $g$."
+    },
+    {
+      "id": "X11",
+      "after": "21",
+      "op": "Derive",
+      "text": "Each restriction inherits absolute continuity because a null measurable subset of $X_j$ is still null in the ambient space.",
+      "cnl": "The restrictions remain absolutely continuous since a null subset of $X_j$ is null in the full space."
+    },
+    {
+      "id": "X12",
+      "after": "23",
+      "op": "Explain",
+      "text": "The use of disjoint pieces ensures that exactly one $h_j$ determines the density at each point.",
+      "cnl": "Disjointness gives a unique local function $h_j$ for every point."
+    },
+    {
+      "id": "X13",
+      "after": "24",
+      "op": "Explain",
+      "text": "The integral splits over the partition by monotone convergence applied to finite partial sums of $h\\mathbf1_{X_j}$.",
+      "cnl": "Apply monotone convergence to the partial sums of $h\\mathbf1_{X_j}$ to split the integral."
+    },
+    {
+      "id": "X14",
+      "after": "28",
+      "op": "Derive",
+      "text": "Indeed, intersecting a null set with the positive and negative Hahn pieces gives two measurable subsets on which $\\nu$ vanishes separately.",
+      "cnl": "The intersections with the two Hahn pieces are measurable subsets of the null set, so $\\nu$ vanishes on each."
+    },
+    {
+      "id": "X15",
+      "after": "30",
+      "op": "Derive",
+      "text": "Integrability follows from $|h^+-h^-|\\le h^++h^-$ and finiteness of both integrals.",
+      "cnl": "Apply $|h^+-h^-|\\le h^++h^-$ and the finiteness of the two integrals to obtain integrability."
+    },
+    {
+      "id": "X16",
+      "after": "32",
+      "op": "Explain",
+      "text": "For any $\\mu$-null set $E$ the equality $\\nu(E)=0$ forces both its real and imaginary parts to vanish.",
+      "cnl": "If a $\\mu$-null set is denoted by $E$, then $\\nu(E)=0$ implies that each component vanishes."
+    },
+    {
+      "id": "X17",
+      "after": "33",
+      "op": "Derive",
+      "text": "The complex combination is integrable by $|u+iv|\\le|u|+|v|$.",
+      "cnl": "Use $|u+iv|\\le|u|+|v|$ to establish integrability of the complex combination."
     }
   ]
 }

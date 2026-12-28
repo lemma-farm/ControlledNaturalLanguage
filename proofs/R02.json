@@ -9,62 +9,74 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Work in $V=\\mathbb F_q^n$ with $A\\subseteq V$."
+      "text": "Work in $V=\\mathbb F_q^n$ with $A\\subseteq V$.",
+      "cnl": "Fix $V=\\mathbb F_q^n$ and a subset $A\\subseteq V$."
     },
     {
       "id": "02",
       "op": "Assume",
-      "text": "Suppose $\\alpha+\\beta+\\gamma=0$ in $\\mathbb F_q$ and $\\gamma\\ne0$."
+      "text": "Suppose $\\alpha+\\beta+\\gamma=0$ in $\\mathbb F_q$ and $\\gamma\\ne0$.",
+      "cnl": "Assume $\\alpha+\\beta+\\gamma=0$ in $\\mathbb F_q$ and require $\\gamma\\ne0$."
     },
     {
       "id": "03",
       "op": "Assume",
-      "text": "For $a,b,c\\in A$, assume $\\alpha a+\\beta b+\\gamma c=0$ forces $a=b=c$."
+      "text": "For $a,b,c\\in A$, assume $\\alpha a+\\beta b+\\gamma c=0$ forces $a=b=c$.",
+      "cnl": "For all $a,b,c\\in A$, assume that $\\alpha a+\\beta b+\\gamma c=0$ implies $a=b=c$."
     },
     {
       "id": "04",
       "op": "Define",
-      "text": "Write $D=(q-1)n$."
+      "text": "Write $D=(q-1)n$.",
+      "cnl": "Define $D=(q-1)n$."
     },
     {
       "id": "05",
       "op": "Define",
-      "text": "For real $s\\ge0$, let $S_s$ be the span of monomials with each exponent in $\\{0,\\ldots,q-1\\}$ and total degree at most $s$."
+      "text": "For real $s\\ge0$, let $S_s$ be the span of monomials with each exponent in $\\{0,\\ldots,q-1\\}$ and total degree at most $s$.",
+      "cnl": "For each real $s\\ge0$ define $S_s$ as the span of monomials with exponents in $\\{0,\\ldots,q-1\\}$ and total degree at most $s$."
     },
     {
       "id": "06",
       "op": "Define",
-      "text": "Let $m_s=\\dim S_s$, the number of such monomials."
+      "text": "Let $m_s=\\dim S_s$, the number of such monomials.",
+      "cnl": "Define $m_s=\\dim S_s$ by counting the indicated monomials."
     },
     {
       "id": "07",
       "op": "Choose",
-      "text": "Use the degree cutoff $d=2D/3$, so integer degrees are automatically rounded down."
+      "text": "Use the degree cutoff $d=2D/3$, so integer degrees are automatically rounded down.",
+      "cnl": "Choose the cutoff $d=2D/3$, rounding down when restricting integer degrees."
     },
     {
       "id": "08",
       "op": "Define",
-      "text": "Let $W=\\{P\\in S_d:P|_{V\\setminus(-\\gamma A)}=0\\}$."
+      "text": "Let $W=\\{P\\in S_d:P|_{V\\setminus(-\\gamma A)}=0\\}$.",
+      "cnl": "Define the vanishing space $W=\\{P\\in S_d:P|_{V\\setminus(-\\gamma A)}=0\\}$."
     },
     {
       "id": "09",
       "op": "Bound",
-      "text": "Each vanishing condition costs at most one dimension. Since scaling by $-\\gamma$ is injective, $\\dim W\\ge m_d-q^n+|A|$."
+      "text": "Each vanishing condition costs at most one dimension. Since scaling by $-\\gamma$ is injective, $\\dim W\\ge m_d-q^n+|A|$.",
+      "cnl": "Each vanishing condition reduces the dimension by at most one. Since multiplication by $-\\gamma$ is injective, deduce $\\dim W\\ge m_d-q^n+|A|$."
     },
     {
       "id": "10",
       "op": "Choose",
-      "text": "Among the finitely many $P\\in W$, take one nonzero at as many points of $V$ as possible."
+      "text": "Among the finitely many $P\\in W$, take one nonzero at as many points of $V$ as possible.",
+      "cnl": "Of the finitely many $P\\in W$, choose one maximizing the number of points of $V$ where it is nonzero."
     },
     {
       "id": "11",
       "op": "Define",
-      "text": "Write $T=\\{v\\in V:P(v)\\ne0\\}$."
+      "text": "Write $T=\\{v\\in V:P(v)\\ne0\\}$.",
+      "cnl": "Define the support $T=\\{v\\in V:P(v)\\ne0\\}$."
     },
     {
       "id": "12",
       "op": "Assume",
-      "text": "Suppose $|T|<\\dim W$."
+      "text": "Suppose $|T|<\\dim W$.",
+      "cnl": "Assume for contradiction that $|T|<\\dim W$."
     },
     {
       "id": "13",
@@ -73,84 +85,193 @@
       "hint": {
         "wording": "By rank–nullity for evaluation on $T$",
         "field": "text"
-      }
+      },
+      "cnl": "Apply rank–nullity to evaluation on $T$ to choose a nonzero $Q\\in W$ that vanishes on $T$."
     },
     {
       "id": "14",
       "op": "Derive",
-      "text": "Injectivity of evaluation on the full grid gives a point outside $T$ where $Q$ is nonzero."
+      "text": "Injectivity of evaluation on the full grid gives a point outside $T$ where $Q$ is nonzero.",
+      "cnl": "By injectivity of evaluation on the entire grid, some point outside $T$ has a nonzero value of $Q$."
     },
     {
       "id": "15",
       "op": "Contradict",
-      "text": "Then $P+Q\\in W$ keeps every point of $T$ in its support and adds that point, violating maximality."
+      "text": "Then $P+Q\\in W$ keeps every point of $T$ in its support and adds that point, violating maximality.",
+      "cnl": "Then $P+Q\\in W$ has support containing all of $T$ and also the additional point, contradicting maximality."
     },
     {
       "id": "16",
       "op": "Conclude",
-      "text": "Consequently $\\dim W\\le |T|$."
+      "text": "Consequently $\\dim W\\le |T|$.",
+      "cnl": "It follows that $\\dim W\\le |T|$."
     },
     {
       "id": "17",
       "op": "Define",
-      "text": "Form the matrix $M=(P(\\alpha a+\\beta b))_{a,b\\in A}$."
+      "text": "Form the matrix $M=(P(\\alpha a+\\beta b))_{a,b\\in A}$.",
+      "cnl": "Define the evaluation matrix $M=(P(\\alpha a+\\beta b))_{a,b\\in A}$."
     },
     {
       "id": "18",
       "op": "Derive",
-      "text": "If $a\\ne b$, then $\\alpha a+\\beta b\\notin-\\gamma A$ by the hypothesis on triples. Thus $M$ is diagonal."
+      "text": "If $a\\ne b$, then $\\alpha a+\\beta b\\notin-\\gamma A$ by the hypothesis on triples. Thus $M$ is diagonal.",
+      "cnl": "If $a\\ne b$, the condition on triples implies $\\alpha a+\\beta b\\notin-\\gamma A$. Therefore $M$ is diagonal."
     },
     {
       "id": "19",
       "op": "Compute",
-      "text": "Its diagonal entries are $P(-\\gamma a)$, so $\\operatorname{rank} M=|T|$ since $T\\subseteq-\\gamma A$."
+      "text": "Its diagonal entries are $P(-\\gamma a)$, so $\\operatorname{rank} M=|T|$ since $T\\subseteq-\\gamma A$.",
+      "cnl": "The diagonal values are $P(-\\gamma a)$, so $\\operatorname{rank} M=|T|$ because $T\\subseteq-\\gamma A$."
     },
     {
       "id": "20",
       "op": "Expand",
-      "text": "Expand $P(\\alpha x+\\beta y)$ into products $x^u y^v$, each with $|u|+|v|\\le d$ and all individual exponents below $q$."
+      "text": "Expand $P(\\alpha x+\\beta y)$ into products $x^u y^v$, each with $|u|+|v|\\le d$ and all individual exponents below $q$.",
+      "cnl": "Expand $P(\\alpha x+\\beta y)$ as a sum of products $x^u y^v$ satisfying $|u|+|v|\\le d$ with each exponent less than $q$."
     },
     {
       "id": "21",
       "op": "Partition",
-      "text": "Assign terms with $|u|\\le d/2$ to the first group. All remaining terms have $|v|\\le d/2$."
+      "text": "Assign terms with $|u|\\le d/2$ to the first group. All remaining terms have $|v|\\le d/2$.",
+      "cnl": "Place every term satisfying $|u|\\le d/2$ in group one. Each term left over satisfies $|v|\\le d/2$."
     },
     {
       "id": "22",
       "op": "Group",
-      "text": "Collect the first group by $x^u$ and the second by $y^v$ to obtain at most $2m_{d/2}$ products of a function of $x$ and a function of $y$."
+      "text": "Collect the first group by $x^u$ and the second by $y^v$ to obtain at most $2m_{d/2}$ products of a function of $x$ and a function of $y$.",
+      "cnl": "Group the first terms by $x^u$ and the remaining terms by $y^v$ to get at most $2m_{d/2}$ products of a function of $x$ with a function of $y$."
     },
     {
       "id": "23",
       "op": "Bound",
-      "text": "Evaluating a product gives a matrix of rank at most one. Hence $|T|\\le2m_{d/2}$."
+      "text": "Evaluating a product gives a matrix of rank at most one. Hence $|T|\\le2m_{d/2}$.",
+      "cnl": "Each evaluated product has rank at most one. It follows that $|T|\\le2m_{d/2}$."
     },
     {
       "id": "24",
       "op": "Derive",
-      "text": "Combining the dimension inequalities gives $|A|\\le 2m_{d/2}+q^n-m_d$."
+      "text": "Combining the dimension inequalities gives $|A|\\le 2m_{d/2}+q^n-m_d$.",
+      "cnl": "Use both dimension bounds to obtain $|A|\\le 2m_{d/2}+q^n-m_d$."
     },
     {
       "id": "25",
       "op": "Count",
-      "text": "The exponent involution $u_i\\mapsto q-1-u_i$ sends the $q^n-m_d$ monomials of degree above $d$ to monomials of degree strictly below $D-d$."
+      "text": "The exponent involution $u_i\\mapsto q-1-u_i$ sends the $q^n-m_d$ monomials of degree above $d$ to monomials of degree strictly below $D-d$.",
+      "cnl": "Apply the involution $u_i\\mapsto q-1-u_i$ to send the $q^n-m_d$ monomials with degree greater than $d$ to monomials with degree strictly less than $D-d$."
     },
     {
       "id": "26",
       "op": "Conclude",
-      "text": "Since $D-d=d/2=D/3$, it follows that $|A|\\le3m_{D/3}$."
+      "text": "Since $D-d=d/2=D/3$, it follows that $|A|\\le3m_{D/3}$.",
+      "cnl": "Use $D-d=d/2=D/3$ to conclude $|A|\\le3m_{D/3}$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "A diagonal-only linear equation"
+      "text": "A diagonal-only linear equation",
+      "cnl": "If the linear equation has only diagonal solutions,"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "bounds set size by three times a monomial count."
+      "text": "bounds set size by three times a monomial count.",
+      "cnl": "then the size of the set is at most three times the monomial count."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "05",
+      "op": "Explain",
+      "text": "An exponent vector $u$ labels the monomial $x^u=\\prod_i x_i^{u_i}$, whose degree is $\\sum_i u_i$.",
+      "cnl": "For the exponent vector $u$ write the monomial as $x^u=\\prod_i x_i^{u_i}$ and its degree as $\\sum_i u_i$."
+    },
+    {
+      "id": "X02",
+      "after": "08",
+      "op": "Derive",
+      "text": "Restriction to $V\\setminus(-\\gamma A)$ is linear, with kernel $W$.",
+      "cnl": "The linear restriction map on $V\\setminus(-\\gamma A)$ has kernel $W$."
+    },
+    {
+      "id": "X03",
+      "after": "09",
+      "op": "Count",
+      "text": "The complement of $-\\gamma A$ has exactly $q^n-|A|$ points.",
+      "cnl": "Count the points outside $-\\gamma A$ to obtain $q^n-|A|$."
+    },
+    {
+      "id": "X04",
+      "after": "12",
+      "op": "Bound",
+      "text": "Evaluation on $T$ has rank at most $|T|$ because its values are tuples indexed by those points.",
+      "cnl": "Since evaluation on $T$ yields tuples indexed by the points, its rank is at most $|T|$."
+    },
+    {
+      "id": "X05",
+      "after": "14",
+      "op": "Derive",
+      "text": "For each $v\\in T$ we have $(P+Q)(v)=P(v)$, whereas at the new point $w$ outside the support we have $(P+Q)(w)=Q(w)\\ne0$.",
+      "cnl": "For every $v\\in T$, obtain $(P+Q)(v)=P(v)$, and for the new point $w$ outside the support obtain $(P+Q)(w)=Q(w)\\ne0$."
+    },
+    {
+      "id": "X06",
+      "after": "17",
+      "op": "Derive",
+      "text": "If $\\alpha a+\\beta b=-\\gamma c$ for some $c\\in A$, then the given equation forces $a=b=c$.",
+      "cnl": "If $\\alpha a+\\beta b=-\\gamma c$ for a witness $c\\in A$, apply the triple hypothesis to infer $a=b=c$."
+    },
+    {
+      "id": "X07",
+      "after": "18",
+      "op": "Compute",
+      "text": "Setting $b=a$ gives $(\\alpha+\\beta)a=-\\gamma a$ by the relation among the coefficients.",
+      "cnl": "Substitute $b=a$ and use the coefficient relation to get $(\\alpha+\\beta)a=-\\gamma a$."
+    },
+    {
+      "id": "X08",
+      "after": "19",
+      "op": "Explain",
+      "text": "The nonzero columns of a diagonal matrix are nonzero multiples of distinct coordinate vectors and therefore independent.",
+      "cnl": "Since the nonzero columns are multiples of distinct basis vectors, they are linearly independent."
+    },
+    {
+      "id": "X09",
+      "after": "20",
+      "op": "Derive",
+      "text": "For an original exponent $w_i$ the binomial expansion splits it as $u_i+v_i=w_i$, so neither exponent can increase.",
+      "cnl": "For each initial exponent $w_i$ the binomial expansion gives $u_i+v_i=w_i$ and bounds both new exponents by the original."
+    },
+    {
+      "id": "X10",
+      "after": "21",
+      "op": "Derive",
+      "text": "If both degrees strictly exceeded $d/2$, their sum would exceed $d$.",
+      "cnl": "If both degrees were greater than $d/2$, their sum would be greater than $d$."
+    },
+    {
+      "id": "X11",
+      "after": "22",
+      "op": "Explain",
+      "text": "A term $F(x)G(y)$ gives columns $G(b)(F(a))_{a\\in A}$, all lying in the span of a single vector.",
+      "cnl": "For the term $F(x)G(y)$ every column has the form $G(b)(F(a))_{a\\in A}$, so a single vector spans the columns."
+    },
+    {
+      "id": "X12",
+      "after": "23",
+      "op": "Apply",
+      "text": "Rank subadditivity bounds the rank of the whole sum by the sum of these individual ranks.",
+      "cnl": "Apply subadditivity to bound the rank of the sum by the sum of the ranks."
+    },
+    {
+      "id": "X13",
+      "after": "25",
+      "op": "Bound",
+      "text": "The complementary exponent vector has degree $D-|u|$, so injectivity gives $q^n-m_d\\le m_{D-d}$.",
+      "cnl": "The new degree is $D-|u|$, and injectivity therefore yields $q^n-m_d\\le m_{D-d}$."
     }
   ]
 }

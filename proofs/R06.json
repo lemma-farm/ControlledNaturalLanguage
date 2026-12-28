@@ -12,27 +12,32 @@
     {
       "id": "01",
       "op": "Assume",
-      "text": "Let $X_1,X_2,\\ldots$ be independent and identically distributed with mean $\\mu$ and variance $0<\\sigma^2<\\infty$."
+      "text": "Let $X_1,X_2,\\ldots$ be independent and identically distributed with mean $\\mu$ and variance $0<\\sigma^2<\\infty$.",
+      "cnl": "Assume $X_1,X_2,\\ldots$ are independent with the same distribution, mean $\\mu$ and variance $0<\\sigma^2<\\infty$."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "Set $U_i=(X_i-\\mu)/\\sigma$, so each $U_i$ has mean zero and second moment one."
+      "text": "Set $U_i=(X_i-\\mu)/\\sigma$, so each $U_i$ has mean zero and second moment one.",
+      "cnl": "Define $U_i=(X_i-\\mu)/\\sigma$, so that each $U_i$ has mean zero and second moment one."
     },
     {
       "id": "03",
       "op": "Choose",
-      "text": "Introduce independent standard normal variables $Y_1,Y_2,\\ldots$ independent of all the $U_i$."
+      "text": "Introduce independent standard normal variables $Y_1,Y_2,\\ldots$ independent of all the $U_i$.",
+      "cnl": "Choose independent standard normal variables $Y_1,Y_2,\\ldots$ independent of the entire family of $U_i$."
     },
     {
       "id": "04",
       "op": "Define",
-      "text": "Write $Z$ for a standard normal variable with distribution function $\\Phi$."
+      "text": "Write $Z$ for a standard normal variable with distribution function $\\Phi$.",
+      "cnl": "Let $Z$ denote a standard normal random variable whose distribution function is $\\Phi$."
     },
     {
       "id": "05",
       "op": "Define",
-      "text": "For $0\\le i\\le n$ put $T_i=n^{-1/2}(\\sum_{j\\le i}U_j+\\sum_{i<j\\le n}Y_j)$, suppressing the dependence on $n$."
+      "text": "For $0\\le i\\le n$ put $T_i=n^{-1/2}(\\sum_{j\\le i}U_j+\\sum_{i<j\\le n}Y_j)$, suppressing the dependence on $n$.",
+      "cnl": "For $0\\le i\\le n$ define $T_i=n^{-1/2}(\\sum_{j\\le i}U_j+\\sum_{i<j\\le n}Y_j)$, leaving the parameter $n$ implicit."
     },
     {
       "id": "06",
@@ -41,154 +46,305 @@
       "hint": {
         "wording": "By stability of independent normal sums",
         "field": "text"
-      }
+      },
+      "cnl": "By the law of a sum of independent normal variables, $T_0$ has the same distribution as $Z$."
     },
     {
       "id": "07",
       "op": "Explain",
-      "text": "At the other endpoint $T_n$ is exactly the standardized sum whose law we seek."
+      "text": "At the other endpoint $T_n$ is exactly the standardized sum whose law we seek.",
+      "cnl": "The other endpoint $T_n$ is the standardized sum under consideration."
     },
     {
       "id": "08",
       "op": "Fix",
-      "text": "Take a bounded $C^3$ function $f$ with all its first three derivatives bounded."
+      "text": "Take a bounded $C^3$ function $f$ with all its first three derivatives bounded.",
+      "cnl": "Fix a bounded function of class $C^3$, denoted by $f$, with bounded first, second and third derivatives."
     },
     {
       "id": "09",
       "op": "Fix",
-      "text": "For a single swap choose any $1\\le i\\le n$."
+      "text": "For a single swap choose any $1\\le i\\le n$.",
+      "cnl": "Fix any swap index $1\\le i\\le n$."
     },
     {
       "id": "10",
       "op": "Define",
-      "text": "Let $S_i=T_i-U_i/\\sqrt n=T_{i-1}-Y_i/\\sqrt n$."
+      "text": "Let $S_i=T_i-U_i/\\sqrt n=T_{i-1}-Y_i/\\sqrt n$.",
+      "cnl": "Define the common sum $S_i=T_i-U_i/\\sqrt n=T_{i-1}-Y_i/\\sqrt n$."
     },
     {
       "id": "11",
       "op": "Derive",
-      "text": "Since the remaining sum omits index $i$, it is independent of the pair $(U_i,Y_i)$."
+      "text": "Since the remaining sum omits index $i$, it is independent of the pair $(U_i,Y_i)$.",
+      "cnl": "Omission of index $i$ makes the remaining sum independent of $(U_i,Y_i)$."
     },
     {
       "id": "12",
       "op": "Define",
-      "text": "Set $R(s,h)=f(s+h)-f(s)-hf'(s)-\\tfrac12 h^2 f''(s)$."
+      "text": "Set $R(s,h)=f(s+h)-f(s)-hf'(s)-\\tfrac12 h^2 f''(s)$.",
+      "cnl": "Define the remainder by $R(s,h)=f(s+h)-f(s)-hf'(s)-\\tfrac12 h^2 f''(s)$."
     },
     {
       "id": "13",
       "op": "Apply",
-      "text": "Taylor’s integral formula gives $R(s,h)=h^2\\int_0^1(1-t)\\big(f''(s+th)-f''(s)\\big)\\,dt$."
+      "text": "Taylor’s integral formula gives $R(s,h)=h^2\\int_0^1(1-t)\\big(f''(s+th)-f''(s)\\big)\\,dt$.",
+      "cnl": "Apply the integral form of Taylor’s formula to get $R(s,h)=h^2\\int_0^1(1-t)\\big(f''(s+th)-f''(s)\\big)\\,dt$."
     },
     {
       "id": "14",
       "op": "Fix",
-      "text": "Let $\\varepsilon>0$."
+      "text": "Let $\\varepsilon>0$.",
+      "cnl": "Fix an arbitrary $\\varepsilon>0$."
     },
     {
       "id": "15",
       "op": "Choose",
-      "text": "Choose $\\delta>0$ with $\\delta\\|f'''\\|_\\infty\\le\\varepsilon$."
+      "text": "Choose $\\delta>0$ with $\\delta\\|f'''\\|_\\infty\\le\\varepsilon$.",
+      "cnl": "Take $\\delta>0$ such that $\\delta\\|f'''\\|_\\infty\\le\\varepsilon$."
     },
     {
       "id": "16",
       "op": "Bound",
-      "text": "When $|h|\\le\\delta$, the mean value theorem in the integral gives $|R(s,h)|\\le\\varepsilon h^2/2$ uniformly in $s$."
+      "text": "When $|h|\\le\\delta$, the mean value theorem in the integral gives $|R(s,h)|\\le\\varepsilon h^2/2$ uniformly in $s$.",
+      "cnl": "If $|h|\\le\\delta$, apply the mean value theorem inside the integral to obtain $|R(s,h)|\\le\\varepsilon h^2/2$ for every $s$."
     },
     {
       "id": "17",
       "op": "Bound",
-      "text": "For all $h$, boundedness of the second derivative gives $|R(s,h)|\\le\\|f''\\|_\\infty h^2$."
+      "text": "For all $h$, boundedness of the second derivative gives $|R(s,h)|\\le\\|f''\\|_\\infty h^2$.",
+      "cnl": "For every $h$ use the bound on the second derivative to get $|R(s,h)|\\le\\|f''\\|_\\infty h^2$."
     },
     {
       "id": "18",
       "op": "Fix",
-      "text": "Let $W$ stand for either $U_i$ or $Y_i$."
+      "text": "Let $W$ stand for either $U_i$ or $Y_i$.",
+      "cnl": "Take $W$ to be either $U_i$ or $Y_i$."
     },
     {
       "id": "19",
       "op": "Split",
-      "text": "Split at $|W|=\\delta\\sqrt n$ to obtain $$n\\,\\mathbb E|R(S_i,W/\\sqrt n)|\\le\\frac{\\varepsilon}{2}+\\|f''\\|_\\infty\\mathbb E[W^2\\mathbf1_{\\{|W|>\\delta\\sqrt n\\}}].$$"
+      "text": "Split at $|W|=\\delta\\sqrt n$ to obtain $$n\\,\\mathbb E|R(S_i,W/\\sqrt n)|\\le\\frac{\\varepsilon}{2}+\\|f''\\|_\\infty\\mathbb E[W^2\\mathbf1_{\\{|W|>\\delta\\sqrt n\\}}].$$",
+      "cnl": "Split the expectation at $|W|=\\delta\\sqrt n$ and obtain $$n\\,\\mathbb E|R(S_i,W/\\sqrt n)|\\le\\frac{\\varepsilon}{2}+\\|f''\\|_\\infty\\mathbb E[W^2\\mathbf1_{\\{|W|>\\delta\\sqrt n\\}}].$$"
     },
     {
       "id": "20",
       "op": "Apply",
-      "text": "The tail expectation tends to zero by dominated convergence, since each of the two possible laws has finite second moment."
+      "text": "The tail expectation tends to zero by dominated convergence, since each of the two possible laws has finite second moment.",
+      "cnl": "By dominated convergence the tail expectation tends to zero because both possible distributions have finite second moments."
     },
     {
       "id": "21",
       "op": "Derive",
-      "text": "The bound is independent of the swap index, so for all large $n$ both expected absolute remainders are at most $\\varepsilon/n$ simultaneously for every $i$."
+      "text": "The bound is independent of the swap index, so for all large $n$ both expected absolute remainders are at most $\\varepsilon/n$ simultaneously for every $i$.",
+      "cnl": "The bound does not depend on the swap index, so for all sufficiently large $n$ both expected absolute remainders are bounded by $\\varepsilon/n$ for all $i$ simultaneously."
     },
     {
       "id": "22",
       "op": "Compute",
-      "text": "Independence and centering give $\\mathbb E[f'(S_i)W]=0$."
+      "text": "Independence and centering give $\\mathbb E[f'(S_i)W]=0$.",
+      "cnl": "By independence and zero mean obtain $\\mathbb E[f'(S_i)W]=0$."
     },
     {
       "id": "23",
       "op": "Compute",
-      "text": "Independence and the common second moment give $\\mathbb E[f''(S_i)W^2]=\\mathbb E[f''(S_i)]$."
+      "text": "Independence and the common second moment give $\\mathbb E[f''(S_i)W^2]=\\mathbb E[f''(S_i)]$.",
+      "cnl": "By independence and equality of the second moments obtain $\\mathbb E[f''(S_i)W^2]=\\mathbb E[f''(S_i)]$."
     },
     {
       "id": "24",
       "op": "Subtract",
-      "text": "Subtract the two expected expansions about $S_i$. All but the remainders cancel, leaving $|\\mathbb E f(T_i)-\\mathbb E f(T_{i-1})|\\le2\\varepsilon/n$."
+      "text": "Subtract the two expected expansions about $S_i$. All but the remainders cancel, leaving $|\\mathbb E f(T_i)-\\mathbb E f(T_{i-1})|\\le2\\varepsilon/n$.",
+      "cnl": "Subtract the expected Taylor expansions at $S_i$. Only the remainders remain, so $|\\mathbb E f(T_i)-\\mathbb E f(T_{i-1})|\\le2\\varepsilon/n$."
     },
     {
       "id": "25",
       "op": "Sum",
-      "text": "Summing the $n$ swap estimates gives $|\\mathbb E f(T_n)-\\mathbb E f(Z)|\\le2\\varepsilon$ for all large $n$."
+      "text": "Summing the $n$ swap estimates gives $|\\mathbb E f(T_n)-\\mathbb E f(Z)|\\le2\\varepsilon$ for all large $n$.",
+      "cnl": "Sum the $n$ swap bounds to obtain $|\\mathbb E f(T_n)-\\mathbb E f(Z)|\\le2\\varepsilon$ for all sufficiently large $n$."
     },
     {
       "id": "26",
       "op": "Conclude",
-      "text": "As $\\varepsilon$ was arbitrary, the expectations converge for every such $f$."
+      "text": "As $\\varepsilon$ was arbitrary, the expectations converge for every such $f$.",
+      "cnl": "Since $\\varepsilon$ is arbitrary, conclude convergence of the expectations for every such $f$."
     },
     {
       "id": "27",
       "op": "Fix",
-      "text": "To recover distribution functions, fix $x\\in\\mathbb R$ and $\\eta>0$."
+      "text": "To recover distribution functions, fix $x\\in\\mathbb R$ and $\\eta>0$.",
+      "cnl": "For the distribution functions fix $x\\in\\mathbb R$ and $\\eta>0$."
     },
     {
       "id": "28",
       "op": "Choose",
-      "text": "Take a smooth nonincreasing $g$ equal to one on $(-\\infty,0]$ and zero on $[1,\\infty)$."
+      "text": "Take a smooth nonincreasing $g$ equal to one on $(-\\infty,0]$ and zero on $[1,\\infty)$.",
+      "cnl": "Choose a smooth nonincreasing function $g$ with value one on $(-\\infty,0]$ and value zero on $[1,\\infty)$."
     },
     {
       "id": "29",
       "op": "Define",
-      "text": "Let $f_-(t)=g((t-x+\\eta)/\\eta)$."
+      "text": "Let $f_-(t)=g((t-x+\\eta)/\\eta)$.",
+      "cnl": "Define the lower cutoff $f_-(t)=g((t-x+\\eta)/\\eta)$."
     },
     {
       "id": "30",
       "op": "Define",
-      "text": "Let $f_+(t)=g((t-x)/\\eta)$."
+      "text": "Let $f_+(t)=g((t-x)/\\eta)$.",
+      "cnl": "Define the upper cutoff $f_+(t)=g((t-x)/\\eta)$."
     },
     {
       "id": "31",
       "op": "Bound",
-      "text": "These functions satisfy $\\mathbf1_{t\\le x-\\eta}\\le f_-(t)\\le\\mathbf1_{t\\le x}\\le f_+(t)\\le\\mathbf1_{t\\le x+\\eta}$."
+      "text": "These functions satisfy $\\mathbf1_{t\\le x-\\eta}\\le f_-(t)\\le\\mathbf1_{t\\le x}\\le f_+(t)\\le\\mathbf1_{t\\le x+\\eta}$.",
+      "cnl": "The two cutoffs give the inequalities $\\mathbf1_{t\\le x-\\eta}\\le f_-(t)\\le\\mathbf1_{t\\le x}\\le f_+(t)\\le\\mathbf1_{t\\le x+\\eta}$."
     },
     {
       "id": "32",
       "op": "Apply",
-      "text": "Expectation convergence for both smooth cutoffs bounds the lower and upper limits of $\\Pr(T_n\\le x)$ between $\\Phi(x-\\eta)$ and $\\Phi(x+\\eta)$."
+      "text": "Expectation convergence for both smooth cutoffs bounds the lower and upper limits of $\\Pr(T_n\\le x)$ between $\\Phi(x-\\eta)$ and $\\Phi(x+\\eta)$.",
+      "cnl": "By convergence of expectations for the two cutoffs, the lower and upper limits of $\\Pr(T_n\\le x)$ lie between $\\Phi(x-\\eta)$ and $\\Phi(x+\\eta)$."
     },
     {
       "id": "33",
       "op": "Conclude",
-      "text": "Send $\\eta$ down to zero. Continuity of $\\Phi$ yields $\\Pr(T_n\\le x)\\to\\Phi(x)$ for every real $x$."
+      "text": "Send $\\eta$ down to zero. Continuity of $\\Phi$ yields $\\Pr(T_n\\le x)\\to\\Phi(x)$ for every real $x$.",
+      "cnl": "Let $\\eta$ decrease to zero. By continuity of $\\Phi$ conclude $\\Pr(T_n\\le x)\\to\\Phi(x)$ for all real $x$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Normalized i.i.d. sums with finite nonzero variance"
+      "text": "Normalized i.i.d. sums with finite nonzero variance",
+      "cnl": "For independent identically distributed variables with finite positive variance, the normalized sums"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "converge to the standard normal law."
+      "text": "converge to the standard normal law.",
+      "cnl": "converge in distribution to the standard normal law."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "02",
+      "op": "Compute",
+      "text": "Centering and scaling give $\\mathbb E U_i^2=\\mathbb E[(X_i-\\mu)^2]/\\sigma^2=1$.",
+      "cnl": "Use the variance of the original variable to obtain $\\mathbb E U_i^2=\\mathbb E[(X_i-\\mu)^2]/\\sigma^2=1$."
+    },
+    {
+      "id": "X02",
+      "after": "05",
+      "op": "Compute",
+      "text": "With no observations yet inserted, $T_0=n^{-1/2}\\sum_{j=1}^nY_j$ has mean zero and variance $n/n=1$.",
+      "cnl": "Before the first swap $T_0=n^{-1/2}\\sum_{j=1}^nY_j$ has mean zero and variance $n/n=1$."
+    },
+    {
+      "id": "X03",
+      "after": "07",
+      "op": "Compute",
+      "text": "At the final index the sum is $T_n=(\\sum_{j=1}^nX_j-n\\mu)/(\\sigma\\sqrt n)$.",
+      "cnl": "Express the final sum in the original variables as $T_n=(\\sum_{j=1}^nX_j-n\\mu)/(\\sigma\\sqrt n)$."
+    },
+    {
+      "id": "X04",
+      "after": "10",
+      "op": "Explain",
+      "text": "The adjacent hybrid sums differ only by the two possible increments $U_i/\\sqrt n$ and $Y_i/\\sqrt n$ added to the same base.",
+      "cnl": "Use a common base and choose between the increments $U_i/\\sqrt n$ and $Y_i/\\sqrt n$ for the two adjacent sums."
+    },
+    {
+      "id": "X05",
+      "after": "13",
+      "op": "Compute",
+      "text": "The weight has integral $\\int_0^1(1-t)\\,dt=1/2$, which accounts for the quadratic Taylor coefficient.",
+      "cnl": "Evaluate the weight integral as $\\int_0^1(1-t)\\,dt=1/2$ to recover the quadratic coefficient."
+    },
+    {
+      "id": "X06",
+      "after": "15",
+      "op": "Bound",
+      "text": "For $0\\le t\\le1$ and $|h|\\le\\delta$, the second derivatives differ by at most $\\|f'''\\|_\\infty |th|\\le\\varepsilon$.",
+      "cnl": "For $0\\le t\\le1$ and $|h|\\le\\delta$ bound the difference of the second derivatives by $\\|f'''\\|_\\infty |th|\\le\\varepsilon$."
+    },
+    {
+      "id": "X07",
+      "after": "16",
+      "op": "Bound",
+      "text": "Without restricting the increment, the triangle inequality bounds the difference in the integrand by $2\\|f''\\|_\\infty$.",
+      "cnl": "For an arbitrary increment apply the triangle inequality to bound the difference by $2\\|f''\\|_\\infty$."
+    },
+    {
+      "id": "X08",
+      "after": "18",
+      "op": "Derive",
+      "text": "On $|W|\\le\\delta\\sqrt n$ the increment obeys $|W/\\sqrt n|\\le\\delta$, so the small-increment estimate applies.",
+      "cnl": "Under $|W|\\le\\delta\\sqrt n$ deduce $|W/\\sqrt n|\\le\\delta$ and apply the local remainder estimate."
+    },
+    {
+      "id": "X09",
+      "after": "18",
+      "op": "Bound",
+      "text": "The contribution from that event after multiplication by $n$ is at most $(\\varepsilon/2)\\mathbb E W^2=\\varepsilon/2$.",
+      "cnl": "Multiply the contribution of the small-increment event by $n$ and bound it by $(\\varepsilon/2)\\mathbb E W^2=\\varepsilon/2$."
+    },
+    {
+      "id": "X10",
+      "after": "19",
+      "op": "Explain",
+      "text": "For either fixed law the truncated square converges pointwise to zero and is dominated by the integrable variable $W^2$.",
+      "cnl": "With either law fixed, the truncated square tends pointwise to zero and has integrable majorant $W^2$."
+    },
+    {
+      "id": "X11",
+      "after": "20",
+      "op": "Choose",
+      "text": "Take the larger of the two thresholds that make the respective weighted tail terms at most $\\varepsilon/2$.",
+      "cnl": "Choose the maximum of the two thresholds for the weighted tail bounds $\\varepsilon/2$."
+    },
+    {
+      "id": "X12",
+      "after": "21",
+      "op": "Explain",
+      "text": "The common threshold works for every index because the distributions of $U_i$ and $Y_i$ do not vary with $i$.",
+      "cnl": "Use the same threshold for all indices since the laws of $U_i$ and $Y_i$ are constant in $i$."
+    },
+    {
+      "id": "X13",
+      "after": "23",
+      "op": "Compute",
+      "text": "For both swaps the non-remainder part of the expectation is $\\mathbb E f(S_i)+(2n)^{-1}\\mathbb E f''(S_i)$.",
+      "cnl": "In both expansions the expected terms apart from the remainder sum to $\\mathbb E f(S_i)+(2n)^{-1}\\mathbb E f''(S_i)$."
+    },
+    {
+      "id": "X14",
+      "after": "24",
+      "op": "Derive",
+      "text": "The adjacent differences telescope to $\\mathbb E f(T_n)-\\mathbb E f(T_0)$ when summed over the indices.",
+      "cnl": "Sum the adjacent differences over all indices to obtain $\\mathbb E f(T_n)-\\mathbb E f(T_0)$ by cancellation."
+    },
+    {
+      "id": "X15",
+      "after": "30",
+      "op": "Explain",
+      "text": "The derivatives of $g$ vanish outside the compact transition interval, so both rescaled cutoffs have bounded derivatives through order three for fixed $\\eta>0$.",
+      "cnl": "Since the derivatives of $g$ vanish outside a compact interval, the two rescalings have bounded first three derivatives for fixed $\\eta>0$."
+    },
+    {
+      "id": "X16",
+      "after": "31",
+      "op": "Apply",
+      "text": "Taking expectations at $T_n$ gives $\\mathbb E f_-(T_n)\\le\\Pr(T_n\\le x)\\le\\mathbb E f_+(T_n)$.",
+      "cnl": "Evaluate the pointwise bounds at $T_n$ and take expectations to obtain $\\mathbb E f_-(T_n)\\le\\Pr(T_n\\le x)\\le\\mathbb E f_+(T_n)$."
+    },
+    {
+      "id": "X17",
+      "after": "32",
+      "op": "Bound",
+      "text": "The lower normal expectation is at least $\\Phi(x-\\eta)$ and the upper normal expectation is at most $\\Phi(x+\\eta)$ by the outer indicators.",
+      "cnl": "Use the outer indicators to bound the lower normal expectation below by $\\Phi(x-\\eta)$ and the upper one above by $\\Phi(x+\\eta)$."
     }
   ]
 }

@@ -10,124 +10,227 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Take $f\\in L^1(\\mathbb R)\\cap L^2(\\mathbb R)$."
+      "text": "Take $f\\in L^1(\\mathbb R)\\cap L^2(\\mathbb R)$.",
+      "cnl": "Fix a function $f\\in L^1(\\mathbb R)\\cap L^2(\\mathbb R)$."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "Use the convention $\\widehat f(t)=\\int_{\\mathbb R} f(x)e^{-2\\pi ixt}\\,dx$."
+      "text": "Use the convention $\\widehat f(t)=\\int_{\\mathbb R} f(x)e^{-2\\pi ixt}\\,dx$.",
+      "cnl": "Define the Fourier transform with the convention $\\widehat f(t)=\\int_{\\mathbb R} f(x)e^{-2\\pi ixt}\\,dx$."
     },
     {
       "id": "03",
       "op": "Derive",
-      "text": "For $u,v\\in L^1$, the double integral of $|u(x)v(t)|$ is finite, so Fubini gives $\\int\\widehat u\\,v=\\int u\\,\\widehat v$."
+      "text": "For $u,v\\in L^1$, the double integral of $|u(x)v(t)|$ is finite, so Fubini gives $\\int\\widehat u\\,v=\\int u\\,\\widehat v$.",
+      "cnl": "Given $u,v\\in L^1$, use finiteness of the double integral of $|u(x)v(t)|$ and apply Fubini to obtain $\\int\\widehat u\\,v=\\int u\\,\\widehat v$."
     },
     {
       "id": "04",
       "op": "Case",
-      "text": "First assume also $\\widehat f\\in L^1$."
+      "text": "First assume also $\\widehat f\\in L^1$.",
+      "cnl": "In the first case assume in addition that $\\widehat f\\in L^1$."
     },
     {
       "id": "05",
       "op": "Define",
-      "text": "Let $g(x)=\\overline{f(-x)}$."
+      "text": "Let $g(x)=\\overline{f(-x)}$.",
+      "cnl": "Define the conjugate reflection by $g(x)=\\overline{f(-x)}$."
     },
     {
       "id": "06",
       "op": "Compute",
-      "text": "Changing the sign of the integration variable gives $\\widehat g(t)=\\overline{\\widehat f(t)}$."
+      "text": "Changing the sign of the integration variable gives $\\widehat g(t)=\\overline{\\widehat f(t)}$.",
+      "cnl": "Reverse the sign of the integration variable to obtain $\\widehat g(t)=\\overline{\\widehat f(t)}$."
     },
     {
       "id": "07",
       "op": "Apply",
-      "text": "Fourier inversion gives $\\widehat{\\widehat f}(x)=f(-x)$ almost everywhere."
+      "text": "Fourier inversion gives $\\widehat{\\widehat f}(x)=f(-x)$ almost everywhere.",
+      "cnl": "By the Fourier inversion theorem we have $\\widehat{\\widehat f}(x)=f(-x)$ almost everywhere."
     },
     {
       "id": "08",
       "op": "Rewrite",
-      "text": "Reflecting the norm integral, obtain $\\|f\\|_2^2=\\int\\widehat{\\widehat f}(x)g(x)\\,dx$."
+      "text": "Reflecting the norm integral, obtain $\\|f\\|_2^2=\\int\\widehat{\\widehat f}(x)g(x)\\,dx$.",
+      "cnl": "Reflect the variable in the integral for the norm to get $\\|f\\|_2^2=\\int\\widehat{\\widehat f}(x)g(x)\\,dx$."
     },
     {
       "id": "09",
       "op": "Apply",
-      "text": "The Fubini identity for $u=\\widehat f$ and $v=g$ turns this into $\\int\\widehat f(t)\\widehat g(t)\\,dt$."
+      "text": "The Fubini identity for $u=\\widehat f$ and $v=g$ turns this into $\\int\\widehat f(t)\\widehat g(t)\\,dt$.",
+      "cnl": "Apply the Fubini identity to $u=\\widehat f$ and $v=g$ to rewrite the expression as $\\int\\widehat f(t)\\widehat g(t)\\,dt$."
     },
     {
       "id": "10",
       "op": "Conclude",
-      "text": "This is $\\int|\\widehat f(t)|^2\\,dt$, proving the squared norm identity in the first case."
+      "text": "This is $\\int|\\widehat f(t)|^2\\,dt$, proving the squared norm identity in the first case.",
+      "cnl": "The result equals $\\int|\\widehat f(t)|^2\\,dt$, which proves the equality of squared norms in this case."
     },
     {
       "id": "11",
       "op": "Case",
-      "text": "Now drop the extra integrability assumption on $\\widehat f$."
+      "text": "Now drop the extra integrability assumption on $\\widehat f$.",
+      "cnl": "Next remove the additional integrability hypothesis on $\\widehat f$."
     },
     {
       "id": "12",
       "op": "Define",
-      "text": "For $y>0$ set $P_y(x)=y/(\\pi(x^2+y^2))$."
+      "text": "For $y>0$ set $P_y(x)=y/(\\pi(x^2+y^2))$.",
+      "cnl": "For each $y>0$ define the Poisson kernel by $P_y(x)=y/(\\pi(x^2+y^2))$."
     },
     {
       "id": "13",
       "op": "Define",
-      "text": "Put $f_y=f*P_y$."
+      "text": "Put $f_y=f*P_y$.",
+      "cnl": "Define the smoothed function by $f_y=f*P_y$."
     },
     {
       "id": "14",
       "op": "Derive",
-      "text": "Young’s inequality and $\\|P_y\\|_1=1$ put $f_y$ in both $L^1$ and $L^2$."
+      "text": "Young’s inequality and $\\|P_y\\|_1=1$ put $f_y$ in both $L^1$ and $L^2$.",
+      "cnl": "By Young’s inequality and $\\|P_y\\|_1=1$ the function $f_y$ belongs to both $L^1$ and $L^2$."
     },
     {
       "id": "15",
       "op": "Compute",
-      "text": "The convolution formula and the transform of $P_y$ give $\\widehat{f_y}(t)=\\widehat f(t)e^{-2\\pi y|t|}$."
+      "text": "The convolution formula and the transform of $P_y$ give $\\widehat{f_y}(t)=\\widehat f(t)e^{-2\\pi y|t|}$.",
+      "cnl": "Use the convolution formula and the Fourier transform of $P_y$ to deduce $\\widehat{f_y}(t)=\\widehat f(t)e^{-2\\pi y|t|}$."
     },
     {
       "id": "16",
       "op": "Bound",
-      "text": "Since $|\\widehat f(t)|\\le\\|f\\|_1$, this product is integrable for every positive $y$."
+      "text": "Since $|\\widehat f(t)|\\le\\|f\\|_1$, this product is integrable for every positive $y$.",
+      "cnl": "The bound $|\\widehat f(t)|\\le\\|f\\|_1$ implies integrability of the product for each positive $y$."
     },
     {
       "id": "17",
       "op": "Apply",
-      "text": "The first case gives $\\|f_y\\|_2^2=\\int|\\widehat f(t)|^2e^{-4\\pi y|t|}\\,dt$."
+      "text": "The first case gives $\\|f_y\\|_2^2=\\int|\\widehat f(t)|^2e^{-4\\pi y|t|}\\,dt$.",
+      "cnl": "Apply the first case to obtain $\\|f_y\\|_2^2=\\int|\\widehat f(t)|^2e^{-4\\pi y|t|}\\,dt$."
     },
     {
       "id": "18",
       "op": "Choose",
-      "text": "Take $y=1/m$ for positive integers $m$."
+      "text": "Take $y=1/m$ for positive integers $m$.",
+      "cnl": "Set $y=1/m$ for each positive integer $m$."
     },
     {
       "id": "19",
       "op": "Derive",
-      "text": "The approximate identity property gives $f_{1/m}\\to f$ in $L^2$, hence the left side tends to $\\|f\\|_2^2$."
+      "text": "The approximate identity property gives $f_{1/m}\\to f$ in $L^2$, hence the left side tends to $\\|f\\|_2^2$.",
+      "cnl": "By the approximate identity property, $f_{1/m}\\to f$ in $L^2$, so the left side converges to $\\|f\\|_2^2$."
     },
     {
       "id": "20",
       "op": "Derive",
-      "text": "On the right the nonnegative integrands increase pointwise to $|\\widehat f|^2$."
+      "text": "On the right the nonnegative integrands increase pointwise to $|\\widehat f|^2$.",
+      "cnl": "The integrands on the right are nonnegative and converge increasingly at each point to $|\\widehat f|^2$."
     },
     {
       "id": "21",
       "op": "Apply",
-      "text": "Monotone convergence identifies their integral limit as $\\int |\\widehat f|^2$, without presupposing its finiteness."
+      "text": "Monotone convergence identifies their integral limit as $\\int |\\widehat f|^2$, without presupposing its finiteness.",
+      "cnl": "Apply monotone convergence to obtain the limit of their integrals as $\\int |\\widehat f|^2$, allowing this value initially to be infinite."
     },
     {
       "id": "22",
       "op": "Conclude",
-      "text": "The limits agree, proving $\\widehat f\\in L^2$ and $\\|\\widehat f\\|_2=\\|f\\|_2$."
+      "text": "The limits agree, proving $\\widehat f\\in L^2$ and $\\|\\widehat f\\|_2=\\|f\\|_2$.",
+      "cnl": "Equality of the two limits implies $\\widehat f\\in L^2$ and $\\|\\widehat f\\|_2=\\|f\\|_2$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "The Fourier transform"
+      "text": "The Fourier transform",
+      "cnl": "The Fourier transformation"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "preserves the $L^2$ norm on $L^1\\cap L^2$ on the line."
+      "text": "preserves the $L^2$ norm on $L^1\\cap L^2$ on the line.",
+      "cnl": "leaves the $L^2$ norm unchanged for functions in $L^1\\cap L^2$ on the real line."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "03",
+      "op": "Compute",
+      "text": "The absolute double integral factors as $\\|u\\|_1\\|v\\|_1$ because the oscillatory factor has modulus one.",
+      "cnl": "Since the oscillatory factor has modulus one, the absolute double integral equals $\\|u\\|_1\\|v\\|_1$."
+    },
+    {
+      "id": "X02",
+      "after": "05",
+      "op": "Derive",
+      "text": "The substitution $x\\mapsto -x$ gives $\\|g\\|_1=\\|f\\|_1$, so the reflected function is integrable.",
+      "cnl": "Apply the substitution $x\\mapsto -x$ to obtain $\\|g\\|_1=\\|f\\|_1$ and hence integrability of the reflected function."
+    },
+    {
+      "id": "X03",
+      "after": "06",
+      "op": "Rewrite",
+      "text": "After reflection the integral is $\\int\\overline{f(x)}e^{2\\pi ixt}\\,dx$, the conjugate of the original transform integral.",
+      "cnl": "After the change of variable the integral becomes $\\int\\overline{f(x)}e^{2\\pi ixt}\\,dx$, which is the complex conjugate of the transform integral."
+    },
+    {
+      "id": "X04",
+      "after": "08",
+      "op": "Explain",
+      "text": "The product in the reflected integral is $f(-x)\\overline{f(-x)}=|f(-x)|^2$ almost everywhere.",
+      "cnl": "Almost everywhere the product in the reflected integral satisfies $f(-x)\\overline{f(-x)}=|f(-x)|^2$."
+    },
+    {
+      "id": "X05",
+      "after": "09",
+      "op": "Explain",
+      "text": "The first case ensures both $\\widehat f$ and $g$ meet the integrability hypothesis of the Fubini identity.",
+      "cnl": "In this case $\\widehat f$ and $g$ are both integrable as required by the Fubini identity."
+    },
+    {
+      "id": "X06",
+      "after": "14",
+      "op": "Bound",
+      "text": "For each $p\\in\\{1,2\\}$ Young’s estimate takes the form $\\|f_y\\|_p\\le\\|f\\|_p\\|P_y\\|_1$.",
+      "cnl": "For both choices $p\\in\\{1,2\\}$ apply Young’s inequality in the form $\\|f_y\\|_p\\le\\|f\\|_p\\|P_y\\|_1$."
+    },
+    {
+      "id": "X07",
+      "after": "16",
+      "op": "Compute",
+      "text": "The exponential majorant is integrable since $\\int_{\\mathbb R}e^{-2\\pi y|t|}\\,dt=1/(\\pi y)$ for $y>0$.",
+      "cnl": "The equality $\\int_{\\mathbb R}e^{-2\\pi y|t|}\\,dt=1/(\\pi y)$ for $y>0$ proves integrability of the exponential majorant."
+    },
+    {
+      "id": "X08",
+      "after": "17",
+      "op": "Explain",
+      "text": "The exponent doubles to $-4\\pi y|t|$ because the norm identity squares the absolute value of the Fourier multiplier.",
+      "cnl": "Squaring the modulus of the Fourier multiplier changes its exponent to $-4\\pi y|t|$."
+    },
+    {
+      "id": "X09",
+      "after": "19",
+      "op": "Bound",
+      "text": "The reverse triangle inequality gives $\\big|\\|f_{1/m}\\|_2-\\|f\\|_2\\big|\\le\\|f_{1/m}-f\\|_2$.",
+      "cnl": "Apply the reverse triangle inequality to obtain $\\big|\\|f_{1/m}\\|_2-\\|f\\|_2\\big|\\le\\|f_{1/m}-f\\|_2$."
+    },
+    {
+      "id": "X10",
+      "after": "20",
+      "op": "Derive",
+      "text": "For each fixed $t$, the factors $e^{-4\\pi |t|/m}$ increase to one as $m\\to\\infty$.",
+      "cnl": "Fix $t$ and observe that $e^{-4\\pi |t|/m}$ increases to one as $m\\to\\infty$."
+    },
+    {
+      "id": "X11",
+      "after": "21",
+      "op": "Explain",
+      "text": "The left-hand limit $\\|f\\|_2^2$ is finite by the initial assumption, so the monotone limit on the right must be finite too.",
+      "cnl": "By the original hypothesis the left limit $\\|f\\|_2^2$ is finite, hence the monotone limit on the right is finite."
     }
   ]
 }

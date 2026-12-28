@@ -11,42 +11,50 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Let $(X,\\mu)$ be $\\sigma$-finite and $K\\in L^2(\\mu\\times\\mu)$."
+      "text": "Let $(X,\\mu)$ be $\\sigma$-finite and $K\\in L^2(\\mu\\times\\mu)$.",
+      "cnl": "Assume that $(X,\\mu)$ is $\\sigma$-finite and that $K\\in L^2(\\mu\\times\\mu)$."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "On $H=L^2(\\mu)$ take the inner product linear in its first argument."
+      "text": "On $H=L^2(\\mu)$ take the inner product linear in its first argument.",
+      "cnl": "Equip $H=L^2(\\mu)$ with the inner product that is linear in the first variable."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "Set $Tf(x)=\\int_X K(x,y)f(y)\\,d\\mu(y)$ almost everywhere."
+      "text": "Set $Tf(x)=\\int_X K(x,y)f(y)\\,d\\mu(y)$ almost everywhere.",
+      "cnl": "Define the operator almost everywhere by $Tf(x)=\\int_X K(x,y)f(y)\\,d\\mu(y)$."
     },
     {
       "id": "04",
       "op": "Bound",
-      "text": "Cauchy–Schwarz in $y$ and integration in $x$ give $\\|Tf\\|_2\\le\\|K\\|_2\\|f\\|_2$."
+      "text": "Cauchy–Schwarz in $y$ and integration in $x$ give $\\|Tf\\|_2\\le\\|K\\|_2\\|f\\|_2$.",
+      "cnl": "Apply Cauchy–Schwarz in $y$ and integrate in $x$ to obtain $\\|Tf\\|_2\\le\\|K\\|_2\\|f\\|_2$."
     },
     {
       "id": "05",
       "op": "Choose",
-      "text": "Approximate $K$ in product $L^2$ by finite linear combinations of indicators of finite-measure rectangles."
+      "text": "Approximate $K$ in product $L^2$ by finite linear combinations of indicators of finite-measure rectangles.",
+      "cnl": "In the product space approximate $K$ in $L^2$ by finite linear combinations of indicators of rectangles of finite measure."
     },
     {
       "id": "06",
       "op": "Derive",
-      "text": "Each such kernel has finite-rank operator because a rectangle contributes a multiple of its first-factor indicator."
+      "text": "Each such kernel has finite-rank operator because a rectangle contributes a multiple of its first-factor indicator.",
+      "cnl": "The operator of each approximating kernel has finite rank since each rectangle gives a scalar multiple of its first-factor indicator."
     },
     {
       "id": "07",
       "op": "Conclude",
-      "text": "The operator estimate gives convergence in operator norm, so $T$ is compact."
+      "text": "The operator estimate gives convergence in operator norm, so $T$ is compact.",
+      "cnl": "By the operator estimate the operators converge in operator norm, hence $T$ is compact."
     },
     {
       "id": "08",
       "op": "Define",
-      "text": "Let $A=T^*T$, a compact positive self-adjoint operator."
+      "text": "Let $A=T^*T$, a compact positive self-adjoint operator.",
+      "cnl": "Define $A=T^*T$, which is compact, positive and self-adjoint."
     },
     {
       "id": "09",
@@ -55,99 +63,211 @@
       "hint": {
         "wording": "By the compact spectral theorem",
         "field": "text"
-      }
+      },
+      "cnl": "By the spectral theorem for compact operators take orthonormal eigenvectors $(e_j)_{j\\in J}$ for the positive spectrum, counted with multiplicity, whose closed span is $(\\ker A)^\\perp$."
     },
     {
       "id": "10",
       "op": "Define",
-      "text": "Write $Ae_j=s_j^2e_j$ with $s_j>0$."
+      "text": "Write $Ae_j=s_j^2e_j$ with $s_j>0$.",
+      "cnl": "Express the eigenvalue equation as $Ae_j=s_j^2e_j$ where $s_j>0$."
     },
     {
       "id": "11",
       "op": "Define",
-      "text": "Set $h_j=Te_j/s_j$ for $j\\in J$."
+      "text": "Set $h_j=Te_j/s_j$ for $j\\in J$.",
+      "cnl": "Define $h_j=Te_j/s_j$ for each $j\\in J$."
     },
     {
       "id": "12",
       "op": "Derive",
-      "text": "The identity $\\langle Te_j,Te_k\\rangle=\\langle Ae_j,e_k\\rangle$ shows that the $h_j$ are orthonormal."
+      "text": "The identity $\\langle Te_j,Te_k\\rangle=\\langle Ae_j,e_k\\rangle$ shows that the $h_j$ are orthonormal.",
+      "cnl": "Use $\\langle Te_j,Te_k\\rangle=\\langle Ae_j,e_k\\rangle$ to deduce that the vectors $h_j$ are orthonormal."
     },
     {
       "id": "13",
       "op": "Choose",
-      "text": "Extend the $e_j$ to a Hilbert basis indexed by $I$, using a basis of $\\ker A$."
+      "text": "Extend the $e_j$ to a Hilbert basis indexed by $I$, using a basis of $\\ker A$.",
+      "cnl": "Extend the vectors $e_j$ to a Hilbert basis with index set $I$ by adjoining a basis of $\\ker A$."
     },
     {
       "id": "14",
       "op": "Choose",
-      "text": "Extend the $h_j$ to a Hilbert basis indexed by $L$, retaining the common indices $J$."
+      "text": "Extend the $h_j$ to a Hilbert basis indexed by $L$, retaining the common indices $J$.",
+      "cnl": "Extend the vectors $h_j$ to a Hilbert basis with index set $L$ and preserve the common indices $J$."
     },
     {
       "id": "15",
       "op": "Derive",
-      "text": "For $j\\in I\\setminus J$ we have $\\|Te_j\\|^2=\\langle Ae_j,e_j\\rangle=0$."
+      "text": "For $j\\in I\\setminus J$ we have $\\|Te_j\\|^2=\\langle Ae_j,e_j\\rangle=0$.",
+      "cnl": "For every $j\\in I\\setminus J$ we obtain $\\|Te_j\\|^2=\\langle Ae_j,e_j\\rangle=0$."
     },
     {
       "id": "16",
       "op": "Define",
-      "text": "For $(j,k)\\in I\\times L$ put $g_{jk}(x,y)=h_k(x)\\overline{e_j(y)}$."
+      "text": "For $(j,k)\\in I\\times L$ put $g_{jk}(x,y)=h_k(x)\\overline{e_j(y)}$.",
+      "cnl": "For each pair $(j,k)\\in I\\times L$ define $g_{jk}(x,y)=h_k(x)\\overline{e_j(y)}$."
     },
     {
       "id": "17",
       "op": "Derive",
-      "text": "Fubini factors their inner products into the corresponding basis inner products, proving orthonormality."
+      "text": "Fubini factors their inner products into the corresponding basis inner products, proving orthonormality.",
+      "cnl": "By Fubini, factor the inner products into the respective basis inner products to obtain orthonormality."
     },
     {
       "id": "18",
       "op": "Derive",
-      "text": "Conjugation is an isometry onto $H$, so the conjugated $e_j$ also form a Hilbert basis."
+      "text": "Conjugation is an isometry onto $H$, so the conjugated $e_j$ also form a Hilbert basis.",
+      "cnl": "Since conjugation is a surjective isometry of $H$, the conjugates of the vectors $e_j$ form a Hilbert basis as well."
     },
     {
       "id": "19",
       "op": "Approximate",
-      "text": "Approximate each factor of a finite-measure rectangle indicator by finite combinations of the corresponding basis elements."
+      "text": "Approximate each factor of a finite-measure rectangle indicator by finite combinations of the corresponding basis elements.",
+      "cnl": "For each factor in an indicator of a finite-measure rectangle take approximations by finite linear combinations of its basis elements."
     },
     {
       "id": "20",
       "op": "Derive",
-      "text": "The product approximations converge in product $L^2$ because $\\|u(x)v(y)\\|_2=\\|u\\|_2\\|v\\|_2$ and the approximating sequences are bounded."
+      "text": "The product approximations converge in product $L^2$ because $\\|u(x)v(y)\\|_2=\\|u\\|_2\\|v\\|_2$ and the approximating sequences are bounded.",
+      "cnl": "The products converge in product $L^2$ by the identity $\\|u(x)v(y)\\|_2=\\|u\\|_2\\|v\\|_2$ and boundedness of the approximating sequences."
     },
     {
       "id": "21",
       "op": "Conclude",
-      "text": "Density of the rectangle span gives completeness of the family $(g_{jk})$."
+      "text": "Density of the rectangle span gives completeness of the family $(g_{jk})$.",
+      "cnl": "By density of the span of the rectangle indicators, the family $(g_{jk})$ is complete."
     },
     {
       "id": "22",
       "op": "Apply",
-      "text": "Parseval now yields $\\|K\\|_2^2=\\sum_{j\\in I,k\\in L}|\\langle K,g_{jk}\\rangle|^2$, with arbitrary nonnegative sums interpreted by finite subsums."
+      "text": "Parseval now yields $\\|K\\|_2^2=\\sum_{j\\in I,k\\in L}|\\langle K,g_{jk}\\rangle|^2$, with arbitrary nonnegative sums interpreted by finite subsums.",
+      "cnl": "By Parseval we have $\\|K\\|_2^2=\\sum_{j\\in I,k\\in L}|\\langle K,g_{jk}\\rangle|^2$, interpreting each arbitrary nonnegative sum as the supremum of its finite subsums."
     },
     {
       "id": "23",
       "op": "Compute",
-      "text": "Since $K\\overline{g_{jk}}$ is integrable by Cauchy–Schwarz, Fubini gives $\\langle K,g_{jk}\\rangle=\\langle Te_j,h_k\\rangle$."
+      "text": "Since $K\\overline{g_{jk}}$ is integrable by Cauchy–Schwarz, Fubini gives $\\langle K,g_{jk}\\rangle=\\langle Te_j,h_k\\rangle$.",
+      "cnl": "By Cauchy–Schwarz the function $K\\overline{g_{jk}}$ is integrable, so apply Fubini to obtain $\\langle K,g_{jk}\\rangle=\\langle Te_j,h_k\\rangle$."
     },
     {
       "id": "24",
       "op": "Derive",
-      "text": "These coefficients vanish unless $j=k\\in J$, in which case they equal $s_j$."
+      "text": "These coefficients vanish unless $j=k\\in J$, in which case they equal $s_j$.",
+      "cnl": "The coefficients are zero except when $j=k\\in J$, when the coefficient equals $s_j$."
     },
     {
       "id": "25",
       "op": "Conclude",
-      "text": "Listing the positive singular values with multiplicity and padding by zeros in finite rank yields $\\|K\\|_{L^2(\\mu\\times\\mu)}^2=\\sum_{n\\ge1}s_n(T)^2$."
+      "text": "Listing the positive singular values with multiplicity and padding by zeros in finite rank yields $\\|K\\|_{L^2(\\mu\\times\\mu)}^2=\\sum_{n\\ge1}s_n(T)^2$.",
+      "cnl": "Enumerate the positive singular values with multiplicity and add trailing zeros in finite rank to obtain $\\|K\\|_{L^2(\\mu\\times\\mu)}^2=\\sum_{n\\ge1}s_n(T)^2$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "For an integral operator with square-integrable kernel,"
+      "text": "For an integral operator with square-integrable kernel,",
+      "cnl": "Given an integral operator whose kernel is square-integrable,"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "the squared singular values sum to the squared kernel norm."
+      "text": "the squared singular values sum to the squared kernel norm.",
+      "cnl": "the sum of the squares of its singular values equals the square of the kernel norm."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "03",
+      "op": "Explain",
+      "text": "Tonelli gives $K(x,\\cdot)\\in L^2(\\mu)$ for almost every $x$ because the integral of the squared section norms is finite.",
+      "cnl": "By Tonelli we have $K(x,\\cdot)\\in L^2(\\mu)$ for almost every $x$ since the squared norms of the sections have finite integral."
+    },
+    {
+      "id": "X02",
+      "after": "04",
+      "op": "Bound",
+      "text": "The pointwise estimate before integration is $|Tf(x)|^2\\le\\|K(x,\\cdot)\\|_2^2\\|f\\|_2^2$.",
+      "cnl": "Before integrating, use the pointwise bound $|Tf(x)|^2\\le\\|K(x,\\cdot)\\|_2^2\\|f\\|_2^2$."
+    },
+    {
+      "id": "X12",
+      "after": "04",
+      "op": "Explain",
+      "text": "In the approximations below use rectangles $B\\times C$ with $\\mu(B)<\\infty$ and $\\mu(C)<\\infty$, so each factor indicator is square-integrable.",
+      "cnl": "For the approximations choose rectangles $B\\times C$ with $\\mu(B)<\\infty$ and $\\mu(C)<\\infty$ to ensure that both indicator factors are square-integrable."
+    },
+    {
+      "id": "X13",
+      "after": "04",
+      "op": "Derive",
+      "text": "This restriction preserves density since a finite-measure rectangle having a factor of infinite measure must have a null factor and hence represents zero in $L^2$.",
+      "cnl": "The restricted span stays dense because a finite-measure rectangle with an infinite-measure factor has a null factor and gives the zero element of $L^2$."
+    },
+    {
+      "id": "X03",
+      "after": "06",
+      "op": "Compute",
+      "text": "For a rectangle $B\\times C$ the image of $f$ is $\\mathbf1_B\\int_C f\\,d\\mu$.",
+      "cnl": "For the rectangle $B\\times C$ the operator sends $f$ to $\\mathbf1_B\\int_C f\\,d\\mu$."
+    },
+    {
+      "id": "X04",
+      "after": "07",
+      "op": "Bound",
+      "text": "For any approximating kernel $K_m$, the same estimate applied to the difference gives $\\|T-T_{K_m}\\|\\le\\|K-K_m\\|_2$.",
+      "cnl": "Given an approximant $K_m$, apply the estimate to the difference to deduce $\\|T-T_{K_m}\\|\\le\\|K-K_m\\|_2$."
+    },
+    {
+      "id": "X05",
+      "after": "08",
+      "op": "Derive",
+      "text": "Positivity follows from $\\langle Af,f\\rangle=\\|Tf\\|^2\\ge0$ for every vector $f$.",
+      "cnl": "Use $\\langle Af,f\\rangle=\\|Tf\\|^2\\ge0$ for each vector $f$ to establish positivity."
+    },
+    {
+      "id": "X06",
+      "after": "12",
+      "op": "Compute",
+      "text": "Dividing the inner-product identity by $s_js_k$ gives $\\langle h_j,h_k\\rangle=\\delta_{jk}$.",
+      "cnl": "Divide the inner-product equality by $s_js_k$ to obtain $\\langle h_j,h_k\\rangle=\\delta_{jk}$."
+    },
+    {
+      "id": "X07",
+      "after": "17",
+      "op": "Compute",
+      "text": "The two scalar factors are $\\langle h_k,h_{k'}\\rangle$ and $\\langle e_{j'},e_j\\rangle$, with the second order reversed by conjugation.",
+      "cnl": "The factors equal $\\langle h_k,h_{k'}\\rangle$ and $\\langle e_{j'},e_j\\rangle$ respectively, since conjugation reverses the order in the second factor."
+    },
+    {
+      "id": "X08",
+      "after": "20",
+      "op": "Rewrite",
+      "text": "For the product error use $u_m v_m-uv=(u_m-u)v_m+u(v_m-v)$ with the two factors depending on different variables.",
+      "cnl": "For factors in separate variables, decompose the product error by $u_m v_m-uv=(u_m-u)v_m+u(v_m-v)$."
+    },
+    {
+      "id": "X09",
+      "after": "21",
+      "op": "Explain",
+      "text": "Each product of the finite approximants is already a finite linear combination of the functions $g_{jk}$.",
+      "cnl": "The product of two finite approximations lies in the finite linear span of the functions $g_{jk}$."
+    },
+    {
+      "id": "X10",
+      "after": "23",
+      "op": "Explain",
+      "text": "The complex conjugate in the product-basis pairing contributes $\\overline{g_{jk}(x,y)}=\\overline{h_k(x)}e_j(y)$, exactly the factors needed for the operator pairing.",
+      "cnl": "In the product-basis inner product use $\\overline{g_{jk}(x,y)}=\\overline{h_k(x)}e_j(y)$ to recover the factors of the operator inner product."
+    },
+    {
+      "id": "X11",
+      "after": "24",
+      "op": "Derive",
+      "text": "For $j\\in J$, the expansion $Te_j=s_jh_j$ leaves just one possibly nonzero target coordinate.",
+      "cnl": "For each $j\\in J$ use $Te_j=s_jh_j$ to see that at most one target coordinate is nonzero."
     }
   ]
 }

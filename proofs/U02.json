@@ -10,17 +10,20 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Let $a$ and $b$ be positive integers."
+      "text": "Let $a$ and $b$ be positive integers.",
+      "cnl": "Fix positive integers $a$ and $b$."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "Let $S=\\{ax+by:x,y\\in\\mathbb Z,\\ ax+by>0\\}$."
+      "text": "Let $S=\\{ax+by:x,y\\in\\mathbb Z,\\ ax+by>0\\}$.",
+      "cnl": "Define $S=\\{ax+by:x,y\\in\\mathbb Z,\\ ax+by>0\\}$."
     },
     {
       "id": "03",
       "op": "Derive",
-      "text": "The choice $(x,y)=(1,0)$ puts $a$ in $S$, so $S$ is nonempty."
+      "text": "The choice $(x,y)=(1,0)$ puts $a$ in $S$, so $S$ is nonempty.",
+      "cnl": "Taking $(x,y)=(1,0)$ gives $a$ in $S$, so $S$ is nonempty."
     },
     {
       "id": "04",
@@ -29,89 +32,164 @@
       "hint": {
         "wording": "By well-ordering",
         "field": "text"
-      }
+      },
+      "cnl": "By well-ordering, choose $d$ as the least element of $S$."
     },
     {
       "id": "05",
       "op": "Choose",
-      "text": "Unpack $d\\in S$ by fixing integers $u,v$ with $d=au+bv$."
+      "text": "Unpack $d\\in S$ by fixing integers $u,v$ with $d=au+bv$.",
+      "cnl": "By $d\\in S$, choose integers $u,v$ such that $d=au+bv$."
     },
     {
       "id": "06",
       "op": "Apply",
-      "text": "Divide $a$ by $d$ to obtain $a=qd+r$ with $0\\le r<d$."
+      "text": "Divide $a$ by $d$ to obtain $a=qd+r$ with $0\\le r<d$.",
+      "cnl": "Divide $a$ by $d$ to get $a=qd+r$ with $0\\le r<d$."
     },
     {
       "id": "07",
       "op": "Rewrite",
-      "text": "Substitution gives $r=a(1-qu)+b(-qv)$."
+      "text": "Substitution gives $r=a(1-qu)+b(-qv)$.",
+      "cnl": "By substitution, $r=a(1-qu)+b(-qv)$."
     },
     {
       "id": "08",
       "op": "Derive",
-      "text": "If $r>0$, these integer coefficients would put $r$ in $S$ below its least member."
+      "text": "If $r>0$, these integer coefficients would put $r$ in $S$ below its least member.",
+      "cnl": "If $r>0$, then these integer coefficients would place $r$ in $S$ below its least element."
     },
     {
       "id": "09",
       "op": "Conclude",
-      "text": "Thus $r=0$, so $d\\mid a$."
+      "text": "Thus $r=0$, so $d\\mid a$.",
+      "cnl": "Hence $r=0$, and therefore $d\\mid a$."
     },
     {
       "id": "10",
       "op": "Apply",
-      "text": "Divide $b$ by $d$ to obtain $b=q'd+r'$ with $0\\le r'<d$."
+      "text": "Divide $b$ by $d$ to obtain $b=q'd+r'$ with $0\\le r'<d$.",
+      "cnl": "Divide $b$ by $d$ to get $b=q'd+r'$ with $0\\le r'<d$."
     },
     {
       "id": "11",
       "op": "Rewrite",
-      "text": "This time $r'=a(-q'u)+b(1-q'v)$."
+      "text": "This time $r'=a(-q'u)+b(1-q'v)$.",
+      "cnl": "In this case, $r'=a(-q'u)+b(1-q'v)$."
     },
     {
       "id": "12",
       "op": "Derive",
-      "text": "Again $r'>0$ would contradict the minimality of $d$."
+      "text": "Again $r'>0$ would contradict the minimality of $d$.",
+      "cnl": "Again, $r'>0$ would contradict the minimality of $d$."
     },
     {
       "id": "13",
       "op": "Conclude",
-      "text": "Hence $r'=0$ and $d\\mid b$."
+      "text": "Hence $r'=0$ and $d\\mid b$.",
+      "cnl": "Thus $r'=0$ and $d\\mid b$."
     },
     {
       "id": "14",
       "op": "Fix",
-      "text": "Let $c$ be any positive common divisor of $a$ and $b$."
+      "text": "Let $c$ be any positive common divisor of $a$ and $b$.",
+      "cnl": "Fix any positive common divisor $c$ of $a$ and $b$."
     },
     {
       "id": "15",
       "op": "Derive",
-      "text": "Since $c$ divides both summands in $au+bv$, it divides $d$."
+      "text": "Since $c$ divides both summands in $au+bv$, it divides $d$.",
+      "cnl": "Since $c$ divides each summand of $au+bv$, it divides $d$."
     },
     {
       "id": "16",
       "op": "Derive",
-      "text": "Positivity now gives $c\\le d$."
+      "text": "Positivity now gives $c\\le d$.",
+      "cnl": "By positivity, $c\\le d$."
     },
     {
       "id": "17",
       "op": "Conclude",
-      "text": "Thus $d$ is the greatest common divisor, and the chosen $u,v$ witness $\\gcd(a,b)=au+bv$."
+      "text": "Thus $d$ is the greatest common divisor, and the chosen $u,v$ witness $\\gcd(a,b)=au+bv$.",
+      "cnl": "Hence $d$ is the greatest common divisor, and the chosen $u,v$ satisfy $\\gcd(a,b)=au+bv$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "For positive integers $a,b$,"
+      "text": "For positive integers $a,b$,",
+      "cnl": "For any positive integers $a,b$,"
     },
     {
       "id": "T02",
       "op": "Condition",
-      "text": "there are integers $x,y$"
+      "text": "there are integers $x,y$",
+      "cnl": "there exist integers $x,y$"
     },
     {
       "id": "T03",
       "op": "Conclusion",
-      "text": "with $ax+by=\\gcd(a,b)$."
+      "text": "with $ax+by=\\gcd(a,b)$.",
+      "cnl": "such that $ax+by=\\gcd(a,b)$."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "02",
+      "op": "Explain",
+      "text": "Only the value $ax+by$ must be positive, so either coefficient may be negative.",
+      "cnl": "The positivity condition applies to $ax+by$ alone, so either coefficient may be negative."
+    },
+    {
+      "id": "X02",
+      "after": "04",
+      "op": "Derive",
+      "text": "In particular, $d>0$ because every member of $S$ is positive.",
+      "cnl": "In particular, $d>0$ since every element of $S$ is positive."
+    },
+    {
+      "id": "X03",
+      "after": "05",
+      "op": "Explain",
+      "text": "The same pair $u,v$ will serve in both divisions.",
+      "cnl": "Use this one pair $u,v$ in both divisions."
+    },
+    {
+      "id": "X04",
+      "after": "06",
+      "op": "Rewrite",
+      "text": "Subtracting $qd$ and substituting the chosen expression for the divisor gives $r=a-q(au+bv)$.",
+      "cnl": "Subtract $qd$ and substitute the chosen expression for the divisor to obtain $r=a-q(au+bv)$."
+    },
+    {
+      "id": "X05",
+      "after": "08",
+      "op": "Derive",
+      "text": "The division bound $0\\le r<d$ leaves zero as the only remaining possibility.",
+      "cnl": "By $0\\le r<d$, the only remaining possibility is zero."
+    },
+    {
+      "id": "X06",
+      "after": "11",
+      "op": "Derive",
+      "text": "Both $-q'u$ and $1-q'v$ are integers, so a positive remainder would again belong to $S$.",
+      "cnl": "Since $-q'u$ and $1-q'v$ are integers, a positive remainder would belong to $S$."
+    },
+    {
+      "id": "X07",
+      "after": "13",
+      "op": "Conclude",
+      "text": "The two zero remainders make $d$ a positive common divisor.",
+      "cnl": "By the two zero remainders, $d$ is a positive common divisor."
+    },
+    {
+      "id": "X08",
+      "after": "15",
+      "op": "Choose",
+      "text": "We can therefore write $d=cm$ for a positive integer $m$.",
+      "cnl": "Thus write $d=cm$ with $m$ a positive integer."
     }
   ]
 }

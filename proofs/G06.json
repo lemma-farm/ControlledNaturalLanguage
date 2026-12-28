@@ -11,57 +11,68 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Let $B$ be standard Brownian motion started at zero."
+      "text": "Let $B$ be standard Brownian motion started at zero.",
+      "cnl": "Fix a standard Brownian motion $B$ with initial value zero."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "For $t>e$ put $L(t)=\\sqrt{2t\\log\\log t}$."
+      "text": "For $t>e$ put $L(t)=\\sqrt{2t\\log\\log t}$.",
+      "cnl": "When $t>e$ define $L(t)=\\sqrt{2t\\log\\log t}$."
     },
     {
       "id": "03",
       "op": "Fix",
-      "text": "For the upper estimate fix a number $a>1$."
+      "text": "For the upper estimate fix a number $a>1$.",
+      "cnl": "For the upper bound choose any $a>1$."
     },
     {
       "id": "04",
       "op": "Define",
-      "text": "Put $t_n=a^n$, ignoring the finitely many indices with $t_n\\le e$."
+      "text": "Put $t_n=a^n$, ignoring the finitely many indices with $t_n\\le e$.",
+      "cnl": "Define $t_n=a^n$ and omit the finitely many indices satisfying $t_n\\le e$."
     },
     {
       "id": "05",
       "op": "Define",
-      "text": "Let $E_n$ be the event that some $t\\in[t_n,t_{n+1}]$ satisfies $B_t>aL(t)$."
+      "text": "Let $E_n$ be the event that some $t\\in[t_n,t_{n+1}]$ satisfies $B_t>aL(t)$.",
+      "cnl": "Define $E_n$ to be the event that there exists $t\\in[t_n,t_{n+1}]$ such that $B_t>aL(t)$."
     },
     {
       "id": "06",
       "op": "Derive",
-      "text": "Since $L$ increases, $E_n$ implies $\\sup_{s\\le t_{n+1}}B_s>aL(t_n)$."
+      "text": "Since $L$ increases, $E_n$ implies $\\sup_{s\\le t_{n+1}}B_s>aL(t_n)$.",
+      "cnl": "By monotonicity of $L$, the event $E_n$ implies $\\sup_{s\\le t_{n+1}}B_s>aL(t_n)$."
     },
     {
       "id": "07",
       "op": "Apply",
-      "text": "Reflection and Gaussian scaling give $\\Pr(E_n)\\le 2\\Pr(Z>\\sqrt{2a\\log\\log t_n})$ for $Z\\sim N(0,1)$."
+      "text": "Reflection and Gaussian scaling give $\\Pr(E_n)\\le 2\\Pr(Z>\\sqrt{2a\\log\\log t_n})$ for $Z\\sim N(0,1)$.",
+      "cnl": "Apply reflection and Gaussian scaling to get $\\Pr(E_n)\\le 2\\Pr(Z>\\sqrt{2a\\log\\log t_n})$ with $Z\\sim N(0,1)$."
     },
     {
       "id": "08",
       "op": "Apply",
-      "text": "The Gaussian upper tail estimate bounds this by $2e^{-a\\log\\log t_n}=2(n\\log a)^{-a}$."
+      "text": "The Gaussian upper tail estimate bounds this by $2e^{-a\\log\\log t_n}=2(n\\log a)^{-a}$.",
+      "cnl": "Use the Gaussian upper tail estimate to obtain the bound $2e^{-a\\log\\log t_n}=2(n\\log a)^{-a}$."
     },
     {
       "id": "09",
       "op": "Derive",
-      "text": "The probabilities are summable because $a>1$."
+      "text": "The probabilities are summable because $a>1$.",
+      "cnl": "Since $a>1$, the sum of these probabilities is finite."
     },
     {
       "id": "10",
       "op": "Apply",
-      "text": "The first Borel–Cantelli lemma gives $B_t\\le aL(t)$ for all sufficiently large $t$, almost surely."
+      "text": "The first Borel–Cantelli lemma gives $B_t\\le aL(t)$ for all sufficiently large $t$, almost surely.",
+      "cnl": "By the first Borel–Cantelli lemma, $B_t\\le aL(t)$ for all sufficiently large $t$ almost surely."
     },
     {
       "id": "11",
       "op": "Conclude",
-      "text": "Intersect the probability-one events for $a=1+1/j$ to obtain $\\limsup_{t\\to\\infty} B_t/L(t)\\le1$ almost surely."
+      "text": "Intersect the probability-one events for $a=1+1/j$ to obtain $\\limsup_{t\\to\\infty} B_t/L(t)\\le1$ almost surely.",
+      "cnl": "Take the intersection of the probability-one events indexed by $a=1+1/j$ to deduce $\\limsup_{t\\to\\infty} B_t/L(t)\\le1$ almost surely."
     },
     {
       "id": "12",
@@ -70,99 +81,225 @@
       "hint": {
         "wording": "By symmetry",
         "field": "text"
-      }
+      },
+      "cnl": "Apply symmetry to the upper bound for $-B$ and infer $\\liminf_{t\\to\\infty} B_t/L(t)\\ge-1$ almost surely."
     },
     {
       "id": "13",
       "op": "Explain",
-      "text": "For the reverse inequality we use increments over increasingly long disjoint intervals so the large excursions are independent."
+      "text": "For the reverse inequality we use increments over increasingly long disjoint intervals so the large excursions are independent.",
+      "cnl": "For the lower bound use increments on disjoint intervals of increasing length so that the large-increment events are independent."
     },
     {
       "id": "14",
       "op": "Fix",
-      "text": "Now fix an integer $q\\ge2$."
+      "text": "Now fix an integer $q\\ge2$.",
+      "cnl": "Fix an integer $q\\ge2$ for this argument."
     },
     {
       "id": "15",
       "op": "Define",
-      "text": "Put $s_n=q^n$."
+      "text": "Put $s_n=q^n$.",
+      "cnl": "Define $s_n=q^n$."
     },
     {
       "id": "16",
       "op": "Define",
-      "text": "Write $b=1-1/q$, so $s_n-s_{n-1}=b s_n$."
+      "text": "Write $b=1-1/q$, so $s_n-s_{n-1}=b s_n$.",
+      "cnl": "Set $b=1-1/q$, which gives $s_n-s_{n-1}=b s_n$."
     },
     {
       "id": "17",
       "op": "Define",
-      "text": "Consider $F_n=\\{B_{s_n}-B_{s_{n-1}}>bL(s_n)\\}$ for $s_n>e$."
+      "text": "Consider $F_n=\\{B_{s_n}-B_{s_{n-1}}>bL(s_n)\\}$ for $s_n>e$.",
+      "cnl": "Define the events $F_n=\\{B_{s_n}-B_{s_{n-1}}>bL(s_n)\\}$ when $s_n>e$."
     },
     {
       "id": "18",
       "op": "Derive",
-      "text": "Independent increments make the events $F_n$ mutually independent."
+      "text": "Independent increments make the events $F_n$ mutually independent.",
+      "cnl": "By independence of the increments, the events $F_n$ are mutually independent."
     },
     {
       "id": "19",
       "op": "Derive",
-      "text": "Standardizing the increment gives $\\Pr(F_n)=\\Pr(Z>\\sqrt{2b\\log\\log s_n})$."
+      "text": "Standardizing the increment gives $\\Pr(F_n)=\\Pr(Z>\\sqrt{2b\\log\\log s_n})$.",
+      "cnl": "Normalize the increment to obtain $\\Pr(F_n)=\\Pr(Z>\\sqrt{2b\\log\\log s_n})$."
     },
     {
       "id": "20",
       "op": "Apply",
-      "text": "The lower Gaussian tail bound $\\Pr(Z>x)\\ge c e^{-x^2/2}/x$ for $x\\ge1$ gives $\\Pr(F_n)\\ge c_q n^{-b}/\\sqrt{\\log n}$ eventually, since $\\log s_n=n\\log q$."
+      "text": "The lower Gaussian tail bound $\\Pr(Z>x)\\ge c e^{-x^2/2}/x$ for $x\\ge1$ gives $\\Pr(F_n)\\ge c_q n^{-b}/\\sqrt{\\log n}$ eventually, since $\\log s_n=n\\log q$.",
+      "cnl": "Use the Gaussian lower bound $\\Pr(Z>x)\\ge c e^{-x^2/2}/x$ for $x\\ge1$ to obtain $\\Pr(F_n)\\ge c_q n^{-b}/\\sqrt{\\log n}$ for all sufficiently large indices, since $\\log s_n=n\\log q$."
     },
     {
       "id": "21",
       "op": "Derive",
-      "text": "This series diverges since $\\sqrt{\\log n}\\le n^{1-b}$ eventually."
+      "text": "This series diverges since $\\sqrt{\\log n}\\le n^{1-b}$ eventually.",
+      "cnl": "The resulting series diverges because $\\sqrt{\\log n}\\le n^{1-b}$ for every sufficiently large index."
     },
     {
       "id": "22",
       "op": "Apply",
-      "text": "The second Borel–Cantelli lemma now gives infinitely many $F_n$ almost surely."
+      "text": "The second Borel–Cantelli lemma now gives infinitely many $F_n$ almost surely.",
+      "cnl": "By the second Borel–Cantelli lemma, infinitely many events $F_n$ occur almost surely."
     },
     {
       "id": "23",
       "op": "Fix",
-      "text": "For arbitrary $\\eta>0$ the lower bound already proved gives $B_{s_{n-1}}\\ge -(1+\\eta)L(s_{n-1})$ eventually."
+      "text": "For arbitrary $\\eta>0$ the lower bound already proved gives $B_{s_{n-1}}\\ge -(1+\\eta)L(s_{n-1})$ eventually.",
+      "cnl": "For any $\\eta>0$ the preceding lower bound implies $B_{s_{n-1}}\\ge -(1+\\eta)L(s_{n-1})$ for all sufficiently large indices."
     },
     {
       "id": "24",
       "op": "Derive",
-      "text": "Since $\\log\\log t$ increases, $L(s_{n-1})/L(s_n)\\le q^{-1/2}$ for large $n$."
+      "text": "Since $\\log\\log t$ increases, $L(s_{n-1})/L(s_n)\\le q^{-1/2}$ for large $n$.",
+      "cnl": "By monotonicity of $\\log\\log t$ we have $L(s_{n-1})/L(s_n)\\le q^{-1/2}$ for sufficiently large $n$."
     },
     {
       "id": "25",
       "op": "Derive",
-      "text": "At each sufficiently late occurrence of $F_n$ we therefore have $$\\frac{B_{s_n}}{L(s_n)}>b-\\frac{1+\\eta}{\\sqrt q}.$$"
+      "text": "At each sufficiently late occurrence of $F_n$ we therefore have $$\\frac{B_{s_n}}{L(s_n)}>b-\\frac{1+\\eta}{\\sqrt q}.$$",
+      "cnl": "For every sufficiently late occurrence of $F_n$, deduce $$\\frac{B_{s_n}}{L(s_n)}>b-\\frac{1+\\eta}{\\sqrt q}.$$"
     },
     {
       "id": "26",
       "op": "Conclude",
-      "text": "Let $\\eta\\downarrow0$ to obtain a limsup at least $1-1/q-1/\\sqrt q$ almost surely."
+      "text": "Let $\\eta\\downarrow0$ to obtain a limsup at least $1-1/q-1/\\sqrt q$ almost surely.",
+      "cnl": "Take $\\eta\\downarrow0$ and conclude that the upper limit is at least $1-1/q-1/\\sqrt q$ almost surely."
     },
     {
       "id": "27",
       "op": "Conclude",
-      "text": "Intersecting these events over the integers $q\\ge2$ and letting $q\\to\\infty$ gives the lower bound $1$."
+      "text": "Intersecting these events over the integers $q\\ge2$ and letting $q\\to\\infty$ gives the lower bound $1$.",
+      "cnl": "Intersect over integers $q\\ge2$ and take $q\\to\\infty$ to obtain the lower bound $1$."
     },
     {
       "id": "28",
       "op": "Conclude",
-      "text": "Thus $\\limsup_{t\\to\\infty} B_t/\\sqrt{2t\\log\\log t}=1$ almost surely."
+      "text": "Thus $\\limsup_{t\\to\\infty} B_t/\\sqrt{2t\\log\\log t}=1$ almost surely.",
+      "cnl": "Conclude that $\\limsup_{t\\to\\infty} B_t/\\sqrt{2t\\log\\log t}=1$ almost surely."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Brownian motion"
+      "text": "Brownian motion",
+      "cnl": "For Brownian motion,"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "satisfies the law of the iterated logarithm."
+      "text": "satisfies the law of the iterated logarithm.",
+      "cnl": "the law of the iterated logarithm holds."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "04",
+      "op": "Derive",
+      "text": "The intervals $[t_n,t_{n+1}]$ cover a terminal half-line because $a>1$.",
+      "cnl": "The intervals $[t_n,t_{n+1}]$ cover all sufficiently large times since $a>1$."
+    },
+    {
+      "id": "X02",
+      "after": "06",
+      "op": "Explain",
+      "text": "A crossing at some $t$ in the interval exceeds the smaller threshold $aL(t_n)$ as well.",
+      "cnl": "A crossing at time $t$ in this interval also crosses the lower threshold $aL(t_n)$."
+    },
+    {
+      "id": "X03",
+      "after": "07",
+      "op": "Derive",
+      "text": "The standardized threshold simplifies to $aL(t_n)/\\sqrt{t_{n+1}}=\\sqrt{2a\\log\\log t_n}$ using $t_{n+1}=at_n$.",
+      "cnl": "Simplify the normalized threshold by $aL(t_n)/\\sqrt{t_{n+1}}=\\sqrt{2a\\log\\log t_n}$ since $t_{n+1}=at_n$."
+    },
+    {
+      "id": "X04",
+      "after": "09",
+      "op": "Explain",
+      "text": "The upper estimate needs no independence of the events $E_n$.",
+      "cnl": "The upper bound does not require the events $E_n$ to be independent."
+    },
+    {
+      "id": "X05",
+      "after": "10",
+      "op": "Derive",
+      "text": "Outside finitely many exceptional intervals there is no crossing of the curve $aL(t)$.",
+      "cnl": "The path stays at or below $aL(t)$ on every interval except finitely many."
+    },
+    {
+      "id": "X06",
+      "after": "11",
+      "op": "Explain",
+      "text": "The countable intersection still has probability one, and its bounds decrease to $1$.",
+      "cnl": "The intersection of these countably many events has probability one, and their bounds decrease to $1$."
+    },
+    {
+      "id": "X07",
+      "after": "12",
+      "op": "Derive",
+      "text": "Negating a path interchanges the signs of its lower and upper limits by $\\limsup(-u)=-\\liminf u$.",
+      "cnl": "Use $\\limsup(-u)=-\\liminf u$ to convert the upper estimate for the negative path into a lower estimate."
+    },
+    {
+      "id": "X08",
+      "after": "18",
+      "op": "Derive",
+      "text": "The increment $B_{s_n}-B_{s_{n-1}}$ is centered Gaussian with variance $b s_n$.",
+      "cnl": "The variable $B_{s_n}-B_{s_{n-1}}$ has a normal distribution with mean zero and variance $b s_n$."
+    },
+    {
+      "id": "X09",
+      "after": "19",
+      "op": "Derive",
+      "text": "Its threshold in standard deviation units is $bL(s_n)/\\sqrt{b s_n}=\\sqrt{2b\\log\\log s_n}$.",
+      "cnl": "On dividing the threshold by the standard deviation, obtain $bL(s_n)/\\sqrt{b s_n}=\\sqrt{2b\\log\\log s_n}$."
+    },
+    {
+      "id": "X10",
+      "after": "20",
+      "op": "Explain",
+      "text": "For fixed $q$ we have $\\log\\log s_n=\\log n+\\log\\log q$, so the square-root denominator is comparable to $\\sqrt{\\log n}$.",
+      "cnl": "With $q$ fixed, $\\log\\log s_n=\\log n+\\log\\log q$ makes the square-root denominator comparable to $\\sqrt{\\log n}$."
+    },
+    {
+      "id": "X11",
+      "after": "21",
+      "op": "Derive",
+      "text": "Indeed, $n^{-b}/\\sqrt{\\log n}\\ge1/n$ eventually, which permits comparison with the harmonic series.",
+      "cnl": "For all large indices $n^{-b}/\\sqrt{\\log n}\\ge1/n$, so compare with the divergent harmonic series."
+    },
+    {
+      "id": "X12",
+      "after": "22",
+      "op": "Explain",
+      "text": "All these probability-one conclusions may be imposed together because only countably many integer choices of $q$ are needed.",
+      "cnl": "Take the simultaneous probability-one event for the countably many integer values of $q$."
+    },
+    {
+      "id": "X13",
+      "after": "24",
+      "op": "Derive",
+      "text": "At an occurrence of $F_n$, adding the previous position yields $B_{s_n}>bL(s_n)+B_{s_{n-1}}$.",
+      "cnl": "When $F_n$ occurs, add the earlier position to get $B_{s_n}>bL(s_n)+B_{s_{n-1}}$."
+    },
+    {
+      "id": "X14",
+      "after": "25",
+      "op": "Explain",
+      "text": "Because these occurrences extend to arbitrarily large times $s_n$, their lower estimate also bounds the full continuous-time limsup from below.",
+      "cnl": "Since the occurrence times $s_n$ are unbounded, the same lower bound applies to the upper limit over all times."
+    },
+    {
+      "id": "X15",
+      "after": "26",
+      "op": "Derive",
+      "text": "Here $b=1-1/q$ is the fraction of the full variance retained in the last increment.",
+      "cnl": "The factor $b=1-1/q$ records the fraction of total variance supplied by the last increment."
     }
   ]
 }

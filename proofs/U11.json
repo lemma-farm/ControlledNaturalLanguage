@@ -9,127 +9,152 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Give each symbol $s$ of a finite nonempty alphabet a weight $w_s\\ge0$."
+      "text": "Give each symbol $s$ of a finite nonempty alphabet a weight $w_s\\ge0$.",
+      "cnl": "For each symbol $s$ in a finite nonempty alphabet, fix a weight $w_s\\ge0$."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "For a binary prefix tree $T$ write $d_T(s)$ for the depth of its leaf labeled $s$."
+      "text": "For a binary prefix tree $T$ write $d_T(s)$ for the depth of its leaf labeled $s$.",
+      "cnl": "For a binary prefix tree $T$, let $d_T(s)$ denote the depth of the leaf with label $s$."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "Its cost is $C(T)=\\sum_s w_s d_T(s)$."
+      "text": "Its cost is $C(T)=\\sum_s w_s d_T(s)$.",
+      "cnl": "Define its cost by $C(T)=\\sum_s w_s d_T(s)$."
     },
     {
       "id": "04",
       "op": "Explain",
-      "text": "Reading the zero and one edge labels down a root-to-leaf path gives a codeword of length equal to its leaf depth."
+      "text": "Reading the zero and one edge labels down a root-to-leaf path gives a codeword of length equal to its leaf depth.",
+      "cnl": "The sequence of zero and one edge labels from the root to a leaf is a codeword whose length is the depth of that leaf."
     },
     {
       "id": "05",
       "op": "Derive",
-      "text": "Conversely, inserting all codewords as paths in a tree puts every symbol at a leaf because no codeword prefixes another."
+      "text": "Conversely, inserting all codewords as paths in a tree puts every symbol at a leaf because no codeword prefixes another.",
+      "cnl": "Conversely, when we insert the codewords as paths in a tree, each symbol labels a leaf since no codeword is a prefix of another."
     },
     {
       "id": "06",
       "op": "Derive",
-      "text": "Suppressing a vertex with only one child shortens the affected codewords and cannot increase the cost."
+      "text": "Suppressing a vertex with only one child shortens the affected codewords and cannot increase the cost.",
+      "cnl": "Removing a vertex with a single child shortens the codewords passing through it and does not increase the cost."
     },
     {
       "id": "07",
       "op": "Conclude",
-      "text": "We may minimize over full binary trees, in which every internal vertex has two children."
+      "text": "We may minimize over full binary trees, in which every internal vertex has two children.",
+      "cnl": "Hence it suffices to minimize over full binary trees, where each internal vertex has exactly two children."
     },
     {
       "id": "08",
       "op": "Derive",
-      "text": "Such a tree with $n$ leaves has $n-1$ internal vertices by counting edges, so only finitely many labeled shapes occur and a minimum exists."
+      "text": "Such a tree with $n$ leaves has $n-1$ internal vertices by counting edges, so only finitely many labeled shapes occur and a minimum exists.",
+      "cnl": "For such a tree with $n$ leaves, counting edges gives $n-1$ internal vertices, so there are finitely many labeled shapes and a minimum is attained."
     },
     {
       "id": "09",
       "op": "Induct",
-      "text": "We prove by induction on $n$ that merging any two least-weight symbols at each stage produces a minimum-cost tree."
+      "text": "We prove by induction on $n$ that merging any two least-weight symbols at each stage produces a minimum-cost tree.",
+      "cnl": "By induction on $n$, we show that merging any two symbols of least weight at each stage gives a tree of minimum cost."
     },
     {
       "id": "10",
       "op": "Case",
-      "text": "For $n=1$ the sole leaf is the root and the empty codeword costs zero."
+      "text": "For $n=1$ the sole leaf is the root and the empty codeword costs zero.",
+      "cnl": "If $n=1$, the only leaf is the root and its empty codeword has cost zero."
     },
     {
       "id": "11",
       "op": "Assume",
-      "text": "Suppose $n\\ge2$."
+      "text": "Suppose $n\\ge2$.",
+      "cnl": "Now assume $n\\ge2$."
     },
     {
       "id": "12",
       "op": "Choose",
-      "text": "Select distinct symbols $a,b$ of the two smallest weights, resolving ties arbitrarily."
+      "text": "Select distinct symbols $a,b$ of the two smallest weights, resolving ties arbitrarily.",
+      "cnl": "Choose distinct symbols $a,b$ of the two least weights, breaking ties arbitrarily."
     },
     {
       "id": "13",
       "op": "Choose",
-      "text": "Take an optimal full tree $T$."
+      "text": "Take an optimal full tree $T$.",
+      "cnl": "Choose an optimal full tree $T$."
     },
     {
       "id": "14",
       "op": "Choose",
-      "text": "Pick a leaf of maximum depth $D$."
+      "text": "Pick a leaf of maximum depth $D$.",
+      "cnl": "Choose a leaf at the greatest depth $D$."
     },
     {
       "id": "15",
       "op": "Derive",
-      "text": "Its sibling must also be a leaf, since an internal sibling would have a descendant deeper than $D$."
+      "text": "Its sibling must also be a leaf, since an internal sibling would have a descendant deeper than $D$.",
+      "cnl": "Its sibling is also a leaf, since otherwise that sibling would have a descendant at depth greater than $D$."
     },
     {
       "id": "16",
       "op": "Define",
-      "text": "Call these sibling positions $u$ and $v$."
+      "text": "Call these sibling positions $u$ and $v$.",
+      "cnl": "Denote the two sibling positions by $u$ and $v$."
     },
     {
       "id": "17",
       "op": "Derive",
-      "text": "Swapping $a$ with the symbol $s$ at $u$ changes the cost by $$(w_a-w_s)(D-d_T(a))\\le0.$$"
+      "text": "Swapping $a$ with the symbol $s$ at $u$ changes the cost by $$(w_a-w_s)(D-d_T(a))\\le0.$$",
+      "cnl": "Exchanging $a$ with the symbol $s$ at $u$ gives the following change in cost $$(w_a-w_s)(D-d_T(a))\\le0.$$"
     },
     {
       "id": "18",
       "op": "Conclude",
-      "text": "The resulting tree is still optimal, with $a$ at $u$."
+      "text": "The resulting tree is still optimal, with $a$ at $u$.",
+      "cnl": "The new tree is therefore optimal and has $a$ at $u$."
     },
     {
       "id": "19",
       "op": "Derive",
-      "text": "Among symbols outside $u$, the weight of $b$ is minimal, so the same exchange at $v$ moves $b$ there without increasing cost."
+      "text": "Among symbols outside $u$, the weight of $b$ is minimal, so the same exchange at $v$ moves $b$ there without increasing cost.",
+      "cnl": "Of the symbols outside $u$, the symbol $b$ has least weight, so the exchange at $v$ moves $b$ there without increasing cost."
     },
     {
       "id": "20",
       "op": "Conclude",
-      "text": "We now have an optimal tree $T_*$ with the chosen pair as siblings."
+      "text": "We now have an optimal tree $T_*$ with the chosen pair as siblings.",
+      "cnl": "Thus there is an optimal tree $T_*$ in which the chosen symbols are siblings."
     },
     {
       "id": "21",
       "op": "Define",
-      "text": "Replace $a,b$ in the alphabet by a single symbol $z$ of weight $w_z=w_a+w_b$."
+      "text": "Replace $a,b$ in the alphabet by a single symbol $z$ of weight $w_z=w_a+w_b$.",
+      "cnl": "In the alphabet replace $a,b$ by one symbol $z$ with weight $w_z=w_a+w_b$."
     },
     {
       "id": "22",
       "op": "Define",
-      "text": "Collapse their parent in $T_*$ to a leaf labeled $z$, obtaining a smaller tree $S_*$."
+      "text": "Collapse their parent in $T_*$ to a leaf labeled $z$, obtaining a smaller tree $S_*$.",
+      "cnl": "In $T_*$ replace the subtree at their parent by a leaf with label $z$ to obtain a smaller tree $S_*$."
     },
     {
       "id": "23",
       "op": "Derive",
-      "text": "Since both original leaves were one level deeper than $z$, $C(T_*)=C(S_*)+w_z$."
+      "text": "Since both original leaves were one level deeper than $z$, $C(T_*)=C(S_*)+w_z$.",
+      "cnl": "Both original leaves have depth one greater than that of $z$, so $C(T_*)=C(S_*)+w_z$."
     },
     {
       "id": "24",
       "op": "Derive",
-      "text": "Expanding $z$ into $a,b$ in any tree $S$ on the reduced alphabet likewise costs exactly $C(S)+w_z$."
+      "text": "Expanding $z$ into $a,b$ in any tree $S$ on the reduced alphabet likewise costs exactly $C(S)+w_z$.",
+      "cnl": "Conversely, expanding $z$ to the pair $a,b$ in any reduced tree $S$ gives total cost $C(S)+w_z$."
     },
     {
       "id": "25",
       "op": "Conclude",
-      "text": "Hence $S_*$ minimizes reduced cost, since a cheaper tree would expand into a cheaper competitor for $T_*$."
+      "text": "Hence $S_*$ minimizes reduced cost, since a cheaper tree would expand into a cheaper competitor for $T_*$.",
+      "cnl": "Therefore $S_*$ is optimal for the reduced alphabet, since a cheaper tree would expand to a tree cheaper than $T_*$."
     },
     {
       "id": "26",
@@ -138,24 +163,114 @@
       "hint": {
         "wording": "By induction",
         "field": "text"
-      }
+      },
+      "cnl": "By induction, the Huffman tree $H$ constructed recursively for the reduced alphabet satisfies $C(H)=C(S_*)$."
     },
     {
       "id": "27",
       "op": "Conclude",
-      "text": "Expanding $z$ in $H$ gives cost $C(S_*)+w_z=C(T_*)$, proving optimality."
+      "text": "Expanding $z$ in $H$ gives cost $C(S_*)+w_z=C(T_*)$, proving optimality.",
+      "cnl": "The expansion of $z$ in $H$ has cost $C(S_*)+w_z=C(T_*)$, so it is optimal."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Huffman coding"
+      "text": "Huffman coding",
+      "cnl": "The Huffman algorithm"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "minimizes weighted length among binary prefix codes."
+      "text": "minimizes weighted length among binary prefix codes.",
+      "cnl": "gives a binary prefix code of minimum weighted length."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "04",
+      "op": "Explain",
+      "text": "Two different leaves cannot lie on the same downward path, so neither of their words can prefix the other.",
+      "cnl": "Since no two distinct leaves lie on one descending path, neither corresponding word is a prefix of the other."
+    },
+    {
+      "id": "X02",
+      "after": "06",
+      "op": "Derive",
+      "text": "Suppressing one such vertex decreases the cost by the sum of the weights of leaves below that vertex.",
+      "cnl": "The decrease in cost equals the total weight of the leaves below the removed vertex."
+    },
+    {
+      "id": "X03",
+      "after": "07",
+      "op": "Derive",
+      "text": "In a full tree with $n$ leaves and $i$ internal vertices, counting edges first by parents and then by nonroot vertices gives $2i=i+n-1$.",
+      "cnl": "For a full tree with $n$ leaves and $i$ internal vertices, count edges by parents and by nonroot vertices to obtain $2i=i+n-1$."
+    },
+    {
+      "id": "X04",
+      "after": "10",
+      "op": "Explain",
+      "text": "For a one-symbol alphabet there is no second word with which the empty word could conflict.",
+      "cnl": "With one symbol, the empty word cannot be a prefix of any other codeword."
+    },
+    {
+      "id": "X05",
+      "after": "12",
+      "op": "Define",
+      "text": "Order the chosen symbols so that $w_a\\le w_b$.",
+      "cnl": "Label the selected symbols such that $w_a\\le w_b$."
+    },
+    {
+      "id": "X06",
+      "after": "16",
+      "op": "Explain",
+      "text": "Moving labels leaves the tree shape and all leaf depths unchanged.",
+      "cnl": "A permutation of labels preserves the shape and the depths of the leaf positions."
+    },
+    {
+      "id": "X07",
+      "after": "16",
+      "op": "Derive",
+      "text": "If $a$ differs from the label $s$ at $u$, exchanging these labels changes their combined cost from $w_a d_T(a)+w_s D$ to $w_a D+w_s d_T(a)$.",
+      "cnl": "If $a$ and the label $s$ at $u$ are distinct, swapping them changes their total contribution from $w_a d_T(a)+w_s D$ to $w_a D+w_s d_T(a)$."
+    },
+    {
+      "id": "X08",
+      "after": "17",
+      "op": "Derive",
+      "text": "The first factor is nonpositive by minimality of $w_a$, and the second is nonnegative by maximality of $D$.",
+      "cnl": "The minimal weight $w_a$ makes the first factor nonpositive and the maximal depth $D$ makes the second nonnegative."
+    },
+    {
+      "id": "X09",
+      "after": "18",
+      "op": "Explain",
+      "text": "Even if $b$ was originally at $u$, it is now outside that position and is available for the second exchange.",
+      "cnl": "If $b$ originally occupied $u$, it is now elsewhere and can still be exchanged."
+    },
+    {
+      "id": "X10",
+      "after": "22",
+      "op": "Derive",
+      "text": "At parent depth $d$, the pair contributes $(w_a+w_b)(d+1)$ before collapse and $w_z d$ afterwards.",
+      "cnl": "For parent depth $d$, the cost of the pair changes from $(w_a+w_b)(d+1)$ to $w_z d$ on collapse."
+    },
+    {
+      "id": "X11",
+      "after": "24",
+      "op": "Explain",
+      "text": "Every leaf outside the replaced subtree retains its label and depth, so its contribution to the cost is unchanged.",
+      "cnl": "Each leaf outside the expanded subtree keeps its label and depth and therefore its cost."
+    },
+    {
+      "id": "X12",
+      "after": "25",
+      "op": "Derive",
+      "text": "The reduced alphabet has exactly $n-1$ symbols and the merged weight is nonnegative, so the induction hypothesis applies.",
+      "cnl": "Since the reduced alphabet has $n-1$ symbols and its merged weight is nonnegative, we may apply the induction hypothesis."
     }
   ]
 }

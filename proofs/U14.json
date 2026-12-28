@@ -9,169 +9,302 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Let $G=(V,E)$ be a finite directed network with distinct terminals $s,t$ and finite capacities $c_e\\ge 0$."
+      "text": "Let $G=(V,E)$ be a finite directed network with distinct terminals $s,t$ and finite capacities $c_e\\ge 0$.",
+      "cnl": "Fix a finite directed network $G=(V,E)$ with distinct terminals $s,t$ and finite capacities $c_e\\ge 0$."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "A feasible flow assigns $0\\le f_e\\le c_e$ to each arc, with equal inflow and outflow at every vertex other than $s,t$."
+      "text": "A feasible flow assigns $0\\le f_e\\le c_e$ to each arc, with equal inflow and outflow at every vertex other than $s,t$.",
+      "cnl": "Call a flow feasible if it assigns $0\\le f_e\\le c_e$ to each arc and inflow equals outflow at each vertex except $s,t$."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "Write $b_f(v)$ for the total outgoing flow at $v$ minus its total incoming flow."
+      "text": "Write $b_f(v)$ for the total outgoing flow at $v$ minus its total incoming flow.",
+      "cnl": "Define $b_f(v)$ as the outgoing flow at $v$ minus the incoming flow there, summing over all incident arcs of each kind."
     },
     {
       "id": "04",
       "op": "Define",
-      "text": "The flow value is $|f|=b_f(s)$."
+      "text": "The flow value is $|f|=b_f(s)$.",
+      "cnl": "Define the value of the flow by $|f|=b_f(s)$."
     },
     {
       "id": "05",
       "op": "Fix",
-      "text": "Consider any cut $S\\subseteq V$ with $s\\in S$ and $t\\notin S$."
+      "text": "Consider any cut $S\\subseteq V$ with $s\\in S$ and $t\\notin S$.",
+      "cnl": "Fix an arbitrary cut $S\\subseteq V$ satisfying $s\\in S$ and $t\\notin S$."
     },
     {
       "id": "06",
       "op": "Define",
-      "text": "Write $\\delta^+(S)$ and $\\delta^-(S)$ for the arcs leaving and entering $S$, respectively."
+      "text": "Write $\\delta^+(S)$ and $\\delta^-(S)$ for the arcs leaving and entering $S$, respectively.",
+      "cnl": "Denote by $\\delta^+(S)$ and $\\delta^-(S)$ the sets of arcs leaving and entering $S$, respectively."
     },
     {
       "id": "07",
       "op": "Define",
-      "text": "The cut capacity is $C(S)=\\sum_{e\\in\\delta^+(S)}c_e$."
+      "text": "The cut capacity is $C(S)=\\sum_{e\\in\\delta^+(S)}c_e$.",
+      "cnl": "Define the capacity of this cut by $C(S)=\\sum_{e\\in\\delta^+(S)}c_e$."
     },
     {
       "id": "08",
       "op": "Derive",
-      "text": "Conservation gives $\\sum_{v\\in S} b_f(v)=|f|$."
+      "text": "Conservation gives $\\sum_{v\\in S} b_f(v)=|f|$.",
+      "cnl": "By conservation, obtain $\\sum_{v\\in S} b_f(v)=|f|$."
     },
     {
       "id": "09",
       "op": "Derive",
-      "text": "Each internal arc contributes once with each sign, so $|f|=\\sum_{e\\in\\delta^+(S)} f_e-\\sum_{e\\in\\delta^-(S)} f_e$."
+      "text": "Each internal arc contributes once with each sign, so $|f|=\\sum_{e\\in\\delta^+(S)} f_e-\\sum_{e\\in\\delta^-(S)} f_e$.",
+      "cnl": "Cancel the positive and negative contributions of each internal arc to obtain $|f|=\\sum_{e\\in\\delta^+(S)} f_e-\\sum_{e\\in\\delta^-(S)} f_e$."
     },
     {
       "id": "10",
       "op": "Rewrite",
-      "text": "Subtracting from the capacity gives $$C(S)-|f|=\\sum_{e\\in\\delta^+(S)}(c_e-f_e)+\\sum_{e\\in\\delta^-(S)}f_e.$$"
+      "text": "Subtracting from the capacity gives $$C(S)-|f|=\\sum_{e\\in\\delta^+(S)}(c_e-f_e)+\\sum_{e\\in\\delta^-(S)}f_e.$$",
+      "cnl": "Subtract the flow value from the cut capacity to obtain $$C(S)-|f|=\\sum_{e\\in\\delta^+(S)}(c_e-f_e)+\\sum_{e\\in\\delta^-(S)}f_e.$$"
     },
     {
       "id": "11",
       "op": "Conclude",
-      "text": "The capacity bounds make each summand nonnegative, so every cut bounds every flow from above."
+      "text": "The capacity bounds make each summand nonnegative, so every cut bounds every flow from above.",
+      "cnl": "Since the capacity bounds make all terms nonnegative, the value of any flow is at most the capacity of any cut."
     },
     {
       "id": "12",
       "op": "Derive",
-      "text": "Equality holds exactly when every outgoing arc is saturated and every incoming arc carries zero flow, since a finite sum of nonnegative terms vanishes exactly when each term vanishes."
+      "text": "Equality holds exactly when every outgoing arc is saturated and every incoming arc carries zero flow, since a finite sum of nonnegative terms vanishes exactly when each term vanishes.",
+      "cnl": "Equality holds if and only if every outgoing arc is saturated and every incoming arc has zero flow, because a finite sum of nonnegative terms is zero if and only if every term is zero."
     },
     {
       "id": "13",
       "op": "Observe",
-      "text": "The zero flow is feasible."
+      "text": "The zero flow is feasible.",
+      "cnl": "Observe that the flow identically equal to zero is feasible."
     },
     {
       "id": "14",
       "op": "Derive",
-      "text": "The feasible set is compact because conservation cuts out a closed subset of the bounded box $\\prod_e[0,c_e]$."
+      "text": "The feasible set is compact because conservation cuts out a closed subset of the bounded box $\\prod_e[0,c_e]$.",
+      "cnl": "The feasible flows form a compact set, since conservation defines a closed subset of the bounded box $\\prod_e[0,c_e]$."
     },
     {
       "id": "15",
       "op": "Choose",
-      "text": "Take a feasible flow $f$ of maximum value by continuity of the linear objective."
+      "text": "Take a feasible flow $f$ of maximum value by continuity of the linear objective.",
+      "cnl": "By continuity of the linear objective, choose a feasible flow $f$ attaining its maximum."
     },
     {
       "id": "16",
       "op": "Define",
-      "text": "For each original arc $e=(u,v)$ with $f_e<c_e$, put a forward residual arc $u\\to v$ of capacity $c_e-f_e$ in a new graph."
+      "text": "For each original arc $e=(u,v)$ with $f_e<c_e$, put a forward residual arc $u\\to v$ of capacity $c_e-f_e$ in a new graph.",
+      "cnl": "For each original arc $e=(u,v)$ satisfying $f_e<c_e$, add to a new graph a forward residual arc $u\\to v$ with capacity $c_e-f_e$."
     },
     {
       "id": "17",
       "op": "Define",
-      "text": "For every $e=(u,v)$ with $f_e>0$, also put a backward residual arc $v\\to u$ of capacity $f_e$ in that graph."
+      "text": "For every $e=(u,v)$ with $f_e>0$, also put a backward residual arc $v\\to u$ of capacity $f_e$ in that graph.",
+      "cnl": "For each $e=(u,v)$ satisfying $f_e>0$, add to the same graph a backward residual arc $v\\to u$ with capacity $f_e$."
     },
     {
       "id": "18",
       "op": "Explain",
-      "text": "The residual arcs retain their original arc labels, so parallel and opposite arcs cause no ambiguity."
+      "text": "The residual arcs retain their original arc labels, so parallel and opposite arcs cause no ambiguity.",
+      "cnl": "Keep the label of the original arc on each residual arc to distinguish parallel and opposite arcs."
     },
     {
       "id": "19",
       "op": "Assume",
-      "text": "Suppose the residual graph contains a path from $s$ to $t$."
+      "text": "Suppose the residual graph contains a path from $s$ to $t$.",
+      "cnl": "Assume that a residual path leads from $s$ to $t$."
     },
     {
       "id": "20",
       "op": "Choose",
-      "text": "Take a simple such path $P$."
+      "text": "Take a simple such path $P$.",
+      "cnl": "Choose such a path $P$ without repeated vertices."
     },
     {
       "id": "21",
       "op": "Define",
-      "text": "Let $\\varepsilon$ be the minimum residual capacity on $P$, which is positive."
+      "text": "Let $\\varepsilon$ be the minimum residual capacity on $P$, which is positive.",
+      "cnl": "Define $\\varepsilon$ as the minimum residual capacity along $P$, which is positive."
     },
     {
       "id": "22",
       "op": "Define",
-      "text": "Change the flow on each arc used by $P$ by $+\\varepsilon$ for a forward traversal and $-\\varepsilon$ for a backward traversal."
+      "text": "Change the flow on each arc used by $P$ by $+\\varepsilon$ for a forward traversal and $-\\varepsilon$ for a backward traversal.",
+      "cnl": "For each arc traversed by $P$, adjust its flow by $+\\varepsilon$ on a forward traversal and by $-\\varepsilon$ on a backward traversal."
     },
     {
       "id": "23",
       "op": "Derive",
-      "text": "No flow bound is violated by the definition of $\\varepsilon$ and simplicity of $P$."
+      "text": "No flow bound is violated by the definition of $\\varepsilon$ and simplicity of $P$.",
+      "cnl": "By the choice of $\\varepsilon$ and the simplicity of $P$, all flow bounds still hold."
     },
     {
       "id": "24",
       "op": "Derive",
-      "text": "Each internal path vertex has one residual arrival and one departure, so its balance stays unchanged."
+      "text": "Each internal path vertex has one residual arrival and one departure, so its balance stays unchanged.",
+      "cnl": "At each internal vertex of the path, one residual arrival and one departure preserve the balance."
     },
     {
       "id": "25",
       "op": "Derive",
-      "text": "The new balance at $s$ is $|f|+\\varepsilon$, contradicting maximality."
+      "text": "The new balance at $s$ is $|f|+\\varepsilon$, contradicting maximality.",
+      "cnl": "The balance at $s$ becomes $|f|+\\varepsilon$, contrary to maximality."
     },
     {
       "id": "26",
       "op": "Define",
-      "text": "Let $S_*$ be the vertices reachable from $s$ in the residual graph, including $s$ itself."
+      "text": "Let $S_*$ be the vertices reachable from $s$ in the residual graph, including $s$ itself.",
+      "cnl": "Define $S_*$ to be the set of vertices reachable from $s$ in the residual graph, including $s$ itself."
     },
     {
       "id": "27",
       "op": "Conclude",
-      "text": "Since $t$ is unreachable, $S_*$ defines a cut."
+      "text": "Since $t$ is unreachable, $S_*$ defines a cut.",
+      "cnl": "Since $t$ is unreachable, take $S_*$ as a cut."
     },
     {
       "id": "28",
       "op": "Derive",
-      "text": "Every arc leaving $S_*$ is saturated, since a forward residual arc would reach its other endpoint."
+      "text": "Every arc leaving $S_*$ is saturated, since a forward residual arc would reach its other endpoint.",
+      "cnl": "Each arc leaving $S_*$ is saturated because otherwise its forward residual arc would reach the opposite endpoint."
     },
     {
       "id": "29",
       "op": "Derive",
-      "text": "Every arc entering $S_*$ carries zero flow, since a backward residual arc would reach its tail."
+      "text": "Every arc entering $S_*$ carries zero flow, since a backward residual arc would reach its tail.",
+      "cnl": "Each arc entering $S_*$ has zero flow because otherwise its backward residual arc would reach the tail."
     },
     {
       "id": "30",
       "op": "Apply",
-      "text": "The equality criterion now gives $C(S_*)=|f|$."
+      "text": "The equality criterion now gives $C(S_*)=|f|$.",
+      "cnl": "Apply the equality criterion to obtain $C(S_*)=|f|$."
     },
     {
       "id": "31",
       "op": "Conclude",
-      "text": "The universal upper bound therefore makes $S_*$ a minimum cut and yields $\\max_f|f|=\\min_S C(S)$."
+      "text": "The universal upper bound therefore makes $S_*$ a minimum cut and yields $\\max_f|f|=\\min_S C(S)$.",
+      "cnl": "By the bound for all cuts, conclude that $S_*$ is a minimum cut and that $\\max_f|f|=\\min_S C(S)$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Maximum flow"
+      "text": "Maximum flow",
+      "cnl": "The maximum flow value"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "equals minimum cut."
+      "text": "equals minimum cut.",
+      "cnl": "is equal to the minimum cut capacity."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "02",
+      "op": "Fix",
+      "text": "For the initial bound, let $f$ be any feasible flow.",
+      "cnl": "Fix an arbitrary feasible flow $f$ for the initial bound."
+    },
+    {
+      "id": "X02",
+      "after": "08",
+      "op": "Derive",
+      "text": "The only possible nonzero balance in this sum is $b_f(s)$ because the sink lies outside the cut.",
+      "cnl": "Since the sink is outside the cut, only $b_f(s)$ can be nonzero in the sum."
+    },
+    {
+      "id": "X03",
+      "after": "09",
+      "op": "Explain",
+      "text": "An arc with both endpoints outside $S$ never occurs in the balance sum.",
+      "cnl": "An arc entirely outside $S$ contributes no term to the balance sum."
+    },
+    {
+      "id": "X04",
+      "after": "12",
+      "op": "Derive",
+      "text": "The outgoing terms vanish precisely when $f_e=c_e$ on each outgoing arc.",
+      "cnl": "Each outgoing term is zero if and only if $f_e=c_e$ on its arc."
+    },
+    {
+      "id": "X05",
+      "after": "14",
+      "op": "Explain",
+      "text": "Each conservation equation is the zero set of a continuous linear function on $\\mathbb R^E$.",
+      "cnl": "Each conservation condition defines a closed zero set of a continuous linear function on $\\mathbb R^E$."
+    },
+    {
+      "id": "X06",
+      "after": "15",
+      "op": "Explain",
+      "text": "The extreme value theorem applies because the feasible set is both nonempty and compact.",
+      "cnl": "Apply the extreme value theorem to the nonempty compact feasible set."
+    },
+    {
+      "id": "X07",
+      "after": "20",
+      "op": "Explain",
+      "text": "Deleting the segment between two visits to a repeated vertex shortens a walk without changing either endpoint.",
+      "cnl": "For a repeated vertex, remove the intervening segment to obtain a shorter walk with the same endpoints."
+    },
+    {
+      "id": "X08",
+      "after": "21",
+      "op": "Derive",
+      "text": "The minimum is taken over finitely many positive numbers and the path contains at least one arc since $s\\ne t$.",
+      "cnl": "Since $s\\ne t$, the path supplies a finite nonempty set of positive residual capacities."
+    },
+    {
+      "id": "X09",
+      "after": "22",
+      "op": "Derive",
+      "text": "Simplicity prevents the two residual directions of the same original arc from both being used by $P$.",
+      "cnl": "Since the path is simple, $P$ cannot use both directions of one original arc."
+    },
+    {
+      "id": "X10",
+      "after": "23",
+      "op": "Derive",
+      "text": "On a forward traversal we have $f_e+\\varepsilon\\le c_e$, while on a backward traversal we have $f_e-\\varepsilon\\ge0$.",
+      "cnl": "For a forward traversal infer $f_e+\\varepsilon\\le c_e$, and for a backward traversal infer $f_e-\\varepsilon\\ge0$."
+    },
+    {
+      "id": "X11",
+      "after": "24",
+      "op": "Explain",
+      "text": "Even a backward traversal increases the balance at its residual tail by $\\varepsilon$ because it reduces an incoming flow there.",
+      "cnl": "On a backward traversal the residual tail gains $\\varepsilon$ in balance by a decrease in incoming flow."
+    },
+    {
+      "id": "X12",
+      "after": "25",
+      "op": "Conclude",
+      "text": "Thus no residual path can lead from $s$ to $t$.",
+      "cnl": "Conclude that no residual path exists from $s$ to $t$."
+    },
+    {
+      "id": "X13",
+      "after": "27",
+      "op": "Derive",
+      "text": "If a residual arc started in $S_*$ and ended outside it, appending it to a path to its tail would reach its head.",
+      "cnl": "A residual arc leaving $S_*$ would extend a path to its tail into a path to its head."
+    },
+    {
+      "id": "X14",
+      "after": "30",
+      "op": "Derive",
+      "text": "Every other cut has capacity at least the value of this same flow $f$.",
+      "cnl": "For any other cut, its capacity is at least the value of $f$."
     }
   ]
 }

@@ -10,99 +10,183 @@
     {
       "id": "01",
       "op": "Assume",
-      "text": "Let $\\mu(X)<\\infty$ and let the measurable real functions $f_k$ converge pointwise on $X$ to $f$."
+      "text": "Let $\\mu(X)<\\infty$ and let the measurable real functions $f_k$ converge pointwise on $X$ to $f$.",
+      "cnl": "Assume $\\mu(X)<\\infty$ and suppose the real measurable functions $f_k$ converge pointwise on $X$ to $f$."
     },
     {
       "id": "02",
       "op": "Fix",
-      "text": "Fix an exceptional measure budget $\\varepsilon>0$."
+      "text": "Fix an exceptional measure budget $\\varepsilon>0$.",
+      "cnl": "Fix $\\varepsilon>0$ as the allowed exceptional measure."
     },
     {
       "id": "03",
       "op": "Derive",
-      "text": "The limit $f$ is measurable by closure under pointwise limits."
+      "text": "The limit $f$ is measurable by closure under pointwise limits.",
+      "cnl": "By the pointwise limit theorem, $f$ is measurable."
     },
     {
       "id": "04",
       "op": "Fix",
-      "text": "First hold the accuracy index $j\\ge1$ fixed."
+      "text": "First hold the accuracy index $j\\ge1$ fixed.",
+      "cnl": "Fix the accuracy index $j\\ge1$ for the moment."
     },
     {
       "id": "05",
       "op": "Define",
-      "text": "Define the tail failure set $$B_{j,m}=\\bigcup_{k\\ge m}\\{x:|f_k(x)-f(x)|\\ge 1/j\\}.$$"
+      "text": "Define the tail failure set $$B_{j,m}=\\bigcup_{k\\ge m}\\{x:|f_k(x)-f(x)|\\ge 1/j\\}.$$",
+      "cnl": "Let the set of failures in the tail be $$B_{j,m}=\\bigcup_{k\\ge m}\\{x:|f_k(x)-f(x)|\\ge 1/j\\}.$$"
     },
     {
       "id": "06",
       "op": "Derive",
-      "text": "Each $B_{j,m}$ is measurable as a countable union of measurable sets."
+      "text": "Each $B_{j,m}$ is measurable as a countable union of measurable sets.",
+      "cnl": "Each set $B_{j,m}$ is a countable union of measurable sets and hence is measurable."
     },
     {
       "id": "07",
       "op": "Derive",
-      "text": "Discarding the first index in the union gives $B_{j,m+1}\\subseteq B_{j,m}$."
+      "text": "Discarding the first index in the union gives $B_{j,m+1}\\subseteq B_{j,m}$.",
+      "cnl": "Remove the first term of the union to obtain $B_{j,m+1}\\subseteq B_{j,m}$."
     },
     {
       "id": "08",
       "op": "Derive",
-      "text": "Pointwise convergence implies $\\bigcap_{m\\ge1} B_{j,m}=\\varnothing$ since each point eventually meets the chosen accuracy."
+      "text": "Pointwise convergence implies $\\bigcap_{m\\ge1} B_{j,m}=\\varnothing$ since each point eventually meets the chosen accuracy.",
+      "cnl": "By pointwise convergence each point eventually satisfies the accuracy bound, so $\\bigcap_{m\\ge1} B_{j,m}=\\varnothing$."
     },
     {
       "id": "09",
       "op": "Apply",
-      "text": "Continuity from above gives $\\mu(B_{j,m})\\to0$ because $\\mu(B_{j,1})$ is finite."
+      "text": "Continuity from above gives $\\mu(B_{j,m})\\to0$ because $\\mu(B_{j,1})$ is finite.",
+      "cnl": "By continuity from above, $\\mu(B_{j,m})\\to0$ since $\\mu(B_{j,1})$ is finite."
     },
     {
       "id": "10",
       "op": "Choose",
-      "text": "For each $j$ choose $m_j$ with $\\mu(B_{j,m_j})<\\varepsilon 2^{-j-1}$."
+      "text": "For each $j$ choose $m_j$ with $\\mu(B_{j,m_j})<\\varepsilon 2^{-j-1}$.",
+      "cnl": "For every $j$ select a cutoff $m_j$ such that $\\mu(B_{j,m_j})<\\varepsilon 2^{-j-1}$."
     },
     {
       "id": "11",
       "op": "Define",
-      "text": "Keep the measurable set $E=X\\setminus\\bigcup_{j\\ge1} B_{j,m_j}$."
+      "text": "Keep the measurable set $E=X\\setminus\\bigcup_{j\\ge1} B_{j,m_j}$.",
+      "cnl": "Define the measurable retained set by $E=X\\setminus\\bigcup_{j\\ge1} B_{j,m_j}$."
     },
     {
       "id": "12",
       "op": "Derive",
-      "text": "Countable subadditivity gives $\\mu(X\\setminus E)\\le\\sum_{j\\ge1}\\varepsilon 2^{-j-1}=\\varepsilon/2<\\varepsilon$."
+      "text": "Countable subadditivity gives $\\mu(X\\setminus E)\\le\\sum_{j\\ge1}\\varepsilon 2^{-j-1}=\\varepsilon/2<\\varepsilon$.",
+      "cnl": "By countable subadditivity we obtain $\\mu(X\\setminus E)\\le\\sum_{j\\ge1}\\varepsilon 2^{-j-1}=\\varepsilon/2<\\varepsilon$."
     },
     {
       "id": "13",
       "op": "Fix",
-      "text": "Now prescribe an arbitrary tolerance $\\eta>0$ for uniform convergence."
+      "text": "Now prescribe an arbitrary tolerance $\\eta>0$ for uniform convergence.",
+      "cnl": "Fix any uniform error tolerance $\\eta>0$."
     },
     {
       "id": "14",
       "op": "Choose",
-      "text": "Choose $j$ with $1/j<\\eta$."
+      "text": "Choose $j$ with $1/j<\\eta$.",
+      "cnl": "Select $j$ such that $1/j<\\eta$."
     },
     {
       "id": "15",
       "op": "Derive",
-      "text": "For every $x\\in E$ and $k\\ge m_j$, exclusion from $B_{j,m_j}$ gives $|f_k(x)-f(x)|<1/j<\\eta$."
+      "text": "For every $x\\in E$ and $k\\ge m_j$, exclusion from $B_{j,m_j}$ gives $|f_k(x)-f(x)|<1/j<\\eta$.",
+      "cnl": "For each $x\\in E$ and $k\\ge m_j$, nonmembership in $B_{j,m_j}$ implies $|f_k(x)-f(x)|<1/j<\\eta$."
     },
     {
       "id": "16",
       "op": "Conclude",
-      "text": "Since $m_j$ is independent of $x$, the convergence on $E$ is uniform."
+      "text": "Since $m_j$ is independent of $x$, the convergence on $E$ is uniform.",
+      "cnl": "The cutoff $m_j$ does not depend on $x$, so convergence is uniform on $E$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "On a finite measure space,"
+      "text": "On a finite measure space,",
+      "cnl": "On a space of finite measure,"
     },
     {
       "id": "T02",
       "op": "Condition",
-      "text": "pointwise convergence of real measurable functions"
+      "text": "pointwise convergence of real measurable functions",
+      "cnl": "a sequence of real measurable functions that converges pointwise"
     },
     {
       "id": "T03",
       "op": "Conclusion",
-      "text": "becomes uniform outside a set of arbitrarily small measure."
+      "text": "becomes uniform outside a set of arbitrarily small measure.",
+      "cnl": "converges uniformly off a set of arbitrarily small measure."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "04",
+      "op": "Explain",
+      "text": "The index $j$ controls approximation error, whereas $\\varepsilon$ controls discarded measure.",
+      "cnl": "Use $j$ for the accuracy and $\\varepsilon$ for the exceptional measure."
+    },
+    {
+      "id": "X02",
+      "after": "05",
+      "op": "Explain",
+      "text": "A point lies in $B_{j,m}$ exactly when some index $k\\ge m$ still fails the accuracy test.",
+      "cnl": "Membership in $B_{j,m}$ means that the accuracy bound fails for at least one $k\\ge m$."
+    },
+    {
+      "id": "X03",
+      "after": "06",
+      "op": "Derive",
+      "text": "For fixed $k$, measurability of $|f_k-f|$ makes the inverse image of $[1/j,\\infty)$ measurable.",
+      "cnl": "For each $k$ the measurable function $|f_k-f|$ has a measurable inverse image of $[1/j,\\infty)$."
+    },
+    {
+      "id": "X04",
+      "after": "08",
+      "op": "Derive",
+      "text": "At each $x$ one can therefore find an $m$ with $x\\notin B_{j,m}$, although the cutoff may depend on the point.",
+      "cnl": "For each $x$ there exists an index $m$ such that $x\\notin B_{j,m}$, possibly depending on the point."
+    },
+    {
+      "id": "X05",
+      "after": "09",
+      "op": "Derive",
+      "text": "In fact $\\mu(B_{j,1})\\le\\mu(X)<\\infty$ by monotonicity.",
+      "cnl": "Apply monotonicity to obtain $\\mu(B_{j,1})\\le\\mu(X)<\\infty$."
+    },
+    {
+      "id": "X06",
+      "after": "10",
+      "op": "Explain",
+      "text": "The cutoff $m_j$ is fixed once $j$ is chosen and does not depend on an individual point.",
+      "cnl": "After choosing $m_j$ for the given $j$, keep this cutoff independent of the point."
+    },
+    {
+      "id": "X07",
+      "after": "11",
+      "op": "Derive",
+      "text": "By complements, $E=\\bigcap_{j\\ge1}(X\\setminus B_{j,m_j})$.",
+      "cnl": "Taking complements gives $E=\\bigcap_{j\\ge1}(X\\setminus B_{j,m_j})$."
+    },
+    {
+      "id": "X08",
+      "after": "12",
+      "op": "Derive",
+      "text": "The geometric series uses $\\sum_{j\\ge1}2^{-j-1}=1/2$.",
+      "cnl": "Evaluate the geometric sum as $\\sum_{j\\ge1}2^{-j-1}=1/2$."
+    },
+    {
+      "id": "X09",
+      "after": "14",
+      "op": "Derive",
+      "text": "For this choice of $j$, the whole set $E$ avoids the selected failure set $B_{j,m_j}$.",
+      "cnl": "For the selected $j$, every point of $E$ lies outside $B_{j,m_j}$."
     }
   ]
 }

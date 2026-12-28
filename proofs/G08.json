@@ -15,192 +15,230 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Let $M$ be an $R$-oriented $n$-manifold without boundary, with coefficients in the commutative ring $R$ throughout."
+      "text": "Let $M$ be an $R$-oriented $n$-manifold without boundary, with coefficients in the commutative ring $R$ throughout.",
+      "cnl": "Fix $M$ as an $R$-oriented manifold of dimension $n$ without boundary, using the commutative ring $R$ for all coefficients."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "For compact $K\\subset M$ abbreviate $(M,M\\setminus K)$ by $M|K$."
+      "text": "For compact $K\\subset M$ abbreviate $(M,M\\setminus K)$ by $M|K$.",
+      "cnl": "For each compact $K\\subset M$ denote the pair $(M,M\\setminus K)$ by $M|K$."
     },
     {
       "id": "03",
       "op": "Choose",
-      "text": "Let $\\mu_K\\in H_n(M|K)$ be the relative class realizing the orientation along $K$."
+      "text": "Let $\\mu_K\\in H_n(M|K)$ be the relative class realizing the orientation along $K$.",
+      "cnl": "Choose $\\mu_K\\in H_n(M|K)$ to represent the prescribed orientation along $K$."
     },
     {
       "id": "04",
       "op": "Derive",
-      "text": "For $K\\subset L$ compact, restriction sends $\\mu_L$ to $\\mu_K$ by uniqueness."
+      "text": "For $K\\subset L$ compact, restriction sends $\\mu_L$ to $\\mu_K$ by uniqueness.",
+      "cnl": "For compact sets $K\\subset L$, uniqueness implies that restriction takes $\\mu_L$ to $\\mu_K$."
     },
     {
       "id": "05",
       "op": "Define",
-      "text": "Define $D_M:H_c^k(M)\\to H_{n-k}(M)$ by $[\\phi]\\mapsto\\mu_K\\frown[\\phi]$ on the stage $H^k(M|K)$."
+      "text": "Define $D_M:H_c^k(M)\\to H_{n-k}(M)$ by $[\\phi]\\mapsto\\mu_K\\frown[\\phi]$ on the stage $H^k(M|K)$.",
+      "cnl": "Define the map $D_M:H_c^k(M)\\to H_{n-k}(M)$ by the rule $[\\phi]\\mapsto\\mu_K\\frown[\\phi]$ at the stage $H^k(M|K)$."
     },
     {
       "id": "06",
       "op": "Derive",
-      "text": "Cap naturality and the restriction identity make this map well defined on the direct limit over $K$."
+      "text": "Cap naturality and the restriction identity make this map well defined on the direct limit over $K$.",
+      "cnl": "By naturality of the cap product and compatibility under restriction, this rule is well defined on the direct limit indexed by $K$."
     },
     {
       "id": "07",
       "op": "Fix",
-      "text": "For the gluing argument take open $U,V$ with $M=U\\cup V$."
+      "text": "For the gluing argument take open $U,V$ with $M=U\\cup V$.",
+      "cnl": "For gluing, choose open sets $U,V$ such that $M=U\\cup V$."
     },
     {
       "id": "08",
       "op": "Define",
-      "text": "Write $W=U\\cap V$, $p=n-k$, and $S^k=H_c^k(U)\\oplus H_c^k(V)$, $T_p=H_p(U)\\oplus H_p(V)$."
+      "text": "Write $W=U\\cap V$, $p=n-k$, and $S^k=H_c^k(U)\\oplus H_c^k(V)$, $T_p=H_p(U)\\oplus H_p(V)$.",
+      "cnl": "Use the abbreviations $W=U\\cap V$, $p=n-k$, $S^k=H_c^k(U)\\oplus H_c^k(V)$ and $T_p=H_p(U)\\oplus H_p(V)$."
     },
     {
       "id": "09",
       "op": "Claim",
-      "text": "The two exact Mayer–Vietoris rows fit into the following diagram up to signs, where $D_\\oplus=D_U\\oplus D_V$. $$\\begin{array}{ccccccc}H_c^k(W)&\\to&S^k&\\to&H_c^k(M)&\\xrightarrow{\\delta}&H_c^{k+1}(W)\\\\ \\downarrow D_W&&\\downarrow D_\\oplus&&\\downarrow D_M&&\\downarrow D_W\\\\ H_p(W)&\\to&T_p&\\to&H_p(M)&\\xrightarrow{\\partial}&H_{p-1}(W)\\end{array}$$"
+      "text": "The two exact Mayer–Vietoris rows fit into the following diagram up to signs, where $D_\\oplus=D_U\\oplus D_V$. $$\\begin{array}{ccccccc}H_c^k(W)&\\to&S^k&\\to&H_c^k(M)&\\xrightarrow{\\delta}&H_c^{k+1}(W)\\\\ \\downarrow D_W&&\\downarrow D_\\oplus&&\\downarrow D_M&&\\downarrow D_W\\\\ H_p(W)&\\to&T_p&\\to&H_p(M)&\\xrightarrow{\\partial}&H_{p-1}(W)\\end{array}$$",
+      "cnl": "The two exact Mayer–Vietoris sequences form the following diagram commutative up to sign, with $D_\\oplus=D_U\\oplus D_V$. $$\\begin{array}{ccccccc}H_c^k(W)&\\to&S^k&\\to&H_c^k(M)&\\xrightarrow{\\delta}&H_c^{k+1}(W)\\\\ \\downarrow D_W&&\\downarrow D_\\oplus&&\\downarrow D_M&&\\downarrow D_W\\\\ H_p(W)&\\to&T_p&\\to&H_p(M)&\\xrightarrow{\\partial}&H_{p-1}(W)\\end{array}$$"
     },
     {
       "id": "10",
       "op": "Choose",
-      "text": "Work first with compact supports $K\\subset U$ and $L\\subset V$."
+      "text": "Work first with compact supports $K\\subset U$ and $L\\subset V$.",
+      "cnl": "Begin with the compact supports $K\\subset U$ and $L\\subset V$."
     },
     {
       "id": "11",
       "op": "Define",
-      "text": "Set $A=M\\setminus K$ and $B=M\\setminus L$."
+      "text": "Set $A=M\\setminus K$ and $B=M\\setminus L$.",
+      "cnl": "Define $A=M\\setminus K$ and $B=M\\setminus L$."
     },
     {
       "id": "12",
       "op": "Apply",
-      "text": "Use the relative cochain sequence $$0\\to C^*(M,A+B)\\to C^*(M,A)\\oplus C^*(M,B)\\xrightarrow{-}C^*(M,A\\cap B)\\to0,$$ where the middle map to the right takes a difference and the first map is diagonal."
+      "text": "Use the relative cochain sequence $$0\\to C^*(M,A+B)\\to C^*(M,A)\\oplus C^*(M,B)\\xrightarrow{-}C^*(M,A\\cap B)\\to0,$$ where the middle map to the right takes a difference and the first map is diagonal.",
+      "cnl": "Apply the relative cochain sequence $$0\\to C^*(M,A+B)\\to C^*(M,A)\\oplus C^*(M,B)\\xrightarrow{-}C^*(M,A\\cap B)\\to0,$$ in which the map out of the middle term is a difference and the initial injection is diagonal."
     },
     {
       "id": "13",
       "op": "Explain",
-      "text": "In the first group the cochains vanish on $C_*(A)+C_*(B)$, which computes the relative theory for $A\\cup B$ by subdivision."
+      "text": "In the first group the cochains vanish on $C_*(A)+C_*(B)$, which computes the relative theory for $A\\cup B$ by subdivision.",
+      "cnl": "The cochains in the first group vanish on $C_*(A)+C_*(B)$, and subdivision identifies their cohomology with the cohomology of the ambient space relative to $A\\cup B$."
     },
     {
       "id": "14",
       "op": "Derive",
-      "text": "The sequence is exact by splitting values on singular simplices according to whether they lie in $A$ or $B$."
+      "text": "The sequence is exact by splitting values on singular simplices according to whether they lie in $A$ or $B$.",
+      "cnl": "Split the values on singular simplices by membership in $A$ or $B$ to obtain exactness."
     },
     {
       "id": "15",
       "op": "Apply",
-      "text": "Excision identifies the relative groups with supports $K$, $L$ and $K\\cap L$ in $U$, $V$ and $W$, respectively."
+      "text": "Excision identifies the relative groups with supports $K$, $L$ and $K\\cap L$ in $U$, $V$ and $W$, respectively.",
+      "cnl": "Use excision to identify the groups supported on $K$, $L$ and $K\\cap L$ inside $U$, $V$ and $W$, respectively."
     },
     {
       "id": "16",
       "op": "Derive",
-      "text": "These supports are cofinal for $W$ since a compact subset of $W$ can serve as both $K$ and $L$."
+      "text": "These supports are cofinal for $W$ since a compact subset of $W$ can serve as both $K$ and $L$.",
+      "cnl": "The supports are cofinal in $W$ because each compact subset of $W$ may be used for both $K$ and $L$."
     },
     {
       "id": "17",
       "op": "Derive",
-      "text": "Their unions are cofinal for $M$ since every compact subset has a finite cover by relatively compact neighborhoods with closures in $U$ or $V$."
+      "text": "Their unions are cofinal for $M$ since every compact subset has a finite cover by relatively compact neighborhoods with closures in $U$ or $V$.",
+      "cnl": "The unions are cofinal in $M$ since each compact set has a finite cover by relatively compact neighborhoods whose closures lie in $U$ or in $V$."
     },
     {
       "id": "18",
       "op": "Apply",
-      "text": "Exactness of filtered direct limits yields the stated upper row."
+      "text": "Exactness of filtered direct limits yields the stated upper row.",
+      "cnl": "Pass to the upper exact row by exactness of filtered direct limits."
     },
     {
       "id": "19",
       "op": "Derive",
-      "text": "The squares with inclusion maps commute using cap naturality and compatible orientation classes, with the corresponding choices of signs for differences."
+      "text": "The squares with inclusion maps commute using cap naturality and compatible orientation classes, with the corresponding choices of signs for differences.",
+      "cnl": "Use cap naturality and compatible orientation classes to commute the inclusion squares with matching difference signs."
     },
     {
       "id": "20",
       "op": "Choose",
-      "text": "For the connecting square represent a degree-$k$ class supported on $K\\cup L$ by a cocycle $\\phi$ vanishing on $A\\cap B$."
+      "text": "For the connecting square represent a degree-$k$ class supported on $K\\cup L$ by a cocycle $\\phi$ vanishing on $A\\cap B$.",
+      "cnl": "For the connecting square choose a representative of a degree-$k$ class supported on $K\\cup L$ given by a cocycle $\\phi$ that vanishes on $A\\cap B$."
     },
     {
       "id": "21",
       "op": "Choose",
-      "text": "Lift $\\phi$ to $\\phi_A-\\phi_B$ where $\\phi_A$ vanishes on chains in $A$ and $\\phi_B$ on chains in $B$."
+      "text": "Lift $\\phi$ to $\\phi_A-\\phi_B$ where $\\phi_A$ vanishes on chains in $A$ and $\\phi_B$ on chains in $B$.",
+      "cnl": "Express $\\phi$ as $\\phi_A-\\phi_B$ with $\\phi_A$ zero on chains in $A$ and $\\phi_B$ zero on chains in $B$."
     },
     {
       "id": "22",
       "op": "Derive",
-      "text": "The connecting class is represented by $d\\phi_A=d\\phi_B$ because $d\\phi=0$."
+      "text": "The connecting class is represented by $d\\phi_A=d\\phi_B$ because $d\\phi=0$.",
+      "cnl": "Represent the connecting class by $d\\phi_A=d\\phi_B$, using $d\\phi=0$."
     },
     {
       "id": "23",
       "op": "Choose",
-      "text": "Subdivide a representative $\\alpha$ of $\\mu_{K\\cup L}$ into $a+w+b$ supported respectively in $U\\setminus L$, $W$ and $V\\setminus K$, an open cover of $M$."
+      "text": "Subdivide a representative $\\alpha$ of $\\mu_{K\\cup L}$ into $a+w+b$ supported respectively in $U\\setminus L$, $W$ and $V\\setminus K$, an open cover of $M$.",
+      "cnl": "Subdivide the representative $\\alpha$ of $\\mu_{K\\cup L}$ as $a+w+b$ with the pieces in $U\\setminus L$, $W$ and $V\\setminus K$ respectively, which form an open cover of $M$."
     },
     {
       "id": "24",
       "op": "Derive",
-      "text": "The chain $w$ represents $\\mu_{K\\cap L}$ since the other pieces avoid the intersection."
+      "text": "The chain $w$ represents $\\mu_{K\\cap L}$ since the other pieces avoid the intersection.",
+      "cnl": "The piece $w$ represents $\\mu_{K\\cap L}$ because the other two pieces avoid the intersection."
     },
     {
       "id": "25",
       "op": "Derive",
-      "text": "Similarly $a+w$ represents $\\mu_K$ since $b$ avoids $K$."
+      "text": "Similarly $a+w$ represents $\\mu_K$ since $b$ avoids $K$.",
+      "cnl": "Likewise $a+w$ represents $\\mu_K$ because $b$ is disjoint from $K$."
     },
     {
       "id": "26",
       "op": "Derive",
-      "text": "Following the upper connecting map and then duality gives $[w\\frown d\\phi_A]$ in $H_{p-1}(W)$."
+      "text": "Following the upper connecting map and then duality gives $[w\\frown d\\phi_A]$ in $H_{p-1}(W)$.",
+      "cnl": "Apply the upper connecting map followed by duality to obtain $[w\\frown d\\phi_A]$ in $H_{p-1}(W)$."
     },
     {
       "id": "27",
       "op": "Apply",
-      "text": "The cap boundary identity $\\partial(c\\frown u)=(-1)^k(\\partial c\\frown u-c\\frown du)$ for degree $k$ gives $[w\\frown d\\phi_A]=[\\partial w\\frown\\phi_A]$."
+      "text": "The cap boundary identity $\\partial(c\\frown u)=(-1)^k(\\partial c\\frown u-c\\frown du)$ for degree $k$ gives $[w\\frown d\\phi_A]=[\\partial w\\frown\\phi_A]$.",
+      "cnl": "Apply the cap boundary formula $\\partial(c\\frown u)=(-1)^k(\\partial c\\frown u-c\\frown du)$ in degree $k$ to deduce $[w\\frown d\\phi_A]=[\\partial w\\frown\\phi_A]$."
     },
     {
       "id": "28",
       "op": "Derive",
-      "text": "In the other direction the cycle $\\alpha\\frown\\phi$ splits into $a\\frown\\phi$ in $U$ and $(w+b)\\frown\\phi$ in $V$."
+      "text": "In the other direction the cycle $\\alpha\\frown\\phi$ splits into $a\\frown\\phi$ in $U$ and $(w+b)\\frown\\phi$ in $V$.",
+      "cnl": "For the other route write the cycle $\\alpha\\frown\\phi$ as the sum of $a\\frown\\phi$ in $U$ and $(w+b)\\frown\\phi$ in $V$."
     },
     {
       "id": "29",
       "op": "Apply",
-      "text": "Its Mayer–Vietoris boundary is represented by $\\partial(a\\frown\\phi)=(-1)^k\\partial a\\frown\\phi$ since $d\\phi=0$."
+      "text": "Its Mayer–Vietoris boundary is represented by $\\partial(a\\frown\\phi)=(-1)^k\\partial a\\frown\\phi$ since $d\\phi=0$.",
+      "cnl": "Represent its Mayer–Vietoris boundary by $\\partial(a\\frown\\phi)=(-1)^k\\partial a\\frown\\phi$ using $d\\phi=0$."
     },
     {
       "id": "30",
       "op": "Derive",
-      "text": "Here $\\partial a\\frown\\phi=\\partial a\\frown\\phi_A$ because $a$ lies in $B$."
+      "text": "Here $\\partial a\\frown\\phi=\\partial a\\frown\\phi_A$ because $a$ lies in $B$.",
+      "cnl": "In this expression $\\partial a\\frown\\phi=\\partial a\\frown\\phi_A$ since $a$ is supported in $B$."
     },
     {
       "id": "31",
       "op": "Derive",
-      "text": "Also $\\partial(a+w)\\frown\\phi_A=0$ since $\\partial(a+w)$ lies in $A$."
+      "text": "Also $\\partial(a+w)\\frown\\phi_A=0$ since $\\partial(a+w)$ lies in $A$.",
+      "cnl": "We also have $\\partial(a+w)\\frown\\phi_A=0$ because $\\partial(a+w)$ is supported in $A$."
     },
     {
       "id": "32",
       "op": "Conclude",
-      "text": "The second route gives $(-1)^{k+1}[\\partial w\\frown\\phi_A]$, proving the required compatibility up to sign."
+      "text": "The second route gives $(-1)^{k+1}[\\partial w\\frown\\phi_A]$, proving the required compatibility up to sign.",
+      "cnl": "Hence the second composite yields $(-1)^{k+1}[\\partial w\\frown\\phi_A]$, giving compatibility up to sign."
     },
     {
       "id": "33",
       "op": "Apply",
-      "text": "Adjust signs along the exact rows and apply the five lemma to conclude that duality on $U,V,W$ in every degree implies duality on $M$."
+      "text": "Adjust signs along the exact rows and apply the five lemma to conclude that duality on $U,V,W$ in every degree implies duality on $M$.",
+      "cnl": "Choose compatible signs in the exact sequences and use the five lemma to pass from duality on $U,V,W$ in every degree to duality on $M$."
     },
     {
       "id": "34",
       "op": "Claim",
-      "text": "Duality also passes to a directed union of open sets on which it holds."
+      "text": "Duality also passes to a directed union of open sets on which it holds.",
+      "cnl": "A directed union of open sets satisfying duality also satisfies duality."
     },
     {
       "id": "35",
       "op": "Derive",
-      "text": "Each compact support lies in a single member by compactness and directedness, so excision identifies compactly supported cohomology with the direct limit."
+      "text": "Each compact support lies in a single member by compactness and directedness, so excision identifies compactly supported cohomology with the direct limit.",
+      "cnl": "By compactness and directedness one member contains any given compact support, so excision identifies compactly supported cohomology with the direct limit."
     },
     {
       "id": "36",
       "op": "Derive",
-      "text": "Each singular cycle and each bounding chain has compact image, so ordinary homology also agrees with the direct limit."
+      "text": "Each singular cycle and each bounding chain has compact image, so ordinary homology also agrees with the direct limit.",
+      "cnl": "Since singular cycles and bounding chains have compact images, ordinary homology is also the direct limit."
     },
     {
       "id": "37",
       "op": "Conclude",
-      "text": "Naturality identifies the duality map on the union with the direct limit of the given isomorphisms."
+      "text": "Naturality identifies the duality map on the union with the direct limit of the given isomorphisms.",
+      "cnl": "Use naturality to identify the duality map of the union with the direct limit of these isomorphisms."
     },
     {
       "id": "38",
       "op": "Case",
-      "text": "For $M=\\mathbb R^n$, identify it with the interior of $\\Delta^n$."
+      "text": "For $M=\\mathbb R^n$, identify it with the interior of $\\Delta^n$.",
+      "cnl": "In the case $M=\\mathbb R^n$ use the identification with the interior of $\\Delta^n$."
     },
     {
       "id": "39",
@@ -209,89 +247,304 @@
       "hint": {
         "wording": "By excision and collars of the boundary",
         "field": "text"
-      }
+      },
+      "cnl": "Apply excision and boundary collars to identify the duality map with cap product by the oriented simplex from $H^k(\\Delta^n,\\partial\\Delta^n)$ to $H_{n-k}(\\Delta^n)$."
     },
     {
       "id": "40",
       "op": "Derive",
-      "text": "Outside degree $k=n$ both groups vanish."
+      "text": "Outside degree $k=n$ both groups vanish.",
+      "cnl": "Both groups are zero in all degrees other than $k=n$."
     },
     {
       "id": "41",
       "op": "Derive",
-      "text": "In degree $n$ a cocycle taking value $1$ on the simplex caps to its final vertex, a generator of $H_0$, up to an orientation unit."
+      "text": "In degree $n$ a cocycle taking value $1$ on the simplex caps to its final vertex, a generator of $H_0$, up to an orientation unit.",
+      "cnl": "In degree $n$, capping with a cocycle of value $1$ on the simplex gives its last vertex, a generator of $H_0$ up to an orientation unit."
     },
     {
       "id": "42",
       "op": "Conclude",
-      "text": "Thus duality holds on Euclidean space and hence on each nonempty bounded convex open subset, which is homeomorphic to it."
+      "text": "Thus duality holds on Euclidean space and hence on each nonempty bounded convex open subset, which is homeomorphic to it.",
+      "cnl": "Conclude duality for Euclidean space and for every nonempty bounded convex open subset by homeomorphism."
     },
     {
       "id": "43",
       "op": "Induct",
-      "text": "For a finite union of such convex sets, intersecting the last set with the preceding union gives a union of fewer convex open sets after empty intersections are discarded."
+      "text": "For a finite union of such convex sets, intersecting the last set with the preceding union gives a union of fewer convex open sets after empty intersections are discarded.",
+      "cnl": "For a finite union of these sets, the intersection of the last set with the earlier union is a union of fewer convex open sets after removal of empty intersections."
     },
     {
       "id": "44",
       "op": "Apply",
-      "text": "Gluing proves the finite-union case by induction, with the empty set immediate."
+      "text": "Gluing proves the finite-union case by induction, with the empty set immediate.",
+      "cnl": "Induct using gluing to prove duality for finite unions, starting with the trivial empty case."
     },
     {
       "id": "45",
       "op": "Apply",
-      "text": "Every open subset of $\\mathbb R^n$ is the directed union of finite unions of open balls contained in it, so duality holds there."
+      "text": "Every open subset of $\\mathbb R^n$ is the directed union of finite unions of open balls contained in it, so duality holds there.",
+      "cnl": "Since every open subset of $\\mathbb R^n$ is a directed union of finite unions of balls contained in it, duality holds on that open subset."
     },
     {
       "id": "46",
       "op": "Define",
-      "text": "Order the open subsets of $M$ satisfying duality in every degree by inclusion."
+      "text": "Order the open subsets of $M$ satisfying duality in every degree by inclusion.",
+      "cnl": "Partially order by inclusion all open subsets of $M$ for which duality holds in every degree."
     },
     {
       "id": "47",
       "op": "Derive",
-      "text": "Each nonempty chain has its union as an upper bound by the directed-union argument, and the empty set belongs to the collection."
+      "text": "Each nonempty chain has its union as an upper bound by the directed-union argument, and the empty set belongs to the collection.",
+      "cnl": "By the directed-union property the union bounds each nonempty chain from above, and the empty set is a member."
     },
     {
       "id": "48",
       "op": "Choose",
-      "text": "Zorn’s lemma gives a maximal such open set $P$."
+      "text": "Zorn’s lemma gives a maximal such open set $P$.",
+      "cnl": "Apply Zorn’s lemma to choose a maximal open set $P$ in the collection."
     },
     {
       "id": "49",
       "op": "Assume",
-      "text": "Suppose there is a point $x\\in M\\setminus P$."
+      "text": "Suppose there is a point $x\\in M\\setminus P$.",
+      "cnl": "Suppose there exists $x\\in M\\setminus P$."
     },
     {
       "id": "50",
       "op": "Choose",
-      "text": "Take a chart neighborhood $Q$ containing $x$."
+      "text": "Take a chart neighborhood $Q$ containing $x$.",
+      "cnl": "Choose a chart neighborhood $Q$ of $x$."
     },
     {
       "id": "51",
       "op": "Derive",
-      "text": "Duality holds on both $Q$ and $P\\cap Q$ by the Euclidean open-set case."
+      "text": "Duality holds on both $Q$ and $P\\cap Q$ by the Euclidean open-set case.",
+      "cnl": "Apply the Euclidean open-set result to obtain duality on $Q$ and on $P\\cap Q$."
     },
     {
       "id": "52",
       "op": "Apply",
-      "text": "Gluing gives duality on $P\\cup Q$, contradicting maximality since $x\\notin P$."
+      "text": "Gluing gives duality on $P\\cup Q$, contradicting maximality since $x\\notin P$.",
+      "cnl": "By gluing, duality holds on $P\\cup Q$, contrary to maximality because $x\\notin P$."
     },
     {
       "id": "53",
       "op": "Conclude",
-      "text": "Therefore $P=M$ and $D_M$ is an isomorphism in every degree."
+      "text": "Therefore $P=M$ and $D_M$ is an isomorphism in every degree.",
+      "cnl": "Thus $P=M$ and the map $D_M$ is an isomorphism for all degrees."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Cap product"
+      "text": "Cap product",
+      "cnl": "The cap product"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "gives Poincaré duality with compact supports for oriented manifolds."
+      "text": "gives Poincaré duality with compact supports for oriented manifolds.",
+      "cnl": "induces Poincaré duality with compact supports on oriented manifolds."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "04",
+      "op": "Explain",
+      "text": "The restriction is the homology map of pairs induced by $M\\setminus L\\subset M\\setminus K$.",
+      "cnl": "Use the map of pairs determined by $M\\setminus L\\subset M\\setminus K$ for restriction on homology."
+    },
+    {
+      "id": "X02",
+      "after": "06",
+      "op": "Derive",
+      "text": "In particular, if $i$ denotes that map of pairs then $(i_*\\mu_L)\\frown u=\\mu_L\\frown i^*u$ for a class $u$ supported on $K$.",
+      "cnl": "For the map of pairs $i$, naturality gives $(i_*\\mu_L)\\frown u=\\mu_L\\frown i^*u$ whenever $u$ is supported on $K$."
+    },
+    {
+      "id": "X03",
+      "after": "08",
+      "op": "Explain",
+      "text": "The connecting map raises cohomological degree from $k$ to $k+1$, which lowers the complementary homological degree from $p$ to $p-1$.",
+      "cnl": "An increase from $k$ to $k+1$ in cohomology corresponds to a decrease from $p$ to $p-1$ in homology."
+    },
+    {
+      "id": "X04",
+      "after": "11",
+      "op": "Derive",
+      "text": "The complement identities are $A\\cap B=M\\setminus(K\\cup L)$ and $A\\cup B=M\\setminus(K\\cap L)$.",
+      "cnl": "By taking complements, obtain $A\\cap B=M\\setminus(K\\cup L)$ and $A\\cup B=M\\setminus(K\\cap L)$."
+    },
+    {
+      "id": "X05",
+      "after": "14",
+      "op": "Explain",
+      "text": "A pair in the kernel of the difference has equal entries, and that common cochain vanishes on both $C_*(A)$ and $C_*(B)$.",
+      "cnl": "For a pair of difference zero, the common entry vanishes on $C_*(A)$ and on $C_*(B)$."
+    },
+    {
+      "id": "X06",
+      "after": "14",
+      "op": "Derive",
+      "text": "To lift a cochain, assign its value to the first component on simplices not wholly contained in $A$ and its negative to the second on simplices contained in $A$, using zero elsewhere in each component.",
+      "cnl": "On a simplex not contained in $A$ give the first component the original value and the second zero, and on a simplex contained in $A$ give the first zero and the second the negative of that value."
+    },
+    {
+      "id": "X07",
+      "after": "14",
+      "op": "Explain",
+      "text": "The second component then vanishes on $B$ because the original cochain vanishes on $A\\cap B$.",
+      "cnl": "The second component is zero on $B$ by the original vanishing on $A\\cap B$."
+    },
+    {
+      "id": "X08",
+      "after": "17",
+      "op": "Derive",
+      "text": "Grouping the finitely many closures according to the containing open set produces compact subsets of $U$ and $V$ whose union covers the original compact set.",
+      "cnl": "Group the closures by containing open set to obtain compact subsets of $U$ and $V$ that together cover the given compact set."
+    },
+    {
+      "id": "X09",
+      "after": "22",
+      "op": "Derive",
+      "text": "In fact $d\\phi_A-d\\phi_B=d\\phi=0$, so the common differential vanishes on chains in either open complement.",
+      "cnl": "Since $d\\phi_A-d\\phi_B=d\\phi=0$, the common differential is zero on chains in each open complement."
+    },
+    {
+      "id": "X10",
+      "after": "23",
+      "op": "Explain",
+      "text": "A point of $U$ outside $V$ cannot lie in $L$, and the symmetric observation gives the asserted cover.",
+      "cnl": "Every point of $U$ outside $V$ avoids $L$, and the reverse case completes the cover."
+    },
+    {
+      "id": "X11",
+      "after": "25",
+      "op": "Derive",
+      "text": "The relative-cycle property gives $\\partial(a+w)\\in C_*(M\\setminus K)$.",
+      "cnl": "Since this is a relative cycle, $\\partial(a+w)\\in C_*(M\\setminus K)$."
+    },
+    {
+      "id": "X12",
+      "after": "27",
+      "op": "Explain",
+      "text": "The term $\\partial(w\\frown\\phi_A)$ is an ordinary boundary within $W$, so its homology class is zero there.",
+      "cnl": "The chain $\\partial(w\\frown\\phi_A)$ is a boundary in $W$ and thus represents zero there."
+    },
+    {
+      "id": "X13",
+      "after": "28",
+      "op": "Derive",
+      "text": "The cap chain is a cycle because $\\partial\\alpha$ lies outside $K\\cup L$ where the relative cocycle vanishes.",
+      "cnl": "The cap chain has zero boundary since $\\partial\\alpha$ is supported off $K\\cup L$ and the relative cocycle vanishes there."
+    },
+    {
+      "id": "X14",
+      "after": "29",
+      "op": "Explain",
+      "text": "The two summands of the cycle have opposite boundaries, so their common boundary up to sign is supported in $U\\cap V$.",
+      "cnl": "Since the summands have opposite boundaries, each boundary is supported in $U\\cap V$."
+    },
+    {
+      "id": "X15",
+      "after": "30",
+      "op": "Derive",
+      "text": "In particular $\\partial a\\frown\\phi_B=0$ since every face used in this cap lies in $B$.",
+      "cnl": "We have $\\partial a\\frown\\phi_B=0$ because all faces involved lie in $B$."
+    },
+    {
+      "id": "X16",
+      "after": "31",
+      "op": "Derive",
+      "text": "Expanding the last zero gives $\\partial a\\frown\\phi_A=-\\partial w\\frown\\phi_A$.",
+      "cnl": "Distribute the cap product over the boundary to obtain $\\partial a\\frown\\phi_A=-\\partial w\\frown\\phi_A$."
+    },
+    {
+      "id": "X17",
+      "after": "32",
+      "op": "Explain",
+      "text": "The sign $(-1)^{k+1}$ combines the cap boundary sign with the minus sign from moving the intersection term to the other side.",
+      "cnl": "Obtain $(-1)^{k+1}$ by combining the cap boundary sign with the sign from transferring the intersection term."
+    },
+    {
+      "id": "X18",
+      "after": "33",
+      "op": "Explain",
+      "text": "In the five-term segment centered at $H_c^k(M)$, all four surrounding vertical maps are isomorphisms by the three local hypotheses.",
+      "cnl": "In the five-term sequence around $H_c^k(M)$, the local assumptions give isomorphisms at the other four positions."
+    },
+    {
+      "id": "X19",
+      "after": "35",
+      "op": "Derive",
+      "text": "A finite subcover of a compact support has a common upper member by repeated directedness of the family of open sets $U_i$.",
+      "cnl": "For the directed open family $U_i$, a finite subcover of any compact support has a single upper member."
+    },
+    {
+      "id": "X20",
+      "after": "36",
+      "op": "Explain",
+      "text": "A cycle at one stage that bounds in the union already bounds at a later stage containing its finite bounding chain and the original stage $U_i$.",
+      "cnl": "If a cycle bounds in the union, choose an upper stage containing the bounding chain and its initial stage $U_i$."
+    },
+    {
+      "id": "X21",
+      "after": "40",
+      "op": "Derive",
+      "text": "Indeed $H^k(\\Delta^n,\\partial\\Delta^n)$ is concentrated in degree $n$, while the contractible simplex has ordinary homology only in degree zero.",
+      "cnl": "The group $H^k(\\Delta^n,\\partial\\Delta^n)$ vanishes outside degree $n$ and the simplex has homology only in degree zero by contractibility."
+    },
+    {
+      "id": "X22",
+      "after": "41",
+      "op": "Explain",
+      "text": "Multiplication by an orientation unit is invertible, so the resulting map between free rank-one $R$-modules is an isomorphism.",
+      "cnl": "Since this scalar is a unit, the induced map of free rank-one modules over $R$ is invertible."
+    },
+    {
+      "id": "X23",
+      "after": "43",
+      "op": "Derive",
+      "text": "Distributivity gives $U_m\\cap\\bigcup_{j<m}U_j=\\bigcup_{j<m}(U_m\\cap U_j)$, with each nonempty intersection again bounded, convex and open.",
+      "cnl": "Use $U_m\\cap\\bigcup_{j<m}U_j=\\bigcup_{j<m}(U_m\\cap U_j)$ and note that each nonempty intersection is bounded, convex and open."
+    },
+    {
+      "id": "X24",
+      "after": "45",
+      "op": "Explain",
+      "text": "Two finite unions of such balls have their union as a common upper member inside the given open subset of $\\mathbb R^n$.",
+      "cnl": "In the chosen open subset of $\\mathbb R^n$, the union of any two finite unions of balls is an upper member for both."
+    },
+    {
+      "id": "X25",
+      "after": "47",
+      "op": "Derive",
+      "text": "A nonempty chain is directed since the larger of any two comparable open subsets of $M$ contains both.",
+      "cnl": "The larger of two comparable open sets in $M$ contains both, so a nonempty chain is directed."
+    },
+    {
+      "id": "X26",
+      "after": "51",
+      "op": "Explain",
+      "text": "The chart identifies $P\\cap Q$ with an open subset of its Euclidean image because $P$ is open.",
+      "cnl": "The chart maps $P\\cap Q$ onto a Euclidean open set by openness of $P$."
+    },
+    {
+      "id": "X27",
+      "after": "13",
+      "op": "Explain",
+      "text": "More precisely, one takes cochains on the quotient $C_*(M)/(C_*(A)+C_*(B))$ before passing to cohomology.",
+      "cnl": "Compute the cohomology of the cochains on the quotient $C_*(M)/(C_*(A)+C_*(B))$."
+    },
+    {
+      "id": "X28",
+      "after": "25",
+      "op": "Derive",
+      "text": "Since $a$ lies in $B$, the decomposition $\\partial w=\\partial(a+w)-\\partial a$ puts this boundary in $C_*(A)+C_*(B)$, where the common differential vanishes.",
+      "cnl": "Because $a$ is supported in $B$, use $\\partial w=\\partial(a+w)-\\partial a$ to see that this boundary belongs to $C_*(A)+C_*(B)$ and is annihilated by the common differential."
     }
   ]
 }

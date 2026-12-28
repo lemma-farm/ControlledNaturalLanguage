@@ -8,67 +8,80 @@
     {
       "id": "01",
       "op": "Explain",
-      "text": "A move splits one stack into two nonempty stacks of sizes $a,b$ and scores $ab$ points. Play ends when every stack has size one."
+      "text": "A move splits one stack into two nonempty stacks of sizes $a,b$ and scores $ab$ points. Play ends when every stack has size one.",
+      "cnl": "Each move divides one stack into two nonempty stacks of sizes $a,b$ and earns $ab$ points. The game ends when all stacks have size one."
     },
     {
       "id": "02",
       "op": "Explain",
-      "text": "The proof is by strong induction."
+      "text": "The proof is by strong induction.",
+      "cnl": "Use strong induction."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "Let $P(n)$ be the proposition that every way of unstacking $n$ blocks gives a score of $n(n-1)/2$."
+      "text": "Let $P(n)$ be the proposition that every way of unstacking $n$ blocks gives a score of $n(n-1)/2$.",
+      "cnl": "Let $P(n)$ assert that each way of unstacking $n$ blocks yields the score $n(n-1)/2$."
     },
     {
       "id": "04",
       "op": "Case",
-      "text": "Base case. If $n=1$, then there is only one block."
+      "text": "Base case. If $n=1$, then there is only one block.",
+      "cnl": "Base case. If $n=1$, there is exactly one block."
     },
     {
       "id": "05",
       "op": "Derive",
-      "text": "No moves are possible, and so the total score for the game is $1(1-1)/2=0$."
+      "text": "No moves are possible, and so the total score for the game is $1(1-1)/2=0$.",
+      "cnl": "No move is possible, so the total score is $1(1-1)/2=0$."
     },
     {
       "id": "06",
       "op": "Conclude",
-      "text": "Therefore, $P(1)$ is true."
+      "text": "Therefore, $P(1)$ is true.",
+      "cnl": "Hence $P(1)$ holds."
     },
     {
       "id": "07",
       "op": "Fix",
-      "text": "For the inductive step, fix $n\\ge1$."
+      "text": "For the inductive step, fix $n\\ge1$.",
+      "cnl": "For the induction step, fix $n\\ge1$."
     },
     {
       "id": "08",
       "op": "Assume",
-      "text": "Suppose that $P(1),\\ldots,P(n)$ are all true."
+      "text": "Suppose that $P(1),\\ldots,P(n)$ are all true.",
+      "cnl": "Assume that all of $P(1),\\ldots,P(n)$ hold."
     },
     {
       "id": "09",
       "op": "Fix",
-      "text": "Take any play starting with a stack of $n+1$ blocks."
+      "text": "Take any play starting with a stack of $n+1$ blocks.",
+      "cnl": "Fix any play that begins with one stack of $n+1$ blocks."
     },
     {
       "id": "10",
       "op": "Choose",
-      "text": "Let $a$ and $b$ be the sizes of the two stacks produced by its first move."
+      "text": "Let $a$ and $b$ be the sizes of the two stacks produced by its first move.",
+      "cnl": "Let $a$ and $b$ denote the sizes of the two stacks after the first move."
     },
     {
       "id": "11",
       "op": "Derive",
-      "text": "Since both stacks are nonempty and $a+b=n+1$, we have $1\\le a,b\\le n$."
+      "text": "Since both stacks are nonempty and $a+b=n+1$, we have $1\\le a,b\\le n$.",
+      "cnl": "Since both stacks are nonempty and $a+b=n+1$, it follows that $1\\le a,b\\le n$."
     },
     {
       "id": "12",
       "op": "Derive",
-      "text": "The first move earns $ab$ points."
+      "text": "The first move earns $ab$ points.",
+      "cnl": "The score for the first move is $ab$ points."
     },
     {
       "id": "13",
       "op": "Explain",
-      "text": "Later moves only split stacks. Grouping them by which of the two original substacks they descend from gives two complete games, even if the moves alternate."
+      "text": "Later moves only split stacks. Grouping them by which of the two original substacks they descend from gives two complete games, even if the moves alternate.",
+      "cnl": "Subsequent moves only split stacks. Group the moves by the original substack from which they descend to obtain two complete games, even when the moves alternate."
     },
     {
       "id": "14",
@@ -77,7 +90,8 @@
       "hint": {
         "wording": "By $P(a)$",
         "field": "text"
-      }
+      },
+      "cnl": "By $P(a)$, the first substack contributes $a(a-1)/2$ points."
     },
     {
       "id": "15",
@@ -86,44 +100,131 @@
       "hint": {
         "wording": "By $P(b)$",
         "field": "text"
-      }
+      },
+      "cnl": "By $P(b)$, the second substack contributes $b(b-1)/2$ points."
     },
     {
       "id": "16",
       "op": "Derive",
-      "text": "The total score is therefore $$ab+\\frac{a(a-1)}2+\\frac{b(b-1)}2.$$"
+      "text": "The total score is therefore $$ab+\\frac{a(a-1)}2+\\frac{b(b-1)}2.$$",
+      "cnl": "Therefore the total score is $$ab+\\frac{a(a-1)}2+\\frac{b(b-1)}2.$$"
     },
     {
       "id": "17",
       "op": "Rewrite",
-      "text": "Collecting terms gives $\\big((a+b)^2-(a+b)\\big)/2$."
+      "text": "Collecting terms gives $\\big((a+b)^2-(a+b)\\big)/2$.",
+      "cnl": "Collect the terms to obtain $\\big((a+b)^2-(a+b)\\big)/2$."
     },
     {
       "id": "18",
       "op": "Rewrite",
-      "text": "Substituting $a+b=n+1$ gives $(n+1)n/2$."
+      "text": "Substituting $a+b=n+1$ gives $(n+1)n/2$.",
+      "cnl": "Substitute $a+b=n+1$ to obtain $(n+1)n/2$."
     },
     {
       "id": "19",
       "op": "Conclude",
-      "text": "This shows that $P(1),P(2),\\ldots,P(n)$ imply $P(n+1)$."
+      "text": "This shows that $P(1),P(2),\\ldots,P(n)$ imply $P(n+1)$.",
+      "cnl": "This proves that $P(1),P(2),\\ldots,P(n)$ imply $P(n+1)$."
     },
     {
       "id": "20",
       "op": "Conclude",
-      "text": "Therefore, the claim is true by strong induction."
+      "text": "Therefore, the claim is true by strong induction.",
+      "cnl": "The claim therefore follows by strong induction."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Unstacking $n$ blocks"
+      "text": "Unstacking $n$ blocks",
+      "cnl": "Every way of unstacking $n$ blocks"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "always scores $n(n-1)/2$ under the book’s scoring rule."
+      "text": "always scores $n(n-1)/2$ under the book’s scoring rule.",
+      "cnl": "gives a score of $n(n-1)/2$ under the book’s scoring rule."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "01",
+      "op": "Derive",
+      "text": "Every move increases the number of stacks by one while preserving the number of blocks, so a play starting from one stack of $n$ blocks ends after $n-1$ moves.",
+      "cnl": "Each move adds one stack and preserves the block count, so a play from a single stack of $n$ blocks ends after $n-1$ moves."
+    },
+    {
+      "id": "X02",
+      "after": "05",
+      "op": "Explain",
+      "text": "A split into two nonempty stacks would require at least two blocks in the original stack.",
+      "cnl": "To split into two nonempty stacks, the original stack must contain at least two blocks."
+    },
+    {
+      "id": "X03",
+      "after": "09",
+      "op": "Derive",
+      "text": "The initial stack has at least two blocks because $n\\ge1$, so a first move is required.",
+      "cnl": "Since the initial stack has at least two blocks by $n\\ge1$, a first move is necessary."
+    },
+    {
+      "id": "X04",
+      "after": "10",
+      "op": "Derive",
+      "text": "Conservation of the number of blocks gives $a+b=n+1$.",
+      "cnl": "Since the block count is unchanged, $a+b=n+1$."
+    },
+    {
+      "id": "X05",
+      "after": "11",
+      "op": "Explain",
+      "text": "In detail, $b\\ge1$ forces $a\\le n$, and $a\\ge1$ forces $b\\le n$.",
+      "cnl": "Specifically, $b\\ge1$ implies $a\\le n$ and $a\\ge1$ implies $b\\le n$."
+    },
+    {
+      "id": "X06",
+      "after": "13",
+      "op": "Explain",
+      "text": "A move in one group changes neither the stack sizes nor the points available for a move in the other group.",
+      "cnl": "Each move in one group preserves all stack sizes and move scores in the other group."
+    },
+    {
+      "id": "X07",
+      "after": "13",
+      "op": "Derive",
+      "text": "Both groups end with only singleton stacks because that is the stopping condition for the entire play.",
+      "cnl": "By the stopping condition for the whole play, each group ends with stacks of size one."
+    },
+    {
+      "id": "X08",
+      "after": "15",
+      "op": "Explain",
+      "text": "If either size is one, its contribution is zero by the base case, so the same formulas still apply.",
+      "cnl": "For either substack of size one, the base case gives zero points and the formula remains valid."
+    },
+    {
+      "id": "X09",
+      "after": "16",
+      "op": "Rewrite",
+      "text": "Over a common denominator of two, the numerator becomes $2ab+a^2-a+b^2-b$.",
+      "cnl": "Using denominator two gives the numerator $2ab+a^2-a+b^2-b$."
+    },
+    {
+      "id": "X10",
+      "after": "17",
+      "op": "Derive",
+      "text": "Here $a^2+2ab+b^2=(a+b)^2$, while the two linear terms sum to $-(a+b)$.",
+      "cnl": "Use $a^2+2ab+b^2=(a+b)^2$ and combine the linear terms into $-(a+b)$."
+    },
+    {
+      "id": "X11",
+      "after": "18",
+      "op": "Explain",
+      "text": "The final expression depends only on the initial size $n+1$, so no choice made during play can affect it.",
+      "cnl": "Since only the initial size $n+1$ occurs in the result, the choices during play do not affect it."
     }
   ]
 }

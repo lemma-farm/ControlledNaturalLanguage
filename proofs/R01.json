@@ -10,89 +10,171 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Let $A$ be Hermitian of size $n\\ge 2$."
+      "text": "Let $A$ be Hermitian of size $n\\ge 2$.",
+      "cnl": "Fix a Hermitian matrix $A$ of size $n\\ge 2$."
     },
     {
       "id": "02",
       "op": "Choose",
-      "text": "Obtain $B$ by deleting row and column $k$ from $A$."
+      "text": "Obtain $B$ by deleting row and column $k$ from $A$.",
+      "cnl": "Let $B$ be obtained by deleting row and column $k$ of $A$."
     },
     {
       "id": "03",
       "op": "Reindex",
-      "text": "Simultaneously permute the coordinates to put $k$ last. Unitary similarity preserves the spectrum."
+      "text": "Simultaneously permute the coordinates to put $k$ last. Unitary similarity preserves the spectrum.",
+      "cnl": "Permute the coordinates together so that $k$ comes last. The spectrum is unchanged under unitary similarity."
     },
     {
       "id": "04",
       "op": "Decompose",
-      "text": "In these coordinates write $A=\\begin{pmatrix} B&u\\\\u^*&d\\end{pmatrix}$, where $d$ is real."
+      "text": "In these coordinates write $A=\\begin{pmatrix} B&u\\\\u^*&d\\end{pmatrix}$, where $d$ is real.",
+      "cnl": "Write the matrix in these coordinates as $A=\\begin{pmatrix} B&u\\\\u^*&d\\end{pmatrix}$ with real $d$."
     },
     {
       "id": "05",
       "op": "Define",
-      "text": "Set $f(x)=\\det(A-xI_n)$."
+      "text": "Set $f(x)=\\det(A-xI_n)$.",
+      "cnl": "Define $f(x)=\\det(A-xI_n)$."
     },
     {
       "id": "06",
       "op": "Define",
-      "text": "Set $g(x)=\\det(B-xI_{n-1})$."
+      "text": "Set $g(x)=\\det(B-xI_{n-1})$.",
+      "cnl": "Define $g(x)=\\det(B-xI_{n-1})$."
     },
     {
       "id": "07",
       "op": "Derive",
-      "text": "Both polynomials have only real roots by the spectral theorem, since $B$ is itself Hermitian."
+      "text": "Both polynomials have only real roots by the spectral theorem, since $B$ is itself Hermitian.",
+      "cnl": "By the spectral theorem both polynomials have only real roots, because $B$ is also Hermitian."
     },
     {
       "id": "08",
       "op": "Fix",
-      "text": "Take an arbitrary $t\\in\\mathbb R$."
+      "text": "Take an arbitrary $t\\in\\mathbb R$.",
+      "cnl": "Fix any $t\\in\\mathbb R$."
     },
     {
       "id": "09",
       "op": "Define",
-      "text": "Put $A_t=A+t e_ne_n^*$, with $e_n$ the last coordinate vector."
+      "text": "Put $A_t=A+t e_ne_n^*$, with $e_n$ the last coordinate vector.",
+      "cnl": "Define $A_t=A+t e_ne_n^*$, where $e_n$ is the final coordinate vector."
     },
     {
       "id": "10",
       "op": "Derive",
-      "text": "The perturbation is Hermitian, so $\\det(A_t-xI_n)$ has only real zeros."
+      "text": "The perturbation is Hermitian, so $\\det(A_t-xI_n)$ has only real zeros.",
+      "cnl": "Since the perturbation is Hermitian, all zeros of $\\det(A_t-xI_n)$ are real."
     },
     {
       "id": "11",
       "op": "Expand",
-      "text": "Split the last row of $A_t-xI_n$ into the last row of $A-xI_n$ and the row $t e_n^*$."
+      "text": "Split the last row of $A_t-xI_n$ into the last row of $A-xI_n$ and the row $t e_n^*$.",
+      "cnl": "Write the last row of $A_t-xI_n$ as the sum of the last row of $A-xI_n$ and the row $t e_n^*$."
     },
     {
       "id": "12",
       "op": "Compute",
-      "text": "In the second determinant the sole contributing cofactor is the last one, with sign $(-1)^{2n}=1$ and minor $B-xI_{n-1}$."
+      "text": "In the second determinant the sole contributing cofactor is the last one, with sign $(-1)^{2n}=1$ and minor $B-xI_{n-1}$.",
+      "cnl": "Only the final cofactor contributes to the second determinant, and its sign is $(-1)^{2n}=1$ and its minor is $B-xI_{n-1}$."
     },
     {
       "id": "13",
       "op": "Derive",
-      "text": "Thus $\\det(A_t-xI_n)=f(x)+t g(x)$."
+      "text": "Thus $\\det(A_t-xI_n)=f(x)+t g(x)$.",
+      "cnl": "Hence we have $\\det(A_t-xI_n)=f(x)+t g(x)$."
     },
     {
       "id": "14",
       "op": "Apply",
-      "text": "Since this holds for every real $t$, Theorem 1 gives interlacing of the roots of $f$ and $g$."
+      "text": "Since this holds for every real $t$, Theorem 1 gives interlacing of the roots of $f$ and $g$.",
+      "cnl": "For every real $t$ this identity holds, so apply Theorem 1 to conclude that the roots of $f$ and $g$ interlace."
     },
     {
       "id": "15",
       "op": "Conclude",
-      "text": "In increasing order, counting multiplicity, the eigenvalues satisfy $\\lambda_i(A)\\le\\lambda_i(B)\\le\\lambda_{i+1}(A)$ for $1\\le i<n$."
+      "text": "In increasing order, counting multiplicity, the eigenvalues satisfy $\\lambda_i(A)\\le\\lambda_i(B)\\le\\lambda_{i+1}(A)$ for $1\\le i<n$.",
+      "cnl": "List the eigenvalues in increasing order with multiplicities to obtain $\\lambda_i(A)\\le\\lambda_i(B)\\le\\lambda_{i+1}(A)$ for $1\\le i<n$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Deleting a principal row and column"
+      "text": "Deleting a principal row and column",
+      "cnl": "Deleting one row and the corresponding column"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "interlaces the eigenvalues of a Hermitian matrix."
+      "text": "interlaces the eigenvalues of a Hermitian matrix.",
+      "cnl": "gives eigenvalues that interlace those of the original Hermitian matrix."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "03",
+      "op": "Explain",
+      "text": "Choosing the remaining coordinates in their original order keeps the upper-left block equal to $B$.",
+      "cnl": "Keep all other coordinates in order so that the upper-left block is $B$."
+    },
+    {
+      "id": "X02",
+      "after": "04",
+      "op": "Derive",
+      "text": "The last row off the diagonal is $u^*$ because transposing and conjugating leaves $A$ unchanged.",
+      "cnl": "The last row off the diagonal equals $u^*$ because conjugate transposition leaves $A$ fixed."
+    },
+    {
+      "id": "X03",
+      "after": "06",
+      "op": "Compute",
+      "text": "The leading terms are $(-x)^n$ and $(-x)^{n-1}$, so the two degrees differ by one.",
+      "cnl": "From the leading terms $(-x)^n$ and $(-x)^{n-1}$ deduce that the degrees differ by one."
+    },
+    {
+      "id": "X04",
+      "after": "09",
+      "op": "Compute",
+      "text": "The matrix $e_ne_n^*$ has a single nonzero entry, a one at $(n,n)$.",
+      "cnl": "In $e_ne_n^*$ the only nonzero entry is one at $(n,n)$."
+    },
+    {
+      "id": "X05",
+      "after": "10",
+      "op": "Derive",
+      "text": "Here the assumption $t\\in\\mathbb R$ ensures that conjugation fixes the new diagonal entry $d+t$.",
+      "cnl": "Use $t\\in\\mathbb R$ to conclude that conjugation fixes $d+t$."
+    },
+    {
+      "id": "X06",
+      "after": "11",
+      "op": "Apply",
+      "text": "Linearity in the last row expresses the determinant as the sum of the two determinants obtained from these rows.",
+      "cnl": "Apply linearity in the last row to add the determinants with the two specified rows."
+    },
+    {
+      "id": "X07",
+      "after": "12",
+      "op": "Compute",
+      "text": "The last entry of the second row choice is $t$, so its determinant is $t\\det(B-xI_{n-1})$.",
+      "cnl": "Multiply the last entry $t$ by its cofactor to get $t\\det(B-xI_{n-1})$."
+    },
+    {
+      "id": "X08",
+      "after": "13",
+      "op": "Derive",
+      "text": "For each $t$ the polynomial $f+t g$ therefore has only real roots.",
+      "cnl": "For every $t$ conclude that all roots of $f+t g$ are real."
+    },
+    {
+      "id": "X09",
+      "after": "14",
+      "op": "Explain",
+      "text": "The roots of each determinant polynomial are the corresponding eigenvalues with their algebraic multiplicities.",
+      "cnl": "Identify each root of the determinant polynomial with an eigenvalue of the same algebraic multiplicity."
     }
   ]
 }

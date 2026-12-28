@@ -10,87 +10,104 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Let the target jug have positive integer capacity $a$ and the other jug positive integer capacity $b$."
+      "text": "Let the target jug have positive integer capacity $a$ and the other jug positive integer capacity $b$.",
+      "cnl": "Fix positive integer capacities $a$ for the target jug and $b$ for the other jug."
     },
     {
       "id": "02",
       "op": "Fix",
-      "text": "Take an integer target $0\\le c\\le a$."
+      "text": "Take an integer target $0\\le c\\le a$.",
+      "cnl": "Fix an integer target satisfying $0\\le c\\le a$."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "Put $d=\\gcd(a,b)$."
+      "text": "Put $d=\\gcd(a,b)$.",
+      "cnl": "Define $d=\\gcd(a,b)$."
     },
     {
       "id": "04",
       "op": "Define",
-      "text": "A state $(x,y)$ records the current amounts in the jugs of capacities $a,b$, respectively."
+      "text": "A state $(x,y)$ records the current amounts in the jugs of capacities $a,b$, respectively.",
+      "cnl": "Use the state $(x,y)$ to denote the amounts in the jugs with capacities $a,b$ in that order."
     },
     {
       "id": "05",
       "op": "Explain",
-      "text": "A move fills a jug, empties a jug, or pours from one jug to the other until the source is empty or the destination is full."
+      "text": "A move fills a jug, empties a jug, or pours from one jug to the other until the source is empty or the destination is full.",
+      "cnl": "A legal move fills one jug, empties one jug, or pours between the jugs until the source empties or the destination fills."
     },
     {
       "id": "06",
       "op": "Claim",
-      "text": "Both coordinates of every reachable state are multiples of $d$."
+      "text": "Both coordinates of every reachable state are multiples of $d$.",
+      "cnl": "Claim that each coordinate of any reachable state is a multiple of $d$."
     },
     {
       "id": "07",
       "op": "Observe",
-      "text": "The initial state $(0,0)$ satisfies the claim."
+      "text": "The initial state $(0,0)$ satisfies the claim.",
+      "cnl": "The claim holds in the starting state $(0,0)$."
     },
     {
       "id": "08",
       "op": "Assume",
-      "text": "Suppose $d\\mid x$ and $d\\mid y$ before a move."
+      "text": "Suppose $d\\mid x$ and $d\\mid y$ before a move.",
+      "cnl": "Assume $d\\mid x$ and $d\\mid y$ immediately before a move."
     },
     {
       "id": "09",
       "op": "Case",
-      "text": "Filling or emptying replaces one coordinate by $0$, $a$ or $b$, each divisible by $d$."
+      "text": "Filling or emptying replaces one coordinate by $0$, $a$ or $b$, each divisible by $d$.",
+      "cnl": "A fill or an emptying sets one coordinate to $0$, $a$ or $b$, each a multiple of $d$."
     },
     {
       "id": "10",
       "op": "Case",
-      "text": "A pour into the target jug transfers $\\min(y,a-x)$, a multiple of $d$ since both candidates are multiples of $d$."
+      "text": "A pour into the target jug transfers $\\min(y,a-x)$, a multiple of $d$ since both candidates are multiples of $d$.",
+      "cnl": "A pour into the target transfers $\\min(y,a-x)$, which is divisible by $d$ because both possible amounts are multiples of $d$."
     },
     {
       "id": "11",
       "op": "Case",
-      "text": "A pour in the other direction transfers $\\min(x,b-y)$, also divisible by $d$."
+      "text": "A pour in the other direction transfers $\\min(x,b-y)$, also divisible by $d$.",
+      "cnl": "A pour out of the target transfers $\\min(x,b-y)$, again a multiple of $d$."
     },
     {
       "id": "12",
       "op": "Derive",
-      "text": "Subtracting and adding the transferred amount therefore preserves the claim."
+      "text": "Subtracting and adding the transferred amount therefore preserves the claim.",
+      "cnl": "Thus subtracting the transfer from one amount and adding it to the other preserves the claim."
     },
     {
       "id": "13",
       "op": "Conclude",
-      "text": "Induction on the number of moves shows that attaining $x=c$ requires $d\\mid c$."
+      "text": "Induction on the number of moves shows that attaining $x=c$ requires $d\\mid c$.",
+      "cnl": "By induction on the move count, reaching $x=c$ implies $d\\mid c$."
     },
     {
       "id": "14",
       "op": "Assume",
-      "text": "Conversely suppose $d\\mid c$."
+      "text": "Conversely suppose $d\\mid c$.",
+      "cnl": "For the converse assume $d\\mid c$."
     },
     {
       "id": "15",
       "op": "Case",
-      "text": "If $c=0$, leave both jugs empty."
+      "text": "If $c=0$, leave both jugs empty.",
+      "cnl": "In the case $c=0$, keep both jugs empty."
     },
     {
       "id": "16",
       "op": "Case",
-      "text": "If $c=a$, fill the target jug."
+      "text": "If $c=a$, fill the target jug.",
+      "cnl": "In the case $c=a$, fill the target jug."
     },
     {
       "id": "17",
       "op": "Assume",
-      "text": "It remains to treat $0<c<a$."
+      "text": "It remains to treat $0<c<a$.",
+      "cnl": "Consider the remaining case $0<c<a$."
     },
     {
       "id": "18",
@@ -99,42 +116,50 @@
       "hint": {
         "wording": "By Bézout’s identity scaled by $c/d$",
         "field": "text"
-      }
+      },
+      "cnl": "Scale Bézout’s identity by $c/d$ to choose integers $u,v$ satisfying $ua+vb=c$."
     },
     {
       "id": "19",
       "op": "Choose",
-      "text": "Choose a nonnegative $n$ congruent to $v$ modulo $a$."
+      "text": "Choose a nonnegative $n$ congruent to $v$ modulo $a$.",
+      "cnl": "Take a nonnegative integer $n$ congruent to $v$ modulo $a$."
     },
     {
       "id": "20",
       "op": "Derive",
-      "text": "It follows that $nb\\equiv c\\pmod a$."
+      "text": "It follows that $nb\\equiv c\\pmod a$.",
+      "cnl": "Deduce that $nb\\equiv c\\pmod a$."
     },
     {
       "id": "21",
       "op": "Define",
-      "text": "A round starts at $(r,0)$ with $0\\le r<a$ by filling the $b$-jug."
+      "text": "A round starts at $(r,0)$ with $0\\le r<a$ by filling the $b$-jug.",
+      "cnl": "To begin a round from $(r,0)$ with $0\\le r<a$, fill the jug of capacity $b$."
     },
     {
       "id": "22",
       "op": "Define",
-      "text": "Pour the $b$-jug into the target, emptying the target each time it fills and resuming until the $b$-jug is empty."
+      "text": "Pour the $b$-jug into the target, emptying the target each time it fills and resuming until the $b$-jug is empty.",
+      "cnl": "Pour from the $b$-jug into the target, emptying the target whenever full and continuing until the $b$-jug is empty."
     },
     {
       "id": "23",
       "op": "Explain",
-      "text": "Empty the target even when it fills on the last drop, so the final target amount is strictly below $a$."
+      "text": "Empty the target even when it fills on the last drop, so the final target amount is strictly below $a$.",
+      "cnl": "If the last drop fills the target, empty it as well so the target ends with less than $a$."
     },
     {
       "id": "24",
       "op": "Derive",
-      "text": "The round terminates because each emptying discards $a>0$ from the finite total $r+b$ and a pour without a full target exhausts the source."
+      "text": "The round terminates because each emptying discards $a>0$ from the finite total $r+b$ and a pour without a full target exhausts the source.",
+      "cnl": "The round ends since each emptying removes $a>0$ from the finite total $r+b$ and a pour leaving the target unfilled empties the source."
     },
     {
       "id": "25",
       "op": "Derive",
-      "text": "If the target was emptied $q$ times, the final state is $(r+b-qa,0)$ by conservation of water between emptyings."
+      "text": "If the target was emptied $q$ times, the final state is $(r+b-qa,0)$ by conservation of water between emptyings.",
+      "cnl": "After $q$ emptyings of the target the round ends at $(r+b-qa,0)$, since pours conserve the total volume."
     },
     {
       "id": "26",
@@ -143,39 +168,146 @@
       "hint": {
         "wording": "By uniqueness of remainders",
         "field": "text"
-      }
+      },
+      "cnl": "By uniqueness of the remainder, the new target amount equals $(r+b)\\bmod a$."
     },
     {
       "id": "27",
       "op": "Derive",
-      "text": "Starting at $(0,0)$, induction gives target amount $(kb)\\bmod a$ after $k$ rounds."
+      "text": "Starting at $(0,0)$, induction gives target amount $(kb)\\bmod a$ after $k$ rounds.",
+      "cnl": "Beginning at $(0,0)$, prove by induction that the target contains $(kb)\\bmod a$ after $k$ rounds."
     },
     {
       "id": "28",
       "op": "Apply",
-      "text": "Taking $k=n$ gives exactly $c$ in the target jug because $0<c<a$ and $nb\\equiv c\\pmod a$."
+      "text": "Taking $k=n$ gives exactly $c$ in the target jug because $0<c<a$ and $nb\\equiv c\\pmod a$.",
+      "cnl": "Set $k=n$ to obtain precisely $c$ in the target, using $0<c<a$ and $nb\\equiv c\\pmod a$."
     },
     {
       "id": "29",
       "op": "Explain",
-      "text": "For example, with $a=26$ and $b=21$, fifteen rounds leave $15\\cdot21-12\\cdot26=3$ in the target."
+      "text": "For example, with $a=26$ and $b=21$, fifteen rounds leave $15\\cdot21-12\\cdot26=3$ in the target.",
+      "cnl": "In the example $a=26$ and $b=21$, the target amount after fifteen rounds is $15\\cdot21-12\\cdot26=3$."
     },
     {
       "id": "30",
       "op": "Conclude",
-      "text": "The construction and the invariant prove the equivalence."
+      "text": "The construction and the invariant prove the equivalence.",
+      "cnl": "Conclude the equivalence from the construction and the invariant."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "A feasible jug amount is attainable"
+      "text": "A feasible jug amount is attainable",
+      "cnl": "A target amount within the jug’s capacity can be obtained"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "exactly when divisible by the capacities’ gcd."
+      "text": "exactly when divisible by the capacities’ gcd.",
+      "cnl": "if and only if the greatest common divisor of the capacities divides that amount."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "03",
+      "op": "Derive",
+      "text": "The definition gives $d>0$, $d\\mid a$ and $d\\mid b$.",
+      "cnl": "By the gcd definition we have $d>0$, $d\\mid a$ and $d\\mid b$."
+    },
+    {
+      "id": "X02",
+      "after": "07",
+      "op": "Explain",
+      "text": "Zero is a multiple of every positive integer because $0=0\\cdot d$.",
+      "cnl": "The identity $0=0\\cdot d$ witnesses divisibility of zero."
+    },
+    {
+      "id": "X03",
+      "after": "10",
+      "op": "Derive",
+      "text": "In the target jug the unused capacity $a-x$ is divisible by $d$ as a difference of two multiples.",
+      "cnl": "The difference $a-x$ of two multiples is divisible by $d$."
+    },
+    {
+      "id": "X04",
+      "after": "11",
+      "op": "Explain",
+      "text": "The minimum of two multiples of $d$ is itself a multiple because it equals one of them.",
+      "cnl": "The minimum equals one of the two multiples of $d$ and hence is a multiple."
+    },
+    {
+      "id": "X05",
+      "after": "12",
+      "op": "Derive",
+      "text": "For example, transferring $t$ into the target changes the state to $(x+t,y-t)$.",
+      "cnl": "A transfer of $t$ into the target produces state $(x+t,y-t)$."
+    },
+    {
+      "id": "X06",
+      "after": "17",
+      "op": "Derive",
+      "text": "Divisibility and positivity make $c/d$ a positive integer in this case.",
+      "cnl": "In this case $c/d$ is a positive integer by divisibility and positivity."
+    },
+    {
+      "id": "X07",
+      "after": "18",
+      "op": "Derive",
+      "text": "Reduction modulo $a$ removes the term $ua$ and leaves $vb\\equiv c\\pmod a$.",
+      "cnl": "Reduce modulo $a$ to discard $ua$ and obtain $vb\\equiv c\\pmod a$."
+    },
+    {
+      "id": "X08",
+      "after": "19",
+      "op": "Explain",
+      "text": "Taking $n=v\\bmod a$ works even when the Bézout coefficient is negative.",
+      "cnl": "The choice $n=v\\bmod a$ is valid even for a negative coefficient."
+    },
+    {
+      "id": "X09",
+      "after": "20",
+      "op": "Derive",
+      "text": "Indeed, $nb-vb=(n-v)b$ is divisible by $a$.",
+      "cnl": "Use $nb-vb=(n-v)b$ to infer divisibility by $a$."
+    },
+    {
+      "id": "X10",
+      "after": "22",
+      "op": "Explain",
+      "text": "When $b>a$, several target emptyings may be needed during one round.",
+      "cnl": "If $b>a$, a single round may require multiple emptyings of the target."
+    },
+    {
+      "id": "X11",
+      "after": "25",
+      "op": "Derive",
+      "text": "The terminal rule and nonnegative volumes give $0\\le r+b-qa<a$.",
+      "cnl": "By the stopping rule and nonnegativity, obtain $0\\le r+b-qa<a$."
+    },
+    {
+      "id": "X12",
+      "after": "26",
+      "op": "Derive",
+      "text": "The next round can start immediately because the second jug is empty and the target contains less than $a$.",
+      "cnl": "The empty second jug and target amount below $a$ satisfy the next round’s starting conditions."
+    },
+    {
+      "id": "X13",
+      "after": "26",
+      "op": "Derive",
+      "text": "With no rounds completed the target amount is $0=(0b)\\bmod a$.",
+      "cnl": "At zero rounds the starting amount satisfies $0=(0b)\\bmod a$."
+    },
+    {
+      "id": "X14",
+      "after": "26",
+      "op": "Derive",
+      "text": "For the induction step the next amount is $((kb\\bmod a)+b)\\bmod a=((k+1)b)\\bmod a$.",
+      "cnl": "Apply the round rule and reduce to obtain $((kb\\bmod a)+b)\\bmod a=((k+1)b)\\bmod a$."
     }
   ]
 }

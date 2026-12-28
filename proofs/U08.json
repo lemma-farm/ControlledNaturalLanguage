@@ -629,5 +629,217 @@
       "sentence": "H03"
     }
   ],
-  "theoremName": "Picard’s theorem on existence and uniqueness"
+  "theoremName": "Picard’s theorem on existence and uniqueness",
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "03",
+      "op": "Explain",
+      "text": "The integrand is continuous because the assumed solution $f$ is differentiable and $F$ is continuous on its domain.",
+      "cnl": "Since the assumed solution $f$ is differentiable and $F$ is continuous on its domain, the integrand is continuous."
+    },
+    {
+      "id": "X02",
+      "after": "03",
+      "op": "Derive",
+      "text": "The integral of the derivative from $x_0$ to $x$ is $f(x)-f(x_0)$, which explains the initial term $y_0$.",
+      "cnl": "Integrating the derivative from $x_0$ to $x$ gives $f(x)-f(x_0)$ and thus accounts for the initial term $y_0$."
+    },
+    {
+      "id": "X03",
+      "after": "08",
+      "op": "Define",
+      "text": "The change of variable $s=x-x_0$ replaces the right-hand side by $\\widetilde F(s,y)=F(s+x_0,y)$ and moves the initial point to zero.",
+      "cnl": "Set $s=x-x_0$ and use the right-hand side $\\widetilde F(s,y)=F(s+x_0,y)$ so that the initial point becomes zero."
+    },
+    {
+      "id": "X04",
+      "after": "08",
+      "op": "Explain",
+      "text": "This translation preserves the Lipschitz bound in the second variable and is reversed by $x=s+x_0$.",
+      "cnl": "The translation preserves the second-variable Lipschitz bound and has inverse $x=s+x_0$."
+    },
+    {
+      "id": "X05",
+      "after": "09",
+      "op": "Apply",
+      "text": "The rectangle $I\\times J$ is compact because both intervals are closed and bounded, so the extreme value theorem applies to $|F|$.",
+      "cnl": "Since $I\\times J$ is compact by closedness and boundedness of the intervals, apply the extreme value theorem to $|F|$."
+    },
+    {
+      "id": "X06",
+      "after": "10",
+      "op": "Derive",
+      "text": "The interval $J$ contains distinct values $y,z$, so the Lipschitz inequality with these values forces $L\\ge0$.",
+      "cnl": "Since $J$ contains distinct values $y,z$, apply the Lipschitz bound to this pair to infer $L\\ge0$."
+    },
+    {
+      "id": "X07",
+      "after": "11",
+      "op": "Explain",
+      "text": "Since both initial coordinates are interior points, a common $\\alpha$ can be chosen by taking the smaller of two positive admissible radii.",
+      "cnl": "As both initial coordinates are interior points, choose a common $\\alpha$ as the minimum of two positive admissible radii."
+    },
+    {
+      "id": "X08",
+      "after": "12",
+      "op": "Derive",
+      "text": "Both entries in the minimum are positive because $M>0$, $L\\ge0$ and $\\alpha>0$, so $h>0$.",
+      "cnl": "The two entries are positive by $M>0$, $L\\ge0$ and $\\alpha>0$, and hence $h>0$."
+    },
+    {
+      "id": "X09",
+      "after": "14",
+      "op": "Derive",
+      "text": "The constant function $f_0$ is continuous and its only value $y_0$ lies in $[y_0-\\alpha,y_0+\\alpha]$.",
+      "cnl": "By constancy, $f_0$ is continuous with its sole value $y_0$ in $[y_0-\\alpha,y_0+\\alpha]$."
+    },
+    {
+      "id": "X10",
+      "after": "17",
+      "op": "Derive",
+      "text": "For each $t\\in[-h,h]$, the point $(t,f_{k-1}(t))$ therefore belongs to $I\\times J$.",
+      "cnl": "For every $t\\in[-h,h]$, we thus have $(t,f_{k-1}(t))$ in $I\\times J$."
+    },
+    {
+      "id": "X11",
+      "after": "19",
+      "op": "Explain",
+      "text": "Indeed, the continuous map $t\\mapsto(t,f_{k-1}(t))$ can be composed with the continuous function $F$.",
+      "cnl": "Compose the continuous map $t\\mapsto(t,f_{k-1}(t))$ with the continuous function $F$."
+    },
+    {
+      "id": "X12",
+      "after": "24",
+      "op": "Explain",
+      "text": "When $x<0$, reversing the limits of integration changes the sign but leaves the absolute integral bounded by $M|x|$.",
+      "cnl": "For $x<0$, reverse the integration limits to change the sign while retaining the absolute bound $M|x|$."
+    },
+    {
+      "id": "X13",
+      "after": "24",
+      "op": "Derive",
+      "text": "Thus $y_0-\\alpha\\le f_k(x)\\le y_0+\\alpha$, which supplies the range condition for the next iteration.",
+      "cnl": "Infer $y_0-\\alpha\\le f_k(x)\\le y_0+\\alpha$, giving the range condition for the next iterate."
+    },
+    {
+      "id": "X14",
+      "after": "31",
+      "op": "Explain",
+      "text": "The supremum is finite because the absolute difference is continuous on the compact interval $[-h,h]$.",
+      "cnl": "By continuity of the absolute difference on the compact interval $[-h,h]$, the supremum is finite."
+    },
+    {
+      "id": "X15",
+      "after": "36",
+      "op": "Explain",
+      "text": "In this comparison the constants $y_0$ cancel, and the bound on the integrand is independent of the integration variable $t$.",
+      "cnl": "Cancel the two terms $y_0$ and note that the integrand bound is independent of $t$."
+    },
+    {
+      "id": "X16",
+      "after": "38",
+      "op": "Derive",
+      "text": "The denominator exceeds the nonnegative numerator by $M>0$, which also yields $0\\le C<1$.",
+      "cnl": "Since the denominator exceeds the nonnegative numerator by $M>0$, obtain $0\\le C<1$."
+    },
+    {
+      "id": "X17",
+      "after": "40",
+      "op": "Explain",
+      "text": "Exchanging $n$ and $k$ does not change the norm of their difference because the norm is invariant under negation.",
+      "cnl": "Interchanging $n$ and $k$ preserves the norm of the difference by invariance under negation."
+    },
+    {
+      "id": "X18",
+      "after": "41",
+      "op": "Explain",
+      "text": "Each application reduces both indices by one and contributes a factor $C$, so after $k$ applications the second index is zero.",
+      "cnl": "Each step lowers both indices by one and contributes the factor $C$, making the second index zero after $k$ steps."
+    },
+    {
+      "id": "X19",
+      "after": "44",
+      "op": "Derive",
+      "text": "For each $\\varepsilon>0$, choose $N$ so that $C^m\\alpha<\\varepsilon$ for every $m\\ge N$, which is possible by geometric decay.",
+      "cnl": "Given $\\varepsilon>0$, use geometric decay to choose $N$ such that $C^m\\alpha<\\varepsilon$ whenever $m\\ge N$."
+    },
+    {
+      "id": "X20",
+      "after": "44",
+      "op": "Derive",
+      "text": "If $n,k\\ge N$, the estimate with the smaller index as exponent then gives $\\lVert f_n-f_k\\rVert_{[-h,h]}<\\varepsilon$.",
+      "cnl": "For $n,k\\ge N$, use the smaller index as exponent to obtain $\\lVert f_n-f_k\\rVert_{[-h,h]}<\\varepsilon$."
+    },
+    {
+      "id": "X21",
+      "after": "48",
+      "op": "Explain",
+      "text": "For each fixed $x$, uniform convergence gives pointwise convergence, and the closed interval $[y_0-\\alpha,y_0+\\alpha]$ contains the limit of every convergent sequence in it.",
+      "cnl": "At each fixed $x$ use pointwise convergence from uniform convergence and the fact that $[y_0-\\alpha,y_0+\\alpha]$ is closed under limits of convergent sequences."
+    },
+    {
+      "id": "X22",
+      "after": "51",
+      "op": "Explain",
+      "text": "The rightmost bound $L\\lVert f_n-f\\rVert_{[-h,h]}$ tends to zero independently of $t$, so the same cutoff works at every point.",
+      "cnl": "The bound $L\\lVert f_n-f\\rVert_{[-h,h]}$ tends to zero independently of $t$, giving one cutoff for all points."
+    },
+    {
+      "id": "X23",
+      "after": "53",
+      "op": "Derive",
+      "text": "In either order the endpoints determine a subinterval of $[-h,h]$, so the uniform error bound on the whole interval remains valid there.",
+      "cnl": "For either endpoint order the subinterval lies in $[-h,h]$, so it inherits the uniform error bound."
+    },
+    {
+      "id": "X24",
+      "after": "57",
+      "op": "Explain",
+      "text": "The final equality uses the fact that the shifted sequence $f_{n+1}(x)$ has the same limit as $f_n(x)$.",
+      "cnl": "For the final equality, use that $f_{n+1}(x)$ has the same limit as $f_n(x)$."
+    },
+    {
+      "id": "X25",
+      "after": "58",
+      "op": "Explain",
+      "text": "The function $t\\mapsto F(t,f(t))$ is continuous by composition, as required for differentiation of the integral.",
+      "cnl": "By composition, $t\\mapsto F(t,f(t))$ is continuous, meeting the hypothesis for differentiating the integral."
+    },
+    {
+      "id": "X26",
+      "after": "59",
+      "op": "Derive",
+      "text": "At $x=0$ the two integration limits coincide, so the integral contributes zero.",
+      "cnl": "For $x=0$ the integration endpoints coincide and the integral equals zero."
+    },
+    {
+      "id": "X27",
+      "after": "61",
+      "op": "Derive",
+      "text": "Integrating the differential equation for $g$ with the same initial value yields $g(x)=y_0+\\int_0^x F(t,g(t))\\,dt$.",
+      "cnl": "Integrate the equation for $g$ with the same initial value to obtain $g(x)=y_0+\\int_0^x F(t,g(t))\\,dt$."
+    },
+    {
+      "id": "X28",
+      "after": "65",
+      "op": "Explain",
+      "text": "The same Lipschitz estimate applies to $f$ and $g$ because both functions take their values in $J$.",
+      "cnl": "Apply the same Lipschitz estimate to $f$ and $g$ since both take values in $J$."
+    },
+    {
+      "id": "X29",
+      "after": "67",
+      "op": "Derive",
+      "text": "Rearranging gives $(1-C)\\lVert f-g\\rVert_{[-h,h]}\\le0$, with a positive first factor and a nonnegative second factor.",
+      "cnl": "Rewrite the inequality as $(1-C)\\lVert f-g\\rVert_{[-h,h]}\\le0$, where the first factor is positive and the second is nonnegative."
+    },
+    {
+      "id": "X30",
+      "after": "68",
+      "op": "Derive",
+      "text": "For each $x\\in[-h,h]$, the difference satisfies $0\\le |f(x)-g(x)|\\le\\lVert f-g\\rVert_{[-h,h]}=0$.",
+      "cnl": "For every $x\\in[-h,h]$, bound the absolute difference by $0\\le |f(x)-g(x)|\\le\\lVert f-g\\rVert_{[-h,h]}=0$."
+    }
+  ]
 }

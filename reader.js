@@ -2,14 +2,18 @@
 const $ = id => document.getElementById(id);
 const levels = {U:'Undergraduate', G:'Graduate', R:'Research'};
 const kinds = {source:'Source text', reconstruction:'Independent reconstruction', adaptation:'Adaptation', sketch:'Proof sketch'};
-const modes = {text:'Natural Language', cnl:'Controlled Natural Language', lean:'Lean Human Proofs'};
-const pilots = ['U03','U08','U01'];
+const modes=Alignment.modes;
+const transcriptions = ['U03','U08'];
+let hoveredPart=null;
 let catalog, vocab, entry, proof, defs, selected=-1, hover=-1, request=0;
 const views = ['text','cnl'];
-const saved = [null,null];
+const params=new URLSearchParams(location.search);
+for(const [i,name] of ['left','right'].entries()){
+  if(Object.hasOwn(modes,params.get(name)))views[i]=params.get(name);
+}
 const escapeHTML = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const json = async path => {
-  const response = await fetch(path+'?v=3');
+  const response = await fetch(path+'?v=4');
   if (!response.ok) throw new Error(path+' · '+response.status);
   return response.json();
 };
@@ -33,67 +37,64 @@ function list(){
     (!$('level').value||x.id[0]===$('level').value) &&
     (!$('topic').value||x.topic===$('topic').value) &&
     (!$('length').value||($('length').value==='short')===(x.length<=4)) &&
-    (!$('pilots').checked||pilots.includes(x.id)) &&
+    (!$('pilots').checked||transcriptions.includes(x.id)) &&
     q.every(word=>clean(Object.values(x).join(' ')).includes(word)));
   $('count').textContent=items.length+' of '+catalog.length;
   $('results').innerHTML=Object.entries(levels).map(([k,name])=>{
     const group=items.filter(x=>x.id[0]===k);
     if(!group.length)return '';
     return '<div class="group">'+name+' · '+group.length+'</div>'+group.map(x=>
-      '<a class="item" href="#'+x.id+'" '+(entry?.id===x.id?'aria-current="page"':'')+'><div><b>'+x.id+'</b>'+x.topic+' · '+x.length+(x.length===1?' page':' pages')+(pilots.includes(x.id)?'<em>CNL</em>':'')+'</div><strong>'+escapeHTML(x.title)+'</strong></a>').join('');
+      '<a class="item" href="#'+x.id+'" '+(entry?.id===x.id?'aria-current="page"':'')+'><div><b>'+x.id+'</b>'+x.topic+' · '+x.length+(x.length===1?' page':' pages')+(transcriptions.includes(x.id)?'<em>Source</em>':'')+'</div><strong>'+escapeHTML(x.title)+'</strong></a>').join('');
   }).join('') || '<div class="empty">No matches. Try another term or reset the filters.</div>';
 }
 function meta(){
   const x=entry;
   $('meta').innerHTML='<div class="headrow"><span class="id">'+x.id+'</span><span class="level">'+levels[x.id[0]]+' ·</span>'+x.topic+' · '+pageLabel(x)+ext(x.url,'Original PDF')+'</div><h1>'+escapeHTML(x.title)+'</h1><div class="source"><span>'+escapeHTML(x.author+' · '+x.source+' · '+x.section)+'</span><button id="about">Source &amp; tags +</button></div>';
   $('about').onclick=()=>$('info').showModal();
-  $('details').innerHTML='<h2>'+x.id+' · '+escapeHTML(x.title)+'</h2><p>'+escapeHTML(x.author+' · '+x.source)+'</p><p>'+escapeHTML(pageLabel(x)+' · '+x.section)+'</p><p>'+ext(x.url,'Original PDF')+(proof.tex?'　'+ext(proof.tex,'Author’s TeX'):'')+'</p><h3>Statement</h3><p>'+typeset(x.statement)+'</p><h3>What to tag</h3><p>'+escapeHTML(x.tag)+'</p><h3>'+kinds[proof.kind]+'</h3><p>'+escapeHTML(proof.credit).replace(/https:\/\/creativecommons.org\/licenses\/[\w./-]+/g,url=>ext(url,'License'))+'</p><h3>Imported results and prerequisites</h3><ul>'+proof.imports.map(t=>'<li>'+typeset(t)+'</li>').join('')+'</ul><p class="fine">Lengths count inclusive printed pages, including supporting results. Segmentation is provisional. No Lean translation has been checked.</p>';
+  $('details').innerHTML='<h2>'+x.id+' · '+escapeHTML(x.title)+'</h2><p>'+escapeHTML(x.author+' · '+x.source)+'</p><p>'+escapeHTML(pageLabel(x)+' · '+x.section)+'</p><p>'+ext(x.url,'Original PDF')+(proof.tex?'　'+ext(proof.tex,'Author’s TeX'):'')+'</p><h3>Statement</h3><p>'+typeset(x.statement)+'</p><h3>What to tag</h3><p>'+escapeHTML(x.tag)+'</p><h3>'+kinds[proof.kind]+'</h3><p>'+escapeHTML(proof.credit).replace(/https:\/\/creativecommons.org\/licenses\/[\w./-]+/g,url=>ext(url,'License'))+'</p><h3>Imported results and prerequisites</h3><ul>'+proof.imports.map(t=>'<li>'+typeset(t)+'</li>').join('')+'</ul><p class="fine">Lengths count inclusive printed pages, including supporting results. Controlled English is manually aligned. Expanded views add editorial reasoning in green. The formal grammar covers a subset of the corpus. No Lean translation has been checked.</p>';
   document.title=x.id+' · '+x.title+' — Controlled Natural Language';
 }
-function has(key){return proof.steps.every(s=>Boolean(s[key]));}
+const expanded=i=>Boolean(modes[views[i]].expanded);
+const visibleSteps=()=>Alignment.project(proof,expanded(0)||expanded(1)?'expanded':'text');
+const corresponding=(i,k)=>Alignment.counterpart(proof,k,views[i]);
+const units=i=>[...$('paper'+i).querySelectorAll('.unit')];
+const item=(i,k)=>$('paper'+i).querySelector('[data-i="'+corresponding(i,k)+'"]');
+
 function pane(i){
-  const key=views[i], available=has(key);
-  const label=available?({text:kinds[proof.kind],cnl:'CNL pilot',lean:'Unverified outline'})[key]:'Unavailable';
-  const options=Object.entries(modes).map(([k,name])=>'<option value="'+k+'" '+(k===key?'selected':'')+'>'+name+'</option>').join('');
-  const panel=$('pane'+i);
-  panel.innerHTML='<div class="panehead"><select aria-label="'+(i?'Right':'Left')+' representation" id="view'+i+'">'+options+'</select><small>'+label+'</small></div><div class="paper" tabindex="0" id="paper'+i+'" aria-label="'+(i?'Right':'Left')+' proof"></div>';
+  const mode=modes[views[i]], key=mode.field;
+  const label=kinds[proof.kind];
+  const options=Object.entries(modes).map(([k,m])=>
+    '<option value="'+k+'" '+(k===views[i]?'selected':'')+'>'+m.title+'</option>').join('');
+  const side=i?'Right':'Left';
+  const note=mode.expanded?'<span class="legend">+'+proof.insertions.length+' insertions</span>':'';
+  $('pane'+i).innerHTML='<div class="panehead"><select aria-label="'+side+' representation" id="view'+i+'">'+options+'</select><small>'+label+note+'</small></div><div class="paper" tabindex="0" id="paper'+i+'" aria-label="'+side+' proof"></div>';
   const paper=$('paper'+i);
-  if(!available){
-    paper.innerHTML='<div class="empty" style="font:14px/1.6 system-ui"><h3>'+modes[key]+'</h3><p>This document has no '+(key==='cnl'?'aligned CNL text':'Lean Human Proofs rendering')+' yet.</p><p class="focus">What to tag</p><p>'+escapeHTML(entry.tag)+'</p><button class="readnl">Read natural language</button> '+ext(entry.url,'Original PDF')+'<p>Aligned examples　<a href="#U03">U03</a> · <a href="#U08">U08</a> · <a href="#U01">U01</a></p><p class="focus">Imported results and prerequisites</p><ul>'+proof.imports.map(t=>'<li>'+typeset(t)+'</li>').join('')+'</ul></div>';
-    paper.querySelector('button').onclick=()=>switchView(i,'text');
-  } else {
-    const code=key==='lean';
-    const source=proof.kind==='source'&&key==='text';
-    function unit(s,j){
-      let text=code?escapeHTML(s[key]):typeset(s[key]);
-      if(entry.id==='U03'&&key==='text')text=text.replace('Lemma 3.3.7','<span class="lemma">Lemma 3.3.7</span>');
-      return '<span class="unit" data-i="'+j+'" data-op="'+escapeHTML(s.op)+'" data-atom="'+entry.id+'.'+s.id+'" data-sentence="'+(s.sentence||s.id)+'">'+text+'</span>';
-    }
-    const offset=proof.theoremName?1:0;
-    const heading=offset?unit(proof.steps[0],0):'';
-    const explanation=proof.commentary?unit(proof.commentary,offset+proof.statementSteps.length):'';
-    const statement=proof.statementSteps.map((s,j)=>unit(s,j+offset)).join(code?'':' ');
-    let html='';
-    if(code){
-      html='<div class="warning">Illustrative Lean-style outline only. Helper names are placeholders. This is uncompiled and has no LeanHumanProofs dependency.</div><div class="code">'+heading+statement+explanation;
-    }else{
-      const title=proof.theoremName?'<b>'+escapeHTML(proof.heading||'Theorem')+'</b> ('+heading+').':'<b>Claim.</b>';
-      html='<div class="theorem">'+title+' <i>'+statement+'</i>'+(proof.commentary?'<p class="note">'+explanation+'</p>':'')+'</div><div class="proof"><p><i>Proof.</i> ';
-    }
-    const first=offset+proof.statementSteps.length+Number(!!proof.commentary);
-    proof.steps.slice(first).forEach((s,j)=>{
-      const start=s.paragraph || (!s.sentence && j%4===0);
-      if(j&&!code)html+=start?'</p><p>':' ';
-      html+=unit(s,j+first);
-    });
-    if(key!=='lean')html+='<span class="qed">□</span></p>';
-    paper.innerHTML='<article>'+html+'</div></article>';
+  function unit(s){
+    const kind=s.after?' addition':'';
+    const extra=s.after?' data-after="'+entry.id+'.'+s.after+'"':'';
+    const parts=Alignment.sentences(s[key]);
+    let text=parts.length===1?typeset(s[key]):parts.map((part,n)=>
+      '<span data-part="'+n+'">'+typeset(part)+'</span>').join(' ');
+    if(entry.id==='U03'&&key==='text'&&!s.after)text=text.replace('Lemma 3.3.7','<span class="lemma">Lemma 3.3.7</span>');
+    return '<span class="unit'+kind+'" data-i="'+s.index+'" data-op="'+escapeHTML(s.op)+'" data-atom="'+entry.id+'.'+s.id+'" data-sentence="'+(s.sentence||s.id)+'"'+extra+'>'+text+'</span>';
   }
+  const heading=proof.theoremName?unit(proof.byId.get('N')):'';
+  const explanation=proof.commentary?unit(proof.byId.get(proof.commentary.id)):'';
+  const statement=proof.statementSteps.map(s=>unit(proof.byId.get(s.id))).join(' ');
+  const title=proof.theoremName?'<b>'+escapeHTML(proof.heading||'Theorem')+'</b> ('+heading+').':'<b>Claim.</b>';
+  let html='<div class="theorem">'+title+' <i>'+statement+'</i>'+(proof.commentary?'<p class="note">'+explanation+'</p>':'')+'</div><div class="proof"><p><i>Proof.</i> ';
+  Alignment.project(proof,views[i]).slice(proof.first).forEach((s,j)=>{
+    if(j)html+=s.breakBefore?'</p><p>':' ';
+    html+=unit(s);
+  });
+  html+='<span class="qed">□</span></p>';
+  paper.innerHTML='<article>'+html+'</div></article>';
   $('view'+i).onchange=e=>switchView(i,e.target.value);
   paper.onpointerover=e=>{
     const el=e.target.closest('.unit');
     const k=el?Number(el.dataset.i):-1;
-    if(k!==hover){hover=k;highlight();}
+    const part=e.target.closest('[data-part]')?.dataset.part??null;
+    if(k!==hover||hoveredPart!==part){hover=k;hoveredPart=part;highlight();}
   };
   paper.onpointerleave=()=>{hover=-1;highlight()};
   paper.onclick=e=>{
@@ -102,79 +103,105 @@ function pane(i){
   };
   paper.onscroll=()=>sync(i);
 }
-const units=i=>[...$('paper'+i).querySelectorAll('.unit')];
 const ymax=p=>Math.max(0,p.scrollHeight-p.clientHeight);
-function anchors(i){
+// Use only common spans as interpolation knots when one pane omits insertions.
+// Compare index IDs, never the numerical position within a particular view.
+function anchors(i,all=false){
   const p=$('paper'+i),top=p.getBoundingClientRect().top;
-  return [0,...units(i).map(el=>Math.max(0,el.getBoundingClientRect().top-top+p.scrollTop-p.clientHeight*.18)),ymax(p)];
+  const rows=[{j:-1,y:0}];
+  for(const el of units(i)){
+    if(el.dataset.after&&!all&&!(expanded(0)&&expanded(1)))continue;
+    const y=el.getBoundingClientRect().top-top+p.scrollTop-p.clientHeight*.18;
+    rows.push({j:Number(el.dataset.i),y:Math.min(ymax(p),Math.max(rows.at(-1).y,y))});
+  }
+  rows.push({j:proof.steps.length,y:ymax(p)});
+  return rows;
 }
 function anchorAt(i){
-  const p=$('paper'+i), a=anchors(i), y=p.scrollTop;
-  if(a.length<3)return saved[i];
-  if(y<=1)return {j:0,t:0};
-  if(y>=ymax(p)-1)return {j:a.length-2,t:1};
-  let j=0;
-  while(j<a.length-2&&a[j+1]<=y)j++;
-  return {j,t:(y-a[j])/Math.max(1,a[j+1]-a[j])};
+  const p=$('paper'+i),rows=anchors(i), y=p.scrollTop;
+  if(y<=1)return {j:-1,t:0};
+  if(y>=ymax(p)-1)return {j:proof.steps.length,t:0};
+  let k=0;
+  while(k<rows.length-2&&rows[k+1].y<=y)k++;
+  return {j:rows[k].j,t:(y-rows[k].y)/Math.max(1,rows[k+1].y-rows[k].y)};
 }
-function scrollToAnchor(i,anchor){
-  if(!anchor)return;
-  saved[i]=anchor;
-  const p=$('paper'+i),a=anchors(i);
-  if(a.length<3)return;
-  const {j,t}=anchor;
-  const y=j>=a.length-2&&t===1?ymax(p):a[j]+t*(a[j+1]-a[j]);
-  p.scrollTop=Math.min(ymax(p),Math.max(0,y));
+function scrollToAnchor(i,anchor,exact=false){
+  const p=$('paper'+i);
+  const rows=anchors(i,exact);
+  let {j,t}=anchor;
+  if(j>=0&&j<proof.steps.length)j=corresponding(i,j);
+  let k=rows.findIndex(r=>r.j===j);
+  if(k<0&&proof.steps[j])k=rows.findIndex(r=>r.j===proof.steps[j].anchor);
+  if(k<0)return;
+  p.scrollTop=rows[k].y+t*((rows[k+1]?.y??rows[k].y)-rows[k].y);
   p.ignoreAt=p.scrollTop;
 }
 function sync(i){
   const p=$('paper'+i);
-  if(Math.abs(p.scrollTop-p.ignoreAt)<1||!p.querySelector('.unit')||!p.clientHeight)return;
+  if(Math.abs(p.scrollTop-p.ignoreAt)<1||!p.clientHeight)return;
   p.ignoreAt=undefined;
-  const a=saved[i]=anchorAt(i);
-  scrollToAnchor(1-i,a);
+  scrollToAnchor(1-i,anchorAt(i));
 }
 function switchView(i,key){
-  const a=anchorAt(i)||anchorAt(1-i);
-  views[i]=key;hover=-1;pane(i);highlight();scrollToAnchor(i,a);
+  const pos=anchorAt(i);
+  views[i]=key;hover=-1;
+  if(selected>=0&&!expanded(0)&&!expanded(1)&&proof.steps[selected].after){
+    selected=proof.steps[selected].anchor;
+    history.replaceState(null,'','#'+entry.id+'.'+proof.steps[selected].id);
+  }
+  pane(i);highlight();scrollToAnchor(i,pos);
   if(selected>=0)reveal(i,selected);
 }
 function highlight(){
   const k=hover>=0?hover:selected;
   const s=proof.steps[k], mark=$('atoms').checked;
   $('panes').classList.toggle('mark',mark);
-  document.querySelectorAll('.unit').forEach(el=>{
-    const index=Number(el.dataset.i);
-    const same=!!s&&el.dataset.sentence===(s.sentence||s.id);
-    const statement=!!s&&s.id.startsWith('T');
-    el.classList.toggle('context',!mark&&statement&&same&&index!==k);
-    el.classList.toggle('active',!!s&&(mark||statement?index===k:same));
-    el.classList.toggle('chosen',index===selected&&mark);
-  });
-  $('position').textContent=(k>=0?k+1:'–')+' / '+proof.steps.length;
-  $('prev').disabled=selected<=0;$('next').disabled=selected>=proof.steps.length-1;
-  $('status').textContent=s?entry.id+'.'+s.id+' · '+(s.sentence?'S'+s.sentence+' · ':'')+s.op:'Hover to compare · Click to inspect';
+  for(const i of [0,1]){
+    const target=corresponding(i,k);
+    const match=proof.steps[target];
+    const chosen=corresponding(i,selected);
+    for(const el of units(i)){
+      const index=Number(el.dataset.i),unit=proof.steps[index];
+      const same=!!match&&el.dataset.sentence===(match.sentence||match.id);
+      const atomic=mark||!!s?.after||!!match?.id.startsWith('T');
+      el.classList.toggle('context',!mark&&atomic&&same&&index!==target&&!s?.after);
+      const partial=!mark&&hover>=0&&hoveredPart!==null&&index===target;
+      el.classList.toggle('active',!partial&&(atomic?index===target:same));
+      for(const part of el.querySelectorAll('[data-part]')){
+        part.classList.toggle('active',partial&&part.dataset.part===hoveredPart);
+      }
+      el.classList.toggle('chosen',index===chosen&&mark);
+      el.classList.toggle('related',!!s&&!s.after&&unit.after===s.id&&!expanded(1-i));
+    }
+  }
+  const shown=visibleSteps(),pos=shown.indexOf(s);
+  $('position').textContent=(pos>=0?pos+1:'–')+' / '+shown.length;
+  $('prev').disabled=selected<0||shown[0]?.index===selected;
+  $('next').disabled=selected===shown.at(-1)?.index;
+  $('status').textContent=s?entry.id+'.'+s.id+' · '+(s.after?'After '+s.after+' · ':s.sentence?'S'+s.sentence+' · ':'')+s.op:'Hover to compare · Click to inspect';
   if(!mark)return;
   const active=s||proof.steps[0];
   const id=entry.id+'.'+active.id;
-  const expansion=active.expansion?'<div class="hint"><b>Optional expansion</b> '+typeset(active.expansion)+'</div>':'';
   const hint=active.hint?'<div class="hint"><b>Optional search hint</b> “'+typeset(active.hint.wording)+'” <span>· No added assumption or goal</span></div>':'';
-  $('inspector').innerHTML='<div class="inspecthead"><b>'+id+'</b><strong>'+escapeHTML(active.op)+'</strong><span>'+(/^[NTE]/.test(active.id)?'Statement':'Proof · S'+(active.sentence||active.id))+'</span><span class="fineprint">· Proposed segmentation, unverified</span><span class="spacer"></span><a href="#'+id+'">Permalink</a></div><div class="parallel"><div><small>'+kinds[proof.kind]+'</small>'+typeset(active.text)+'</div>'+(active.cnl?'<div><small>Controlled Natural Language</small>'+typeset(active.cnl)+'</div>':'')+'</div>'+hint+expansion;
+  const links=proof.byParent.get(active.id)||[];
+  const context=active.after?'Insertion after <a href="#'+entry.id+'.'+active.after+'">'+entry.id+'.'+active.after+'</a>':/^[NTE]/.test(active.id)?'Statement':'Proof · S'+(active.sentence||active.id);
+  const expansion=links.length?'<div class="hint"><b>Inspect insertions</b> '+links.map(t=>'<a href="#'+entry.id+'.'+t.id+'">'+t.id+' '+escapeHTML(t.op)+'</a>').join(' · ')+'</div>':active.expansion?'<div class="hint"><b>Optional expansion</b> '+typeset(active.expansion)+'</div>':'';
+  $('inspector').innerHTML='<div class="inspecthead"><b>'+id+'</b><strong>'+escapeHTML(active.op)+'</strong><span>'+context+'</span><span class="fineprint">· Proposed, unverified</span><span class="spacer"></span><a href="#'+id+'">Permalink</a></div><div class="parallel"><div><small>'+(active.after?'Editorial insertion':kinds[proof.kind])+'</small>'+typeset(active.text)+'</div><div><small>Controlled English</small>'+typeset(active.cnl)+'</div></div>'+hint+expansion;
 }
 function showAtoms(on){
   $('atoms').checked=on;
   $('inspector').hidden=!on;
   if(on&&selected<0){
-    const first=units(0).length?0:1;
-    selected=Math.max(0,(anchorAt(first)?.j||1)-1);
+    const j=anchorAt(0).j;
+    selected=Math.max(0,Math.min(j,proof.steps.length-1));
   }
   if(!on){selected=-1;hover=-1;history.replaceState(null,'','#'+entry.id);}
   highlight();
 }
 function reveal(i,k){
-  const el=units(i)[k];if(!el)return;
+  const el=item(i,k);if(!el)return;
   const p=$('paper'+i),box=p.getBoundingClientRect(),r=el.getBoundingClientRect();
-  if(r.top<box.top||r.bottom>box.bottom)scrollToAnchor(i,{j:k+1,t:0});
+  if(r.top<box.top||r.bottom>box.bottom)scrollToAnchor(i,{j:k,t:0},true);
 }
 function selectAtom(k,move=true){
   if(!proof.steps[k])return;
@@ -182,6 +209,12 @@ function selectAtom(k,move=true){
   showAtoms(true);
   history.replaceState(null,'','#'+entry.id+'.'+proof.steps[k].id);
   if(move){reveal(0,k);reveal(1,k);}
+}
+function advance(direction){
+  const sequence=visibleSteps();
+  const pos=sequence.findIndex(s=>s.index===selected);
+  const next=sequence[pos+direction];
+  if(next)selectAtom(next.index);
 }
 function dictionary(){
   const x=entry, words=[...defs];
@@ -210,17 +243,19 @@ async function route(){
   if(entry?.id!==x.id){
     const data=await Promise.all([json('proofs/'+x.id+'.json'),json('definitions/'+x.id+'.json')]);
     if(current!==request)return;
-    entry=x;[proof,defs]=data;hover=selected=-1;saved.fill(null);
-    const name=proof.theoremName;
-    const heading=name?[{id:'N',op:'Theorem name',text:name,cnl:name,lean:'-- '+name}]:[];
-    proof.steps=[...heading,...proof.statementSteps,...(proof.commentary?[proof.commentary]:[]),...proof.steps];
+    entry=x;proof=Alignment.prepare(data[0]);defs=data[1];hover=selected=-1;
     meta();list();dictionary();
     $('panes').innerHTML='<section id="pane0" class="pane"></section><section id="pane1" class="pane"></section>';
     pane(0);pane(1);
     $('results').querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
   }
   const k=proof.steps.findIndex(s=>s.id===atom);
-  if(k>=0){toggle(false);selectAtom(k);document.fonts.ready.then(()=>{if(current===request){reveal(0,k);reveal(1,k)}});}
+  if(k>=0){
+    toggle(false);
+    if(proof.steps[k].after&&!expanded(0)&&!expanded(1)){
+      views[0]='expanded';views[1]='expandedCnl';pane(0);pane(1);
+    }
+    selectAtom(k);document.fonts.ready.then(()=>{if(current===request){reveal(0,k);reveal(1,k)}});}
   else{selected=hover=-1;showAtoms($('atoms').checked);}
 }
 async function start(){
@@ -234,10 +269,10 @@ async function start(){
   $('results').onclick=e=>{if(e.target.closest('a')&&innerWidth<=1000)document.body.classList.remove('compact')};
   $('document').onclick=()=>toggle(false);$('definitions').onclick=()=>toggle(true);
   $('atoms').onchange=e=>showAtoms(e.target.checked);
-  $('prev').onclick=()=>selectAtom(selected-1);$('next').onclick=()=>selectAtom(selected+1);
+  $('prev').onclick=()=>advance(-1);$('next').onclick=()=>advance(1);
   document.onkeydown=e=>{
     if($('info').open||$('workspace').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.altKey||e.ctrlKey)return;
-    if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();selectAtom(selected+(e.key==='ArrowRight'?1:-1));}
+    if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();advance(e.key==='ArrowRight'?1:-1);}
     if(e.key==='Escape'){showAtoms(false);if(innerWidth<=1000)document.body.classList.remove('compact');}
   };
   window.onhashchange=()=>route().catch(fail);

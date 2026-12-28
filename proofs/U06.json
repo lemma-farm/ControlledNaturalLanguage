@@ -9,72 +9,86 @@
     {
       "id": "01",
       "op": "Explain",
-      "text": "Bill is a statue occupying one cell of a square courtyard. We want to tile all the other cells with L-shaped tiles."
+      "text": "Bill is a statue occupying one cell of a square courtyard. We want to tile all the other cells with L-shaped tiles.",
+      "cnl": "The statue Bill occupies one cell of a square courtyard. The goal is to cover all remaining cells with L-shaped tiles."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "First attempt. Let $P(n)$ assert that a $2^n\\times2^n$ courtyard can be tiled around Bill in a central square."
+      "text": "First attempt. Let $P(n)$ assert that a $2^n\\times2^n$ courtyard can be tiled around Bill in a central square.",
+      "cnl": "First attempt. Let $P(n)$ mean that a $2^n\\times2^n$ courtyard admits a tiling around Bill in a central square."
     },
     {
       "id": "03",
       "op": "Derive",
-      "text": "The base case $P(0)$ holds because Bill fills the whole courtyard."
+      "text": "The base case $P(0)$ holds because Bill fills the whole courtyard.",
+      "cnl": "The base case $P(0)$ holds since Bill occupies the entire courtyard."
     },
     {
       "id": "04",
       "op": "Assume",
-      "text": "Suppose $P(n)$ holds."
+      "text": "Suppose $P(n)$ holds.",
+      "cnl": "Assume $P(n)$ holds."
     },
     {
       "id": "05",
       "op": "Explain",
-      "text": "Dividing the larger courtyard into four quadrants puts its central squares at corners of the smaller courtyards."
+      "text": "Dividing the larger courtyard into four quadrants puts its central squares at corners of the smaller courtyards.",
+      "cnl": "When the larger courtyard is divided into four quadrants, its central squares lie at corners of the smaller courtyards."
     },
     {
       "id": "06",
       "op": "Gap",
-      "text": "The hypothesis only promises central holes. It gives no general way to tile around a corner hole, so this attempt stops here."
+      "text": "The hypothesis only promises central holes. It gives no general way to tile around a corner hole, so this attempt stops here.",
+      "cnl": "The hypothesis covers only central holes. It supplies no general tiling for a corner hole, so the first attempt ends here."
     },
     {
       "id": "07",
       "op": "Define",
-      "text": "Successful attempt. Let $Q(n)$ say that for every location of Bill in a $2^n\\times2^n$ courtyard, there exists a tiling of the remainder."
+      "text": "Successful attempt. Let $Q(n)$ say that for every location of Bill in a $2^n\\times2^n$ courtyard, there exists a tiling of the remainder.",
+      "cnl": "Successful attempt. Let $Q(n)$ assert that for each location of Bill in a $2^n\\times2^n$ courtyard, the remaining cells admit a tiling."
     },
     {
       "id": "08",
       "op": "Derive",
-      "text": "For $n=0$, the empty tiling covers everything left after Bill takes the only square."
+      "text": "For $n=0$, the empty tiling covers everything left after Bill takes the only square.",
+      "cnl": "If $n=0$, the empty tiling covers the remainder after Bill occupies the only square."
     },
     {
       "id": "09",
       "op": "Assume",
-      "text": "Assume $Q(n)$ for some $n\\ge0$."
+      "text": "Assume $Q(n)$ for some $n\\ge0$.",
+      "cnl": "Suppose $Q(n)$ holds for some $n\\ge0$."
     },
     {
       "id": "10",
       "op": "Fix",
-      "text": "Consider any location of Bill in a $2^{n+1}\\times2^{n+1}$ courtyard."
+      "text": "Consider any location of Bill in a $2^{n+1}\\times2^{n+1}$ courtyard.",
+      "cnl": "Fix an arbitrary location of Bill in a $2^{n+1}\\times2^{n+1}$ courtyard."
     },
     {
       "id": "11",
       "op": "Define",
-      "text": "Divide the courtyard into four quadrants, each $2^n\\times2^n$."
+      "text": "Divide the courtyard into four quadrants, each $2^n\\times2^n$.",
+      "cnl": "Partition the courtyard into four quadrants of size $2^n\\times2^n$ each."
     },
     {
       "id": "12",
       "op": "Choose",
-      "text": "Identify the unique quadrant containing Bill."
+      "text": "Identify the unique quadrant containing Bill.",
+      "cnl": "Choose the unique quadrant that contains Bill."
     },
     {
       "id": "13",
       "op": "Choose",
-      "text": "Place a temporary Bill in each of the three central squares lying outside this quadrant."
+      "text": "Place a temporary Bill in each of the three central squares lying outside this quadrant.",
+      "cnl": "Put a temporary Bill in each of the three central squares outside this quadrant."
     },
     {
       "id": "14",
       "op": "Derive",
-      "text": "Each quadrant now has exactly one occupied square."
+      "text": "Each quadrant now has exactly one occupied square.",
+      "cnl": "There is now exactly one occupied square in each quadrant."
     },
     {
       "id": "15",
@@ -83,44 +97,131 @@
       "hint": {
         "wording": "By $Q(n)$",
         "field": "text"
-      }
+      },
+      "cnl": "By $Q(n)$, tile the remaining cells of each quadrant independently."
     },
     {
       "id": "16",
       "op": "Derive",
-      "text": "The three temporary statues occupy all but one square of the central $2\\times2$ block."
+      "text": "The three temporary statues occupy all but one square of the central $2\\times2$ block.",
+      "cnl": "The three temporary statues fill all but one square of the central $2\\times2$ block."
     },
     {
       "id": "17",
       "op": "Apply",
-      "text": "Replace those three statues with a single L-shaped tile."
+      "text": "Replace those three statues with a single L-shaped tile.",
+      "cnl": "Replace the three temporary statues by one L-shaped tile."
     },
     {
       "id": "18",
       "op": "Conclude",
-      "text": "The four tilings and the added tile cover every square exactly once except Bill’s, proving $Q(n+1)$."
+      "text": "The four tilings and the added tile cover every square exactly once except Bill’s, proving $Q(n+1)$.",
+      "cnl": "Together the four tilings and the added tile cover each square exactly once except Bill’s, establishing $Q(n+1)$."
     },
     {
       "id": "19",
       "op": "Conclude",
-      "text": "Induction gives $Q(n)$ for every $n\\ge0$."
+      "text": "Induction gives $Q(n)$ for every $n\\ge0$.",
+      "cnl": "By induction, $Q(n)$ holds for all $n\\ge0$."
     },
     {
       "id": "20",
       "op": "Apply",
-      "text": "Taking Bill’s location to be a central square yields the desired $P(n)$."
+      "text": "Taking Bill’s location to be a central square yields the desired $P(n)$.",
+      "cnl": "Choosing a central square for Bill gives the required $P(n)$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "A square of side $2^n$ with a central cell removed"
+      "text": "A square of side $2^n$ with a central cell removed",
+      "cnl": "Each square of side $2^n$ with one central cell removed"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "can be tiled by L-trominoes."
+      "text": "can be tiled by L-trominoes.",
+      "cnl": "admits a tiling by L-trominoes."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "02",
+      "op": "Explain",
+      "text": "At positive $n$, the courtyard has even side length, so four cells share the center as a vertex.",
+      "cnl": "For positive $n$, the side length is even, so the center is a common vertex of four cells."
+    },
+    {
+      "id": "X02",
+      "after": "05",
+      "op": "Explain",
+      "text": "For example, the inner corner of a $4\\times4$ quadrant is outside its own central $2\\times2$ block.",
+      "cnl": "In a $4\\times4$ quadrant, for example, the inner corner lies outside the central $2\\times2$ block of that quadrant."
+    },
+    {
+      "id": "X03",
+      "after": "06",
+      "op": "Explain",
+      "text": "The failure concerns the induction step and does not disprove $P(n)$.",
+      "cnl": "This failure of the induction step does not refute $P(n)$."
+    },
+    {
+      "id": "X04",
+      "after": "07",
+      "op": "Derive",
+      "text": "In particular, $Q(n)$ implies $P(n)$ because a central location is among the allowed choices.",
+      "cnl": "Thus $Q(n)$ implies $P(n)$ since the permitted locations include a central location."
+    },
+    {
+      "id": "X05",
+      "after": "11",
+      "op": "Derive",
+      "text": "Halving each side gives $2^{n+1}/2=2^n$, so every quadrant has the size required by the induction hypothesis.",
+      "cnl": "Since $2^{n+1}/2=2^n$ after halving each side, each quadrant has the size required by the induction hypothesis."
+    },
+    {
+      "id": "X06",
+      "after": "12",
+      "op": "Explain",
+      "text": "The four central cells have one representative in each quadrant, regardless of where Bill stands.",
+      "cnl": "Each quadrant contains one of the four central cells for every location of Bill."
+    },
+    {
+      "id": "X07",
+      "after": "14",
+      "op": "Derive",
+      "text": "The quadrant containing Bill needs no temporary statue, and each other quadrant has exactly one such statue.",
+      "cnl": "Use no temporary statue in Bill’s quadrant and exactly one in every other quadrant."
+    },
+    {
+      "id": "X08",
+      "after": "15",
+      "op": "Derive",
+      "text": "The four partial tilings cannot overlap because the quadrants share no cells.",
+      "cnl": "Since the quadrants are disjoint in cells, the four partial tilings are disjoint."
+    },
+    {
+      "id": "X09",
+      "after": "16",
+      "op": "Derive",
+      "text": "Removing any one cell from a $2\\times2$ block leaves an L-tromino in some orientation.",
+      "cnl": "A $2\\times2$ block with any one cell removed is an L-tromino in some orientation."
+    },
+    {
+      "id": "X10",
+      "after": "17",
+      "op": "Derive",
+      "text": "Only the temporarily reserved cells receive the new tile, so it avoids both Bill and all tiles already placed.",
+      "cnl": "The new tile occupies exactly the temporary cells and hence avoids Bill and all previous tiles."
+    },
+    {
+      "id": "X11",
+      "after": "18",
+      "op": "Explain",
+      "text": "The location fixed at the start of the step was arbitrary, as the universal quantifier in $Q(n+1)$ requires.",
+      "cnl": "The initial location was arbitrary, as required for the universal claim in $Q(n+1)$."
     }
   ]
 }

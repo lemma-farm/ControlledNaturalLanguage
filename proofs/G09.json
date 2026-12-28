@@ -11,219 +11,341 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Fix a reduced cohomology theory $h^*$ on pointed CW complexes."
+      "text": "Fix a reduced cohomology theory $h^*$ on pointed CW complexes.",
+      "cnl": "Let $h^*$ be a reduced cohomology theory on pointed CW complexes."
     },
     {
       "id": "02",
       "op": "Restrict",
-      "text": "For now work on connected complexes in a single degree, writing $F=h^n$."
+      "text": "For now work on connected complexes in a single degree, writing $F=h^n$.",
+      "cnl": "First restrict to connected complexes and one degree, and write $F=h^n$."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "For a pointed connected complex $K$ and $u\\in F(K)$, put $T_u([f])=f^*u$ for based maps $f:X\\to K$."
+      "text": "For a pointed connected complex $K$ and $u\\in F(K)$, put $T_u([f])=f^*u$ for based maps $f:X\\to K$.",
+      "cnl": "Given a pointed connected complex $K$ and $u\\in F(K)$, define $T_u([f])=f^*u$ on based maps $f:X\\to K$."
     },
     {
       "id": "04",
       "op": "Explain",
-      "text": "On suspensions this map preserves addition. The pinch map adds the two wedge components in cohomology, since each projection after pinching is homotopic to the identity."
+      "text": "On suspensions this map preserves addition. The pinch map adds the two wedge components in cohomology, since each projection after pinching is homotopic to the identity.",
+      "cnl": "For a suspension, this map is additive. Indeed, the pinch map adds the two wedge components in cohomology because each projection composed with the pinch map is homotopic to the identity."
     },
     {
       "id": "05",
       "op": "Choose",
-      "text": "Start with any connected pointed CW complex $Z$ and any $z\\in F(Z)$."
+      "text": "Start with any connected pointed CW complex $Z$ and any $z\\in F(Z)$.",
+      "cnl": "Take an arbitrary connected pointed CW complex $Z$ and an arbitrary $z\\in F(Z)$."
     },
     {
       "id": "06",
       "op": "Construct",
-      "text": "Form $K_1$ by adjoining at the basepoint one circle for every element of $F(S^1)$."
+      "text": "Form $K_1$ by adjoining at the basepoint one circle for every element of $F(S^1)$.",
+      "cnl": "Construct $K_1$ by attaching one circle at the basepoint for each element of $F(S^1)$."
     },
     {
       "id": "07",
       "op": "Choose",
-      "text": "Use the wedge axiom to choose $u_1$ restricting to $z$ on $Z$ and to the specified element on each circle."
+      "text": "Use the wedge axiom to choose $u_1$ restricting to $z$ on $Z$ and to the specified element on each circle.",
+      "cnl": "By the wedge axiom choose $u_1$ with restriction $z$ to $Z$ and the prescribed restriction to each circle."
     },
     {
       "id": "08",
       "op": "Derive",
-      "text": "Then $T_{u_1}$ is onto on $\\pi_1$, by the circle inclusions."
+      "text": "Then $T_{u_1}$ is onto on $\\pi_1$, by the circle inclusions.",
+      "cnl": "By the inclusions of the circles, $T_{u_1}$ is surjective on $\\pi_1$."
     },
     {
       "id": "09",
       "op": "Assume",
-      "text": "Suppose $T_{u_m}$ is bijective on spheres of positive dimension below $m$ and onto in dimension $m$."
+      "text": "Suppose $T_{u_m}$ is bijective on spheres of positive dimension below $m$ and onto in dimension $m$.",
+      "cnl": "Assume $T_{u_m}$ is bijective on all positive-dimensional spheres of dimension less than $m$ and surjective in dimension $m$."
     },
     {
       "id": "10",
       "op": "Choose",
-      "text": "For each element of its kernel on $\\pi_m$, choose a representing map $S^m\\to K_m$."
+      "text": "For each element of its kernel on $\\pi_m$, choose a representing map $S^m\\to K_m$.",
+      "cnl": "For every kernel element on $\\pi_m$ choose a map $S^m\\to K_m$ representing that element."
     },
     {
       "id": "11",
       "op": "Construct",
-      "text": "Attach an $(m+1)$-cell along each chosen map, obtaining $C$."
+      "text": "Attach an $(m+1)$-cell along each chosen map, obtaining $C$.",
+      "cnl": "Attach one $(m+1)$-cell by each chosen map and call the resulting complex $C$."
     },
     {
       "id": "12",
       "op": "Extend",
-      "text": "Exactness for the mapping cone extends $u_m$ to $C$, since its pullback along the wedge of attaching maps vanishes."
+      "text": "Exactness for the mapping cone extends $u_m$ to $C$, since its pullback along the wedge of attaching maps vanishes.",
+      "cnl": "By mapping-cone exactness, $u_m$ extends to $C$ because its pullback by the wedge of the attaching maps is zero."
     },
     {
       "id": "13",
       "op": "Construct",
-      "text": "Make $K_{m+1}$ by wedging onto $C$ one $(m+1)$-sphere for each element of $F(S^{m+1})$."
+      "text": "Make $K_{m+1}$ by wedging onto $C$ one $(m+1)$-sphere for each element of $F(S^{m+1})$.",
+      "cnl": "Construct $K_{m+1}$ from $C$ by adjoining at the basepoint one $(m+1)$-sphere for every element of $F(S^{m+1})$."
     },
     {
       "id": "14",
       "op": "Choose",
-      "text": "Use the wedge axiom again to extend the class to $u_{m+1}$ with the prescribed sphere values."
+      "text": "Use the wedge axiom again to extend the class to $u_{m+1}$ with the prescribed sphere values.",
+      "cnl": "By the wedge axiom extend the class to $u_{m+1}$ with those values on the spheres."
     },
     {
       "id": "15",
       "op": "Derive",
-      "text": "Cellular approximation preserves $\\pi_i$ for $i<m$ and makes $\\pi_m(K_m)\\to\\pi_m(K_{m+1})$ surjective."
+      "text": "Cellular approximation preserves $\\pi_i$ for $i<m$ and makes $\\pi_m(K_m)\\to\\pi_m(K_{m+1})$ surjective.",
+      "cnl": "By cellular approximation, the inclusion preserves $\\pi_i$ whenever $i<m$ and makes $\\pi_m(K_m)\\to\\pi_m(K_{m+1})$ onto."
     },
     {
       "id": "16",
       "op": "Derive",
-      "text": "Any new kernel element in dimension $m$ lifts to an old kernel element, which now bounds an attached cell."
+      "text": "Any new kernel element in dimension $m$ lifts to an old kernel element, which now bounds an attached cell.",
+      "cnl": "In dimension $m$ every kernel element at the new stage lifts to a kernel element at the old stage that bounds an attached cell."
     },
     {
       "id": "17",
       "op": "Conclude",
-      "text": "Thus $T_{u_{m+1}}$ is bijective through dimension $m$ and onto in dimension $m+1$."
+      "text": "Thus $T_{u_{m+1}}$ is bijective through dimension $m$ and onto in dimension $m+1$.",
+      "cnl": "Therefore $T_{u_{m+1}}$ is bijective up to and including dimension $m$ and surjective in dimension $m+1$."
     },
     {
       "id": "18",
       "op": "Define",
-      "text": "Let $K=\\bigcup_m K_m$ with its CW topology."
+      "text": "Let $K=\\bigcup_m K_m$ with its CW topology.",
+      "cnl": "Take $K=\\bigcup_m K_m$ and equip the union with its CW topology."
     },
     {
       "id": "19",
       "op": "Construct",
-      "text": "Split the reduced mapping telescope of the inclusions into its odd and even cylinders."
+      "text": "Split the reduced mapping telescope of the inclusions into its odd and even cylinders.",
+      "cnl": "Separate the reduced mapping telescope of the inclusions into the union of odd cylinders and the union of even cylinders."
     },
     {
       "id": "20",
       "op": "Choose",
-      "text": "On each half use the wedge axiom to assemble the classes $u_m$ from the cylinder bases."
+      "text": "On each half use the wedge axiom to assemble the classes $u_m$ from the cylinder bases.",
+      "cnl": "On each union apply the wedge axiom to combine the classes $u_m$ on the bases of its cylinders."
     },
     {
       "id": "21",
       "op": "Apply",
-      "text": "The two classes agree on the overlaps, so Mayer–Vietoris gives a class on the telescope."
+      "text": "The two classes agree on the overlaps, so Mayer–Vietoris gives a class on the telescope.",
+      "cnl": "Since the two classes coincide on their intersection, apply Mayer–Vietoris to obtain a class on the telescope."
     },
     {
       "id": "22",
       "op": "Transfer",
-      "text": "Transport this class to $u\\in F(K)$ along the telescope equivalence."
+      "text": "Transport this class to $u\\in F(K)$ along the telescope equivalence.",
+      "cnl": "Transfer the telescope class to $u\\in F(K)$ by the telescope equivalence."
     },
     {
       "id": "23",
       "op": "Derive",
-      "text": "Since later cells do not change a fixed $\\pi_i$ after stage $i+1$, $T_u$ is bijective on every positive-dimensional sphere."
+      "text": "Since later cells do not change a fixed $\\pi_i$ after stage $i+1$, $T_u$ is bijective on every positive-dimensional sphere.",
+      "cnl": "For each $\\pi_i$ the group is unchanged beyond stage $i+1$, so $T_u$ is bijective on every sphere of positive dimension."
     },
     {
       "id": "24",
       "op": "Fix",
-      "text": "Now let $(X,A)$ be a pointed CW pair with $X$ connected and let $x\\in F(X)$."
+      "text": "Now let $(X,A)$ be a pointed CW pair with $X$ connected and let $x\\in F(X)$.",
+      "cnl": "Next fix a pointed CW pair $(X,A)$ with $X$ connected, and take $x\\in F(X)$."
     },
     {
       "id": "25",
       "op": "Assume",
-      "text": "Suppose $f:A\\to K$ satisfies $f^*u=x|_A$."
+      "text": "Suppose $f:A\\to K$ satisfies $f^*u=x|_A$.",
+      "cnl": "Assume that $f:A\\to K$ satisfies the equality $f^*u=x|_A$."
     },
     {
       "id": "26",
       "op": "Construct",
-      "text": "Form the homotopy pushout $P$ of $X\\leftarrow A\\xrightarrow{f}K$ using a reduced mapping cylinder."
+      "text": "Form the homotopy pushout $P$ of $X\\leftarrow A\\xrightarrow{f}K$ using a reduced mapping cylinder.",
+      "cnl": "Construct the homotopy pushout $P$ of the diagram $X\\leftarrow A\\xrightarrow{f}K$ by means of a reduced mapping cylinder."
     },
     {
       "id": "27",
       "op": "Apply",
-      "text": "Mayer–Vietoris glues $x$ and $u$ to a class on $P$."
+      "text": "Mayer–Vietoris glues $x$ and $u$ to a class on $P$.",
+      "cnl": "By Mayer–Vietoris extend $x$ and $u$ to a single class on $P$."
     },
     {
       "id": "28",
       "op": "Apply",
-      "text": "Apply the preceding construction starting at $P$ to obtain a larger sphere-universal pair $(K',u')$."
+      "text": "Apply the preceding construction starting at $P$ to obtain a larger sphere-universal pair $(K',u')$.",
+      "cnl": "Start the previous construction with $P$ and obtain a containing sphere-universal pair $(K',u')$."
     },
     {
       "id": "29",
       "op": "Derive",
-      "text": "The inclusion $K\\hookrightarrow K'$ induces isomorphisms on homotopy groups, as the two sphere evaluations agree."
+      "text": "The inclusion $K\\hookrightarrow K'$ induces isomorphisms on homotopy groups, as the two sphere evaluations agree.",
+      "cnl": "Since the two sphere evaluations agree, the inclusion $K\\hookrightarrow K'$ induces isomorphisms on the homotopy groups."
     },
     {
       "id": "30",
       "op": "Apply",
-      "text": "Whitehead’s theorem for CW pairs supplies a deformation retraction onto $K$."
+      "text": "Whitehead’s theorem for CW pairs supplies a deformation retraction onto $K$.",
+      "cnl": "By Whitehead’s theorem for CW pairs, obtain a deformation retraction onto $K$."
     },
     {
       "id": "31",
       "op": "Extend",
-      "text": "Retract the copy of $X$ into $K$, using the cylinder homotopy and homotopy extension along $A$ to agree exactly with $f$."
+      "text": "Retract the copy of $X$ into $K$, using the cylinder homotopy and homotopy extension along $A$ to agree exactly with $f$.",
+      "cnl": "Retract the copy of $X$ into $K$ and use the cylinder homotopy with homotopy extension along $A$ to make the restriction equal to $f$."
     },
     {
       "id": "32",
       "op": "Derive",
-      "text": "The resulting map pulls $u$ back to $x$ because the retraction followed by inclusion is homotopic to the identity."
+      "text": "The resulting map pulls $u$ back to $x$ because the retraction followed by inclusion is homotopic to the identity.",
+      "cnl": "The resulting map pulls $u$ back to $x$ since inclusion after retraction is homotopic to the identity."
     },
     {
       "id": "33",
       "op": "Apply",
-      "text": "Taking $A$ to be the basepoint gives surjectivity of $T_u$."
+      "text": "Taking $A$ to be the basepoint gives surjectivity of $T_u$.",
+      "cnl": "Set $A$ equal to the basepoint to deduce that $T_u$ is surjective."
     },
     {
       "id": "34",
       "op": "Apply",
-      "text": "Applying the extension result to the two ends of the reduced cylinder on $X$ with the common class pulled back from $X$ gives injectivity."
+      "text": "Applying the extension result to the two ends of the reduced cylinder on $X$ with the common class pulled back from $X$ gives injectivity.",
+      "cnl": "Apply the extension result to the two ends of the reduced cylinder on $X$, with the common class pulled back from $X$, to deduce injectivity."
     },
     {
       "id": "35",
       "op": "Choose",
-      "text": "For each $n$ denote the resulting connected representative of $h^n$ on connected spaces by $Y_n$."
+      "text": "For each $n$ denote the resulting connected representative of $h^n$ on connected spaces by $Y_n$.",
+      "cnl": "For every $n$ write the connected space representing $h^n$ on connected spaces as $Y_n$."
     },
     {
       "id": "36",
       "op": "Define",
-      "text": "For arbitrary pointed $X$, take $K_n$ to be a pointed CW model for $\\Omega Y_{n+1}$."
+      "text": "For arbitrary pointed $X$, take $K_n$ to be a pointed CW model for $\\Omega Y_{n+1}$.",
+      "cnl": "For any pointed $X$ choose $K_n$ as a pointed CW model of $\\Omega Y_{n+1}$."
     },
     {
       "id": "37",
       "op": "Derive",
-      "text": "As $\\Sigma X$ is connected, suspension and adjunction give $h^n(X)\\cong[\\Sigma X,Y_{n+1}]_*\\cong[X,K_n]_*$ naturally, with addition given by pinching."
+      "text": "As $\\Sigma X$ is connected, suspension and adjunction give $h^n(X)\\cong[\\Sigma X,Y_{n+1}]_*\\cong[X,K_n]_*$ naturally, with addition given by pinching.",
+      "cnl": "Since $\\Sigma X$ is connected, apply suspension and adjunction to obtain $h^n(X)\\cong[\\Sigma X,Y_{n+1}]_*\\cong[X,K_n]_*$ naturally, with addition induced by the pinch map."
     },
     {
       "id": "38",
       "op": "Define",
-      "text": "Let $\\Phi_X:[X,K_n]_*\\to[X,\\Omega K_{n+1}]_*$ be the natural bijection obtained from the suspension isomorphism."
+      "text": "Let $\\Phi_X:[X,K_n]_*\\to[X,\\Omega K_{n+1}]_*$ be the natural bijection obtained from the suspension isomorphism.",
+      "cnl": "Define $\\Phi_X:[X,K_n]_*\\to[X,\\Omega K_{n+1}]_*$ to be the natural bijection induced by the suspension isomorphism."
     },
     {
       "id": "39",
       "op": "Define",
-      "text": "Set $e_n=\\Phi_{K_n}([\\mathrm{id}_{K_n}])$."
+      "text": "Set $e_n=\\Phi_{K_n}([\\mathrm{id}_{K_n}])$.",
+      "cnl": "Define the structure map by $e_n=\\Phi_{K_n}([\\mathrm{id}_{K_n}])$."
     },
     {
       "id": "40",
       "op": "Derive",
-      "text": "Naturality gives $\\Phi_X([f])=[e_n\\circ f]$."
+      "text": "Naturality gives $\\Phi_X([f])=[e_n\\circ f]$.",
+      "cnl": "By naturality we obtain $\\Phi_X([f])=[e_n\\circ f]$."
     },
     {
       "id": "41",
       "op": "Conclude",
-      "text": "The natural inverse similarly gives a homotopy inverse on CW models. Hence the $e_n$ exhibit an $\\Omega$-spectrum representing $h^*$."
+      "text": "The natural inverse similarly gives a homotopy inverse on CW models. Hence the $e_n$ exhibit an $\\Omega$-spectrum representing $h^*$.",
+      "cnl": "Applying the same argument to the inverse natural bijection gives a homotopy inverse on CW models. Thus the maps $e_n$ define an $\\Omega$-spectrum that represents $h^*$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Represent reduced cohomology on pointed CW complexes"
+      "text": "Represent reduced cohomology on pointed CW complexes",
+      "cnl": "Represent a reduced cohomology theory on pointed CW complexes"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "by an $\\Omega$-spectrum."
+      "text": "by an $\\Omega$-spectrum.",
+      "cnl": "by means of an $\\Omega$-spectrum."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "03",
+      "op": "Derive",
+      "text": "For a based map $g:Y\\to X$, the rule $(f\\circ g)^*u=g^*(f^*u)$ makes the evaluation natural in $X$.",
+      "cnl": "For every based map $g:Y\\to X$ use $(f\\circ g)^*u=g^*(f^*u)$ to deduce that evaluation is natural in $X$."
+    },
+    {
+      "id": "X02",
+      "after": "08",
+      "op": "Explain",
+      "text": "The inclusion of the circle indexed by $a\\in F(S^1)$ evaluates to $a$ itself.",
+      "cnl": "The circle inclusion indexed by $a\\in F(S^1)$ has evaluation $a$."
+    },
+    {
+      "id": "X03",
+      "after": "12",
+      "op": "Derive",
+      "text": "Each component of the attaching wedge pulls $u_m$ back to zero by the definition of $\\ker T_{u_m}$.",
+      "cnl": "By the definition of the kernel, each attaching component pulls $u_m$ back to zero as its class lies in $\\ker T_{u_m}$."
+    },
+    {
+      "id": "X04",
+      "after": "16",
+      "op": "Derive",
+      "text": "The lifted element is therefore trivial in $\\pi_m(K_{m+1})$, since the attached disk supplies a nullhomotopy.",
+      "cnl": "The attached disk gives a nullhomotopy, so the lifted element vanishes in $\\pi_m(K_{m+1})$."
+    },
+    {
+      "id": "X05",
+      "after": "20",
+      "op": "Explain",
+      "text": "The compatibility needed at consecutive cylinder bases is $u_{m+1}|_{K_m}=u_m$.",
+      "cnl": "At consecutive bases the required restriction equality is $u_{m+1}|_{K_m}=u_m$."
+    },
+    {
+      "id": "X06",
+      "after": "23",
+      "op": "Explain",
+      "text": "For each $i>0$ the evaluation is already bijective at stage $i+1$ by the induction conclusion.",
+      "cnl": "For every $i>0$ the induction conclusion gives bijectivity of evaluation at stage $i+1$."
+    },
+    {
+      "id": "X07",
+      "after": "27",
+      "op": "Derive",
+      "text": "The agreement on the common end of the cylinder is exactly $f^*u=x|_A$.",
+      "cnl": "The two restrictions to the common end agree by $f^*u=x|_A$."
+    },
+    {
+      "id": "X08",
+      "after": "29",
+      "op": "Derive",
+      "text": "In degree $i>0$ both sphere evaluations identify the homotopy groups with $F(S^i)$.",
+      "cnl": "For each $i>0$ the two sphere evaluations give isomorphisms to $F(S^i)$."
+    },
+    {
+      "id": "X09",
+      "after": "34",
+      "op": "Explain",
+      "text": "For two maps $f_0,f_1$ with $f_0^*u=f_1^*u$, the map extending the two ends is a based homotopy between them.",
+      "cnl": "Given maps $f_0,f_1$ satisfying $f_0^*u=f_1^*u$, the extension over the cylinder is a based homotopy between the maps."
+    },
+    {
+      "id": "X10",
+      "after": "37",
+      "op": "Explain",
+      "text": "The suspension step allows even a disconnected $X$ to be tested against the representative $Y_{n+1}$ for connected spaces.",
+      "cnl": "For any possibly disconnected $X$, use the suspension to apply the connected-space representative $Y_{n+1}$."
+    },
+    {
+      "id": "X11",
+      "after": "40",
+      "op": "Derive",
+      "text": "Apply naturality to $f:X\\to K_n$ and the identity class in $[K_n,K_n]_*$ to compute the image of $[f]$.",
+      "cnl": "Apply naturality for $f:X\\to K_n$ to the class of the identity map in $[K_n,K_n]_*$ to compute the image of $[f]$."
     }
   ]
 }

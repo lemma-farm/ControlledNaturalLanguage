@@ -11,184 +11,313 @@
     {
       "id": "01",
       "op": "Assume",
-      "text": "Let $G$ be a finite group and $p$ a prime divisor of its order."
+      "text": "Let $G$ be a finite group and $p$ a prime divisor of its order.",
+      "cnl": "Suppose that $G$ is a finite group and $p$ is a prime dividing its order."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "Write $|G|=p^r m$ with $p\\nmid m$ and $r\\ge1$."
+      "text": "Write $|G|=p^r m$ with $p\\nmid m$ and $r\\ge1$.",
+      "cnl": "Express the order as $|G|=p^r m$ where $p\\nmid m$ and $r\\ge1$."
     },
     {
       "id": "03",
       "op": "Explain",
-      "text": "A Sylow subgroup for $p$ has order $p^r$. We first produce one."
+      "text": "A Sylow subgroup for $p$ has order $p^r$. We first produce one.",
+      "cnl": "A Sylow subgroup for the prime $p$ has order $p^r$. We first prove the existence of such a subgroup."
     },
     {
       "id": "04",
       "op": "Define",
-      "text": "Let $X$ consist of all subsets of $G$ with $p^r$ elements."
+      "text": "Let $X$ consist of all subsets of $G$ with $p^r$ elements.",
+      "cnl": "Define $X$ to be the set of all subsets of $G$ of size $p^r$."
     },
     {
       "id": "05",
       "op": "Derive",
-      "text": "The coefficient of $t^{p^r}$ in $(1+t)^{p^r m}$ is $|X|$."
+      "text": "The coefficient of $t^{p^r}$ in $(1+t)^{p^r m}$ is $|X|$.",
+      "cnl": "The coefficient of the monomial $t^{p^r}$ in $(1+t)^{p^r m}$ equals $|X|$."
     },
     {
       "id": "06",
       "op": "Derive",
-      "text": "Over $\\mathbb F_p$ the binomial theorem gives $(1+t)^p=1+t^p$ because all intermediate coefficients vanish."
+      "text": "Over $\\mathbb F_p$ the binomial theorem gives $(1+t)^p=1+t^p$ because all intermediate coefficients vanish.",
+      "cnl": "In $\\mathbb F_p$ the binomial theorem gives $(1+t)^p=1+t^p$ since each intermediate coefficient is zero."
     },
     {
       "id": "07",
       "op": "Derive",
-      "text": "Iterating this identity gives $(1+t)^{p^r m}=(1+t^{p^r})^m$ over $\\mathbb F_p$."
+      "text": "Iterating this identity gives $(1+t)^{p^r m}=(1+t^{p^r})^m$ over $\\mathbb F_p$.",
+      "cnl": "Iteration of this identity yields $(1+t)^{p^r m}=(1+t^{p^r})^m$ in $\\mathbb F_p$."
     },
     {
       "id": "08",
       "op": "Conclude",
-      "text": "Comparing coefficients yields $|X|\\equiv m\\not\\equiv0\\pmod p$."
+      "text": "Comparing coefficients yields $|X|\\equiv m\\not\\equiv0\\pmod p$.",
+      "cnl": "By comparing coefficients, we obtain $|X|\\equiv m\\not\\equiv0\\pmod p$."
     },
     {
       "id": "09",
       "op": "Define",
-      "text": "Let $G$ act on $X$ by left translation."
+      "text": "Let $G$ act on $X$ by left translation.",
+      "cnl": "Define the action of $G$ on $X$ by left translation."
     },
     {
       "id": "10",
       "op": "Choose",
-      "text": "Since the orbit sizes sum to $|X|$, choose $S\\in X$ whose orbit size is prime to $p$."
+      "text": "Since the orbit sizes sum to $|X|$, choose $S\\in X$ whose orbit size is prime to $p$.",
+      "cnl": "Since the orbit sizes add up to $|X|$, choose $S\\in X$ whose orbit has size relatively prime to $p$."
     },
     {
       "id": "11",
       "op": "Define",
-      "text": "Put $P=\\{g\\in G:gS=S\\}$."
+      "text": "Put $P=\\{g\\in G:gS=S\\}$.",
+      "cnl": "Define $P=\\{g\\in G:gS=S\\}$."
     },
     {
       "id": "12",
       "op": "Apply",
-      "text": "Orbit–stabilizer gives $|G|=|G\\cdot S|\\,|P|$, hence $p^r\\mid |P|$."
+      "text": "Orbit–stabilizer gives $|G|=|G\\cdot S|\\,|P|$, hence $p^r\\mid |P|$.",
+      "cnl": "By the orbit–stabilizer theorem, $|G|=|G\\cdot S|\\,|P|$ and therefore $p^r\\mid |P|$."
     },
     {
       "id": "13",
       "op": "Choose",
-      "text": "Fix $s\\in S$."
+      "text": "Fix $s\\in S$.",
+      "cnl": "Choose an element $s\\in S$."
     },
     {
       "id": "14",
       "op": "Derive",
-      "text": "The map $h\\mapsto hs$ embeds $P$ into $S$ as a set by right cancellation, so $|P|\\le p^r$."
+      "text": "The map $h\\mapsto hs$ embeds $P$ into $S$ as a set by right cancellation, so $|P|\\le p^r$.",
+      "cnl": "By right cancellation, the map $h\\mapsto hs$ is an injection from $P$ into $S$, hence $|P|\\le p^r$."
     },
     {
       "id": "15",
       "op": "Conclude",
-      "text": "Thus $|P|=p^r$."
+      "text": "Thus $|P|=p^r$.",
+      "cnl": "We conclude that $|P|=p^r$."
     },
     {
       "id": "16",
       "op": "Define",
-      "text": "Let $\\mathcal C=\\{gPg^{-1}:g\\in G\\}$."
+      "text": "Let $\\mathcal C=\\{gPg^{-1}:g\\in G\\}$.",
+      "cnl": "Define $\\mathcal C=\\{gPg^{-1}:g\\in G\\}$."
     },
     {
       "id": "17",
       "op": "Define",
-      "text": "Write $N_G(P)=\\{g\\in G:gPg^{-1}=P\\}$ for the stabilizer under conjugation."
+      "text": "Write $N_G(P)=\\{g\\in G:gPg^{-1}=P\\}$ for the stabilizer under conjugation.",
+      "cnl": "Define $N_G(P)=\\{g\\in G:gPg^{-1}=P\\}$ as the stabilizer for the conjugation action."
     },
     {
       "id": "18",
       "op": "Apply",
-      "text": "Orbit–stabilizer gives $|\\mathcal C|=[G:N_G(P)]$."
+      "text": "Orbit–stabilizer gives $|\\mathcal C|=[G:N_G(P)]$.",
+      "cnl": "By the orbit–stabilizer theorem, $|\\mathcal C|=[G:N_G(P)]$."
     },
     {
       "id": "19",
       "op": "Derive",
-      "text": "Because $P\\le N_G(P)$, we have $|\\mathcal C|\\mid [G:P]=m$."
+      "text": "Because $P\\le N_G(P)$, we have $|\\mathcal C|\\mid [G:P]=m$.",
+      "cnl": "Since $P\\le N_G(P)$, it follows that $|\\mathcal C|\\mid [G:P]=m$."
     },
     {
       "id": "20",
       "op": "Conclude",
-      "text": "In particular $p$ does not divide $|\\mathcal C|$."
+      "text": "In particular $p$ does not divide $|\\mathcal C|$.",
+      "cnl": "Hence $p$ does not divide $|\\mathcal C|$."
     },
     {
       "id": "21",
       "op": "Fix",
-      "text": "Let $Q$ be any subgroup of $p$-power order in $G$."
+      "text": "Let $Q$ be any subgroup of $p$-power order in $G$.",
+      "cnl": "Fix an arbitrary subgroup $Q$ of $p$-power order in $G$."
     },
     {
       "id": "22",
       "op": "Define",
-      "text": "Restrict the conjugation action on $\\mathcal C$ to $Q$."
+      "text": "Restrict the conjugation action on $\\mathcal C$ to $Q$.",
+      "cnl": "On $\\mathcal C$ restrict the action by conjugation to $Q$."
     },
     {
       "id": "23",
       "op": "Derive",
-      "text": "Each $Q$-orbit has size dividing $|Q|$, so every orbit of size greater than one contributes a multiple of $p$."
+      "text": "Each $Q$-orbit has size dividing $|Q|$, so every orbit of size greater than one contributes a multiple of $p$.",
+      "cnl": "The size of each $Q$-orbit divides $|Q|$, so every nonsingleton orbit has size divisible by $p$."
     },
     {
       "id": "24",
       "op": "Choose",
-      "text": "As $p\\nmid|\\mathcal C|$, some $R\\in\\mathcal C$ is fixed by all of $Q$."
+      "text": "As $p\\nmid|\\mathcal C|$, some $R\\in\\mathcal C$ is fixed by all of $Q$.",
+      "cnl": "Since $p\\nmid|\\mathcal C|$, choose $R\\in\\mathcal C$ fixed by every element of $Q$."
     },
     {
       "id": "25",
       "op": "Derive",
-      "text": "This means that $Q$ normalizes $R$, so $RQ$ is a subgroup of $G$."
+      "text": "This means that $Q$ normalizes $R$, so $RQ$ is a subgroup of $G$.",
+      "cnl": "Thus $Q$ normalizes $R$ and therefore $RQ$ is a subgroup of $G$."
     },
     {
       "id": "26",
       "op": "Apply",
-      "text": "Its order $|RQ|=|R||Q|/|R\\cap Q|$ is a power of $p$."
+      "text": "Its order $|RQ|=|R||Q|/|R\\cap Q|$ is a power of $p$.",
+      "cnl": "By the order formula, $|RQ|=|R||Q|/|R\\cap Q|$ is a power of $p$."
     },
     {
       "id": "27",
       "op": "Derive",
-      "text": "Since $|R|=p^r$ already exhausts the $p$-part of $|G|$, Lagrange’s theorem forces $RQ=R$."
+      "text": "Since $|R|=p^r$ already exhausts the $p$-part of $|G|$, Lagrange’s theorem forces $RQ=R$.",
+      "cnl": "Since $|R|=p^r$ is the largest power of $p$ dividing $|G|$, Lagrange’s theorem gives $RQ=R$."
     },
     {
       "id": "28",
       "op": "Conclude",
-      "text": "Thus $Q\\subseteq R$, with equality whenever $Q$ is Sylow."
+      "text": "Thus $Q\\subseteq R$, with equality whenever $Q$ is Sylow.",
+      "cnl": "Hence $Q\\subseteq R$, and equality holds if $Q$ is Sylow."
     },
     {
       "id": "29",
       "op": "Conclude",
-      "text": "All Sylow subgroups lie in $\\mathcal C$, so their number $n_p=|\\mathcal C|$ divides $m$ and hence $|G|$."
+      "text": "All Sylow subgroups lie in $\\mathcal C$, so their number $n_p=|\\mathcal C|$ divides $m$ and hence $|G|$.",
+      "cnl": "Every Sylow subgroup belongs to $\\mathcal C$, so the count $n_p=|\\mathcal C|$ divides $m$ and therefore $|G|$."
     },
     {
       "id": "30",
       "op": "Define",
-      "text": "Now let $P$ itself act on the same set $\\mathcal C$ by conjugation."
+      "text": "Now let $P$ itself act on the same set $\\mathcal C$ by conjugation.",
+      "cnl": "Now let $P$ act by conjugation on the same set $\\mathcal C$."
     },
     {
       "id": "31",
       "op": "Derive",
-      "text": "The subgroup $P$ fixes itself."
+      "text": "The subgroup $P$ fixes itself.",
+      "cnl": "Under this action $P$ fixes itself."
     },
     {
       "id": "32",
       "op": "Derive",
-      "text": "If $P$ fixes any $R\\in\\mathcal C$, the normalization argument above with $Q=P$ gives $P=R$."
+      "text": "If $P$ fixes any $R\\in\\mathcal C$, the normalization argument above with $Q=P$ gives $P=R$.",
+      "cnl": "If $P$ fixes some $R\\in\\mathcal C$, then the preceding normalization argument with $Q=P$ yields $P=R$."
     },
     {
       "id": "33",
       "op": "Conclude",
-      "text": "Exactly one orbit is a singleton and every other orbit has size divisible by $p$, giving $n_p\\equiv1\\pmod p$."
+      "text": "Exactly one orbit is a singleton and every other orbit has size divisible by $p$, giving $n_p\\equiv1\\pmod p$.",
+      "cnl": "There is exactly one singleton orbit and all remaining orbit sizes are divisible by $p$, so $n_p\\equiv1\\pmod p$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "The Sylow $p$-subgroup count"
+      "text": "The Sylow $p$-subgroup count",
+      "cnl": "The number of Sylow $p$-subgroups"
     },
     {
       "id": "T02",
       "op": "Condition",
-      "text": "divides the group order"
+      "text": "divides the group order",
+      "cnl": "is a divisor of the order of the group"
     },
     {
       "id": "T03",
       "op": "Conclusion",
-      "text": "and is $1$ modulo $p$."
+      "text": "and is $1$ modulo $p$.",
+      "cnl": "and is congruent to $1$ modulo $p$."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "05",
+      "op": "Explain",
+      "text": "A term of degree $p^r$ arises by selecting $t$ from exactly $p^r$ of the factors indexed by group elements.",
+      "cnl": "To get degree $p^r$, choose $t$ from exactly $p^r$ factors indexed by elements of the group."
+    },
+    {
+      "id": "X02",
+      "after": "06",
+      "op": "Derive",
+      "text": "For $0<j<p$, the numerator in $\\binom pj=p!/(j!(p-j)!)$ contains a factor $p$ that the denominator cannot cancel.",
+      "cnl": "For $0<j<p$, the numerator in $\\binom pj=p!/(j!(p-j)!)$ is divisible by $p$ and the denominator is not."
+    },
+    {
+      "id": "X03",
+      "after": "07",
+      "op": "Explain",
+      "text": "In $(1+t^{p^r})^m$, a term of degree $p^r$ must use the nonconstant term of precisely one factor.",
+      "cnl": "In $(1+t^{p^r})^m$, degree $p^r$ requires the nonconstant term from exactly one factor."
+    },
+    {
+      "id": "X04",
+      "after": "09",
+      "op": "Derive",
+      "text": "Every left translation is a bijection of $G$, so it preserves subset size and carries $X$ into itself.",
+      "cnl": "Each left translation permutes $G$ and therefore preserves subset size and maps $X$ into itself."
+    },
+    {
+      "id": "X05",
+      "after": "10",
+      "op": "Explain",
+      "text": "If every orbit size were divisible by $p$, their sum would also be divisible by $p$.",
+      "cnl": "If $p$ divided every orbit size, then $p$ would divide their sum."
+    },
+    {
+      "id": "X06",
+      "after": "11",
+      "op": "Derive",
+      "text": "The identity preserves $S$, and the product and inverse of translations preserving $S$ also preserve it, so $P$ is a subgroup.",
+      "cnl": "The identity stabilizes $S$ and translations stabilizing $S$ are closed under products and inverses, hence $P$ is a subgroup."
+    },
+    {
+      "id": "X07",
+      "after": "13",
+      "op": "Derive",
+      "text": "For each $h\\in P$, the equality $hS=S$ implies $hs\\in S$.",
+      "cnl": "If $h\\in P$, then $hS=S$ gives $hs\\in S$."
+    },
+    {
+      "id": "X08",
+      "after": "18",
+      "op": "Derive",
+      "text": "Multiplying the indices in $P\\le N_G(P)\\le G$ yields $[G:P]=[G:N_G(P)] [N_G(P):P]$.",
+      "cnl": "The subgroup chain $P\\le N_G(P)\\le G$ gives the index identity $[G:P]=[G:N_G(P)] [N_G(P):P]$."
+    },
+    {
+      "id": "X09",
+      "after": "22",
+      "op": "Explain",
+      "text": "Conjugating $gPg^{-1}$ by $q\\in Q$ yields $(qg)P(qg)^{-1}$, another element of $\\mathcal C$.",
+      "cnl": "The conjugate of $gPg^{-1}$ by $q\\in Q$ is $(qg)P(qg)^{-1}$, which belongs to $\\mathcal C$."
+    },
+    {
+      "id": "X10",
+      "after": "24",
+      "op": "Derive",
+      "text": "Every element $q\\in Q$ therefore satisfies $qRq^{-1}=R$, or equivalently $qR=Rq$.",
+      "cnl": "For each $q\\in Q$ we have $qRq^{-1}=R$, equivalently $qR=Rq$."
+    },
+    {
+      "id": "X11",
+      "after": "25",
+      "op": "Explain",
+      "text": "The equality $QR=RQ$ lets us reorder the two factors when checking closure of $RQ$ under products and inverses.",
+      "cnl": "Use $QR=RQ$ to interchange the factors when checking that $RQ$ is closed under products and inverses."
+    },
+    {
+      "id": "X12",
+      "after": "28",
+      "op": "Derive",
+      "text": "Conversely every conjugate of $P$ has order $p^r$ because conjugation is a bijection.",
+      "cnl": "Since conjugation is bijective, each conjugate of $P$ also has order $p^r$."
+    },
+    {
+      "id": "X13",
+      "after": "32",
+      "op": "Explain",
+      "text": "A singleton orbit under $P$ is precisely a point fixed by every member of $P$.",
+      "cnl": "An orbit for $P$ is a singleton exactly when every element of $P$ fixes its point."
     }
   ]
 }

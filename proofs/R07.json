@@ -9,107 +9,128 @@
     {
       "id": "01",
       "op": "Assume",
-      "text": "Let $L:\\mathbb F_p^{m+1}\\to\\mathbb F_p^m$ have rank $m$, and take nonempty $A_i\\subseteq\\mathbb F_p$ with $k_i=|A_i|$."
+      "text": "Let $L:\\mathbb F_p^{m+1}\\to\\mathbb F_p^m$ have rank $m$, and take nonempty $A_i\\subseteq\\mathbb F_p$ with $k_i=|A_i|$.",
+      "cnl": "Assume that $L:\\mathbb F_p^{m+1}\\to\\mathbb F_p^m$ has rank $m$ and that the sets $A_i\\subseteq\\mathbb F_p$ are nonempty with $k_i=|A_i|$."
     },
     {
       "id": "02",
       "op": "Choose",
-      "text": "Choose a generator $v$ of the one-dimensional kernel of $L$."
+      "text": "Choose a generator $v$ of the one-dimensional kernel of $L$.",
+      "cnl": "Choose $v$ generating the one-dimensional kernel of $L$."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "Write $S=\\{i:v_i\\ne 0\\}$ for its support."
+      "text": "Write $S=\\{i:v_i\\ne 0\\}$ for its support.",
+      "cnl": "Define the support of this generator by $S=\\{i:v_i\\ne 0\\}$."
     },
     {
       "id": "04",
       "op": "Gap",
-      "text": "If the extrema in $\\min_i k_i+\\max_i k_i<p$ range over all inputs, the hypothesis of Lemma 2.1 need not hold on $S$."
+      "text": "If the extrema in $\\min_i k_i+\\max_i k_i<p$ range over all inputs, the hypothesis of Lemma 2.1 need not hold on $S$.",
+      "cnl": "If the extrema in $\\min_i k_i+\\max_i k_i<p$ are taken over all inputs, Lemma 2.1 may fail to apply on $S$."
     },
     {
       "id": "05",
       "op": "Example",
-      "text": "Over $\\mathbb F_7$ take $L(x,y,z)=(x,y+z)$ with $A_1=\\{0\\}$ and $A_2=A_3=\\{0,1,2,3,4\\}$. Then $S=\\{2,3\\}$ and $1+5<7$, yet the image has size $7$ and the proposed bound is $25-16=9$."
+      "text": "Over $\\mathbb F_7$ take $L(x,y,z)=(x,y+z)$ with $A_1=\\{0\\}$ and $A_2=A_3=\\{0,1,2,3,4\\}$. Then $S=\\{2,3\\}$ and $1+5<7$, yet the image has size $7$ and the proposed bound is $25-16=9$.",
+      "cnl": "In $\\mathbb F_7$ take the map $L(x,y,z)=(x,y+z)$ and the sets $A_1=\\{0\\}$ and $A_2=A_3=\\{0,1,2,3,4\\}$. We have $S=\\{2,3\\}$ and $1+5<7$, but the image size is $7$ while the proposed lower bound is $25-16=9$."
     },
     {
       "id": "06",
       "op": "Assume",
-      "text": "For the support version assume $\\min_{i\\in S}k_i+\\max_{i\\in S}k_i\\le p+1$."
+      "text": "For the support version assume $\\min_{i\\in S}k_i+\\max_{i\\in S}k_i\\le p+1$.",
+      "cnl": "In the support version, assume $\\min_{i\\in S}k_i+\\max_{i\\in S}k_i\\le p+1$."
     },
     {
       "id": "07",
       "op": "Claim",
-      "text": "We will prove $|L(\\prod_i A_i)|\\ge (\\prod_{j\\notin S}k_j)(\\prod_{i\\in S}k_i-\\prod_{i\\in S}(k_i-1))$."
+      "text": "We will prove $|L(\\prod_i A_i)|\\ge (\\prod_{j\\notin S}k_j)(\\prod_{i\\in S}k_i-\\prod_{i\\in S}(k_i-1))$.",
+      "cnl": "Our goal is to show $|L(\\prod_i A_i)|\\ge (\\prod_{j\\notin S}k_j)(\\prod_{i\\in S}k_i-\\prod_{i\\in S}(k_i-1))$."
     },
     {
       "id": "08",
       "op": "Derive",
-      "text": "Equal outputs require equal coordinates outside $S$, since an input difference lies in $\\langle v\\rangle$."
+      "text": "Equal outputs require equal coordinates outside $S$, since an input difference lies in $\\langle v\\rangle$.",
+      "cnl": "If two outputs agree, the inputs agree outside $S$ because their difference belongs to $\\langle v\\rangle$."
     },
     {
       "id": "09",
       "op": "Reduce",
-      "text": "Fix the outside coordinates. Changing their fixed values translates the slice image, so it suffices to count one slice."
+      "text": "Fix the outside coordinates. Changing their fixed values translates the slice image, so it suffices to count one slice.",
+      "cnl": "Fix all coordinates outside the support. Since varying these coordinates translates the image of the slice, it suffices to count a single slice."
     },
     {
       "id": "10",
       "op": "Relabel",
-      "text": "Put $S=\\{1,\\ldots,d\\}$ by permuting columns together with their sets."
+      "text": "Put $S=\\{1,\\ldots,d\\}$ by permuting columns together with their sets.",
+      "cnl": "Permute the columns together with the corresponding sets so that $S=\\{1,\\ldots,d\\}$."
     },
     {
       "id": "11",
       "op": "Case",
-      "text": "If $d=1$, the sole active column is zero, giving exactly one output per slice."
+      "text": "If $d=1$, the sole active column is zero, giving exactly one output per slice.",
+      "cnl": "If $d=1$, the only active column is zero and each slice has exactly one output."
     },
     {
       "id": "12",
       "op": "Define",
-      "text": "For $d\\ge2$ change variables to $z_i=x_i/v_i$ for $i<d$ and $z_d=-x_d/v_d$."
+      "text": "For $d\\ge2$ change variables to $z_i=x_i/v_i$ for $i<d$ and $z_d=-x_d/v_d$.",
+      "cnl": "If $d\\ge2$, define new variables by $z_i=x_i/v_i$ for $i<d$ and by $z_d=-x_d/v_d$."
     },
     {
       "id": "13",
       "op": "Derive",
-      "text": "The new sets $B_i$ have unchanged sizes because the rescalings are invertible."
+      "text": "The new sets $B_i$ have unchanged sizes because the rescalings are invertible.",
+      "cnl": "The rescalings are invertible, so each transformed set $B_i$ has the same size as its original set."
     },
     {
       "id": "14",
       "op": "Derive",
-      "text": "Two active inputs have the same output exactly when their tuples $(z_1+z_d,\\ldots,z_{d-1}+z_d)$ agree, by the kernel criterion."
+      "text": "Two active inputs have the same output exactly when their tuples $(z_1+z_d,\\ldots,z_{d-1}+z_d)$ agree, by the kernel criterion.",
+      "cnl": "By the kernel criterion, two active inputs give equal outputs if and only if their respective tuples $(z_1+z_d,\\ldots,z_{d-1}+z_d)$ are equal."
     },
     {
       "id": "15",
       "op": "Induct",
-      "text": "Count these tuples by induction on $d$."
+      "text": "Count these tuples by induction on $d$.",
+      "cnl": "Proceed by induction on $d$ to count the tuples."
     },
     {
       "id": "16",
       "op": "Apply",
-      "text": "At $d=2$, Cauchy–Davenport gives at least $k_1+k_2-1=k_1k_2-(k_1-1)(k_2-1)$ sums."
+      "text": "At $d=2$, Cauchy–Davenport gives at least $k_1+k_2-1=k_1k_2-(k_1-1)(k_2-1)$ sums.",
+      "cnl": "If $d=2$, apply Cauchy–Davenport to obtain at least $k_1+k_2-1=k_1k_2-(k_1-1)(k_2-1)$ sums."
     },
     {
       "id": "17",
       "op": "Choose",
-      "text": "For $d>2$, reorder the first $d-1$ sets so that $k_1$ is smallest among them."
+      "text": "For $d>2$, reorder the first $d-1$ sets so that $k_1$ is smallest among them.",
+      "cnl": "If $d>2$, permute the first $d-1$ sets so that $k_1$ is minimal among their sizes."
     },
     {
       "id": "18",
       "op": "Define",
-      "text": "For $a\\in B_1+B_d$, put $T_a=B_d\\cap(a-B_1)$ and $t_a=|T_a|$."
+      "text": "For $a\\in B_1+B_d$, put $T_a=B_d\\cap(a-B_1)$ and $t_a=|T_a|$.",
+      "cnl": "For each $a\\in B_1+B_d$, define $T_a=B_d\\cap(a-B_1)$ and $t_a=|T_a|$."
     },
     {
       "id": "19",
       "op": "Derive",
-      "text": "With first sum $a$, the remaining sums range over the same construction on $B_2,\\ldots,B_{d-1},T_a$, since $z_1=a-z_d$ is forced."
+      "text": "With first sum $a$, the remaining sums range over the same construction on $B_2,\\ldots,B_{d-1},T_a$, since $z_1=a-z_d$ is forced.",
+      "cnl": "If the first sum is $a$, the other sums form the same construction on $B_2,\\ldots,B_{d-1},T_a$ because necessarily $z_1=a-z_d$."
     },
     {
       "id": "20",
       "op": "Check",
-      "text": "The new minimum is at most $t_a\\le\\min(k_1,k_d)$ and the maximum cannot increase, so the size condition persists."
+      "text": "The new minimum is at most $t_a\\le\\min(k_1,k_d)$ and the maximum cannot increase, so the size condition persists.",
+      "cnl": "The new minimum is bounded above by $t_a\\le\\min(k_1,k_d)$ and the maximum does not increase, so the size condition still holds."
     },
     {
       "id": "21",
       "op": "Define",
-      "text": "Write $P=\\prod_{i=2}^{d-1}k_i$ and $Q=\\prod_{i=2}^{d-1}(k_i-1)$."
+      "text": "Write $P=\\prod_{i=2}^{d-1}k_i$ and $Q=\\prod_{i=2}^{d-1}(k_i-1)$.",
+      "cnl": "Define $P=\\prod_{i=2}^{d-1}k_i$ and $Q=\\prod_{i=2}^{d-1}(k_i-1)$."
     },
     {
       "id": "22",
@@ -118,39 +139,139 @@
       "hint": {
         "wording": "By induction",
         "field": "text"
-      }
+      },
+      "cnl": "Apply the induction hypothesis at $a$ to obtain at least $Pt_a-Q(t_a-1)$ outputs in that slice."
     },
     {
       "id": "23",
       "op": "Count",
-      "text": "Counting ordered pairs in $B_1\\times B_d$ gives $\\sum_a t_a=k_1k_d$."
+      "text": "Counting ordered pairs in $B_1\\times B_d$ gives $\\sum_a t_a=k_1k_d$.",
+      "cnl": "Count ordered pairs in $B_1\\times B_d$ to deduce $\\sum_a t_a=k_1k_d$."
     },
     {
       "id": "24",
       "op": "Apply",
-      "text": "Cauchy–Davenport yields $|B_1+B_d|\\ge k_1+k_d-1$, because one of these two sizes is the minimum."
+      "text": "Cauchy–Davenport yields $|B_1+B_d|\\ge k_1+k_d-1$, because one of these two sizes is the minimum.",
+      "cnl": "By Cauchy–Davenport, $|B_1+B_d|\\ge k_1+k_d-1$ since the smaller of the two sizes is the minimum over the active sets."
     },
     {
       "id": "25",
       "op": "Derive",
-      "text": "Hence $\\sum_a(t_a-1)\\le(k_1-1)(k_d-1)$ over the nonempty slices."
+      "text": "Hence $\\sum_a(t_a-1)\\le(k_1-1)(k_d-1)$ over the nonempty slices.",
+      "cnl": "Summing over the nonempty slices, deduce $\\sum_a(t_a-1)\\le(k_1-1)(k_d-1)$."
     },
     {
       "id": "26",
       "op": "Sum",
-      "text": "The disjoint slices give at least $Pk_1k_d-Q(k_1-1)(k_d-1)$ tuples, completing the induction."
+      "text": "The disjoint slices give at least $Pk_1k_d-Q(k_1-1)(k_d-1)$ tuples, completing the induction.",
+      "cnl": "Since the slices are disjoint, there are at least $Pk_1k_d-Q(k_1-1)(k_d-1)$ tuples, as required for the induction step."
     },
     {
       "id": "27",
       "op": "Conclude",
-      "text": "Multiply by the $\\prod_{j\\notin S}k_j$ disjoint choices of outside coordinates to obtain the support version of the bound."
+      "text": "Multiply by the $\\prod_{j\\notin S}k_j$ disjoint choices of outside coordinates to obtain the support version of the bound.",
+      "cnl": "Multiply this count by the $\\prod_{j\\notin S}k_j$ choices of outside coordinates with disjoint images to conclude the support version."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Claim",
-      "text": "Bound the image of a Cartesian product under a full-rank prime-field map with one-dimensional kernel."
+      "text": "Bound the image of a Cartesian product under a full-rank prime-field map with one-dimensional kernel.",
+      "cnl": "Establish a bound on the image of a Cartesian product under a full-rank map over a prime field whose kernel has dimension one."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "02",
+      "op": "Derive",
+      "text": "Rank–nullity gives $\\dim\\ker L=(m+1)-m=1$.",
+      "cnl": "By rank–nullity we have $\\dim\\ker L=(m+1)-m=1$."
+    },
+    {
+      "id": "X02",
+      "after": "05",
+      "op": "Check",
+      "text": "In this example the kernel consists of the vectors $(0,t,-t)$ with $t\\in\\mathbb F_7$.",
+      "cnl": "The vectors in this kernel are precisely $(0,t,-t)$ for $t\\in\\mathbb F_7$."
+    },
+    {
+      "id": "X03",
+      "after": "05",
+      "op": "Derive",
+      "text": "The second coordinate covers every residue because $\\{0,1,2,3,4\\}+\\{0,1,2,3,4\\}$ contains the representatives from zero through six.",
+      "cnl": "Since $\\{0,1,2,3,4\\}+\\{0,1,2,3,4\\}$ contains the residue classes represented by zero through six, every residue occurs in the second coordinate."
+    },
+    {
+      "id": "X04",
+      "after": "05",
+      "op": "Explain",
+      "text": "The support condition fails here since $5+5>7+1$.",
+      "cnl": "In this example $5+5>7+1$ violates the support condition."
+    },
+    {
+      "id": "X05",
+      "after": "09",
+      "op": "Derive",
+      "text": "Changing the fixed outside values by a vector $w$ supported off $S$ adds the same vector $L(w)$ to every output by linearity.",
+      "cnl": "If the outside coordinates change by $w$ supported off $S$, linearity adds $L(w)$ to each output."
+    },
+    {
+      "id": "X06",
+      "after": "11",
+      "op": "Check",
+      "text": "The difference of products on a one-element support is $k_1-(k_1-1)=1$.",
+      "cnl": "For a support of size one the difference in the bound equals $k_1-(k_1-1)=1$."
+    },
+    {
+      "id": "X07",
+      "after": "14",
+      "op": "Derive",
+      "text": "Adding $cv$ to an input adds $c$ to each of the first $d-1$ transformed coordinates and subtracts it from the last.",
+      "cnl": "If we add $cv$ to an input, add $c$ to each of the first $d-1$ transformed coordinates and subtract it from the last."
+    },
+    {
+      "id": "X08",
+      "after": "14",
+      "op": "Derive",
+      "text": "Conversely, equal tuples force all the first $d-1$ transformed differences to be the negative of the last, giving an original difference proportional to $v$.",
+      "cnl": "If the tuples agree, the first $d-1$ differences in transformed coordinates all equal the negative of the last, so the original inputs differ by a multiple of $v$."
+    },
+    {
+      "id": "X09",
+      "after": "16",
+      "op": "Check",
+      "text": "The support hypothesis ensures $k_1+k_2-1\\le p$, so the field-size cap in Cauchy–Davenport does not reduce the bound.",
+      "cnl": "By the support hypothesis $k_1+k_2-1\\le p$ holds, so the cap in Cauchy–Davenport leaves this lower bound unchanged."
+    },
+    {
+      "id": "X10",
+      "after": "18",
+      "op": "Explain",
+      "text": "Membership in $T_a$ means precisely that the last summand belongs to $B_d$ and its complement in the sum belongs to $B_1$.",
+      "cnl": "A last summand lies in $T_a$ exactly when it lies in $B_d$ and its complement lies in $B_1$."
+    },
+    {
+      "id": "X11",
+      "after": "23",
+      "op": "Count",
+      "text": "Each ordered pair $(z_1,z_d)$ contributes once, in the slice indexed by $a=z_1+z_d$.",
+      "cnl": "Count the pair $(z_1,z_d)$ exactly once at $a=z_1+z_d$."
+    },
+    {
+      "id": "X12",
+      "after": "25",
+      "op": "Derive",
+      "text": "The identity $\\sum_a(t_a-1)=k_1k_d-|B_1+B_d|$ subtracts one for each possible first sum.",
+      "cnl": "Subtract one for every first sum to get $\\sum_a(t_a-1)=k_1k_d-|B_1+B_d|$."
+    },
+    {
+      "id": "X13",
+      "after": "26",
+      "op": "Explain",
+      "text": "The subtraction uses an upper bound because the coefficient of $\\sum_a(t_a-1)$ is $-Q\\le0$.",
+      "cnl": "Use the upper estimate for $\\sum_a(t_a-1)$ since its coefficient is $-Q\\le0$."
     }
   ]
 }

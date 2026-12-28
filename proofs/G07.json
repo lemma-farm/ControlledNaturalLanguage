@@ -11,162 +11,194 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Let $K$ be a compact subset of $\\mathbb R^n$."
+      "text": "Let $K$ be a compact subset of $\\mathbb R^n$.",
+      "cnl": "Fix a compact set $K$ in $\\mathbb R^n$."
     },
     {
       "id": "02",
       "op": "Explain",
-      "text": "Weak local contractibility means that for each $x\\in K$ and neighborhood $U$ of $x$ in $K$, some smaller neighborhood $V$ of $x$ has nullhomotopic inclusion into $U$."
+      "text": "Weak local contractibility means that for each $x\\in K$ and neighborhood $U$ of $x$ in $K$, some smaller neighborhood $V$ of $x$ has nullhomotopic inclusion into $U$.",
+      "cnl": "By weak local contractibility we mean that for every $x\\in K$ and every neighborhood $U$ of $x$ in $K$, there is a smaller neighborhood $V$ of $x$ whose inclusion in $U$ is nullhomotopic."
     },
     {
       "id": "03",
       "op": "Case",
-      "text": "Suppose first that $r:N\\to K$ is a retraction of an open neighborhood."
+      "text": "Suppose first that $r:N\\to K$ is a retraction of an open neighborhood.",
+      "cnl": "First assume that $r:N\\to K$ retracts an open neighborhood onto the given set."
     },
     {
       "id": "04",
       "op": "Fix",
-      "text": "Fix $x\\in K$ and a relatively open neighborhood $U$ of $x$ in $K$."
+      "text": "Fix $x\\in K$ and a relatively open neighborhood $U$ of $x$ in $K$.",
+      "cnl": "Fix a point $x\\in K$ and a relatively open neighborhood $U$ of $x$ in $K$."
     },
     {
       "id": "05",
       "op": "Choose",
-      "text": "Choose a Euclidean ball $B$ around $x$ contained in $r^{-1}(U)$ by continuity."
+      "text": "Choose a Euclidean ball $B$ around $x$ contained in $r^{-1}(U)$ by continuity.",
+      "cnl": "By continuity select a Euclidean ball $B$ centered at $x$ and contained in $r^{-1}(U)$."
     },
     {
       "id": "06",
       "op": "Define",
-      "text": "On $V=B\\cap K$ set $H(y,t)=r((1-t)y+tx)$."
+      "text": "On $V=B\\cap K$ set $H(y,t)=r((1-t)y+tx)$.",
+      "cnl": "For points of $V=B\\cap K$ define $H(y,t)=r((1-t)y+tx)$."
     },
     {
       "id": "07",
       "op": "Derive",
-      "text": "Convexity keeps each segment inside $B$, so $H$ takes values in $U$."
+      "text": "Convexity keeps each segment inside $B$, so $H$ takes values in $U$.",
+      "cnl": "By convexity every segment stays in $B$, so the values of $H$ lie in $U$."
     },
     {
       "id": "08",
       "op": "Conclude",
-      "text": "Since $r$ fixes $K$, the endpoints of $H$ are the inclusion and the constant map at $x$."
+      "text": "Since $r$ fixes $K$, the endpoints of $H$ are the inclusion and the constant map at $x$.",
+      "cnl": "Because $r$ is the identity on $K$, the initial and final maps of $H$ are respectively the inclusion and the constant map at $x$."
     },
     {
       "id": "09",
       "op": "Case",
-      "text": "Conversely assume weak local contractibility."
+      "text": "Conversely assume weak local contractibility.",
+      "cnl": "For the converse suppose weak local contractibility holds."
     },
     {
       "id": "10",
       "op": "Conclude",
-      "text": "If $K$ is empty, the identity on the empty open set is a retraction."
+      "text": "If $K$ is empty, the identity on the empty open set is a retraction.",
+      "cnl": "If $K$ is empty, use the identity of the empty open set as the retraction."
     },
     {
       "id": "11",
       "op": "Assume",
-      "text": "Henceforth suppose $K\\ne\\varnothing$."
+      "text": "Henceforth suppose $K\\ne\\varnothing$.",
+      "cnl": "For the remaining case assume $K\\ne\\varnothing$."
     },
     {
       "id": "12",
       "op": "Define",
-      "text": "Write $X=\\mathbb R^n\\setminus K$."
+      "text": "Write $X=\\mathbb R^n\\setminus K$.",
+      "cnl": "Define $X=\\mathbb R^n\\setminus K$."
     },
     {
       "id": "13",
       "op": "Choose",
-      "text": "Starting from the grid of closed unit cubes, retain each cube disjoint from $K$ and subdivide each remaining cube into its $2^n$ dyadic children, repeating indefinitely."
+      "text": "Starting from the grid of closed unit cubes, retain each cube disjoint from $K$ and subdivide each remaining cube into its $2^n$ dyadic children, repeating indefinitely.",
+      "cnl": "Begin with the closed unit grid and repeatedly keep every cube disjoint from $K$ while replacing each other cube by its $2^n$ dyadic children."
     },
     {
       "id": "14",
       "op": "Derive",
-      "text": "The retained cubes cover $X$ since any point of $X$ has positive distance from $K$ and the successive diameters tend to zero."
+      "text": "The retained cubes cover $X$ since any point of $X$ has positive distance from $K$ and the successive diameters tend to zero.",
+      "cnl": "The selected cubes cover $X$ because each point of $X$ has positive distance to $K$ and subdivision diameters tend to zero."
     },
     {
       "id": "15",
       "op": "Derive",
-      "text": "Their interiors are pairwise disjoint because retained cubes are never subdivided."
+      "text": "Their interiors are pairwise disjoint because retained cubes are never subdivided.",
+      "cnl": "Since subdivision stops at each retained cube, the retained interiors are pairwise disjoint."
     },
     {
       "id": "16",
       "op": "Derive",
-      "text": "The family is locally finite in $X$ since near any point of positive distance from $K$ every sufficiently small cube is already disjoint from $K$."
+      "text": "The family is locally finite in $X$ since near any point of positive distance from $K$ every sufficiently small cube is already disjoint from $K$.",
+      "cnl": "Local finiteness holds in $X$ because near a point at positive distance from $K$ all sufficiently small cubes are disjoint from $K$."
     },
     {
       "id": "17",
       "op": "Derive",
-      "text": "For each fixed size threshold only finitely many larger cubes meet a given bounded ball, and these closed cubes all avoid $K$."
+      "text": "For each fixed size threshold only finitely many larger cubes meet a given bounded ball, and these closed cubes all avoid $K$.",
+      "cnl": "At any positive size threshold, a bounded ball meets only finitely many larger retained cubes, each closed and disjoint from $K$."
     },
     {
       "id": "18",
       "op": "Conclude",
-      "text": "For $x\\in K$, the diameters of retained cubes meeting a sufficiently small ball about $x$ are therefore arbitrarily small."
+      "text": "For $x\\in K$, the diameters of retained cubes meeting a sufficiently small ball about $x$ are therefore arbitrarily small.",
+      "cnl": "Hence for $x\\in K$ the retained cubes meeting a sufficiently small ball centered at $x$ have arbitrarily small diameters."
     },
     {
       "id": "19",
       "op": "Apply",
-      "text": "Triangulate the tiling compatibly by subdividing shared faces and coning triangulated boundaries, producing a locally finite complex of dimension at most $n$ whose simplices lie in the retained cubes."
+      "text": "Triangulate the tiling compatibly by subdividing shared faces and coning triangulated boundaries, producing a locally finite complex of dimension at most $n$ whose simplices lie in the retained cubes.",
+      "cnl": "Subdivide the common faces consistently and cone the triangulated boundaries to obtain a locally finite triangulation of dimension at most $n$ with each simplex in a retained cube."
     },
     {
       "id": "20",
       "op": "Define",
-      "text": "Begin a subcomplex $Z$ with every vertex of this triangulation."
+      "text": "Begin a subcomplex $Z$ with every vertex of this triangulation.",
+      "cnl": "Start the subcomplex $Z$ with all vertices of the triangulation."
     },
     {
       "id": "21",
       "op": "Choose",
-      "text": "At each vertex $v$ choose a nearest point $r(v)\\in K$ using compactness."
+      "text": "At each vertex $v$ choose a nearest point $r(v)\\in K$ using compactness.",
+      "cnl": "For every vertex $v$ use compactness to select a nearest point $r(v)\\in K$."
     },
     {
       "id": "22",
       "op": "Induct",
-      "text": "Proceed by increasing dimension through the simplices of $X$."
+      "text": "Proceed by increasing dimension through the simplices of $X$.",
+      "cnl": "Induct over the simplices of $X$ in order of increasing dimension."
     },
     {
       "id": "23",
       "op": "Define",
-      "text": "Include a positive-dimensional simplex $\\sigma$ in $Z$ exactly when $\\partial\\sigma\\subset Z$ and the boundary map extends continuously over $\\sigma$ into $K$."
+      "text": "Include a positive-dimensional simplex $\\sigma$ in $Z$ exactly when $\\partial\\sigma\\subset Z$ and the boundary map extends continuously over $\\sigma$ into $K$.",
+      "cnl": "Add a positive-dimensional simplex $\\sigma$ to $Z$ if and only if $\\partial\\sigma\\subset Z$ and its boundary map admits a continuous extension across $\\sigma$ with values in $K$."
     },
     {
       "id": "24",
       "op": "Choose",
-      "text": "On an included simplex with constant boundary values, take the constant extension."
+      "text": "On an included simplex with constant boundary values, take the constant extension.",
+      "cnl": "If the boundary map of an included simplex is constant, extend it by the same constant."
     },
     {
       "id": "25",
       "op": "Choose",
-      "text": "Otherwise choose an extension of image diameter at most twice the infimum of all such diameters, possible because the boundary image has positive diameter."
+      "text": "Otherwise choose an extension of image diameter at most twice the infimum of all such diameters, possible because the boundary image has positive diameter.",
+      "cnl": "Otherwise the boundary image has positive diameter, so select an extension whose image diameter is at most twice the infimum of the possible diameters."
     },
     {
       "id": "26",
       "op": "Derive",
-      "text": "These choices define a continuous $r:Z\\to K$ by agreement on faces and local finiteness."
+      "text": "These choices define a continuous $r:Z\\to K$ by agreement on faces and local finiteness.",
+      "cnl": "Agreement on common faces and local finiteness give a continuous map $r:Z\\to K$."
     },
     {
       "id": "27",
       "op": "Define",
-      "text": "Extend $r$ to $Z\\cup K$ by $r(x)=x$ on $K$."
+      "text": "Extend $r$ to $Z\\cup K$ by $r(x)=x$ on $K$.",
+      "cnl": "Extend $r$ to the domain $Z\\cup K$ by setting $r(x)=x$ for points in $K$."
     },
     {
       "id": "28",
       "op": "Fix",
-      "text": "Fix $x\\in K$ to check that this enlarged domain contains a neighborhood of $x$ and that $r$ is continuous there."
+      "text": "Fix $x\\in K$ to check that this enlarged domain contains a neighborhood of $x$ and that $r$ is continuous there.",
+      "cnl": "Fix $x\\in K$ and verify that the enlarged domain includes a neighborhood of $x$ on which $r$ is continuous."
     },
     {
       "id": "29",
       "op": "Claim",
-      "text": "For each $i\\le n$ and $\\varepsilon>0$, all simplices of dimension at most $i$ meeting a sufficiently small ball about $x$ lie in $Z$ and map into $B(x,\\varepsilon)$."
+      "text": "For each $i\\le n$ and $\\varepsilon>0$, all simplices of dimension at most $i$ meeting a sufficiently small ball about $x$ lie in $Z$ and map into $B(x,\\varepsilon)$.",
+      "cnl": "For every $i\\le n$ and every $\\varepsilon>0$, each simplex of dimension at most $i$ meeting a sufficiently small ball centered at $x$ belongs to $Z$ and has image in $B(x,\\varepsilon)$."
     },
     {
       "id": "30",
       "op": "Derive",
-      "text": "At a vertex $v$, nearest-point choice gives $|r(v)-x|\\le |r(v)-v|+|v-x|\\le2|v-x|$, proving the case $i=0$."
+      "text": "At a vertex $v$, nearest-point choice gives $|r(v)-x|\\le |r(v)-v|+|v-x|\\le2|v-x|$, proving the case $i=0$.",
+      "cnl": "For a vertex $v$, the nearest-point property gives $|r(v)-x|\\le |r(v)-v|+|v-x|\\le2|v-x|$ and proves the base case $i=0$."
     },
     {
       "id": "31",
       "op": "Assume",
-      "text": "Suppose the claim holds through dimension $i-1$, where $1\\le i\\le n$."
+      "text": "Suppose the claim holds through dimension $i-1$, where $1\\le i\\le n$.",
+      "cnl": "Assume the assertion through dimension $i-1$ for $1\\le i\\le n$."
     },
     {
       "id": "32",
       "op": "Choose",
-      "text": "Take a relative neighborhood $V$ of $x$ whose inclusion into $K\\cap B(x,\\varepsilon/6)$ is nullhomotopic."
+      "text": "Take a relative neighborhood $V$ of $x$ whose inclusion into $K\\cap B(x,\\varepsilon/6)$ is nullhomotopic.",
+      "cnl": "Choose a relative neighborhood $V$ of $x$ with nullhomotopic inclusion in $K\\cap B(x,\\varepsilon/6)$."
     },
     {
       "id": "33",
@@ -175,64 +207,211 @@
       "hint": {
         "wording": "By the induction hypothesis",
         "field": "text"
-      }
+      },
+      "cnl": "By induction take a ball centered at $x$ such that each lower-dimensional simplex meeting it lies in $Z$ and has image in $V$."
     },
     {
       "id": "34",
       "op": "Derive",
-      "text": "The shrinking diameters ensure that every $i$-simplex meeting a sufficiently smaller ball is entirely inside the chosen ball."
+      "text": "The shrinking diameters ensure that every $i$-simplex meeting a sufficiently smaller ball is entirely inside the chosen ball.",
+      "cnl": "By the diameter bound each $i$-simplex meeting a sufficiently small concentric ball lies entirely in the chosen ball."
     },
     {
       "id": "35",
       "op": "Derive",
-      "text": "Its boundary thus maps into $V$ and contracts in $K\\cap B(x,\\varepsilon/6)$, giving an extension there by coning the homotopy."
+      "text": "Its boundary thus maps into $V$ and contracts in $K\\cap B(x,\\varepsilon/6)$, giving an extension there by coning the homotopy.",
+      "cnl": "The boundary maps into $V$ and contracts in $K\\cap B(x,\\varepsilon/6)$, so coning this contraction extends the map there."
     },
     {
       "id": "36",
       "op": "Conclude",
-      "text": "Such a simplex is included in $Z$ because an extension exists."
+      "text": "Such a simplex is included in $Z$ because an extension exists.",
+      "cnl": "The extension criterion now places the simplex in $Z$."
     },
     {
       "id": "37",
       "op": "Derive",
-      "text": "The extension just exhibited has diameter at most $\\varepsilon/3$, so the selected extension has diameter at most $2\\varepsilon/3$."
+      "text": "The extension just exhibited has diameter at most $\\varepsilon/3$, so the selected extension has diameter at most $2\\varepsilon/3$.",
+      "cnl": "The exhibited extension has image diameter at most $\\varepsilon/3$, so the chosen extension has image diameter at most $2\\varepsilon/3$."
     },
     {
       "id": "38",
       "op": "Derive",
-      "text": "Its image meets $B(x,\\varepsilon/6)$ on the boundary and hence lies in $B(x,\\varepsilon)$, completing the induction."
+      "text": "Its image meets $B(x,\\varepsilon/6)$ on the boundary and hence lies in $B(x,\\varepsilon)$, completing the induction.",
+      "cnl": "The boundary image meets $B(x,\\varepsilon/6)$, hence the whole image lies in $B(x,\\varepsilon)$ and the induction is complete."
     },
     {
       "id": "39",
       "op": "Conclude",
-      "text": "At dimension $n$ the claim shows that $Z\\cup K$ contains a ball about $x$ since the simplices cover $X$."
+      "text": "At dimension $n$ the claim shows that $Z\\cup K$ contains a ball about $x$ since the simplices cover $X$.",
+      "cnl": "Apply the assertion in dimension $n$ to see that $Z\\cup K$ contains a ball centered at $x$ since the simplices cover $X$."
     },
     {
       "id": "40",
       "op": "Conclude",
-      "text": "The same claim for arbitrary $\\varepsilon$, together with the identity on $K$, gives continuity at $x$."
+      "text": "The same claim for arbitrary $\\varepsilon$, together with the identity on $K$, gives continuity at $x$.",
+      "cnl": "Use this assertion for every $\\varepsilon$ and the identity on $K$ to deduce continuity at $x$."
     },
     {
       "id": "41",
       "op": "Conclude",
-      "text": "Restricting $r$ to the interior of $Z\\cup K$ supplies the desired neighborhood retraction."
+      "text": "Restricting $r$ to the interior of $Z\\cup K$ supplies the desired neighborhood retraction.",
+      "cnl": "Restrict $r$ to the interior of $Z\\cup K$ to obtain the neighborhood retraction."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "A compact Euclidean subset"
+      "text": "A compact Euclidean subset",
+      "cnl": "A compact subset of Euclidean space"
     },
     {
       "id": "T02",
       "op": "Condition",
-      "text": "is a neighborhood retract"
+      "text": "is a neighborhood retract",
+      "cnl": "is a retract of a neighborhood"
     },
     {
       "id": "T03",
       "op": "Conclusion",
-      "text": "exactly when weakly locally contractible."
+      "text": "exactly when weakly locally contractible.",
+      "cnl": "if and only if it is weakly locally contractible."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "05",
+      "op": "Derive",
+      "text": "The center belongs to the preimage since $r(x)=x\\in U$.",
+      "cnl": "The center lies in the preimage by $r(x)=x\\in U$."
+    },
+    {
+      "id": "X02",
+      "after": "06",
+      "op": "Derive",
+      "text": "The domain $V$ is relatively open in $K$ because it is the intersection with an open ball.",
+      "cnl": "The set $V$ is relatively open in $K$ by its description as an intersection with an open ball."
+    },
+    {
+      "id": "X03",
+      "after": "08",
+      "op": "Conclude",
+      "text": "This homotopy contracts the inclusion $V\\hookrightarrow U$ and establishes the required local property.",
+      "cnl": "The homotopy makes $V\\hookrightarrow U$ nullhomotopic, proving the local property."
+    },
+    {
+      "id": "X04",
+      "after": "13",
+      "op": "Derive",
+      "text": "At depth $k$ a dyadic cube has diameter $\\sqrt n\\,2^{-k}$.",
+      "cnl": "A cube at subdivision level $k$ has diameter $\\sqrt n\\,2^{-k}$."
+    },
+    {
+      "id": "X05",
+      "after": "14",
+      "op": "Explain",
+      "text": "If a cube containing $y\\in X$ has diameter less than $\\operatorname{dist}(y,K)$, then no point of that cube lies in $K$.",
+      "cnl": "A cube through $y\\in X$ of diameter below $\\operatorname{dist}(y,K)$ must avoid $K$."
+    },
+    {
+      "id": "X06",
+      "after": "16",
+      "op": "Explain",
+      "text": "A sufficiently small ball about $y\\in X$ stays a positive distance from $K$, so only finitely many subdivision levels can contribute retained cubes there.",
+      "cnl": "Choose a small ball about $y\\in X$ separated from $K$ by a positive distance to bound the possible subdivision levels."
+    },
+    {
+      "id": "X07",
+      "after": "17",
+      "op": "Derive",
+      "text": "For $x\\in K$ the minimum of the distances from $x$ to any nonempty finite collection of these larger cubes is positive.",
+      "cnl": "If $x\\in K$, then $x$ has positive minimum distance to any nonempty finite family of those larger cubes."
+    },
+    {
+      "id": "X08",
+      "after": "19",
+      "op": "Derive",
+      "text": "A simplex contained in a cube $Q$ has diameter at most $\\operatorname{diam}(Q)$, so the same shrinking property holds for the triangulation.",
+      "cnl": "Each simplex in $Q$ has diameter bounded by $\\operatorname{diam}(Q)$ and inherits the shrinking property."
+    },
+    {
+      "id": "X09",
+      "after": "21",
+      "op": "Explain",
+      "text": "The continuous function $z\\mapsto |v-z|$ attains a minimum on the nonempty compact set $K$.",
+      "cnl": "Minimize the continuous function $z\\mapsto |v-z|$ on the nonempty compact set $K$."
+    },
+    {
+      "id": "X10",
+      "after": "23",
+      "op": "Explain",
+      "text": "The requirement $\\partial\\sigma\\subset Z$ ensures that adding the simplex preserves closure under taking faces.",
+      "cnl": "The condition $\\partial\\sigma\\subset Z$ keeps the collection closed under faces upon adjoining the simplex."
+    },
+    {
+      "id": "X11",
+      "after": "25",
+      "op": "Derive",
+      "text": "Every extension contains the boundary image and hence has diameter at least $\\operatorname{diam}(r(\\partial\\sigma))>0$ in the nonconstant case.",
+      "cnl": "For a nonconstant boundary map, containment of its image gives the lower bound $\\operatorname{diam}(r(\\partial\\sigma))>0$ for every extension."
+    },
+    {
+      "id": "X12",
+      "after": "30",
+      "op": "Derive",
+      "text": "In particular, $|v-x|<\\varepsilon/2$ guarantees $|r(v)-x|<\\varepsilon$.",
+      "cnl": "If $|v-x|<\\varepsilon/2$, then $|r(v)-x|<\\varepsilon$."
+    },
+    {
+      "id": "X13",
+      "after": "32",
+      "op": "Explain",
+      "text": "Weak local contractibility applies because $K\\cap B(x,\\varepsilon/6)$ is itself a neighborhood of $x$ in $K$.",
+      "cnl": "Apply weak local contractibility to $K\\cap B(x,\\varepsilon/6)$, a neighborhood of $x$ in $K$."
+    },
+    {
+      "id": "X14",
+      "after": "33",
+      "op": "Derive",
+      "text": "The induction hypothesis applies to a positive radius $\\delta$ such that $K\\cap B(x,\\delta)\\subset V$.",
+      "cnl": "Apply the induction hypothesis with a radius $\\delta$ satisfying $K\\cap B(x,\\delta)\\subset V$."
+    },
+    {
+      "id": "X15",
+      "after": "34",
+      "op": "Explain",
+      "text": "If the chosen ball has radius $R$, it suffices to meet its concentric half-ball and have diameter less than $R/2$.",
+      "cnl": "For a ball of radius $R$, intersection with its half-ball and diameter below $R/2$ suffice."
+    },
+    {
+      "id": "X16",
+      "after": "35",
+      "op": "Explain",
+      "text": "At the cone point the homotopy is constant, so the extension has a single well-defined value in $K$.",
+      "cnl": "Constancy at the end of the contraction gives a unique value in $K$ at the cone point."
+    },
+    {
+      "id": "X17",
+      "after": "37",
+      "op": "Derive",
+      "text": "Any two points in $B(x,\\varepsilon/6)$ have distance at most $\\varepsilon/3$ by the triangle inequality.",
+      "cnl": "By the triangle inequality, two points of $B(x,\\varepsilon/6)$ are at distance at most $\\varepsilon/3$."
+    },
+    {
+      "id": "X18",
+      "after": "38",
+      "op": "Derive",
+      "text": "The distance estimate used here is $\\varepsilon/6+2\\varepsilon/3=5\\varepsilon/6<\\varepsilon$.",
+      "cnl": "Combine the radius and diameter bounds using $\\varepsilon/6+2\\varepsilon/3=5\\varepsilon/6<\\varepsilon$."
+    },
+    {
+      "id": "X19",
+      "after": "40",
+      "op": "Derive",
+      "text": "On the original set the estimate is simply $|r(y)-x|=|y-x|$ for every $y\\in K$.",
+      "cnl": "For the original set use $|r(y)-x|=|y-x|$ for all $y\\in K$."
     }
   ]
 }

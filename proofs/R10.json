@@ -10,182 +10,218 @@
     {
       "id": "01",
       "op": "Define",
-      "text": "For a weighted graph let $d(A,B)$ be the mean weight over ordered pairs in $A\\times B$."
+      "text": "For a weighted graph let $d(A,B)$ be the mean weight over ordered pairs in $A\\times B$.",
+      "cnl": "In a weighted graph define $d(A,B)$ as the average of the weights on the ordered pairs in $A\\times B$."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "A pair is $\\varepsilon$-regular if restricting each set to a subset of at least an $\\varepsilon$ fraction changes density by at most $\\varepsilon$."
+      "text": "A pair is $\\varepsilon$-regular if restricting each set to a subset of at least an $\\varepsilon$ fraction changes density by at most $\\varepsilon$.",
+      "cnl": "Call a pair $\\varepsilon$‑regular if replacing each set by any subset of relative size at least $\\varepsilon$ changes its density by at most $\\varepsilon$."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "An equipartition into $k$ parts is $\\varepsilon$-nice if each part has at most $\\varepsilon k$ irregular partners."
+      "text": "An equipartition into $k$ parts is $\\varepsilon$-nice if each part has at most $\\varepsilon k$ irregular partners.",
+      "cnl": "Call an equipartition with $k$ parts $\\varepsilon$‑nice if each part has at most $\\varepsilon k$ partners that form an irregular pair with it."
     },
     {
       "id": "04",
       "op": "Fix",
-      "text": "Take sufficiently small $\\varepsilon>0$ and put $\\delta=30\\sqrt\\varepsilon$, $s=\\lfloor1/\\delta\\rfloor$."
+      "text": "Take sufficiently small $\\varepsilon>0$ and put $\\delta=30\\sqrt\\varepsilon$, $s=\\lfloor1/\\delta\\rfloor$.",
+      "cnl": "Fix a sufficiently small $\\varepsilon>0$ and define $\\delta=30\\sqrt\\varepsilon$ and $s=\\lfloor1/\\delta\\rfloor$."
     },
     {
       "id": "05",
       "op": "Construct",
-      "text": "Starting with one class, refine $s$ times. At a level with $m$ classes split each into $M=2^{\\lceil m/512\\rceil}$ equal children, choosing the total order $n$ sufficiently large and divisible."
+      "text": "Starting with one class, refine $s$ times. At a level with $m$ classes split each into $M=2^{\\lceil m/512\\rceil}$ equal children, choosing the total order $n$ sufficiently large and divisible.",
+      "cnl": "Begin with a single class and perform $s$ refinements. When there are $m$ classes, divide each class into $M=2^{\\lceil m/512\\rceil}$ equal children, taking the number of vertices $n$ sufficiently large and divisible for these divisions."
     },
     {
       "id": "06",
       "op": "Define",
-      "text": "Denote the partitions by $\\mathcal X_0,\\ldots,\\mathcal X_s$."
+      "text": "Denote the partitions by $\\mathcal X_0,\\ldots,\\mathcal X_s$.",
+      "cnl": "Write $\\mathcal X_0,\\ldots,\\mathcal X_s$ for the resulting sequence of partitions."
     },
     {
       "id": "07",
       "op": "Derive",
-      "text": "The recurrence $m\\mapsto m2^{\\lceil m/512\\rceil}$ at least doubles at every step and, once $m\\ge512$, sends $m/512$ to at least $2^{m/512}$ after rescaling. Thus the final count grows as a tower of height $\\Omega(s)$."
+      "text": "The recurrence $m\\mapsto m2^{\\lceil m/512\\rceil}$ at least doubles at every step and, once $m\\ge512$, sends $m/512$ to at least $2^{m/512}$ after rescaling. Thus the final count grows as a tower of height $\\Omega(s)$.",
+      "cnl": "The update $m\\mapsto m2^{\\lceil m/512\\rceil}$ at least doubles the count, and for $m\\ge512$ the rescaled count grows from $m/512$ to at least $2^{m/512}$. Thus the final number of classes has tower growth of height $\\Omega(s)$."
     },
     {
       "id": "08",
       "op": "Choose",
-      "text": "At level $r$, use Lemma 2.2 to select $m$ cuts of the $M$ children into equal halves, with each pair together in at most $9m/16$ cuts."
+      "text": "At level $r$, use Lemma 2.2 to select $m$ cuts of the $M$ children into equal halves, with each pair together in at most $9m/16$ cuts.",
+      "cnl": "At level $r$ apply Lemma 2.2 to choose $m$ bipartitions of the $M$ children into halves of equal size such that any two children occur together in at most $9m/16$ of them."
     },
     {
       "id": "09",
       "op": "Define",
-      "text": "In parent $X_i$ denote the halves of cut $j$ by $A_{ij},B_{ij}$."
+      "text": "In parent $X_i$ denote the halves of cut $j$ by $A_{ij},B_{ij}$.",
+      "cnl": "For parent $X_i$ write the two halves of its cut $j$ as $A_{ij},B_{ij}$."
     },
     {
       "id": "10",
       "op": "Construct",
-      "text": "For $x\\in X_i,y\\in X_j$, give layer $G_r$ weight $\\delta$ if their halves in cuts $j,i$ match, and zero otherwise."
+      "text": "For $x\\in X_i,y\\in X_j$, give layer $G_r$ weight $\\delta$ if their halves in cuts $j,i$ match, and zero otherwise.",
+      "cnl": "For $x\\in X_i,y\\in X_j$, assign the edge in $G_r$ the weight $\\delta$ when the halves in the respective cuts $j,i$ agree, and weight zero otherwise."
     },
     {
       "id": "11",
       "op": "Define",
-      "text": "Sum the layers into $G$, whose weights are at most $s\\delta\\le1$."
+      "text": "Sum the layers into $G$, whose weights are at most $s\\delta\\le1$.",
+      "cnl": "Define $G$ by summing the layers, so each weight is bounded above by $s\\delta\\le1$."
     },
     {
       "id": "12",
       "op": "Observe",
-      "text": "In each layer every vertex has mean weight $\\delta/2$ toward every parent, since the halves have equal size."
+      "text": "In each layer every vertex has mean weight $\\delta/2$ toward every parent, since the halves have equal size.",
+      "cnl": "Since the halves are equal, the average weight from any vertex to each parent in a given layer is $\\delta/2$."
     },
     {
       "id": "13",
       "op": "Derive",
-      "text": "Hence for $F=\\sum_{h>r}G_h$ and any nonempty $Z$, $d_F(A_{ji},Z)=(s-r)\\delta/2$, since $A_{ji}$ is a union of later parents."
+      "text": "Hence for $F=\\sum_{h>r}G_h$ and any nonempty $Z$, $d_F(A_{ji},Z)=(s-r)\\delta/2$, since $A_{ji}$ is a union of later parents.",
+      "cnl": "For $F=\\sum_{h>r}G_h$ and any nonempty $Z$ it follows that $d_F(A_{ji},Z)=(s-r)\\delta/2$, because $A_{ji}$ is a union of parents in each later layer."
     },
     {
       "id": "14",
       "op": "Define",
-      "text": "Say $\\mathcal Z$ refines $\\mathcal X$ up to $\\beta$ if each part of $\\mathcal Z$ has at least a $1-\\beta$ fraction in one class of $\\mathcal X$."
+      "text": "Say $\\mathcal Z$ refines $\\mathcal X$ up to $\\beta$ if each part of $\\mathcal Z$ has at least a $1-\\beta$ fraction in one class of $\\mathcal X$.",
+      "cnl": "Define refinement of $\\mathcal Z$ over $\\mathcal X$ with error $\\beta$ to mean that every part of $\\mathcal Z$ has a fraction at least $1-\\beta$ in some class of $\\mathcal X$."
     },
     {
       "id": "15",
       "op": "Claim",
-      "text": "The key step is that an $\\varepsilon$-nice partition refining $\\mathcal X_{r-1}$ up to $\\beta\\le\\delta/60$ refines $\\mathcal X_r$ up to $\\beta+8\\varepsilon$."
+      "text": "The key step is that an $\\varepsilon$-nice partition refining $\\mathcal X_{r-1}$ up to $\\beta\\le\\delta/60$ refines $\\mathcal X_r$ up to $\\beta+8\\varepsilon$.",
+      "cnl": "We claim that every $\\varepsilon$‑nice partition refining $\\mathcal X_{r-1}$ with error $\\beta\\le\\delta/60$ also refines $\\mathcal X_r$ with error $\\beta+8\\varepsilon$."
     },
     {
       "id": "16",
       "op": "Apply",
-      "text": "Assuming this step, start at zero error and iterate to obtain final error $8s\\varepsilon\\le\\delta/60<1/2$."
+      "text": "Assuming this step, start at zero error and iterate to obtain final error $8s\\varepsilon\\le\\delta/60<1/2$.",
+      "cnl": "Given the claim, iterate from error zero to get a final error of $8s\\varepsilon\\le\\delta/60<1/2$."
     },
     {
       "id": "17",
       "op": "Count",
-      "text": "A part of size $n/k$ must then fit more than half its vertices into a final class of size $n/|\\mathcal X_s|$, giving $k\\ge|\\mathcal X_s|/2$."
+      "text": "A part of size $n/k$ must then fit more than half its vertices into a final class of size $n/|\\mathcal X_s|$, giving $k\\ge|\\mathcal X_s|/2$.",
+      "cnl": "More than half the vertices of a part of size $n/k$ must lie in a final class of size $n/|\\mathcal X_s|$, which implies $k\\ge|\\mathcal X_s|/2$."
     },
     {
       "id": "18",
       "op": "Explain",
-      "text": "It remains to justify the key step and pass to an unweighted graph."
+      "text": "It remains to justify the key step and pass to an unweighted graph.",
+      "cnl": "We still need to prove the refinement claim and transfer the result to an unweighted graph."
     },
     {
       "id": "19",
       "op": "Assume",
-      "text": "For a contradiction choose a part $Z_0$ concentrated in $X_i$ up to $\\beta$, but in no child up to $\\beta+8\\varepsilon$."
+      "text": "For a contradiction choose a part $Z_0$ concentrated in $X_i$ up to $\\beta$, but in no child up to $\\beta+8\\varepsilon$.",
+      "cnl": "Suppose for a contradiction that some part $Z_0$ lies in $X_i$ up to error $\\beta$ but lies in no child up to error $\\beta+8\\varepsilon$."
     },
     {
       "id": "20",
       "op": "Define",
-      "text": "Normalize the child masses by $\\lambda_t=|Z_0\\cap X_{i,t}|/|Z_0\\cap X_i|$."
+      "text": "Normalize the child masses by $\\lambda_t=|Z_0\\cap X_{i,t}|/|Z_0\\cap X_i|$.",
+      "cnl": "Define the normalized mass of each child by $\\lambda_t=|Z_0\\cap X_{i,t}|/|Z_0\\cap X_i|$."
     },
     {
       "id": "21",
       "op": "Derive",
-      "text": "Each $\\lambda_t<(1-\\beta-8\\varepsilon)/(1-\\beta)=1-8\\varepsilon/(1-\\beta)$."
+      "text": "Each $\\lambda_t<(1-\\beta-8\\varepsilon)/(1-\\beta)=1-8\\varepsilon/(1-\\beta)$.",
+      "cnl": "For every child we then have $\\lambda_t<(1-\\beta-8\\varepsilon)/(1-\\beta)=1-8\\varepsilon/(1-\\beta)$."
     },
     {
       "id": "22",
       "op": "Apply",
-      "text": "Lemma 2.3 gives at least $m/6$ indices $j$ for which $Z^1=Z_0\\cap A_{ij}$ and $Z^2=Z_0\\cap B_{ij}$ both have size at least $\\varepsilon|Z_0|$."
+      "text": "Lemma 2.3 gives at least $m/6$ indices $j$ for which $Z^1=Z_0\\cap A_{ij}$ and $Z^2=Z_0\\cap B_{ij}$ both have size at least $\\varepsilon|Z_0|$.",
+      "cnl": "By Lemma 2.3 there are at least $m/6$ choices of $j$ such that $Z^1=Z_0\\cap A_{ij}$ and $Z^2=Z_0\\cap B_{ij}$ each have size at least $\\varepsilon|Z_0|$."
     },
     {
       "id": "23",
       "op": "Define",
-      "text": "Assign each part to its unique parent of concentration. Call a vertex misplaced when it lies outside its assigned parent."
+      "text": "Assign each part to its unique parent of concentration. Call a vertex misplaced when it lies outside its assigned parent.",
+      "cnl": "Assign each part to the unique parent in which it is concentrated. A vertex is misplaced if it is outside the parent assigned to its part."
     },
     {
       "id": "24",
       "op": "Count",
-      "text": "At most $\\beta n$ vertices are misplaced, so at most $m/12$ parents have more than a $12\\beta$ fraction misplaced."
+      "text": "At most $\\beta n$ vertices are misplaced, so at most $m/12$ parents have more than a $12\\beta$ fraction misplaced.",
+      "cnl": "The number of misplaced vertices is at most $\\beta n$, so no more than $m/12$ parents have a misplaced fraction exceeding $12\\beta$."
     },
     {
       "id": "25",
       "op": "Choose",
-      "text": "Retain the at least $m/12$ split indices with few misplaced vertices."
+      "text": "Retain the at least $m/12$ split indices with few misplaced vertices.",
+      "cnl": "Keep the at least $m/12$ split indices whose parents have few misplaced vertices."
     },
     {
       "id": "26",
       "op": "Choose",
-      "text": "Some retained $X_j$ has at most $12\\varepsilon k/m$ assigned parts irregular with $Z_0$, since the total is at most $\\varepsilon k$."
+      "text": "Some retained $X_j$ has at most $12\\varepsilon k/m$ assigned parts irregular with $Z_0$, since the total is at most $\\varepsilon k$.",
+      "cnl": "Choose a retained $X_j$ with at most $12\\varepsilon k/m$ assigned parts irregular with $Z_0$, which is possible because the total is at most $\\varepsilon k$."
     },
     {
       "id": "27",
       "op": "Define",
-      "text": "On $A=A_{ji}$ write $D(x)=d_F(\\{x\\},Z^2)-d_F(\\{x\\},Z^1)$."
+      "text": "On $A=A_{ji}$ write $D(x)=d_F(\\{x\\},Z^2)-d_F(\\{x\\},Z^1)$.",
+      "cnl": "For $A=A_{ji}$ define $D(x)=d_F(\\{x\\},Z^2)-d_F(\\{x\\},Z^1)$."
     },
     {
       "id": "28",
       "op": "Bound",
-      "text": "Misplaced vertices occupy at most $24\\beta$ of $A$ as a fraction, since $|A|=|X_j|/2$."
+      "text": "Misplaced vertices occupy at most $24\\beta$ of $A$ as a fraction, since $|A|=|X_j|/2$.",
+      "cnl": "At most a fraction $24\\beta$ of $A$ is misplaced because $|A|=|X_j|/2$."
     },
     {
       "id": "29",
       "op": "Bound",
-      "text": "Assigned irregular parts cover at most a $24\\varepsilon$ fraction of $A$ by equipartition."
+      "text": "Assigned irregular parts cover at most a $24\\varepsilon$ fraction of $A$ by equipartition.",
+      "cnl": "Since the parts have equal size, assigned irregular parts occupy at most a $24\\varepsilon$ fraction of $A$."
     },
     {
       "id": "30",
       "op": "Fix",
-      "text": "In each assigned regular part $Z$, consider $Z'=\\{x\\in Z\\cap A:D(x)<3\\delta/4\\}$."
+      "text": "In each assigned regular part $Z$, consider $Z'=\\{x\\in Z\\cap A:D(x)<3\\delta/4\\}$.",
+      "cnl": "For each assigned regular part $Z$ define $Z'=\\{x\\in Z\\cap A:D(x)<3\\delta/4\\}$."
     },
     {
       "id": "31",
       "op": "Derive",
-      "text": "If $|Z'|\\ge\\varepsilon|Z|$, earlier layers cancel on comparison with $Z^1,Z^2$, and layer $r$ contributes $\\delta$, so $d_G(Z',Z^1)-d_G(Z',Z^2)>\\delta/4>2\\varepsilon$."
+      "text": "If $|Z'|\\ge\\varepsilon|Z|$, earlier layers cancel on comparison with $Z^1,Z^2$, and layer $r$ contributes $\\delta$, so $d_G(Z',Z^1)-d_G(Z',Z^2)>\\delta/4>2\\varepsilon$.",
+      "cnl": "If $|Z'|\\ge\\varepsilon|Z|$, the earlier layers give equal densities toward $Z^1,Z^2$ and layer $r$ gives a difference of $\\delta$, whence $d_G(Z',Z^1)-d_G(Z',Z^2)>\\delta/4>2\\varepsilon$."
     },
     {
       "id": "32",
       "op": "Contradict",
-      "text": "Both densities would be within $\\varepsilon$ of $d_G(Z,Z_0)$ by regularity, forcing $|Z'|<\\varepsilon|Z|$."
+      "text": "Both densities would be within $\\varepsilon$ of $d_G(Z,Z_0)$ by regularity, forcing $|Z'|<\\varepsilon|Z|$.",
+      "cnl": "By regularity both densities would be within $\\varepsilon$ of $d_G(Z,Z_0)$, so we must have $|Z'|<\\varepsilon|Z|$."
     },
     {
       "id": "33",
       "op": "Count",
-      "text": "Assigned parts have total size at most $|X_j|/(1-\\beta)$, so all these exceptional subsets cover at most a $4\\varepsilon$ fraction of $A$."
+      "text": "Assigned parts have total size at most $|X_j|/(1-\\beta)$, so all these exceptional subsets cover at most a $4\\varepsilon$ fraction of $A$.",
+      "cnl": "The total size of assigned parts is at most $|X_j|/(1-\\beta)$, so their exceptional subsets together occupy at most a $4\\varepsilon$ fraction of $A$."
     },
     {
       "id": "34",
       "op": "Sum",
-      "text": "Except on a fraction at most $24\\beta+28\\varepsilon\\le\\delta/2$, we have $D(x)\\ge3\\delta/4$."
+      "text": "Except on a fraction at most $24\\beta+28\\varepsilon\\le\\delta/2$, we have $D(x)\\ge3\\delta/4$.",
+      "cnl": "Outside a fraction of size at most $24\\beta+28\\varepsilon\\le\\delta/2$, the inequality $D(x)\\ge3\\delta/4$ holds."
     },
     {
       "id": "35",
       "op": "Bound",
-      "text": "Since $D(x)\\ge-1$ everywhere, its mean on $A$ is at least $(1-\\delta/2)3\\delta/4-\\delta/2>0$."
+      "text": "Since $D(x)\\ge-1$ everywhere, its mean on $A$ is at least $(1-\\delta/2)3\\delta/4-\\delta/2>0$.",
+      "cnl": "Using $D(x)\\ge-1$ at every point, bound the average over $A$ below by $(1-\\delta/2)3\\delta/4-\\delta/2>0$."
     },
     {
       "id": "36",
       "op": "Contradict",
-      "text": "The later layers have equal mean toward $Z^1$ and $Z^2$ on $A$, so this mean must be zero. This proves the key step."
+      "text": "The later layers have equal mean toward $Z^1$ and $Z^2$ on $A$, so this mean must be zero. This proves the key step.",
+      "cnl": "The later layers have the same average toward $Z^1$ and $Z^2$ on $A$, so the mean difference is zero. This establishes the refinement claim."
     },
     {
       "id": "37",
@@ -194,34 +230,182 @@
       "hint": {
         "wording": "By Claim 2.1",
         "field": "text"
-      }
+      },
+      "cnl": "Apply Claim 2.1 to choose a simple graph whose densities differ by at most $\\varepsilon/4$ from those of $G$ on all pairs of subsets each of size at least $20(\\varepsilon/4)^{-2}\\log n$."
     },
     {
       "id": "38",
       "op": "Check",
-      "text": "With $n$ sufficiently large, every subset tested for weighted regularity in a partition below the tower bound exceeds this threshold."
+      "text": "With $n$ sufficiently large, every subset tested for weighted regularity in a partition below the tower bound exceeds this threshold.",
+      "cnl": "For sufficiently large $n$, every subset used to test weighted regularity for a partition smaller than the tower bound is larger than this threshold."
     },
     {
       "id": "39",
       "op": "Derive",
-      "text": "An $(\\varepsilon/2)$-regular pair there would be $\\varepsilon$-regular in $G$ by two density errors of at most $\\varepsilon/4$."
+      "text": "An $(\\varepsilon/2)$-regular pair there would be $\\varepsilon$-regular in $G$ by two density errors of at most $\\varepsilon/4$.",
+      "cnl": "Each $(\\varepsilon/2)$‑regular pair in the simple graph would be $\\varepsilon$‑regular in $G$, since each of the two density comparisons adds at most $\\varepsilon/4$."
     },
     {
       "id": "40",
       "op": "Conclude",
-      "text": "An $(\\varepsilon/2)$-nice small partition would therefore contradict the weighted bound. Rescaling the parameter gives tower height $\\Omega(1/\\sqrt\\varepsilon)$ for ordinary graphs."
+      "text": "An $(\\varepsilon/2)$-nice small partition would therefore contradict the weighted bound. Rescaling the parameter gives tower height $\\Omega(1/\\sqrt\\varepsilon)$ for ordinary graphs.",
+      "cnl": "Thus a small $(\\varepsilon/2)$‑nice partition would violate the weighted lower bound. After rescaling the parameter the tower height for simple graphs is $\\Omega(1/\\sqrt\\varepsilon)$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Some graphs"
+      "text": "Some graphs",
+      "cnl": "There exist graphs that"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "require a tower-sized regular partition under the paper’s niceness criterion."
+      "text": "require a tower-sized regular partition under the paper’s niceness criterion.",
+      "cnl": "require a regular partition of tower size under the niceness condition of the paper."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "02",
+      "op": "Explain",
+      "text": "The density used for comparison is the original $d(A,B)$ before either set is restricted.",
+      "cnl": "Compare each restricted density with the initial value $d(A,B)$."
+    },
+    {
+      "id": "X02",
+      "after": "05",
+      "op": "Choose",
+      "text": "Take $n$ to be a sufficiently large multiple of the factorial of the final class count, so every positive integer up to that count divides it.",
+      "cnl": "Choose $n$ divisible by the factorial of the final class count and sufficiently large, ensuring divisibility by every positive integer up to that count."
+    },
+    {
+      "id": "X03",
+      "after": "07",
+      "op": "Derive",
+      "text": "Doubling from one reaches $512$ after at most nine refinements, leaving all but a fixed number of levels for exponential growth.",
+      "cnl": "Starting from one, at most nine doublings suffice to reach $512$, so only a constant number of levels precede exponential growth."
+    },
+    {
+      "id": "X04",
+      "after": "12",
+      "op": "Explain",
+      "text": "Exactly half the vertices of the target parent match a fixed vertex’s half and receive weight $\\delta$, while the others receive zero.",
+      "cnl": "For each fixed vertex half the target parent receives $\\delta$ and the remaining half receives zero."
+    },
+    {
+      "id": "X05",
+      "after": "13",
+      "op": "Derive",
+      "text": "Averaging first over the later parents and then over vertices of $Z$ gives the same mean for each later layer.",
+      "cnl": "In any later layer, average over the later parents and then over $Z$ to keep the same mean."
+    },
+    {
+      "id": "X06",
+      "after": "16",
+      "op": "Check",
+      "text": "The accumulated error satisfies $8s\\varepsilon\\le8\\varepsilon/\\delta\\le\\delta/60$ because $\\delta^2=900\\varepsilon$.",
+      "cnl": "The cumulative error obeys $8s\\varepsilon\\le8\\varepsilon/\\delta\\le\\delta/60$ since $\\delta^2=900\\varepsilon$."
+    },
+    {
+      "id": "X07",
+      "after": "21",
+      "op": "Derive",
+      "text": "The numerator is below $(1-\\beta-8\\varepsilon)|Z_0|$ while the denominator is at least $(1-\\beta)|Z_0|$.",
+      "cnl": "The numerator is strictly less than $(1-\\beta-8\\varepsilon)|Z_0|$ and the denominator is at least $(1-\\beta)|Z_0|$."
+    },
+    {
+      "id": "X08",
+      "after": "22",
+      "op": "Apply",
+      "text": "Use the splitting threshold $\\varepsilon/(1-\\beta)$ on normalized masses, multiplying the resulting lower bounds by $|Z_0\\cap X_i|\\ge(1-\\beta)|Z_0|$.",
+      "cnl": "Apply the normalized threshold $\\varepsilon/(1-\\beta)$ and convert the bounds to sizes using $|Z_0\\cap X_i|\\ge(1-\\beta)|Z_0|$."
+    },
+    {
+      "id": "X09",
+      "after": "23",
+      "op": "Explain",
+      "text": "Two different parents cannot both contain more than half of a given part because they are disjoint.",
+      "cnl": "Since distinct parents are disjoint, at most one contains more than half of a fixed part."
+    },
+    {
+      "id": "X10",
+      "after": "25",
+      "op": "Count",
+      "text": "Removing at most $m/12$ indices from at least $m/6$ leaves at least $m/12$.",
+      "cnl": "Exclude at most $m/12$ of the at least $m/6$ indices to retain at least $m/12$."
+    },
+    {
+      "id": "X11",
+      "after": "29",
+      "op": "Compute",
+      "text": "Those irregular parts contain at most $(12\\varepsilon k/m)(n/k)=12\\varepsilon n/m$ vertices, and $|A|=n/(2m)$.",
+      "cnl": "The assigned irregular parts have at most $(12\\varepsilon k/m)(n/k)=12\\varepsilon n/m$ vertices and the comparison set has size $|A|=n/(2m)$."
+    },
+    {
+      "id": "X12",
+      "after": "30",
+      "op": "Explain",
+      "text": "The exceptional set measures where later layers fail to compensate for the density difference created at level $r$.",
+      "cnl": "This set records the points where the later layers give insufficient compensation for the difference at level $r$."
+    },
+    {
+      "id": "X13",
+      "after": "31",
+      "op": "Derive",
+      "text": "Earlier cuts do not distinguish $Z^1$ from $Z^2$ because the two sets lie in the same level-$(r-1)$ class.",
+      "cnl": "The earlier cuts treat $Z^1$ and $Z^2$ identically since both belong to one level-$(r-1)$ class."
+    },
+    {
+      "id": "X14",
+      "after": "31",
+      "op": "Derive",
+      "text": "For $x\\in Z'$ the later layers contribute a signed correction greater than $-3\\delta/4$, leaving strictly more than $\\delta/4$.",
+      "cnl": "For each $x\\in Z'$ the later layers add more than $-3\\delta/4$ to the difference, leaving more than $\\delta/4$."
+    },
+    {
+      "id": "X15",
+      "after": "33",
+      "op": "Count",
+      "text": "Each assigned part has at least a $1-\\beta$ fraction in $X_j$, and these intersections are disjoint.",
+      "cnl": "At least a fraction $1-\\beta$ of each assigned part belongs to $X_j$, with all such intersections disjoint."
+    },
+    {
+      "id": "X16",
+      "after": "36",
+      "op": "Contradict",
+      "text": "The difference of the two averages vanishes by the layer identity, contradicting the strictly positive lower bound for the mean of $D$.",
+      "cnl": "The layer identity gives zero for the difference of the averages, contradicting the positive mean of $D$."
+    },
+    {
+      "id": "X17",
+      "after": "38",
+      "op": "Explain",
+      "text": "For fixed $\\varepsilon$ the tower bound is independent of $n$, so the tested sizes grow at least linearly while the threshold grows logarithmically.",
+      "cnl": "Fixing $\\varepsilon$ makes the tower bound independent of $n$, so the linear lower bound on tested sizes eventually exceeds the logarithmic threshold."
+    },
+    {
+      "id": "X18",
+      "after": "39",
+      "op": "Compute",
+      "text": "The total permitted difference is $\\varepsilon/4+\\varepsilon/2+\\varepsilon/4=\\varepsilon$ by the triangle inequality.",
+      "cnl": "Apply the triangle inequality to obtain the total error bound $\\varepsilon/4+\\varepsilon/2+\\varepsilon/4=\\varepsilon$."
+    },
+    {
+      "id": "X19",
+      "after": "03",
+      "op": "Explain",
+      "text": "In the paper’s convention the sizes of the parts differ by at most one, and each part counts itself among its potential irregular partners.",
+      "cnl": "Allow part sizes to differ by at most one and include the part itself when counting its possible irregular partners."
+    },
+    {
+      "id": "X20",
+      "after": "16",
+      "op": "Derive",
+      "text": "It suffices to consider $k\\le |\\mathcal X_s|$, for which divisibility of $n$ by $k$ forces every part of an equipartition to have size $n/k$.",
+      "cnl": "Restrict to $k\\le |\\mathcal X_s|$, since in this range $n$ is divisible by $k$ and each part must have size $n/k$."
     }
   ]
 }

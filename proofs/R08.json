@@ -8,159 +8,283 @@
     {
       "id": "01",
       "op": "Define",
-      "text": "Let $A_n$ consist of the unit lattice squares meeting $|x|+|y|<n$, and let $T_n$ count its domino tilings."
+      "text": "Let $A_n$ consist of the unit lattice squares meeting $|x|+|y|<n$, and let $T_n$ count its domino tilings.",
+      "cnl": "Define $A_n$ as the union of unit lattice squares that meet $|x|+|y|<n$ and $T_n$ as its number of domino tilings."
     },
     {
       "id": "02",
       "op": "Check",
-      "text": "The square $A_1$ has two tilings, so $T_1=2$."
+      "text": "The square $A_1$ has two tilings, so $T_1=2$.",
+      "cnl": "Since the square $A_1$ admits exactly two tilings, $T_1=2$."
     },
     {
       "id": "03",
       "op": "Fix",
-      "text": "Fix $n\\ge1$ and work on $A_{n+1}$, calling the squares outside $A_n$ the rim."
+      "text": "Fix $n\\ge1$ and work on $A_{n+1}$, calling the squares outside $A_n$ the rim.",
+      "cnl": "Fix $n\\ge1$ and consider $A_{n+1}$ with the squares outside $A_n$ designated as the rim."
     },
     {
       "id": "04",
       "op": "Define",
-      "text": "Mark each lattice vertex $(i,j)$ with $i+j\\equiv n\\pmod 2$ as a node."
+      "text": "Mark each lattice vertex $(i,j)$ with $i+j\\equiv n\\pmod 2$ as a node.",
+      "cnl": "Call a lattice vertex $(i,j)$ a node if $i+j\\equiv n\\pmod 2$."
     },
     {
       "id": "05",
       "op": "Observe",
-      "text": "Every square has two diagonally opposite nodes. The nodes in $A_n$ are interior and each touches four squares."
+      "text": "Every square has two diagonally opposite nodes. The nodes in $A_n$ are interior and each touches four squares.",
+      "cnl": "Each square has two nodes at opposite corners. Each node in $A_n$ is interior and belongs to four squares."
     },
     {
       "id": "06",
       "op": "Define",
-      "text": "Draw an arrow between the nodes of each square, classifying it by its direction from tail to head."
+      "text": "Draw an arrow between the nodes of each square, classifying it by its direction from tail to head.",
+      "cnl": "In each square draw an arrow joining the nodes and orient it from its tail to its head."
     },
     {
       "id": "07",
       "op": "Define",
-      "text": "Require each interior node to have four outgoing arrows, four incoming arrows, or uninterrupted travel on both diagonal lines. Here are a source, a sink and one through node, in that order. $$\\begin{matrix}\\nwarrow&\\nearrow\\\\\\swarrow&\\searrow\\end{matrix}\\qquad\\begin{matrix}\\searrow&\\swarrow\\\\\\nearrow&\\nwarrow\\end{matrix}\\qquad\\begin{matrix}\\searrow&\\nearrow\\\\\\nearrow&\\searrow\\end{matrix}$$"
+      "text": "Require each interior node to have four outgoing arrows, four incoming arrows, or uninterrupted travel on both diagonal lines. Here are a source, a sink and one through node, in that order. $$\\begin{matrix}\\nwarrow&\\nearrow\\\\\\swarrow&\\searrow\\end{matrix}\\qquad\\begin{matrix}\\searrow&\\swarrow\\\\\\nearrow&\\nwarrow\\end{matrix}\\qquad\\begin{matrix}\\searrow&\\nearrow\\\\\\nearrow&\\searrow\\end{matrix}$$",
+      "cnl": "At each interior node require all four arrows to point out, all four to point in, or both diagonals to preserve their directions. In order, the diagrams show a source, a sink and a through node. $$\\begin{matrix}\\nwarrow&\\nearrow\\\\\\swarrow&\\searrow\\end{matrix}\\qquad\\begin{matrix}\\searrow&\\swarrow\\\\\\nearrow&\\nwarrow\\end{matrix}\\qquad\\begin{matrix}\\searrow&\\nearrow\\\\\\nearrow&\\searrow\\end{matrix}$$"
     },
     {
       "id": "08",
       "op": "Define",
-      "text": "Call these types sources, sinks and through nodes, respectively. Write $r(F)$ and $a(F)$ for the source and sink counts of a field $F$."
+      "text": "Call these types sources, sinks and through nodes, respectively. Write $r(F)$ and $a(F)$ for the source and sink counts of a field $F$.",
+      "cnl": "Name the three types source, sink and through node, in that order. Denote by $r(F)$ and $a(F)$ the numbers of sources and sinks in the field $F$."
     },
     {
       "id": "09",
       "op": "Construct",
-      "text": "For each domino of a tiling, direct each of its two arrows toward the node at an outer corner of the domino."
+      "text": "For each domino of a tiling, direct each of its two arrows toward the node at an outer corner of the domino.",
+      "cnl": "In each domino of the tiling orient both arrows toward their respective nodes at outer corners of the domino."
     },
     {
       "id": "10",
       "op": "Derive",
-      "text": "The arrows in a domino share a tail at the midpoint of a long side, so outgoing squares at any interior node come in adjacent pairs."
+      "text": "The arrows in a domino share a tail at the midpoint of a long side, so outgoing squares at any interior node come in adjacent pairs.",
+      "cnl": "Since the two arrows of a domino have a common tail at the midpoint of a long side, the squares with outgoing arrows at an interior node occur in adjacent pairs."
     },
     {
       "id": "11",
       "op": "Check",
-      "text": "Zero, one or two such pairs give precisely the sink, through and source patterns."
+      "text": "Zero, one or two such pairs give precisely the sink, through and source patterns.",
+      "cnl": "With zero, one and two such pairs the node is respectively a sink, a through node and a source."
     },
     {
       "id": "12",
       "op": "Derive",
-      "text": "A tiling of $A_{n+1}$ gives outward rim arrows because each rim square has its outer node at a domino corner."
+      "text": "A tiling of $A_{n+1}$ gives outward rim arrows because each rim square has its outer node at a domino corner.",
+      "cnl": "In a tiling of $A_{n+1}$ the rim arrows point outward since the outer node of each rim square is a corner of its domino."
     },
     {
       "id": "13",
       "op": "Construct",
-      "text": "For a tiling of $A_n$, fill the rim with inward arrows. These add only incoming arrows at interior nodes, so the same local test applies."
+      "text": "For a tiling of $A_n$, fill the rim with inward arrows. These add only incoming arrows at interior nodes, so the same local test applies.",
+      "cnl": "Given a tiling of $A_n$, direct the arrows of the rim inward. The same local condition holds because these arrows only enter interior nodes."
     },
     {
       "id": "14",
       "op": "Fix",
-      "text": "Conversely fix an outward field for the larger diamond or an inward field for the smaller one."
+      "text": "Conversely fix an outward field for the larger diamond or an inward field for the smaller one.",
+      "cnl": "For the converse, fix either an outward field on the larger diamond or an inward field for the smaller diamond."
     },
     {
       "id": "15",
       "op": "Observe",
-      "text": "Every square of the diamond being tiled has an interior tail. In the inward case no square in the rim has an interior tail."
+      "text": "Every square of the diamond being tiled has an interior tail. In the inward case no square in the rim has an interior tail.",
+      "cnl": "Every arrow in the diamond to be tiled has an interior node as tail. For an inward field no rim arrow has an interior node as tail."
     },
     {
       "id": "16",
       "op": "Group",
-      "text": "Group the squares being tiled by their arrow tails. Every compatible domino lies in one group by the shared-tail rule."
+      "text": "Group the squares being tiled by their arrow tails. Every compatible domino lies in one group by the shared-tail rule.",
+      "cnl": "Partition the squares to be tiled according to their arrow tails. By the common-tail property, the squares of each compatible domino belong to the same part."
     },
     {
       "id": "17",
       "op": "Case",
-      "text": "A through node gives two adjacent squares, forcing a single domino."
+      "text": "A through node gives two adjacent squares, forcing a single domino.",
+      "cnl": "At a through node the two adjacent squares must form one domino."
     },
     {
       "id": "18",
       "op": "Case",
-      "text": "A source gives four squares in a $2\\times2$ block, with either horizontal or vertical dominoes."
+      "text": "A source gives four squares in a $2\\times2$ block, with either horizontal or vertical dominoes.",
+      "cnl": "At a source the four squares form a $2\\times2$ block that admits either horizontal or vertical dominoes."
     },
     {
       "id": "19",
       "op": "Check",
-      "text": "Each permitted pairing recreates the prescribed arrows, since its two heads are precisely the marked outer corners."
+      "text": "Each permitted pairing recreates the prescribed arrows, since its two heads are precisely the marked outer corners.",
+      "cnl": "Each allowed pairing yields the given arrows because its heads are exactly the two marked outer corners."
     },
     {
       "id": "20",
       "op": "Count",
-      "text": "The groups are disjoint, so the number of tilings inducing $F$ is $2^{r(F)}$."
+      "text": "The groups are disjoint, so the number of tilings inducing $F$ is $2^{r(F)}$.",
+      "cnl": "Since the groups are disjoint, the number of tilings that induce $F$ equals $2^{r(F)}$."
     },
     {
       "id": "21",
       "op": "Fix",
-      "text": "Now let $F$ point outward on the rim."
+      "text": "Now let $F$ point outward on the rim.",
+      "cnl": "Assume now that the rim arrows of $F$ point outward."
     },
     {
       "id": "22",
       "op": "Count",
-      "text": "The interior nodes lie on the $n+1$ northeast lines $i-j=-n,-n+2,\\ldots,n$."
+      "text": "The interior nodes lie on the $n+1$ northeast lines $i-j=-n,-n+2,\\ldots,n$.",
+      "cnl": "The $n+1$ lines directed northeast and given by $i-j=-n,-n+2,\\ldots,n$ contain all the interior nodes."
     },
     {
       "id": "23",
       "op": "Observe",
-      "text": "On each line the first arrow points southwest and the last northeast by the rim condition."
+      "text": "On each line the first arrow points southwest and the last northeast by the rim condition.",
+      "cnl": "By the rim condition, each line starts with a southwest arrow and ends with a northeast arrow."
     },
     {
       "id": "24",
       "op": "Derive",
-      "text": "Reading northeast, a switch from backward to forward occurs at a source, and the reverse switch at a sink."
+      "text": "Reading northeast, a switch from backward to forward occurs at a source, and the reverse switch at a sink.",
+      "cnl": "Along the northeast direction, a change from backward to forward marks a source and a change from forward to backward marks a sink."
     },
     {
       "id": "25",
       "op": "Count",
-      "text": "The net number of forward switches on each line is one, hence $r(F)-a(F)=n+1$."
+      "text": "The net number of forward switches on each line is one, hence $r(F)-a(F)=n+1$.",
+      "cnl": "Each line has one more forward switch than backward switch, so $r(F)-a(F)=n+1$."
     },
     {
       "id": "26",
       "op": "Construct",
-      "text": "Reverse every arrow to get an inward field $F^*$, a bijective operation since reversal is involutive."
+      "text": "Reverse every arrow to get an inward field $F^*$, a bijective operation since reversal is involutive.",
+      "cnl": "Reverse all arrows to form the inward field $F^*$, obtaining a bijection because reversing twice gives the original field."
     },
     {
       "id": "27",
       "op": "Derive",
-      "text": "Sources of $F^*$ are sinks of $F$, so $2^{r(F)}=2^{n+1}2^{r(F^*)}$."
+      "text": "Sources of $F^*$ are sinks of $F$, so $2^{r(F)}=2^{n+1}2^{r(F^*)}$.",
+      "cnl": "Since the sources in $F^*$ are the sinks in $F$, we have $2^{r(F)}=2^{n+1}2^{r(F^*)}$."
     },
     {
       "id": "28",
       "op": "Sum",
-      "text": "Sum over all outward fields to obtain $T_{n+1}=2^{n+1}T_n$."
+      "text": "Sum over all outward fields to obtain $T_{n+1}=2^{n+1}T_n$.",
+      "cnl": "Summing this equality over the outward fields gives $T_{n+1}=2^{n+1}T_n$."
     },
     {
       "id": "29",
       "op": "Conclude",
-      "text": "Iteration gives $T_n=2^{1+\\cdots+n}=2^{n(n+1)/2}$."
+      "text": "Iteration gives $T_n=2^{1+\\cdots+n}=2^{n(n+1)/2}$.",
+      "cnl": "Iterate this recurrence to conclude $T_n=2^{1+\\cdots+n}=2^{n(n+1)/2}$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "The order-$n$ diamond"
+      "text": "The order-$n$ diamond",
+      "cnl": "The Aztec diamond of order $n$"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "has $2^{n(n+1)/2}$ domino tilings."
+      "text": "has $2^{n(n+1)/2}$ domino tilings.",
+      "cnl": "admits exactly $2^{n(n+1)/2}$ domino tilings."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "02",
+      "op": "Explain",
+      "text": "The two tilings of $A_1$ use either two horizontal dominoes or two vertical dominoes.",
+      "cnl": "Tile $A_1$ with two horizontal dominoes or with two vertical dominoes."
+    },
+    {
+      "id": "X02",
+      "after": "05",
+      "op": "Derive",
+      "text": "Along a side of a unit square the parity of $i+j$ changes, whereas passing to the opposite corner preserves it.",
+      "cnl": "Moving along a side reverses the parity of $i+j$ and moving diagonally preserves that parity."
+    },
+    {
+      "id": "X03",
+      "after": "10",
+      "op": "Explain",
+      "text": "The two endpoints of the shared edge of the domino’s squares have opposite parity, so exactly one of them is a node.",
+      "cnl": "Since the shared edge joins vertices of opposite parity, exactly one endpoint is a node."
+    },
+    {
+      "id": "X04",
+      "after": "11",
+      "op": "Derive",
+      "text": "With one outgoing pair, each diagonal through the node has one incoming arrow and one outgoing arrow.",
+      "cnl": "If one pair points out, each diagonal carries one arrow into the node and one out of it."
+    },
+    {
+      "id": "X05",
+      "after": "16",
+      "op": "Explain",
+      "text": "Every square has exactly one tail and therefore belongs to exactly one group.",
+      "cnl": "Since each square has a unique tail, it lies in a unique group."
+    },
+    {
+      "id": "X06",
+      "after": "17",
+      "op": "Explain",
+      "text": "A sink contributes no squares because every incident arrow has its head there.",
+      "cnl": "At a sink all incident arrows point inward, so its group is empty."
+    },
+    {
+      "id": "X07",
+      "after": "18",
+      "op": "Derive",
+      "text": "Pairing one corner square of the block with either neighbor forces the pairing of the two squares left over.",
+      "cnl": "Once one corner square is paired with an adjacent square, the remaining pair is forced."
+    },
+    {
+      "id": "X08",
+      "after": "20",
+      "op": "Count",
+      "text": "Each source contributes a factor of $2$, while the forced groups contribute a factor of $1$.",
+      "cnl": "Multiply by $2$ at each source and by $1$ at each forced group."
+    },
+    {
+      "id": "X09",
+      "after": "22",
+      "op": "Explain",
+      "text": "Moving northeast adds one to each coordinate and hence keeps $i-j$ fixed.",
+      "cnl": "A northeast step increases both coordinates by one, so $i-j$ is unchanged."
+    },
+    {
+      "id": "X10",
+      "after": "24",
+      "op": "Derive",
+      "text": "At a through node both arrows on the chosen diagonal point the same way, so it contributes no switch.",
+      "cnl": "A through node gives no change of direction because its arrows on this diagonal agree."
+    },
+    {
+      "id": "X11",
+      "after": "25",
+      "op": "Count",
+      "text": "Each interior node lies on just one of these lines, so summing the line counts counts each source and sink once.",
+      "cnl": "Sum the counts over the lines, which contain each interior node and hence each source and sink exactly once."
+    },
+    {
+      "id": "X12",
+      "after": "26",
+      "op": "Check",
+      "text": "Reversal exchanges the source and sink patterns and preserves the through condition on both diagonals.",
+      "cnl": "Reversing all arrows interchanges sources and sinks and keeps both diagonal through conditions valid."
+    },
+    {
+      "id": "X13",
+      "after": "28",
+      "op": "Derive",
+      "text": "As $F$ runs over outward fields, the fields $F^*$ run through all inward fields exactly once.",
+      "cnl": "For each outward $F$ take its reversal $F^*$, thereby enumerating every inward field once."
     }
   ]
 }

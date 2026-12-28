@@ -1,6 +1,6 @@
 {
   "kind": "reconstruction",
-  "credit": "Independent demonstration using parity. See Hammack’s original proposition in the linked PDF. The English, CNL and illustrative outline here were written for this collection.",
+  "credit": "Independent demonstration using parity. See Hammack’s original proposition in the linked PDF. The English and CNL here were written for this collection.",
   "imports": [
     "A positive rational number has a representation by relatively prime positive integers.",
     "An integer whose square is even is even, since the square of an odd integer is odd."
@@ -12,7 +12,6 @@
       "op": "Assume",
       "text": "Suppose, to the contrary, that $\\sqrt 2$ is rational.",
       "cnl": "Assume for contradiction that $\\sqrt 2$ is rational.",
-      "lean": "by_contra h",
       "paragraph": false
     },
     {
@@ -21,7 +20,6 @@
       "op": "Choose",
       "text": "Write $\\sqrt 2=m/n$ with $m$ and $n$ relatively prime positive integers.",
       "cnl": "Write $\\sqrt 2=m/n$ with relatively prime positive integers $m$ and $n$.",
-      "lean": "obtain ⟨m, n, hm, hn, hcop, heq⟩ := reduced_fraction h",
       "paragraph": false
     },
     {
@@ -30,7 +28,6 @@
       "op": "Derive",
       "text": "Clearing the denominator and squaring gives $m^2=2n^2$.",
       "cnl": "Clear the denominator and square to obtain $m^2=2n^2$.",
-      "lean": "have hs : m ^ 2 = 2 * n ^ 2 := clear_and_square hn heq",
       "paragraph": false
     },
     {
@@ -39,7 +36,6 @@
       "op": "Derive",
       "text": "In particular $m^2$ is even.",
       "cnl": "In particular, $m^2$ is even.",
-      "lean": "have hms : 2 ∣ m ^ 2 := ⟨n ^ 2, hs⟩",
       "paragraph": true
     },
     {
@@ -48,7 +44,6 @@
       "op": "Apply",
       "text": "An odd integer has an odd square, so $m$ itself is even.",
       "cnl": "An odd integer has an odd square, so $m$ is even.",
-      "lean": "have hme := even_of_even_square hms",
       "paragraph": false
     },
     {
@@ -57,7 +52,6 @@
       "op": "Choose",
       "text": "Put $m=2k$.",
       "cnl": "Write $m=2k$.",
-      "lean": "obtain ⟨k, hk⟩ := hme",
       "paragraph": false
     },
     {
@@ -66,7 +60,6 @@
       "op": "Rewrite",
       "text": "Substitution yields $4k^2=2n^2$,",
       "cnl": "Substitution gives $4k^2=2n^2$,",
-      "lean": "rw [hk] at hs",
       "paragraph": false
     },
     {
@@ -75,7 +68,6 @@
       "op": "Simplify",
       "text": "or $n^2=2k^2$.",
       "cnl": "or equivalently $n^2=2k^2$.",
-      "lean": "have hns : n ^ 2 = 2 * k ^ 2 := by nlinarith",
       "paragraph": false
     },
     {
@@ -84,7 +76,6 @@
       "op": "Apply",
       "text": "The same parity argument now shows that $n$ is even.",
       "cnl": "By the same parity argument, $n$ is even.",
-      "lean": "have hne := even_of_even_square (show 2 ∣ n ^ 2 from ⟨k ^ 2, hns⟩)",
       "paragraph": false,
       "hint": {
         "field": "cnl",
@@ -97,7 +88,6 @@
       "op": "Contradict",
       "text": "But the common factor $2$ contradicts the choice of a reduced fraction.",
       "cnl": "But the common factor $2$ contradicts the choice of a reduced fraction.",
-      "lean": "have absurdity := coprime_no_two hcop ⟨k, hk⟩ hne",
       "paragraph": true
     },
     {
@@ -106,7 +96,6 @@
       "op": "Conclude",
       "text": "Thus $\\sqrt 2$ is irrational.",
       "cnl": "Thus $\\sqrt 2$ is irrational.",
-      "lean": "exact absurdity",
       "paragraph": false
     }
   ],
@@ -115,8 +104,65 @@
       "id": "T01",
       "op": "Claim",
       "text": "$\\sqrt{2}$ is irrational.",
-      "cnl": "The number $\\sqrt 2$ is irrational.",
-      "lean": "example : Irrational (Real.sqrt 2) := by"
+      "cnl": "The number $\\sqrt 2$ is irrational."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "02",
+      "op": "Choose",
+      "text": "Such a representation exists because a positive rational has a positive numerator and denominator, which we can divide by their greatest common divisor.",
+      "cnl": "A positive rational has a positive numerator and denominator, and dividing both by their greatest common divisor gives such a representation."
+    },
+    {
+      "id": "X02",
+      "after": "03",
+      "op": "Rewrite",
+      "text": "Indeed, $n\\ne 0$ permits us to write $n\\sqrt 2=m$, whose square is $2n^2=m^2$.",
+      "cnl": "Since $n\\ne 0$, we obtain $n\\sqrt 2=m$ and then $2n^2=m^2$ by squaring."
+    },
+    {
+      "id": "X03",
+      "after": "04",
+      "op": "Witness",
+      "text": "The integer $n^2$ is the witness in the definition of evenness for $m^2$.",
+      "cnl": "The integer $n^2$ witnesses that $m^2$ is even."
+    },
+    {
+      "id": "X04",
+      "after": "05",
+      "op": "Compute",
+      "text": "If $m=2j+1$ for an integer $j$, then $m^2=2(2j^2+2j)+1$, contrary to its evenness.",
+      "cnl": "Suppose $m=2j+1$ for an integer $j$, so $m^2=2(2j^2+2j)+1$, contradicting the evenness of the square."
+    },
+    {
+      "id": "X05",
+      "after": "05",
+      "op": "Eliminate",
+      "text": "Every integer is either odd or even, and this calculation rules out the odd alternative.",
+      "cnl": "Each integer is odd or even, and the calculation excludes the odd case."
+    },
+    {
+      "id": "X06",
+      "after": "08",
+      "op": "Simplify",
+      "text": "The cancellation is legitimate because $2$ is nonzero and both sides of $4k^2=2n^2$ are multiples of it.",
+      "cnl": "Since $2$ is nonzero and divides both sides of $4k^2=2n^2$, we may cancel it."
+    },
+    {
+      "id": "X07",
+      "after": "09",
+      "op": "Apply",
+      "text": "An odd $n$ would have odd square, whereas the expression $2k^2$ is twice an integer.",
+      "cnl": "If $n$ were odd, its square would be odd, but $2k^2$ is twice an integer."
+    },
+    {
+      "id": "X08",
+      "after": "10",
+      "op": "Contradict",
+      "text": "A divisor common to $m$ and $n$ must divide their greatest common divisor, and $2$ does not divide $1$.",
+      "cnl": "Every common divisor of $m$ and $n$ divides their greatest common divisor, but $2$ does not divide $1$."
     }
   ]
 }

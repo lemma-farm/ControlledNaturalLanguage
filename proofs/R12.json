@@ -10,164 +10,303 @@
     {
       "id": "01",
       "op": "Explain",
-      "text": "The case $n=1$ needs the closed interval, since the only prime in $[3,4]$ is $3$."
+      "text": "The case $n=1$ needs the closed interval, since the only prime in $[3,4]$ is $3$.",
+      "cnl": "In the case $n=1$ use a closed interval, because the unique prime in $[3,4]$ is $3$."
     },
     {
       "id": "02",
       "op": "Assume",
-      "text": "First take an integer $n\\ge 200000$."
+      "text": "First take an integer $n\\ge 200000$.",
+      "cnl": "Consider first an integer satisfying $n\\ge 200000$."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "Put $B=\\binom{4n}{n}$."
+      "text": "Put $B=\\binom{4n}{n}$.",
+      "cnl": "Define $B=\\binom{4n}{n}$."
     },
     {
       "id": "04",
       "op": "Split",
-      "text": "Write $B=T_1T_2T_3$ by collecting its prime powers in the ranges $p\\le\\sqrt{4n}$, $\\sqrt{4n}<p\\le 3n$ and $3n<p\\le 4n$, respectively."
+      "text": "Write $B=T_1T_2T_3$ by collecting its prime powers in the ranges $p\\le\\sqrt{4n}$, $\\sqrt{4n}<p\\le 3n$ and $3n<p\\le 4n$, respectively.",
+      "cnl": "Factor $B=T_1T_2T_3$ by assigning the prime powers to the respective ranges $p\\le\\sqrt{4n}$, $\\sqrt{4n}<p\\le 3n$ and $3n<p\\le 4n$."
     },
     {
       "id": "05",
       "op": "Derive",
-      "text": "At each power $p^j\\le 4n$, Legendre’s formula contributes either zero or one to the valuation, by the floor inequality for a sum."
+      "text": "At each power $p^j\\le 4n$, Legendre’s formula contributes either zero or one to the valuation, by the floor inequality for a sum.",
+      "cnl": "For each power $p^j\\le 4n$, the floor inequality for a sum makes the contribution in Legendre’s formula either zero or one."
     },
     {
       "id": "06",
       "op": "Bound",
-      "text": "Thus $p^{v_p(B)}\\le 4n$ for every prime."
+      "text": "Thus $p^{v_p(B)}\\le 4n$ for every prime.",
+      "cnl": "For each prime it follows that $p^{v_p(B)}\\le 4n$."
     },
     {
       "id": "07",
       "op": "Bound",
-      "text": "Since $\\pi(\\sqrt{4n})\\le\\sqrt n$, we have $T_1\\le (4n)^{\\sqrt n}$."
+      "text": "Since $\\pi(\\sqrt{4n})\\le\\sqrt n$, we have $T_1\\le (4n)^{\\sqrt n}$.",
+      "cnl": "From $\\pi(\\sqrt{4n})\\le\\sqrt n$ obtain $T_1\\le (4n)^{\\sqrt n}$."
     },
     {
       "id": "08",
       "op": "Define",
-      "text": "Write $D(a,b;x)=\\lfloor a/x\\rfloor-\\lfloor b/x\\rfloor-\\lfloor (a-b)/x\\rfloor$."
+      "text": "Write $D(a,b;x)=\\lfloor a/x\\rfloor-\\lfloor b/x\\rfloor-\\lfloor (a-b)/x\\rfloor$.",
+      "cnl": "Define the floor difference by $D(a,b;x)=\\lfloor a/x\\rfloor-\\lfloor b/x\\rfloor-\\lfloor (a-b)/x\\rfloor$."
     },
     {
       "id": "09",
       "op": "Derive",
-      "text": "For the middle range only the first power matters, so $v_p(B)=D(4,1;p/n)$."
+      "text": "For the middle range only the first power matters, so $v_p(B)=D(4,1;p/n)$.",
+      "cnl": "In the middle range only the first power contributes, hence $v_p(B)=D(4,1;p/n)$."
     },
     {
       "id": "10",
       "op": "Bound",
-      "text": "The factors in $T_2$ with $p\\le n/6$ contribute at most $4^{n/6}$ by the prime product bound."
+      "text": "The factors in $T_2$ with $p\\le n/6$ contribute at most $4^{n/6}$ by the prime product bound.",
+      "cnl": "By the prime product bound, the contribution to $T_2$ from $p\\le n/6$ is at most $4^{n/6}$."
     },
     {
       "id": "11",
       "op": "Define",
-      "text": "Set $S=\\{(4/3,1),(2,3/2),(4/17,3/13),(2/7,4/15)\\}$."
+      "text": "Set $S=\\{(4/3,1),(2,3/2),(4/17,3/13),(2/7,4/15)\\}$.",
+      "cnl": "Use the set $S=\\{(4/3,1),(2,3/2),(4/17,3/13),(2/7,4/15)\\}$."
     },
     {
       "id": "12",
       "op": "Define",
-      "text": "For $(a,b)\\in S$ put $F(a,b)=\\lfloor an\\rfloor!/(\\lfloor bn\\rfloor!\\,\\lfloor(a-b)n\\rfloor!)$."
+      "text": "For $(a,b)\\in S$ put $F(a,b)=\\lfloor an\\rfloor!/(\\lfloor bn\\rfloor!\\,\\lfloor(a-b)n\\rfloor!)$.",
+      "cnl": "For each $(a,b)\\in S$ define $F(a,b)=\\lfloor an\\rfloor!/(\\lfloor bn\\rfloor!\\,\\lfloor(a-b)n\\rfloor!)$."
     },
     {
       "id": "13",
       "op": "Derive",
-      "text": "Each $F$ is an integer because the numerator’s factorial argument equals the sum of the two lower arguments or exceeds it by one."
+      "text": "Each $F$ is an integer because the numerator’s factorial argument equals the sum of the two lower arguments or exceeds it by one.",
+      "cnl": "Each $F$ is integral, since the upper factorial argument is either the sum of the lower arguments or that sum plus one."
     },
     {
       "id": "14",
       "op": "Derive",
-      "text": "The valuation of $F(a,b)$ at $p$ is at least $D(a,b;p/n)$, since the higher-power terms are nonnegative."
+      "text": "The valuation of $F(a,b)$ at $p$ is at least $D(a,b;p/n)$, since the higher-power terms are nonnegative.",
+      "cnl": "The valuation of $F(a,b)$ at $p$ is bounded below by $D(a,b;p/n)$ because all terms from higher powers are nonnegative."
     },
     {
       "id": "15",
       "op": "Check",
-      "text": "For $1/6<x\\le3$, one has $D(4,1;x)\\le\\sum_{(a,b)\\in S}D(a,b;x)$. To check, sort the breakpoints $c/j$ in this interval for $c\\in\\{a,b,a-b\\}$ over $S\\cup\\{(4,1)\\}$ and $1\\le j\\le24$, adding $3$. Evaluate at each right endpoint, since all floors are constant on the preceding left-open interval."
+      "text": "For $1/6<x\\le3$, one has $D(4,1;x)\\le\\sum_{(a,b)\\in S}D(a,b;x)$. To check, sort the breakpoints $c/j$ in this interval for $c\\in\\{a,b,a-b\\}$ over $S\\cup\\{(4,1)\\}$ and $1\\le j\\le24$, adding $3$. Evaluate at each right endpoint, since all floors are constant on the preceding left-open interval.",
+      "cnl": "On $1/6<x\\le3$ the required inequality is $D(4,1;x)\\le\\sum_{(a,b)\\in S}D(a,b;x)$. For the check, order the breakpoints $c/j$ in this interval with $c\\in\\{a,b,a-b\\}$ taken over $S\\cup\\{(4,1)\\}$ and $1\\le j\\le24$, and include $3$. Check each right endpoint, because each floor is constant on the left-open interval ending there."
     },
     {
       "id": "16",
       "op": "Bound",
-      "text": "It follows that $T_2\\le 4^{n/6}\\prod_{S}F(a,b)$."
+      "text": "It follows that $T_2\\le 4^{n/6}\\prod_{S}F(a,b)$.",
+      "cnl": "Consequently the middle product satisfies $T_2\\le 4^{n/6}\\prod_{S}F(a,b)$."
     },
     {
       "id": "17",
       "op": "Define",
-      "text": "Set $H(a,b)=a\\log a-b\\log b-(a-b)\\log(a-b)$ with natural logarithms."
+      "text": "Set $H(a,b)=a\\log a-b\\log b-(a-b)\\log(a-b)$ with natural logarithms.",
+      "cnl": "Using natural logarithms, define $H(a,b)=a\\log a-b\\log b-(a-b)\\log(a-b)$."
     },
     {
       "id": "18",
       "op": "Bound",
-      "text": "For positive integers $u,v$, the term with $u$ successes in a binomial law of parameter $u/(u+v)$ is at most one, so $\\binom{u+v}{u}\\le e^{H(u+v,u)}$."
+      "text": "For positive integers $u,v$, the term with $u$ successes in a binomial law of parameter $u/(u+v)$ is at most one, so $\\binom{u+v}{u}\\le e^{H(u+v,u)}$.",
+      "cnl": "For positive integers $u,v$, the probability of $u$ successes at binomial parameter $u/(u+v)$ is at most one, which implies $\\binom{u+v}{u}\\le e^{H(u+v,u)}$."
     },
     {
       "id": "19",
       "op": "Derive",
-      "text": "The function $H(u+v,u)$ is increasing in each variable, since its partial derivatives are $\\log((u+v)/u)$ and $\\log((u+v)/v)$."
+      "text": "The function $H(u+v,u)$ is increasing in each variable, since its partial derivatives are $\\log((u+v)/u)$ and $\\log((u+v)/v)$.",
+      "cnl": "The function $H(u+v,u)$ increases in each argument because its partial derivatives are $\\log((u+v)/u)$ and $\\log((u+v)/v)$."
     },
     {
       "id": "20",
       "op": "Bound",
-      "text": "Rounding the two lower arguments down and allowing one extra numerator factor gives $F(a,b)\\le 4n\\, e^{nH(a,b)}$."
+      "text": "Rounding the two lower arguments down and allowing one extra numerator factor gives $F(a,b)\\le 4n\\, e^{nH(a,b)}$.",
+      "cnl": "Round both lower arguments down and permit one additional numerator factor to obtain $F(a,b)\\le 4n\\, e^{nH(a,b)}$."
     },
     {
       "id": "21",
       "op": "Bound",
-      "text": "In the binomial law with $4n$ trials and parameter $1/4$, the term at $n$ is maximal by the ratio of successive terms, so its mass is at least $1/(4n+1)$."
+      "text": "In the binomial law with $4n$ trials and parameter $1/4$, the term at $n$ is maximal by the ratio of successive terms, so its mass is at least $1/(4n+1)$.",
+      "cnl": "For the binomial distribution with $4n$ trials and parameter $1/4$, successive term ratios make the term at $n$ maximal, so its probability is at least $1/(4n+1)$."
     },
     {
       "id": "22",
       "op": "Derive",
-      "text": "Hence $B\\ge e^{nH(4,1)}/(4n+1)$."
+      "text": "Hence $B\\ge e^{nH(4,1)}/(4n+1)$.",
+      "cnl": "The resulting lower bound is $B\\ge e^{nH(4,1)}/(4n+1)$."
     },
     {
       "id": "23",
       "op": "Check",
-      "text": "Substitution gives $H(4,1)-\\sum_S H(a,b)-(\\log 4)/6>0.05$ (the difference is approximately $0.051501$)."
+      "text": "Substitution gives $H(4,1)-\\sum_S H(a,b)-(\\log 4)/6>0.05$ (the difference is approximately $0.051501$).",
+      "cnl": "Substitute to obtain $H(4,1)-\\sum_S H(a,b)-(\\log 4)/6>0.05$ (the difference is about $0.051501$)."
     },
     {
       "id": "24",
       "op": "Derive",
-      "text": "Taking logarithms of $T_3=B/(T_1T_2)$ now gives $\\log T_3>0.05n-(\\sqrt n+5)\\log(4n+1)$."
+      "text": "Taking logarithms of $T_3=B/(T_1T_2)$ now gives $\\log T_3>0.05n-(\\sqrt n+5)\\log(4n+1)$.",
+      "cnl": "Apply the logarithm to $T_3=B/(T_1T_2)$ to obtain $\\log T_3>0.05n-(\\sqrt n+5)\\log(4n+1)$."
     },
     {
       "id": "25",
       "op": "Bound",
-      "text": "The subtracted term divided by $n$ is below $0.031$ at $200000$ and decreases thereafter, by differentiation."
+      "text": "The subtracted term divided by $n$ is below $0.031$ at $200000$ and decreases thereafter, by differentiation.",
+      "cnl": "Differentiation shows that the subtracted term divided by $n$ is less than $0.031$ at $200000$ and decreases from there onward."
     },
     {
       "id": "26",
       "op": "Conclude",
-      "text": "Thus $T_3>1$, supplying a prime in $(3n,4n]$."
+      "text": "Thus $T_3>1$, supplying a prime in $(3n,4n]$.",
+      "cnl": "Therefore $T_3>1$, so there exists a prime in $(3n,4n]$."
     },
     {
       "id": "27",
       "op": "Explain",
-      "text": "For the remaining integers a single prime $p$ covers every $n$ from $\\lceil p/4\\rceil$ through $\\lfloor p/3\\rfloor$."
+      "text": "For the remaining integers a single prime $p$ covers every $n$ from $\\lceil p/4\\rceil$ through $\\lfloor p/3\\rfloor$.",
+      "cnl": "In the remaining range, each prime $p$ covers all integers $n$ from $\\lceil p/4\\rceil$ to $\\lfloor p/3\\rfloor$ inclusive."
     },
     {
       "id": "28",
       "op": "Check",
-      "text": "The following covering primes can be checked by trial division up to $\\sqrt p$ in each case. $3$, $7$, $11$, $13$, $19$, $23$, $31$, $43$, $59$, $79$, $107$, $139$, $181$, $241$, $317$, $421$, $563$, $751$, $997$, $1327$, $1759$, $2347$, $3121$, $4159$, $5531$, $7369$, $9817$, $13063$, $17419$, $23227$, $30971$, $41281$, $55021$, $73363$, $97813$, $130411$, $173867$, $231823$, $309091$, $412123$, $549481$, $732631$."
+      "text": "The following covering primes can be checked by trial division up to $\\sqrt p$ in each case. $3$, $7$, $11$, $13$, $19$, $23$, $31$, $43$, $59$, $79$, $107$, $139$, $181$, $241$, $317$, $421$, $563$, $751$, $997$, $1327$, $1759$, $2347$, $3121$, $4159$, $5531$, $7369$, $9817$, $13063$, $17419$, $23227$, $30971$, $41281$, $55021$, $73363$, $97813$, $130411$, $173867$, $231823$, $309091$, $412123$, $549481$, $732631$.",
+      "cnl": "For each prime in the following cover, primality can be tested by trial division through $\\sqrt p$. $3$, $7$, $11$, $13$, $19$, $23$, $31$, $43$, $59$, $79$, $107$, $139$, $181$, $241$, $317$, $421$, $563$, $751$, $997$, $1327$, $1759$, $2347$, $3121$, $4159$, $5531$, $7369$, $9817$, $13063$, $17419$, $23227$, $30971$, $41281$, $55021$, $73363$, $97813$, $130411$, $173867$, $231823$, $309091$, $412123$, $549481$, $732631$."
     },
     {
       "id": "29",
       "op": "Check",
-      "text": "For successive entries $p,q$ the endpoints satisfy $\\lceil q/4\\rceil\\le\\lfloor p/3\\rfloor+1$, and the last upper endpoint exceeds $200000$."
+      "text": "For successive entries $p,q$ the endpoints satisfy $\\lceil q/4\\rceil\\le\\lfloor p/3\\rfloor+1$, and the last upper endpoint exceeds $200000$.",
+      "cnl": "For each consecutive pair $p,q$ we have $\\lceil q/4\\rceil\\le\\lfloor p/3\\rfloor+1$, and the final upper endpoint is greater than $200000$."
     },
     {
       "id": "30",
       "op": "Conclude",
-      "text": "The intervals cover every remaining positive integer, which proves the assertion."
+      "text": "The intervals cover every remaining positive integer, which proves the assertion.",
+      "cnl": "Hence the covering intervals contain all remaining positive integers and the claim follows."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "For every positive integer $n$,"
+      "text": "For every positive integer $n$,",
+      "cnl": "For each positive integer $n$,"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "there is a prime between $3n$ and $4n$ inclusive."
+      "text": "there is a prime between $3n$ and $4n$ inclusive.",
+      "cnl": "there exists a prime at least $3n$ and at most $4n$."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "04",
+      "op": "Explain",
+      "text": "Each prime dividing $B$ belongs to exactly one range because it is at most $4n$ and $\\sqrt{4n}<3n<4n$.",
+      "cnl": "Every prime divisor of $B$ is at most $4n$ and lies in exactly one range since $\\sqrt{4n}<3n<4n$."
+    },
+    {
+      "id": "X02",
+      "after": "05",
+      "op": "Derive",
+      "text": "The contribution at $p^j$ is the carry from adding the fractional parts of $n/p^j$ and $3n/p^j$.",
+      "cnl": "At $p^j$ the contribution equals the carry in the sum of the fractional parts of $n/p^j$ and $3n/p^j$."
+    },
+    {
+      "id": "X03",
+      "after": "06",
+      "op": "Bound",
+      "text": "There are at most $\\lfloor\\log_p(4n)\\rfloor$ powers that can contribute to the exponent of $p$.",
+      "cnl": "At most $\\lfloor\\log_p(4n)\\rfloor$ prime powers contribute to the exponent of $p$."
+    },
+    {
+      "id": "X04",
+      "after": "09",
+      "op": "Explain",
+      "text": "For $p>\\sqrt{4n}$ the inequality $p^2>4n$ rules out every higher power in the factorial valuations.",
+      "cnl": "If $p>\\sqrt{4n}$ then $p^2>4n$, so no higher power contributes to a factorial valuation."
+    },
+    {
+      "id": "X05",
+      "after": "13",
+      "op": "Derive",
+      "text": "Writing $u=\\lfloor bn\\rfloor$ and $v=\\lfloor(a-b)n\\rfloor$, the ratio is either $\\binom{u+v}{u}$ or $(u+v+1)\\binom{u+v}{u}$.",
+      "cnl": "For $u=\\lfloor bn\\rfloor$ and $v=\\lfloor(a-b)n\\rfloor$ the two possible ratios are $\\binom{u+v}{u}$ and $(u+v+1)\\binom{u+v}{u}$."
+    },
+    {
+      "id": "X06",
+      "after": "15",
+      "op": "Explain",
+      "text": "The breakpoint list is exhaustive because $c\\le4$ and $x>1/6$ imply $c/x<24$.",
+      "cnl": "The list contains every breakpoint since $c\\le4$ and $x>1/6$ give $c/x<24$."
+    },
+    {
+      "id": "X07",
+      "after": "16",
+      "op": "Derive",
+      "text": "At $x=p/n$, the floor comparison places every remaining prime factor of $T_2$ in at least one of the four auxiliary ratios.",
+      "cnl": "Substitute $x=p/n$ in the floor comparison to cover every remaining prime factor of $T_2$ by one or more auxiliary ratios."
+    },
+    {
+      "id": "X08",
+      "after": "18",
+      "op": "Explain",
+      "text": "The probability in question is $\\binom{u+v}{u}(u/(u+v))^u(v/(u+v))^v$.",
+      "cnl": "The stated binomial probability equals $\\binom{u+v}{u}(u/(u+v))^u(v/(u+v))^v$."
+    },
+    {
+      "id": "X09",
+      "after": "20",
+      "op": "Derive",
+      "text": "Homogeneity gives $H(an,bn)=nH(a,b)$ after the terms containing $\\log n$ cancel.",
+      "cnl": "Cancellation of the scale terms gives $H(an,bn)=nH(a,b)$ by removing the terms in $\\log n$."
+    },
+    {
+      "id": "X10",
+      "after": "21",
+      "op": "Explain",
+      "text": "The $4n+1$ possible outcome probabilities sum to one, so their maximum is at least their average.",
+      "cnl": "The probabilities of the $4n+1$ outcomes sum to one, hence the maximum is no smaller than the mean."
+    },
+    {
+      "id": "X11",
+      "after": "24",
+      "op": "Explain",
+      "text": "The four upper bounds for the auxiliary ratios contribute four logarithmic losses, and the lower bound for $B$ contributes a fifth.",
+      "cnl": "Count four logarithmic losses from the auxiliary ratios and one more from the lower estimate for $B$."
+    },
+    {
+      "id": "X12",
+      "after": "25",
+      "op": "Derive",
+      "text": "The derivative of $n^{-1/2}\\log(4n+1)$ has the sign of $4n/(4n+1)-\\tfrac12\\log(4n+1)$, which is negative throughout this range.",
+      "cnl": "For $n^{-1/2}\\log(4n+1)$ the derivative has the sign of $4n/(4n+1)-\\tfrac12\\log(4n+1)$, which is negative in the stated range."
+    },
+    {
+      "id": "X13",
+      "after": "27",
+      "op": "Derive",
+      "text": "Solving $3n\\le p\\le4n$ for the integer $n$ gives exactly those rounded endpoints.",
+      "cnl": "Solve $3n\\le p\\le4n$ for integral $n$ to obtain the two rounded endpoints."
+    },
+    {
+      "id": "X14",
+      "after": "29",
+      "op": "Explain",
+      "text": "The first prime covers $n=1$, and the endpoint inequality prevents a missing integer between neighboring intervals.",
+      "cnl": "The first interval contains $n=1$, and consecutive intervals leave no integer uncovered by the endpoint inequality."
+    },
+    {
+      "id": "X15",
+      "after": "25",
+      "op": "Derive",
+      "text": "The remaining term $5n^{-1}\\log(4n+1)$ also decreases because $4n/(4n+1)-\\log(4n+1)<0$ throughout the range.",
+      "cnl": "For the other term $5n^{-1}\\log(4n+1)$, the derivative is negative since $4n/(4n+1)-\\log(4n+1)<0$ in this range."
     }
   ]
 }

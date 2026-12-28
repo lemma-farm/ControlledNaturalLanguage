@@ -12,32 +12,38 @@
     {
       "id": "01",
       "op": "Assume",
-      "text": "Let the independent identically distributed variables have mean $\\mu$ and variance $0<\\sigma^2<\\infty$."
+      "text": "Let the independent identically distributed variables have mean $\\mu$ and variance $0<\\sigma^2<\\infty$.",
+      "cnl": "Assume the independent identically distributed variables have common mean $\\mu$ and common variance $0<\\sigma^2<\\infty$."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "Put $X_i=(X_i^{\\rm raw}-\\mu)/\\sigma$, so their common mean is zero and their variance is one."
+      "text": "Put $X_i=(X_i^{\\rm raw}-\\mu)/\\sigma$, so their common mean is zero and their variance is one.",
+      "cnl": "Define $X_i=(X_i^{\\rm raw}-\\mu)/\\sigma$ to obtain variables of mean zero and variance one."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "Write $S_n=n^{-1/2}\\sum_i X_i$, with all sums over the first $n$ observations."
+      "text": "Write $S_n=n^{-1/2}\\sum_i X_i$, with all sums over the first $n$ observations.",
+      "cnl": "Define $S_n=n^{-1/2}\\sum_i X_i$, taking the sums over the first $n$ observations."
     },
     {
       "id": "04",
       "op": "Choose",
-      "text": "Fix a bounded continuous test function $f$ and tolerance $\\epsilon>0$."
+      "text": "Fix a bounded continuous test function $f$ and tolerance $\\epsilon>0$.",
+      "cnl": "Choose a bounded continuous function $f$ and an error tolerance $\\epsilon>0$."
     },
     {
       "id": "05",
       "op": "Define",
-      "text": "Set $B=\\max(1,\\|f\\|_\\infty)$."
+      "text": "Set $B=\\max(1,\\|f\\|_\\infty)$.",
+      "cnl": "Define the bound $B=\\max(1,\\|f\\|_\\infty)$."
     },
     {
       "id": "06",
       "op": "Choose",
-      "text": "Take $R$ large enough that $2B/R^2<\\epsilon/6$."
+      "text": "Take $R$ large enough that $2B/R^2<\\epsilon/6$.",
+      "cnl": "Choose $R$ sufficiently large for $2B/R^2<\\epsilon/6$."
     },
     {
       "id": "07",
@@ -46,37 +52,44 @@
       "hint": {
         "wording": "By uniform continuity on $[-R-1,R+1]$",
         "field": "text"
-      }
+      },
+      "cnl": "By uniform continuity on $[-R-1,R+1]$ choose $0<\\rho<1$ such that points there at distance less than $\\rho$ have values of $f$ differing by less than $\\epsilon/6$."
     },
     {
       "id": "08",
       "op": "Choose",
-      "text": "Realize the $X_i$ as copies of the common quantile function on independent uniform coordinates."
+      "text": "Realize the $X_i$ as copies of the common quantile function on independent uniform coordinates.",
+      "cnl": "Represent the $X_i$ by the common quantile function applied to independent uniform coordinates."
     },
     {
       "id": "09",
       "op": "Choose",
-      "text": "Approximate that function by its cell means on $m$ equal dyadic cells, normalizing the resulting step function $Y$ to variance one, with $2B\\,E|X-Y|^2/\\rho^2<\\epsilon/6$."
+      "text": "Approximate that function by its cell means on $m$ equal dyadic cells, normalizing the resulting step function $Y$ to variance one, with $2B\\,E|X-Y|^2/\\rho^2<\\epsilon/6$.",
+      "cnl": "Use cell means on $m$ equal dyadic cells to approximate this function and scale the step function $Y$ to variance one so that $2B\\,E|X-Y|^2/\\rho^2<\\epsilon/6$."
     },
     {
       "id": "10",
       "op": "Explain",
-      "text": "The cell means have mean zero and converge in $L^2$, so their standard deviations tend to one and normalization preserves convergence."
+      "text": "The cell means have mean zero and converge in $L^2$, so their standard deviations tend to one and normalization preserves convergence.",
+      "cnl": "The cell means have expectation zero and converge in $L^2$, hence their standard deviations converge to one and scaling preserves convergence."
     },
     {
       "id": "11",
       "op": "Define",
-      "text": "Put $T_n=n^{-1/2}\\sum_i Y_i$ using the same uniform coordinates."
+      "text": "Put $T_n=n^{-1/2}\\sum_i Y_i$ using the same uniform coordinates.",
+      "cnl": "On those same uniform coordinates define $T_n=n^{-1/2}\\sum_i Y_i$."
     },
     {
       "id": "12",
       "op": "Derive",
-      "text": "The centered independent errors give $E|S_n-T_n|^2=E|X-Y|^2$."
+      "text": "The centered independent errors give $E|S_n-T_n|^2=E|X-Y|^2$.",
+      "cnl": "Independence and centering of the errors imply $E|S_n-T_n|^2=E|X-Y|^2$."
     },
     {
       "id": "13",
       "op": "Bound",
-      "text": "On $|S_n|\\le R$ and $|S_n-T_n|<\\rho$ the test values differ by less than $\\epsilon/6$."
+      "text": "On $|S_n|\\le R$ and $|S_n-T_n|<\\rho$ the test values differ by less than $\\epsilon/6$.",
+      "cnl": "When $|S_n|\\le R$ and $|S_n-T_n|<\\rho$ hold, the test function values differ by less than $\\epsilon/6$."
     },
     {
       "id": "14",
@@ -85,129 +98,261 @@
       "hint": {
         "wording": "By Chebyshev’s inequality",
         "field": "text"
-      }
+      },
+      "cnl": "Chebyshev’s inequality bounds the complementary contribution by $2B(R^{-2}+E|X-Y|^2/\\rho^2)$, yielding $|Ef(S_n)-Ef(T_n)|<\\epsilon/2$ uniformly over $n$."
     },
     {
       "id": "15",
       "op": "Define",
-      "text": "Denote the fixed cell values by $a_1,\\ldots,a_m$, with $\\sum a_j=0$ and $\\sum a_j^2=m$."
+      "text": "Denote the fixed cell values by $a_1,\\ldots,a_m$, with $\\sum a_j=0$ and $\\sum a_j^2=m$.",
+      "cnl": "Write the fixed cell values as $a_1,\\ldots,a_m$, satisfying $\\sum a_j=0$ and $\\sum a_j^2=m$."
     },
     {
       "id": "16",
       "op": "Define",
-      "text": "Let $K_j$ count observations in cell $j$ and put $x_j=(K_j-n/m)/\\sqrt n$."
+      "text": "Let $K_j$ count observations in cell $j$ and put $x_j=(K_j-n/m)/\\sqrt n$.",
+      "cnl": "Define $K_j$ as the observation count for cell $j$ and set $x_j=(K_j-n/m)/\\sqrt n$."
     },
     {
       "id": "17",
       "op": "Derive",
-      "text": "Then $x_m=-\\sum_{j<m}x_j$ and $T_n=\\sum_j a_jx_j$."
+      "text": "Then $x_m=-\\sum_{j<m}x_j$ and $T_n=\\sum_j a_jx_j$.",
+      "cnl": "It follows that $x_m=-\\sum_{j<m}x_j$ and $T_n=\\sum_j a_jx_j$."
     },
     {
       "id": "18",
       "op": "Derive",
-      "text": "The mass of a count vector is $n!m^{-n}/\\prod_j K_j!$ by the multinomial formula."
+      "text": "The mass of a count vector is $n!m^{-n}/\\prod_j K_j!$ by the multinomial formula.",
+      "cnl": "By the multinomial formula a count vector has probability $n!m^{-n}/\\prod_j K_j!$."
     },
     {
       "id": "19",
       "op": "Choose",
-      "text": "Fix $L$ so large that $B(m-1)/(mL^2)<\\epsilon/8$."
+      "text": "Fix $L$ so large that $B(m-1)/(mL^2)<\\epsilon/8$.",
+      "cnl": "Choose $L$ sufficiently large to ensure $B(m-1)/(mL^2)<\\epsilon/8$."
     },
     {
       "id": "20",
       "op": "Bound",
-      "text": "Since $\\operatorname{Var}(x_j)\\le 1/m$, discarding the region $\\max_{j<m}|x_j|>L$ changes the expectation by less than $\\epsilon/8$."
+      "text": "Since $\\operatorname{Var}(x_j)\\le 1/m$, discarding the region $\\max_{j<m}|x_j|>L$ changes the expectation by less than $\\epsilon/8$.",
+      "cnl": "From $\\operatorname{Var}(x_j)\\le 1/m$ the error in the expectation upon omitting $\\max_{j<m}|x_j|>L$ is smaller than $\\epsilon/8$."
     },
     {
       "id": "21",
       "op": "Define",
-      "text": "Set $r=m-1$ and write $u=(x_1,\\ldots,x_r)$."
+      "text": "Set $r=m-1$ and write $u=(x_1,\\ldots,x_r)$.",
+      "cnl": "Define $r=m-1$ and use coordinates $u=(x_1,\\ldots,x_r)$."
     },
     {
       "id": "22",
       "op": "Derive",
-      "text": "On the retained box all $K_j=n/m+O_{m,L}(\\sqrt n)$, so every grid point there gives admissible counts for large $n$."
+      "text": "On the retained box all $K_j=n/m+O_{m,L}(\\sqrt n)$, so every grid point there gives admissible counts for large $n$.",
+      "cnl": "Throughout the box we have $K_j=n/m+O_{m,L}(\\sqrt n)$, so for sufficiently large $n$ each grid point represents admissible counts."
     },
     {
       "id": "23",
       "op": "Apply",
-      "text": "Stirling’s formula with $p_j=K_j/n$ gives the mass uniformly as $(2\\pi n)^{-r/2}(\\prod_jp_j)^{-1/2}\\exp(-n\\sum_jp_j\\log(mp_j))(1+O_{m,L}(n^{-1}))$."
+      "text": "Stirling’s formula with $p_j=K_j/n$ gives the mass uniformly as $(2\\pi n)^{-r/2}(\\prod_jp_j)^{-1/2}\\exp(-n\\sum_jp_j\\log(mp_j))(1+O_{m,L}(n^{-1}))$.",
+      "cnl": "With $p_j=K_j/n$, apply Stirling’s formula to obtain the uniform mass estimate $(2\\pi n)^{-r/2}(\\prod_jp_j)^{-1/2}\\exp(-n\\sum_jp_j\\log(mp_j))(1+O_{m,L}(n^{-1}))$."
     },
     {
       "id": "24",
       "op": "Derive",
-      "text": "Taylor expansion at $1/m$ cancels the linear term because $\\sum x_j=0$, leaving $n\\sum_j p_j\\log(mp_j)=\\frac m2\\sum_j x_j^2+O_{m,L}(n^{-1/2})$."
+      "text": "Taylor expansion at $1/m$ cancels the linear term because $\\sum x_j=0$, leaving $n\\sum_j p_j\\log(mp_j)=\\frac m2\\sum_j x_j^2+O_{m,L}(n^{-1/2})$.",
+      "cnl": "Expand at $1/m$ by Taylor’s formula and cancel the linear contribution using $\\sum x_j=0$ to obtain $n\\sum_j p_j\\log(mp_j)=\\frac m2\\sum_j x_j^2+O_{m,L}(n^{-1/2})$."
     },
     {
       "id": "25",
       "op": "Define",
-      "text": "Set $g(u)=m^{m/2}(2\\pi)^{-r/2}\\exp[-\\tfrac m2(\\sum_{j<m}x_j^2+(\\sum_{j<m}x_j)^2)]$."
+      "text": "Set $g(u)=m^{m/2}(2\\pi)^{-r/2}\\exp[-\\tfrac m2(\\sum_{j<m}x_j^2+(\\sum_{j<m}x_j)^2)]$.",
+      "cnl": "Define the function $g(u)=m^{m/2}(2\\pi)^{-r/2}\\exp[-\\tfrac m2(\\sum_{j<m}x_j^2+(\\sum_{j<m}x_j)^2)]$."
     },
     {
       "id": "26",
       "op": "Derive",
-      "text": "The probability at each retained point is $n^{-r/2}(g(u)+o(1))$ uniformly."
+      "text": "The probability at each retained point is $n^{-r/2}(g(u)+o(1))$ uniformly.",
+      "cnl": "Uniformly on the retained grid, the point mass equals $n^{-r/2}(g(u)+o(1))$."
     },
     {
       "id": "27",
       "op": "Bound",
-      "text": "As the box contains $O_{m,L}(n^{r/2})$ grid points, the total weighted approximation error is $o(1)$."
+      "text": "As the box contains $O_{m,L}(n^{r/2})$ grid points, the total weighted approximation error is $o(1)$.",
+      "cnl": "There are $O_{m,L}(n^{r/2})$ grid points in the box, so the accumulated weighted error is $o(1)$."
     },
     {
       "id": "28",
       "op": "Apply",
-      "text": "The shifted mesh of width $n^{-1/2}$ gives a Riemann sum converging to the integral of $f(\\sum_j a_jx_j)g(u)$ on $[-L,L]^r$."
+      "text": "The shifted mesh of width $n^{-1/2}$ gives a Riemann sum converging to the integral of $f(\\sum_j a_jx_j)g(u)$ on $[-L,L]^r$.",
+      "cnl": "On the shifted mesh of width $n^{-1/2}$ the Riemann sum tends to the integral of $f(\\sum_j a_jx_j)g(u)$ over $[-L,L]^r$."
     },
     {
       "id": "29",
       "op": "Choose",
-      "text": "Take independent standard normal variables $Z_1,\\ldots,Z_m$."
+      "text": "Take independent standard normal variables $Z_1,\\ldots,Z_m$.",
+      "cnl": "Choose mutually independent standard normal variables $Z_1,\\ldots,Z_m$."
     },
     {
       "id": "30",
       "op": "Define",
-      "text": "Put $W_j=(Z_j-\\bar Z)/\\sqrt m$."
+      "text": "Put $W_j=(Z_j-\\bar Z)/\\sqrt m$.",
+      "cnl": "Define the centered coordinates by $W_j=(Z_j-\\bar Z)/\\sqrt m$."
     },
     {
       "id": "31",
       "op": "Derive",
-      "text": "The first $r$ coordinates have covariance $m^{-1}I_r-m^{-2}\\mathbf1\\mathbf1^T$, whose determinant is $m^{-m}$ and inverse is $m(I_r+\\mathbf1\\mathbf1^T)$."
+      "text": "The first $r$ coordinates have covariance $m^{-1}I_r-m^{-2}\\mathbf1\\mathbf1^T$, whose determinant is $m^{-m}$ and inverse is $m(I_r+\\mathbf1\\mathbf1^T)$.",
+      "cnl": "The first $r$ coordinates have covariance matrix $m^{-1}I_r-m^{-2}\\mathbf1\\mathbf1^T$ with determinant $m^{-m}$ and inverse $m(I_r+\\mathbf1\\mathbf1^T)$."
     },
     {
       "id": "32",
       "op": "Derive",
-      "text": "Their Gaussian density is exactly $g$, and $W_m=-\\sum_{j<m}W_j$."
+      "text": "Their Gaussian density is exactly $g$, and $W_m=-\\sum_{j<m}W_j$.",
+      "cnl": "Their joint Gaussian density equals $g$ and the remaining coordinate satisfies $W_m=-\\sum_{j<m}W_j$."
     },
     {
       "id": "33",
       "op": "Bound",
-      "text": "The Gaussian box discarded from the full expectation costs less than $\\epsilon/8$ by the same variance bound."
+      "text": "The Gaussian box discarded from the full expectation costs less than $\\epsilon/8$ by the same variance bound.",
+      "cnl": "By the same variance estimate, omitting the Gaussian contribution outside the box costs less than $\\epsilon/8$."
     },
     {
       "id": "34",
       "op": "Derive",
-      "text": "The projection $\\sum_j a_jW_j=m^{-1/2}\\sum_j a_jZ_j$ is standard normal because $\\sum a_j^2=m$."
+      "text": "The projection $\\sum_j a_jW_j=m^{-1/2}\\sum_j a_jZ_j$ is standard normal because $\\sum a_j^2=m$.",
+      "cnl": "The linear combination $\\sum_j a_jW_j=m^{-1/2}\\sum_j a_jZ_j$ has standard normal law since $\\sum a_j^2=m$."
     },
     {
       "id": "35",
       "op": "Choose",
-      "text": "Take $n$ large enough that the lattice approximation and Riemann sum errors together are below $\\epsilon/4$."
+      "text": "Take $n$ large enough that the lattice approximation and Riemann sum errors together are below $\\epsilon/4$.",
+      "cnl": "Choose $n$ large enough to keep the sum of the lattice and Riemann sum errors below $\\epsilon/4$."
     },
     {
       "id": "36",
       "op": "Conclude",
-      "text": "Adding the four error allowances gives $|Ef(S_n)-Ef(Z_1)|<\\epsilon$, proving weak convergence."
+      "text": "Adding the four error allowances gives $|Ef(S_n)-Ef(Z_1)|<\\epsilon$, proving weak convergence.",
+      "cnl": "Sum the four error bounds to obtain $|Ef(S_n)-Ef(Z_1)|<\\epsilon$ and hence weak convergence."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Standardized i.i.d. sums"
+      "text": "Standardized i.i.d. sums",
+      "cnl": "The standardized sums of independent identically distributed variables"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "converge against bounded continuous test functions to the Gaussian limit."
+      "text": "converge against bounded continuous test functions to the Gaussian limit.",
+      "cnl": "converge to the Gaussian law when tested by bounded continuous functions."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "12",
+      "op": "Explain",
+      "text": "When $|S_n|\\le R$ and $|S_n-T_n|<\\rho<1$, both arguments belong to the compact interval used for uniform continuity.",
+      "cnl": "If $|S_n|\\le R$ and $|S_n-T_n|<\\rho<1$, then both points lie in the compact interval of uniform continuity."
+    },
+    {
+      "id": "X02",
+      "after": "09",
+      "op": "Derive",
+      "text": "A cell of probability $1/m$ contributes its conditional mean with weight $1/m$, so averaging the cell means preserves the original expectation.",
+      "cnl": "Each cell of mass $1/m$ gives its conditional mean weight $1/m$, hence the average of these means equals the initial expectation."
+    },
+    {
+      "id": "X03",
+      "after": "12",
+      "op": "Derive",
+      "text": "For distinct indices $i,j$ the cross term $E[(X_i-Y_i)(X_j-Y_j)]$ vanishes because the two errors are independent and centered.",
+      "cnl": "If $i,j$ are distinct, then $E[(X_i-Y_i)(X_j-Y_j)]$ is zero by independence and zero mean of the errors."
+    },
+    {
+      "id": "X04",
+      "after": "14",
+      "op": "Bound",
+      "text": "On the exceptional event, $|f(S_n)-f(T_n)|\\le2B$ by the triangle inequality.",
+      "cnl": "On the exceptional set the triangle inequality gives $|f(S_n)-f(T_n)|\\le2B$."
+    },
+    {
+      "id": "X05",
+      "after": "17",
+      "op": "Derive",
+      "text": "The sum of all deviations is zero because $\\sum_j K_j=n$ and there are $m$ terms of size $n/m$ to subtract.",
+      "cnl": "The deviations sum to zero since $\\sum_j K_j=n$ and the centering subtracts $m$ terms of size $n/m$."
+    },
+    {
+      "id": "X06",
+      "after": "18",
+      "op": "Explain",
+      "text": "Each arrangement of the observations has probability $m^{-n}$, and the factorial quotient counts arrangements with the prescribed occupancies.",
+      "cnl": "Each arrangement has probability $m^{-n}$ and the factorial quotient gives the number with these cell counts."
+    },
+    {
+      "id": "X07",
+      "after": "20",
+      "op": "Bound",
+      "text": "Applying Chebyshev to the first $m-1$ coordinates and taking the union bound gives a tail probability at most $(m-1)/(mL^2)$.",
+      "cnl": "Use Chebyshev’s inequality on the first $m-1$ coordinates and the union bound to obtain a tail probability at most $(m-1)/(mL^2)$."
+    },
+    {
+      "id": "X08",
+      "after": "22",
+      "op": "Derive",
+      "text": "The remaining coordinate obeys $|x_m|\\le(m-1)L$, so its count is positive for all sufficiently large $n$.",
+      "cnl": "The final coordinate satisfies $|x_m|\\le(m-1)L$ and therefore has positive count for sufficiently large $n$."
+    },
+    {
+      "id": "X09",
+      "after": "24",
+      "op": "Bound",
+      "text": "Each displacement from $1/m$ is $O_{m,L}(n^{-1/2})$, so multiplication by $n$ leaves a cubic Taylor remainder of order $O_{m,L}(n^{-1/2})$.",
+      "cnl": "Each perturbation of $1/m$ is $O_{m,L}(n^{-1/2})$, hence scaling by $n$ bounds the cubic remainder by $O_{m,L}(n^{-1/2})$."
+    },
+    {
+      "id": "X10",
+      "after": "27",
+      "op": "Explain",
+      "text": "The factor $n^{-r/2}$ in each mass is exactly the volume of one cell of the shifted grid.",
+      "cnl": "The mass factor $n^{-r/2}$ equals the volume of one shifted grid cell."
+    },
+    {
+      "id": "X11",
+      "after": "31",
+      "op": "Derive",
+      "text": "On vectors orthogonal to the all-ones vector the covariance acts by $1/m$, while on the all-ones line it acts by $1/m^2$.",
+      "cnl": "The covariance eigenvalue is $1/m$ on the orthogonal complement of the all-ones vector and $1/m^2$ on its span."
+    },
+    {
+      "id": "X12",
+      "after": "32",
+      "op": "Explain",
+      "text": "Substitution of this inverse into the Gaussian quadratic form gives $m(\\sum_{j<m}x_j^2+(\\sum_{j<m}x_j)^2)$.",
+      "cnl": "Substitute the inverse covariance into the Gaussian quadratic form to obtain $m(\\sum_{j<m}x_j^2+(\\sum_{j<m}x_j)^2)$."
+    },
+    {
+      "id": "X13",
+      "after": "34",
+      "op": "Derive",
+      "text": "The common centering term disappears from the projection since its coefficient is proportional to $\\sum_j a_j=0$.",
+      "cnl": "The centering term cancels because its coefficient is proportional to $\\sum_j a_j=0$."
+    },
+    {
+      "id": "X14",
+      "after": "36",
+      "op": "Check",
+      "text": "The error budget is $\\epsilon/2+\\epsilon/8+\\epsilon/8+\\epsilon/4=\\epsilon$, with strict bounds before summation.",
+      "cnl": "The strict error estimates add to less than the budget $\\epsilon/2+\\epsilon/8+\\epsilon/8+\\epsilon/4=\\epsilon$."
+    },
+    {
+      "id": "X15",
+      "after": "33",
+      "op": "Explain",
+      "text": "The integral retains the box $[-L,L]^r$, so the omitted Gaussian contribution comes from its complement.",
+      "cnl": "Keep the integral over $[-L,L]^r$ and discard only the Gaussian contribution from outside that box."
     }
   ]
 }

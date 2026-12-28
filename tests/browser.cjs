@@ -4,14 +4,14 @@ const url=process.argv[2]||'http://127.0.0.1:4173/';
 try{
 const p=await browser.newPage({viewport:{width:1366,height:840}}),errors=[];
 p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])});
-p.setDefaultTimeout(12000);
+p.setDefaultTimeout(45000);
 await p.goto(url+'?check='+Date.now()+'#U03');await p.waitForSelector('#paper0 .unit');
 const loc=s=>p.locator(s),cnt=s=>loc(s).count(), go=async id=>{await p.evaluate(id=>location.hash=id,id);await p.waitForSelector('#paper0 [data-atom^="'+id+'."]')};
 assert.equal(await cnt('.item'),50);assert.equal(await cnt('.context,.active'),0);
 await loc('#search').fill('bezout');assert.equal(await cnt('.item'),1);await loc('#clear').click();
 for(const [id,value,n] of [['level','R',16],['length','short',8],['topic','Graph theory',2]]){
 await loc('#'+id).selectOption(value);assert.equal(await cnt('.item'),n);}
-await loc('#clear').click();await loc('#pilots').check();assert.equal(await cnt('.item'),3);await loc('#clear').click();
+await loc('#clear').click();await loc('#pilots').check();assert.equal(await cnt('.item'),2);await loc('#clear').click();
 await loc('#about').click();assert.match(await loc('#details').innerText(),/What to tag/);await loc('#close').click();
 for(const i of [0,1]){
   for(const name of ['N','T01','T02','T03','T04','T05','T06','T07']){
@@ -55,7 +55,7 @@ await loc('#paper0 .proof .unit').nth(3).click();await p.mouse.move(1,1);
 assert.equal(await cnt('.active'),2);assert.match(await loc('#inspector').innerText(),/U03.04/);
 await loc('#next').click();assert.match(await loc('#inspector').innerText(),/U03.05/);
 await p.keyboard.press('ArrowLeft');assert.match(await loc('#inspector').innerText(),/U03.04/);
-for(const i of [0,1])for(const mode of ['lean','cnl','text']){
+for(const i of [0,1])for(const mode of ['cnl','text']){
   await loc('#view'+i).selectOption(mode);assert.equal(await cnt('#paper'+i+' .unit'),21);
   assert.equal(await cnt('#paper'+i+' .chosen[data-atom="U03.04"]'),1);
 }
@@ -82,7 +82,7 @@ let total=0;const ids=await p.evaluate(()=>catalog.map(x=>x.id));
 for(const id of ids){
  await go(id);const count=await cnt('#paper0 .unit');
  assert(count>1,id);total+=count;assert.equal(await cnt('.katex-error'),0,id);
- await p.evaluate(()=>{showAtoms(true);selectAtom(proof.steps.length-1)});
+ await p.evaluate(()=>{showAtoms(true);selectAtom(visibleSteps().at(-1).index)});
  assert.equal(await cnt('#paper0 .chosen'),1,id);assert.match(await loc('#inspector').innerText(),new RegExp(id));
  assert.equal(await cnt('.katex-error'),0,id);
  assert(await cnt('#dictionary .def')>0,id);

@@ -9,99 +9,176 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Let $f:X\\to[-\\infty,\\infty]$ be measurable."
+      "text": "Let $f:X\\to[-\\infty,\\infty]$ be measurable.",
+      "cnl": "Fix a measurable function $f:X\\to[-\\infty,\\infty]$."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "Write $s(x)=1$ if $f(x)\\ge0$ and $s(x)=-1$ otherwise."
+      "text": "Write $s(x)=1$ if $f(x)\\ge0$ and $s(x)=-1$ otherwise.",
+      "cnl": "Set $s(x)=1$ when $f(x)\\ge0$ and set $s(x)=-1$ in the other case."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "For each positive integer $k$, truncate the magnitude by $u_k(x)=\\min\\{|f(x)|,k\\}$."
+      "text": "For each positive integer $k$, truncate the magnitude by $u_k(x)=\\min\\{|f(x)|,k\\}$.",
+      "cnl": "For every positive integer $k$, define the truncated magnitude by $u_k(x)=\\min\\{|f(x)|,k\\}$."
     },
     {
       "id": "04",
       "op": "Define",
-      "text": "Round toward zero by putting $f_k(x)=s(x)2^{-k}\\lfloor 2^k u_k(x)\\rfloor$."
+      "text": "Round toward zero by putting $f_k(x)=s(x)2^{-k}\\lfloor 2^k u_k(x)\\rfloor$.",
+      "cnl": "Define the approximation rounded toward zero by $f_k(x)=s(x)2^{-k}\\lfloor 2^k u_k(x)\\rfloor$."
     },
     {
       "id": "05",
       "op": "Derive",
-      "text": "The two sign regions are measurable because $f$ is measurable."
+      "text": "The two sign regions are measurable because $f$ is measurable.",
+      "cnl": "Both sign regions are measurable by measurability of $f$."
     },
     {
       "id": "06",
       "op": "Derive",
-      "text": "The operations on the magnitude are Borel measurable, so each $f_k$ is measurable."
+      "text": "The operations on the magnitude are Borel measurable, so each $f_k$ is measurable.",
+      "cnl": "Since the magnitude operations are Borel measurable, each function $f_k$ is measurable."
     },
     {
       "id": "07",
       "op": "Derive",
-      "text": "Every value of $f_k$ lies in the finite set $\\{j2^{-k}:j\\in\\mathbb Z,\\ |j|\\le k2^k\\}$, proving simplicity."
+      "text": "Every value of $f_k$ lies in the finite set $\\{j2^{-k}:j\\in\\mathbb Z,\\ |j|\\le k2^k\\}$, proving simplicity.",
+      "cnl": "The range of $f_k$ is contained in the finite set $\\{j2^{-k}:j\\in\\mathbb Z,\\ |j|\\le k2^k\\}$, so the function is simple."
     },
     {
       "id": "08",
       "op": "Derive",
-      "text": "By rounding down the magnitude, $|f_k(x)|\\le u_k(x)\\le |f(x)|$."
+      "text": "By rounding down the magnitude, $|f_k(x)|\\le u_k(x)\\le |f(x)|$.",
+      "cnl": "Rounding the magnitude downward gives $|f_k(x)|\\le u_k(x)\\le |f(x)|$."
     },
     {
       "id": "09",
       "op": "Explain",
-      "text": "The quantity $|f_k(x)|$ is the largest multiple of $2^{-k}$ in $[0,u_k(x)]$."
+      "text": "The quantity $|f_k(x)|$ is the largest multiple of $2^{-k}$ in $[0,u_k(x)]$.",
+      "cnl": "By the floor formula, $|f_k(x)|$ is the greatest multiple of $2^{-k}$ in $[0,u_k(x)]$."
     },
     {
       "id": "10",
       "op": "Derive",
-      "text": "That multiple remains admissible at stage $k+1$ because the mesh halves and the cutoff increases."
+      "text": "That multiple remains admissible at stage $k+1$ because the mesh halves and the cutoff increases.",
+      "cnl": "At stage $k+1$ the same multiple is allowed because the spacing halves and the upper bound increases."
     },
     {
       "id": "11",
       "op": "Conclude",
-      "text": "Thus $|f_k(x)|\\le |f_{k+1}(x)|$ everywhere."
+      "text": "Thus $|f_k(x)|\\le |f_{k+1}(x)|$ everywhere.",
+      "cnl": "It follows that $|f_k(x)|\\le |f_{k+1}(x)|$ at every point."
     },
     {
       "id": "12",
       "op": "Derive",
-      "text": "Whenever $|f(x)|\\le k$, the floor inequality gives $|f_k(x)-f(x)|<2^{-k}$."
+      "text": "Whenever $|f(x)|\\le k$, the floor inequality gives $|f_k(x)-f(x)|<2^{-k}$.",
+      "cnl": "If $|f(x)|\\le k$, apply the floor bound to obtain $|f_k(x)-f(x)|<2^{-k}$."
     },
     {
       "id": "13",
       "op": "Conclude",
-      "text": "At every point where $f(x)$ is finite, this estimate holds eventually and proves convergence."
+      "text": "At every point where $f(x)$ is finite, this estimate holds eventually and proves convergence.",
+      "cnl": "Where $f(x)$ is finite the bound holds for every sufficiently large index, hence the approximations converge there."
     },
     {
       "id": "14",
       "op": "Derive",
-      "text": "Where $f(x)=\\pm\\infty$, the formula gives $f_k(x)=\\pm k$ with the matching sign."
+      "text": "Where $f(x)=\\pm\\infty$, the formula gives $f_k(x)=\\pm k$ with the matching sign.",
+      "cnl": "If $f(x)=\\pm\\infty$, the definition yields $f_k(x)=\\pm k$ with the corresponding sign."
     },
     {
       "id": "15",
       "op": "Conclude",
-      "text": "Hence $f_k\\to f$ pointwise in the extended reals."
+      "text": "Hence $f_k\\to f$ pointwise in the extended reals.",
+      "cnl": "Conclude that $f_k\\to f$ pointwise in the extended real line."
     },
     {
       "id": "16",
       "op": "Assume",
-      "text": "Finally suppose $|f(x)|\\le M$ for every $x$."
+      "text": "Finally suppose $|f(x)|\\le M$ for every $x$.",
+      "cnl": "For the bounded case assume $|f(x)|\\le M$ for each $x$."
     },
     {
       "id": "17",
       "op": "Conclude",
-      "text": "For every integer $k\\ge M$, the bound $|f_k(x)-f(x)|<2^{-k}$ holds throughout $X$, proving uniform convergence."
+      "text": "For every integer $k\\ge M$, the bound $|f_k(x)-f(x)|<2^{-k}$ holds throughout $X$, proving uniform convergence.",
+      "cnl": "For each integer $k\\ge M$ the estimate $|f_k(x)-f(x)|<2^{-k}$ holds on all of $X$, so convergence is uniform."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "An extended-real measurable function"
+      "text": "An extended-real measurable function",
+      "cnl": "Every measurable extended-real function"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "can be approximated pointwise by simple functions."
+      "text": "can be approximated pointwise by simple functions.",
+      "cnl": "is the pointwise limit of a sequence of simple functions."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "03",
+      "op": "Derive",
+      "text": "Even when $|f(x)|=\\infty$, the truncated input to the floor operation is finite because $u_k(x)=k$.",
+      "cnl": "If $|f(x)|=\\infty$, then $u_k(x)=k$ and the argument of the floor is finite."
+    },
+    {
+      "id": "X02",
+      "after": "04",
+      "op": "Explain",
+      "text": "The factor $s(x)$ restores the original sign after rounding the magnitude.",
+      "cnl": "Use $s(x)$ to restore the sign of the original value after rounding."
+    },
+    {
+      "id": "X03",
+      "after": "07",
+      "op": "Derive",
+      "text": "Indeed, the integer $\\lfloor 2^k u_k(x)\\rfloor$ lies between $0$ and $k2^k$ inclusive.",
+      "cnl": "The integer $\\lfloor 2^k u_k(x)\\rfloor$ is at least $0$ and at most $k2^k$."
+    },
+    {
+      "id": "X04",
+      "after": "09",
+      "op": "Derive",
+      "text": "A grid value $j2^{-k}$ also belongs to the next grid since $j2^{-k}=(2j)2^{-(k+1)}$.",
+      "cnl": "Each grid value $j2^{-k}$ belongs to the finer grid by $j2^{-k}=(2j)2^{-(k+1)}$."
+    },
+    {
+      "id": "X05",
+      "after": "10",
+      "op": "Derive",
+      "text": "The greatest admissible value at step $k+1$ is at least the previous choice $|f_k(x)|$.",
+      "cnl": "At step $k+1$ the greatest allowed magnitude is at least $|f_k(x)|$."
+    },
+    {
+      "id": "X06",
+      "after": "12",
+      "op": "Explain",
+      "text": "With truncation inactive, the estimate follows by dividing $0\\le 2^k|f(x)|-\\lfloor 2^k|f(x)|\\rfloor<1$ by $2^k$.",
+      "cnl": "When there is no truncation, divide $0\\le 2^k|f(x)|-\\lfloor 2^k|f(x)|\\rfloor<1$ by $2^k$ to obtain the error estimate."
+    },
+    {
+      "id": "X07",
+      "after": "13",
+      "op": "Derive",
+      "text": "For a finite value, every integer $k\\ge |f(x)|$ makes the truncation inactive at $x$.",
+      "cnl": "If the value is finite, then any integer $k\\ge |f(x)|$ leaves the magnitude unchanged at $x$."
+    },
+    {
+      "id": "X08",
+      "after": "16",
+      "op": "Explain",
+      "text": "A single cutoff now suffices because $M$ bounds every point’s magnitude.",
+      "cnl": "Since $M$ bounds the magnitude at every point, use one common cutoff."
     }
   ]
 }

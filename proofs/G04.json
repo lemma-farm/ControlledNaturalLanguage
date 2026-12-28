@@ -11,32 +11,38 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Choose a finite-valued representative of $f\\in L^1(\\mathbb R)$, modifying it on a null set if necessary."
+      "text": "Choose a finite-valued representative of $f\\in L^1(\\mathbb R)$, modifying it on a null set if necessary.",
+      "cnl": "Fix a finite representative of $f\\in L^1(\\mathbb R)$, changing values on a null set only if needed."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "For $r>0$ write $A_r h(x)=(2r)^{-1}\\int_{x-r}^{x+r}h(t)\\,dt$."
+      "text": "For $r>0$ write $A_r h(x)=(2r)^{-1}\\int_{x-r}^{x+r}h(t)\\,dt$.",
+      "cnl": "When $r>0$, define $A_r h(x)=(2r)^{-1}\\int_{x-r}^{x+r}h(t)\\,dt$."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "Write $Mh(x)=\\sup_{r>0} A_r|h|(x)$ for the centered maximal function."
+      "text": "Write $Mh(x)=\\sup_{r>0} A_r|h|(x)$ for the centered maximal function.",
+      "cnl": "Define the centered maximal function by $Mh(x)=\\sup_{r>0} A_r|h|(x)$."
     },
     {
       "id": "04",
       "op": "Define",
-      "text": "Measure the local oscillation by $D f(x)=\\limsup_{r\\downarrow0}A_r(|f-f(x)|)(x)$."
+      "text": "Measure the local oscillation by $D f(x)=\\limsup_{r\\downarrow0}A_r(|f-f(x)|)(x)$.",
+      "cnl": "Define the local upper oscillation by $D f(x)=\\limsup_{r\\downarrow0}A_r(|f-f(x)|)(x)$."
     },
     {
       "id": "05",
       "op": "Fix",
-      "text": "Let $\\lambda>0$ be a threshold."
+      "text": "Let $\\lambda>0$ be a threshold.",
+      "cnl": "Fix a threshold $\\lambda>0$."
     },
     {
       "id": "06",
       "op": "Fix",
-      "text": "Allow an arbitrary approximation error $\\delta>0$."
+      "text": "Allow an arbitrary approximation error $\\delta>0$.",
+      "cnl": "Fix any permitted approximation error $\\delta>0$."
     },
     {
       "id": "07",
@@ -45,79 +51,173 @@
       "hint": {
         "wording": "By density",
         "field": "text"
-      }
+      },
+      "cnl": "Use density to select $g\\in C_c(\\mathbb R)$ satisfying $\\|f-g\\|_1<\\delta$."
     },
     {
       "id": "08",
       "op": "Define",
-      "text": "Put $h=f-g$."
+      "text": "Put $h=f-g$.",
+      "cnl": "Set $h=f-g$."
     },
     {
       "id": "09",
       "op": "Derive",
-      "text": "The triangle inequality gives $$A_r(|f-f(x)|)(x)\\le Mh(x)+A_r(|g-g(x)|)(x)+|h(x)|.$$"
+      "text": "The triangle inequality gives $$A_r(|f-f(x)|)(x)\\le Mh(x)+A_r(|g-g(x)|)(x)+|h(x)|.$$",
+      "cnl": "Apply the triangle inequality to obtain $$A_r(|f-f(x)|)(x)\\le Mh(x)+A_r(|g-g(x)|)(x)+|h(x)|.$$"
     },
     {
       "id": "10",
       "op": "Derive",
-      "text": "The middle term tends to zero since it is bounded by $\\sup_{|t-x|\\le r}|g(t)-g(x)|$ and $g$ is continuous at $x$."
+      "text": "The middle term tends to zero since it is bounded by $\\sup_{|t-x|\\le r}|g(t)-g(x)|$ and $g$ is continuous at $x$.",
+      "cnl": "The middle term converges to zero because its upper bound is $\\sup_{|t-x|\\le r}|g(t)-g(x)|$ and $g$ is continuous at $x$."
     },
     {
       "id": "11",
       "op": "Conclude",
-      "text": "Taking the upper limit yields $D f(x)\\le Mh(x)+|h(x)|$."
+      "text": "Taking the upper limit yields $D f(x)\\le Mh(x)+|h(x)|$.",
+      "cnl": "Pass to the upper limit to obtain $D f(x)\\le Mh(x)+|h(x)|$."
     },
     {
       "id": "12",
       "op": "Derive",
-      "text": "Consequently $\\{D f>2\\lambda\\}\\subseteq\\{Mh>\\lambda\\}\\cup\\{|h|>\\lambda\\}$."
+      "text": "Consequently $\\{D f>2\\lambda\\}\\subseteq\\{Mh>\\lambda\\}\\cup\\{|h|>\\lambda\\}$.",
+      "cnl": "It follows that $\\{D f>2\\lambda\\}\\subseteq\\{Mh>\\lambda\\}\\cup\\{|h|>\\lambda\\}$."
     },
     {
       "id": "13",
       "op": "Apply",
-      "text": "The maximal inequality bounds the first set’s Lebesgue measure by $C\\|h\\|_1/\\lambda$ for an absolute constant $C$."
+      "text": "The maximal inequality bounds the first set’s Lebesgue measure by $C\\|h\\|_1/\\lambda$ for an absolute constant $C$.",
+      "cnl": "Apply the maximal inequality to bound the first set’s Lebesgue measure by $C\\|h\\|_1/\\lambda$ with an absolute constant $C$."
     },
     {
       "id": "14",
       "op": "Apply",
-      "text": "Markov’s inequality bounds the second set’s measure by $\\|h\\|_1/\\lambda$."
+      "text": "Markov’s inequality bounds the second set’s measure by $\\|h\\|_1/\\lambda$.",
+      "cnl": "Apply Markov’s inequality to bound the measure of the second set by $\\|h\\|_1/\\lambda$."
     },
     {
       "id": "15",
       "op": "Derive",
-      "text": "The outer measure of $\\{D f>2\\lambda\\}$ is therefore at most $(C+1)\\delta/\\lambda$."
+      "text": "The outer measure of $\\{D f>2\\lambda\\}$ is therefore at most $(C+1)\\delta/\\lambda$.",
+      "cnl": "Thus the outer measure of $\\{D f>2\\lambda\\}$ is bounded above by $(C+1)\\delta/\\lambda$."
     },
     {
       "id": "16",
       "op": "Conclude",
-      "text": "As $\\delta$ was arbitrary, this set is null."
+      "text": "As $\\delta$ was arbitrary, this set is null.",
+      "cnl": "Since $\\delta$ is arbitrary, the exceptional set has measure zero."
     },
     {
       "id": "17",
       "op": "Apply",
-      "text": "Take the countable union over $\\lambda=1/j$ to see that $D f=0$ almost everywhere."
+      "text": "Take the countable union over $\\lambda=1/j$ to see that $D f=0$ almost everywhere.",
+      "cnl": "Form the countable union for $\\lambda=1/j$ and infer that $D f=0$ almost everywhere."
     },
     {
       "id": "18",
       "op": "Conclude",
-      "text": "Nonnegativity upgrades the zero upper limit to $\\lim_{r\\downarrow0}A_r(|f-f(x)|)(x)=0$ at those points."
+      "text": "Nonnegativity upgrades the zero upper limit to $\\lim_{r\\downarrow0}A_r(|f-f(x)|)(x)=0$ at those points.",
+      "cnl": "At these points nonnegativity and the zero upper limit imply $\\lim_{r\\downarrow0}A_r(|f-f(x)|)(x)=0$."
     },
     {
       "id": "19",
       "op": "Conclude",
-      "text": "The bound $|A_r f(x)-f(x)|\\le A_r(|f-f(x)|)(x)$ also gives convergence of the averages to $f(x)$."
+      "text": "The bound $|A_r f(x)-f(x)|\\le A_r(|f-f(x)|)(x)$ also gives convergence of the averages to $f(x)$.",
+      "cnl": "By $|A_r f(x)-f(x)|\\le A_r(|f-f(x)|)(x)$, the averages also converge to $f(x)$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Local averages of an integrable function on the line"
+      "text": "Local averages of an integrable function on the line",
+      "cnl": "The local averages of any integrable function on the real line"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "recover its value almost everywhere."
+      "text": "recover its value almost everywhere.",
+      "cnl": "converge almost everywhere to the value of the function."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "01",
+      "op": "Explain",
+      "text": "Integrability implies finiteness almost everywhere because an infinite value of $|f|$ on a positive-measure set would force the integral to diverge.",
+      "cnl": "Finiteness holds almost everywhere since infinite $|f|$ on a set of positive measure would make the integral infinite."
+    },
+    {
+      "id": "X02",
+      "after": "08",
+      "op": "Derive",
+      "text": "The approximation ensures $\\|h\\|_1<\\delta$.",
+      "cnl": "By the choice of approximation, $\\|h\\|_1<\\delta$."
+    },
+    {
+      "id": "X03",
+      "after": "08",
+      "op": "Derive",
+      "text": "At any two points the difference splits as $f(t)-f(x)=h(t)+(g(t)-g(x))-h(x)$.",
+      "cnl": "Decompose the difference at two points using $f(t)-f(x)=h(t)+(g(t)-g(x))-h(x)$."
+    },
+    {
+      "id": "X04",
+      "after": "09",
+      "op": "Explain",
+      "text": "The average of the constant function $t\\mapsto |h(x)|$ is $|h(x)|$ at every radius.",
+      "cnl": "At every radius the centered average of $t\\mapsto |h(x)|$ equals $|h(x)|$."
+    },
+    {
+      "id": "X05",
+      "after": "09",
+      "op": "Derive",
+      "text": "The first term uses $A_r|h|(x)\\le Mh(x)$ directly from the supremum.",
+      "cnl": "By the definition of the supremum, $A_r|h|(x)\\le Mh(x)$."
+    },
+    {
+      "id": "X06",
+      "after": "11",
+      "op": "Explain",
+      "text": "The comparison terms $Mh(x)$ and $|h(x)|$ do not depend on the shrinking radius.",
+      "cnl": "Keep $Mh(x)$ and $|h(x)|$ fixed as the radius tends to zero."
+    },
+    {
+      "id": "X07",
+      "after": "12",
+      "op": "Derive",
+      "text": "If both terms were at most $\\lambda$, their sum could not exceed $2\\lambda$.",
+      "cnl": "If each term is at most $\\lambda$, then their sum is at most $2\\lambda$."
+    },
+    {
+      "id": "X08",
+      "after": "15",
+      "op": "Explain",
+      "text": "Using outer measure avoids a preliminary measurability argument for the set defined by $D f$.",
+      "cnl": "The outer measure estimate requires no prior proof of measurability for the set specified by $D f$."
+    },
+    {
+      "id": "X09",
+      "after": "16",
+      "op": "Explain",
+      "text": "The exceptional set at fixed $\\lambda$ depends only on $f$, even though the approximations may change with $\\delta$.",
+      "cnl": "For a fixed $\\lambda$ the exceptional set is determined by $f$, independently of the approximation chosen for $\\delta$."
+    },
+    {
+      "id": "X10",
+      "after": "17",
+      "op": "Derive",
+      "text": "Every strictly positive oscillation exceeds $2/j$ for some positive integer $j$.",
+      "cnl": "For every positive oscillation there exists a threshold $2/j$ below it for some positive integer $j$."
+    },
+    {
+      "id": "X11",
+      "after": "18",
+      "op": "Derive",
+      "text": "The difference of the means is the average of $t\\mapsto f(t)-f(x)$ by linearity.",
+      "cnl": "By linearity, averaging $t\\mapsto f(t)-f(x)$ gives the difference between the average and the point value."
     }
   ]
 }

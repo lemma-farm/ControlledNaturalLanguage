@@ -8,74 +8,139 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Take any set $A$, possibly empty."
+      "text": "Take any set $A$, possibly empty.",
+      "cnl": "Fix an arbitrary set $A$, possibly empty."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "Map $A$ into its power set by $i(x)=\\{x\\}$."
+      "text": "Map $A$ into its power set by $i(x)=\\{x\\}$.",
+      "cnl": "Define a map from $A$ to its power set by $i(x)=\\{x\\}$."
     },
     {
       "id": "03",
       "op": "Derive",
-      "text": "If $i(x)=i(y)$, then $x\\in\\{y\\}$, which forces $x=y$."
+      "text": "If $i(x)=i(y)$, then $x\\in\\{y\\}$, which forces $x=y$.",
+      "cnl": "If $i(x)=i(y)$, then $x\\in\\{y\\}$ and hence $x=y$."
     },
     {
       "id": "04",
       "op": "Conclude",
-      "text": "Thus $i$ is injective."
+      "text": "Thus $i$ is injective.",
+      "cnl": "Therefore $i$ is injective."
     },
     {
       "id": "05",
       "op": "Explain",
-      "text": "To rule out a bijection, it suffices to find a missed subset for each proposed map."
+      "text": "To rule out a bijection, it suffices to find a missed subset for each proposed map.",
+      "cnl": "To exclude a bijection, it suffices to find a subset outside the image of each proposed map."
     },
     {
       "id": "06",
       "op": "Fix",
-      "text": "Let $f:A\\to\\mathcal P(A)$ be arbitrary."
+      "text": "Let $f:A\\to\\mathcal P(A)$ be arbitrary.",
+      "cnl": "Fix an arbitrary map $f:A\\to\\mathcal P(A)$."
     },
     {
       "id": "07",
       "op": "Define",
-      "text": "Form the subset $D=\\{x\\in A:x\\notin f(x)\\}$."
+      "text": "Form the subset $D=\\{x\\in A:x\\notin f(x)\\}$.",
+      "cnl": "Define the subset $D=\\{x\\in A:x\\notin f(x)\\}$."
     },
     {
       "id": "08",
       "op": "Assume",
-      "text": "Suppose $D=f(a)$ for some $a\\in A$."
+      "text": "Suppose $D=f(a)$ for some $a\\in A$.",
+      "cnl": "Assume $D=f(a)$ for some $a\\in A$."
     },
     {
       "id": "09",
       "op": "Derive",
-      "text": "The membership test for $D$ gives $a\\in D\\iff a\\notin f(a)$."
+      "text": "The membership test for $D$ gives $a\\in D\\iff a\\notin f(a)$.",
+      "cnl": "By the definition of $D$, we have $a\\in D\\iff a\\notin f(a)$."
     },
     {
       "id": "10",
       "op": "Rewrite",
-      "text": "Replacing $f(a)$ by $D$ yields the contradiction $a\\in D\\iff a\\notin D$."
+      "text": "Replacing $f(a)$ by $D$ yields the contradiction $a\\in D\\iff a\\notin D$.",
+      "cnl": "Substitute $f(a)$ with $D$ to obtain the contradiction $a\\in D\\iff a\\notin D$."
     },
     {
       "id": "11",
       "op": "Conclude",
-      "text": "Therefore $D$ lies outside the image of $f$."
+      "text": "Therefore $D$ lies outside the image of $f$.",
+      "cnl": "Hence $D$ is outside the image of $f$."
     },
     {
       "id": "12",
       "op": "Conclude",
-      "text": "No map from $A$ onto $\\mathcal P(A)$ exists, so the injection above gives $|A|<|\\mathcal P(A)|$."
+      "text": "No map from $A$ onto $\\mathcal P(A)$ exists, so the injection above gives $|A|<|\\mathcal P(A)|$.",
+      "cnl": "There is no map from $A$ onto $\\mathcal P(A)$, so the injection above yields $|A|<|\\mathcal P(A)|$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Every set"
+      "text": "Every set",
+      "cnl": "Each set"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "has strictly smaller cardinality than its power set."
+      "text": "has strictly smaller cardinality than its power set.",
+      "cnl": "has cardinality strictly less than that of its power set."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "02",
+      "op": "Derive",
+      "text": "For each $x\\in A$, the singleton $\\{x\\}$ is a subset of $A$.",
+      "cnl": "For every $x\\in A$, the singleton $\\{x\\}$ is contained in $A$."
+    },
+    {
+      "id": "X02",
+      "after": "03",
+      "op": "Explain",
+      "text": "The membership $x\\in\\{x\\}$ transfers across the equality of the two singletons.",
+      "cnl": "Use $x\\in\\{x\\}$ and equality of the two singletons to transfer membership."
+    },
+    {
+      "id": "X03",
+      "after": "05",
+      "op": "Explain",
+      "text": "Every bijection onto $\\mathcal P(A)$ must take every subset of $A$ as a value.",
+      "cnl": "A bijection onto $\\mathcal P(A)$ must have every subset of $A$ in its image."
+    },
+    {
+      "id": "X04",
+      "after": "07",
+      "op": "Derive",
+      "text": "Because the defining condition selects only elements of $A$, we have $D\\in\\mathcal P(A)$.",
+      "cnl": "Since the definition selects only elements of $A$, infer $D\\in\\mathcal P(A)$."
+    },
+    {
+      "id": "X05",
+      "after": "08",
+      "op": "Explain",
+      "text": "The proposed index $a$ can itself be tested for membership in $D$ because it belongs to $A$.",
+      "cnl": "Test the index $a$ for membership in $D$ since this index belongs to $A$."
+    },
+    {
+      "id": "X06",
+      "after": "10",
+      "op": "Derive",
+      "text": "If $a$ belongs to $D$, the forward implication denies that membership, and otherwise the reverse implication asserts it.",
+      "cnl": "If $a$ belongs to $D$, the forward implication gives a contradiction, and otherwise the reverse implication gives a contradiction."
+    },
+    {
+      "id": "X07",
+      "after": "11",
+      "op": "Conclude",
+      "text": "Since $f$ was arbitrary, every such map misses at least one subset, although the missed subset may depend on $f$.",
+      "cnl": "As $f$ was arbitrary, each such map misses a subset that may depend on $f$."
     }
   ]
 }

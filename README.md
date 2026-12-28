@@ -12,18 +12,25 @@ Each pane has its own representation menu. Hover a sentence to follow its counte
 
 The collection covers 18 undergraduate passages, 16 graduate passages and 16 research passages. It contains two retypeset source proofs, four credited adaptations, 43 independent reconstructions and one independent sketch. For empirical claims about an author's phrasing, consult the source text or original PDF. Reconstructions study the mathematics and cannot establish how the original author wrote it. **Source & tags** identifies provenance, prerequisites and annotation targets. G14 explicitly marks an omitted argument. R07 tests a reading of the printed size hypothesis and states the variant proved here.
 
+## Four readings per proof
+
+Each pane offers Natural language, Controlled English, Expanded natural language and Expanded controlled English. The first pair is the default. Try [the two expanded readings](https://lemma-farm.github.io/ControlledNaturalLanguage/?left=expanded&right=expandedCnl#U03.X03), or [a base and expanded comparison](https://lemma-farm.github.io/ControlledNaturalLanguage/?left=text&right=expandedCnl#U03.X05). The view keys are `text`, `cnl`, `expanded` and `expandedCnl`.
+
+Green prose marks added reasoning. Each insertion has a stable X-prefixed address and points to the exact base step it follows. Hover an insertion to see its match in an expanded pane or its anchor in a base pane. The inspector links both ways. An insertion permalink opens the extra detail automatically. Erasure drops only insertions, leaving every original statement, paragraph, hint and proof address in place.
+
 ## Scope
 
-All documents have proposed atom boundaries and operation labels. They remain open to revision. The three CNL pilots have manually aligned English, including contextual references. U01 and U03 also have uncompiled Lean-style outlines with placeholder helpers. The Lean Human Proofs selector denotes a possible representation. No dependency on LeanHumanProofs is required. The vocabulary distinguishes linked declarations from local, uncompiled definitions and unavailable matches.
+All documents have proposed atom boundaries and operation labels. They remain open to revision. Every proof has a manually prepared controlled-English reading and parallel editorial expansions. These are working interpretations, with no machine certification. The vocabulary distinguishes linked declarations from local, uncompiled definitions and unavailable matches.
 
 The [specification](controlled-english.html) describes a first language fragment, including typed references, optional search hints and proof obligations. This reader displays annotations. It does not parse arbitrary English, run tactics or verify proofs. The internal representation and future translation pipeline remain open.
 
 ## Edit and check
 
-Serve the repository root with `python3 -m http.server 4173 --bind 127.0.0.1`. Open [the local reader](http://127.0.0.1:4173/). No bundler or remote math service is needed. Run `node tests/validate.cjs` to validate coverage, IDs, page counts, hint spans, pilot alignment and KaTeX expressions.
+Serve the repository root with `python3 -m http.server 4173 --bind 127.0.0.1`. Open [the local reader](http://127.0.0.1:4173/). No bundler or remote math service is needed. Run `node tests/validate.cjs` to validate coverage, IDs, page counts, hint spans, four-way alignment and KaTeX expressions.
 
 - [catalog.json](catalog.json) records titles, document IDs, topic, source edition, boundaries, statement and annotation focus.
-- Each file in [proofs](proofs/) contains a provenance kind, credit, imported results and ordered steps. Never renumber existing IDs when adding an operation. Use new IDs and keep display order in the array. Each step has an ID, an operation and text. The statementSteps array holds theorem clauses with T-prefixed IDs. An optional theoremName is shared by the heading views. Optional expansion notes are separate from aligned CNL. Optional fields include sentence, paragraph, cnl, lean and hint. The hint field records an exact substring and its source field. It supplies no evidence.
+- Each file in [proofs](proofs/) contains a provenance kind, credit, imported results and ordered steps. Never renumber existing IDs when adding an operation. Use new IDs and keep display order in the array. Each step has an ID, an operation and text. The statementSteps array holds theorem clauses with T-prefixed IDs. An optional theoremName is shared by the heading views. Optional expansion notes are separate from aligned CNL. Optional fields include sentence, paragraph, cnl and hint. The hint field records an exact substring and its source field. It supplies no evidence.
+- The `insertions` array holds paired editorial sentences with `id`, `after`, `op`, `text` and `cnl`. Items at the same anchor follow array order. The shared [projection code](alignment.js) controls which records are visible.
 - Each file in [definitions](definitions/) lists direct vocabulary with a meaning, parameterized phrase or role-specific forms, and optional Lean text or reference. [vocabulary.json](vocabulary.json) holds shared type and binder forms.
 - Use dollar signs for inline math and double dollar signs for display math. Escape TeX backslashes in JSON. No raw HTML is needed.
 

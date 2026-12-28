@@ -1,9 +1,10 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const katex = require('../vendor/katex.min.js');
+const Alignment = require('../alignment.js');
 const catalog = require('../catalog.json');
 const read = path => JSON.parse(fs.readFileSync(path,'utf8'));
-let statementClauses=0,atoms=0, formulas=0, definitions=0;
+let insertions=0, readings=0, titles=0, commentaries=0, statementClauses=0,atoms=0, formulas=0, definitions=0;
 function check(s,id){
   if(!s)return;
   const rest=s.replace(/\$\$([\s\S]*?)\$\$|\$([^$]+)\$/g,(_,display,inline)=>{
@@ -20,6 +21,38 @@ for(const x of catalog){
   assert.match(x.url,/^https:.*#page=\d+$/);
   const pages=x.pages.split('–').map(Number);
   assert.equal(pages.at(-1)-pages[0]+1,x.length);
+  const doc=Alignment.prepare(p);
+  assert(p.insertions?.length,id+' requires an expansion');
+  assert.equal(doc.steps.length,doc.byId.size,id+' duplicate address');
+  const math=t=>(t.match(/\$\$[\s\S]*?\$\$|\$[^$]+?\$/g)||[]).map(t=>t.replace(/\s+/g,'').replaceAll('{2}','2'));
+  for(const s of doc.steps){
+    const address=id+'.'+s.id;
+    assert(/^(?:N|[ETX]?\d+)$/.test(s.id),address);
+    assert(s.text?.trim()&&s.cnl?.trim()&&s.op,address+' incomplete');
+    assert(!('lean' in s),address+' unexpected proof field');
+    assert.deepEqual(math(s.text),math(s.cnl),address+' paired mathematics');
+    assert.equal(Alignment.sentences(s.text).length,Alignment.sentences(s.cnl).length,address+' sentence pairing');
+    if(s.after){
+      const parent=p.steps.findIndex(t=>t.id===s.after);
+      assert(parent>=0&&s.id.startsWith('X'),address+' missing parent');
+      const prev=p.steps[parent],next=p.steps[parent+1];
+      assert(!prev.sentence||prev.sentence!==next?.sentence,address+' intervenes inside sentence');
+      assert.equal(Alignment.sentences(s.text).length,1,address+' must be one sentence');
+      assert.equal(Alignment.counterpart(doc,s.index,'cnl'),doc.byId.get(s.after).index);
+      assert.equal(Alignment.counterpart(doc,s.index,'expandedCnl'),s.index);
+      check(s.text,address);check(s.cnl,address);insertions++;
+    }
+  }
+  for(const [mode,{field,expanded}] of Object.entries(Alignment.modes)){
+    const projected=Alignment.project(doc,mode);
+    const base=doc.steps.filter(s=>!s.after);
+    assert.deepEqual(projected.filter(s=>!s.after).map(s=>s.id),base.map(s=>s.id));
+    assert.equal(projected.length,base.length+(expanded?p.insertions.length:0));
+    assert.equal(Alignment.textFor(doc,mode,true),base.map(s=>s[field]).join(' '));
+    readings++;
+  }
+  if(p.theoremName)titles++;
+  if(p.commentary)commentaries++;
   assert(p.steps.length&&p.credit&&p.kind&&p.imports&&d.length,id);
   assert.equal(p.steps.length,new Set(p.steps.map(s=>s.id)).size);
   assert.equal(p.statementSteps.map(s=>s.text).join(' '),p.theorem||x.statement,id+' statement fidelity');
@@ -50,4 +83,4 @@ for(const x of catalog){
     [term.name,term.meaning,term.phrase,...Object.values(term.forms||{})].forEach(t=>check(t,id));definitions++;
   }
 }
-console.log({documents:catalog.length,statementClauses,atoms,definitions,formulas});
+console.log({documents:catalog.length,readings,statementClauses,atoms,titles,commentaries,insertions,definitions,formulas});

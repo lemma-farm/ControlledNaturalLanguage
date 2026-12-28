@@ -10,194 +10,318 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Let $\\mu$ be a $\\sigma$-finite premeasure on an algebra $\\mathcal A$ of subsets of $X$."
+      "text": "Let $\\mu$ be a $\\sigma$-finite premeasure on an algebra $\\mathcal A$ of subsets of $X$.",
+      "cnl": "Fix $\\mu$ as a $\\sigma$-finite premeasure on an algebra $\\mathcal A$ of subsets of the space $X$."
     },
     {
       "id": "02",
       "op": "Explain",
-      "text": "A premeasure is countably additive on disjoint families in the algebra whose union also belongs to the algebra."
+      "text": "A premeasure is countably additive on disjoint families in the algebra whose union also belongs to the algebra.",
+      "cnl": "For a premeasure, countable additivity holds for pairwise disjoint sets of the algebra whenever their union is also in the algebra."
     },
     {
       "id": "03",
       "op": "Choose",
-      "text": "By taking successive finite unions of a finite-measure cover, choose $E_n\\in\\mathcal A$ with $E_n\\uparrow X$ and $\\mu(E_n)<\\infty$."
+      "text": "By taking successive finite unions of a finite-measure cover, choose $E_n\\in\\mathcal A$ with $E_n\\uparrow X$ and $\\mu(E_n)<\\infty$.",
+      "cnl": "Use successive finite unions of a cover by finite-measure sets to choose $E_n\\in\\mathcal A$ satisfying $E_n\\uparrow X$ and $\\mu(E_n)<\\infty$."
     },
     {
       "id": "04",
       "op": "Assume",
-      "text": "For uniqueness suppose $\\nu$ and $\\eta$ are measure extensions to $\\sigma(\\mathcal A)$."
+      "text": "For uniqueness suppose $\\nu$ and $\\eta$ are measure extensions to $\\sigma(\\mathcal A)$.",
+      "cnl": "To prove uniqueness, assume that $\\nu$ and $\\eta$ are measures extending the premeasure to $\\sigma(\\mathcal A)$."
     },
     {
       "id": "05",
       "op": "Define",
-      "text": "For fixed $n$, let $\\mathcal D_n$ consist of the measurable $B$ such that $\\nu(B\\cap E_n)=\\eta(B\\cap E_n)$."
+      "text": "For fixed $n$, let $\\mathcal D_n$ consist of the measurable $B$ such that $\\nu(B\\cap E_n)=\\eta(B\\cap E_n)$.",
+      "cnl": "Fix $n$ and define $\\mathcal D_n$ as the class of all measurable sets $B$ satisfying $\\nu(B\\cap E_n)=\\eta(B\\cap E_n)$."
     },
     {
       "id": "06",
       "op": "Derive",
-      "text": "It contains $X$ and is closed under complements by subtraction from the same finite mass."
+      "text": "It contains $X$ and is closed under complements by subtraction from the same finite mass.",
+      "cnl": "This class contains $X$ and is closed under complements since both measures subtract from the same finite mass."
     },
     {
       "id": "07",
       "op": "Derive",
-      "text": "It is closed under countable disjoint unions by countable additivity, so it is a $\\lambda$-system."
+      "text": "It is closed under countable disjoint unions by countable additivity, so it is a $\\lambda$-system.",
+      "cnl": "Countable additivity gives closure under countable disjoint unions, so the class is a $\\lambda$-system."
     },
     {
       "id": "08",
       "op": "Observe",
-      "text": "It contains $\\mathcal A$, which is a $\\pi$-system by closure under intersections."
+      "text": "It contains $\\mathcal A$, which is a $\\pi$-system by closure under intersections.",
+      "cnl": "It contains the algebra $\\mathcal A$, a $\\pi$-system since it is closed under intersections."
     },
     {
       "id": "09",
       "op": "Define",
-      "text": "Let $\\mathcal D$ be the smallest $\\lambda$-system containing $\\mathcal A$."
+      "text": "Let $\\mathcal D$ be the smallest $\\lambda$-system containing $\\mathcal A$.",
+      "cnl": "Define $\\mathcal D$ to be the least $\\lambda$-system containing $\\mathcal A$."
     },
     {
       "id": "10",
       "op": "Derive",
-      "text": "For each $A\\in\\mathcal A$, the class of $B\\in\\mathcal D$ with $A\\cap B\\in\\mathcal D$ is a $\\lambda$-system containing $\\mathcal A$, by closure under nested differences and disjoint unions."
+      "text": "For each $A\\in\\mathcal A$, the class of $B\\in\\mathcal D$ with $A\\cap B\\in\\mathcal D$ is a $\\lambda$-system containing $\\mathcal A$, by closure under nested differences and disjoint unions.",
+      "cnl": "For every $A\\in\\mathcal A$ the family of sets $B\\in\\mathcal D$ satisfying $A\\cap B\\in\\mathcal D$ is a $\\lambda$-system containing $\\mathcal A$ because nested differences and disjoint unions preserve the defining condition."
     },
     {
       "id": "11",
       "op": "Conclude",
-      "text": "Minimality therefore puts $A\\cap B$ in $\\mathcal D$ for all $A\\in\\mathcal A$ and $B\\in\\mathcal D$."
+      "text": "Minimality therefore puts $A\\cap B$ in $\\mathcal D$ for all $A\\in\\mathcal A$ and $B\\in\\mathcal D$.",
+      "cnl": "By minimality, $A\\cap B$ belongs to $\\mathcal D$ whenever $A\\in\\mathcal A$ and $B\\in\\mathcal D$."
     },
     {
       "id": "12",
       "op": "Apply",
-      "text": "Repeat the same argument with fixed $B\\in\\mathcal D$ to obtain closure of $\\mathcal D$ under all finite intersections."
+      "text": "Repeat the same argument with fixed $B\\in\\mathcal D$ to obtain closure of $\\mathcal D$ under all finite intersections.",
+      "cnl": "Apply the same argument with $B\\in\\mathcal D$ fixed to deduce that $\\mathcal D$ is closed under all finite intersections."
     },
     {
       "id": "13",
       "op": "Derive",
-      "text": "Complements and finite intersections permit disjointification, so $\\mathcal D$ is a $\\sigma$-algebra."
+      "text": "Complements and finite intersections permit disjointification, so $\\mathcal D$ is a $\\sigma$-algebra.",
+      "cnl": "Since complements and finite intersections allow disjointification, $\\mathcal D$ is a $\\sigma$-algebra."
     },
     {
       "id": "14",
       "op": "Conclude",
-      "text": "Thus $\\sigma(\\mathcal A)\\subseteq\\mathcal D_n$ for every $n$."
+      "text": "Thus $\\sigma(\\mathcal A)\\subseteq\\mathcal D_n$ for every $n$.",
+      "cnl": "Therefore $\\sigma(\\mathcal A)\\subseteq\\mathcal D_n$ for each $n$."
     },
     {
       "id": "15",
       "op": "Conclude",
-      "text": "Letting $n\\to\\infty$ in the restricted equalities gives $\\nu=\\eta$ by continuity from below."
+      "text": "Letting $n\\to\\infty$ in the restricted equalities gives $\\nu=\\eta$ by continuity from below.",
+      "cnl": "Let $n\\to\\infty$ in the equalities on the restricted sets and deduce $\\nu=\\eta$ by continuity from below."
     },
     {
       "id": "16",
       "op": "Define",
-      "text": "For existence put $\\mu^*(B)=\\inf\\{\\sum_j\\mu(A_j):A_j\\in\\mathcal A,\\ B\\subseteq\\bigcup_j A_j\\}$ for every subset $B$."
+      "text": "For existence put $\\mu^*(B)=\\inf\\{\\sum_j\\mu(A_j):A_j\\in\\mathcal A,\\ B\\subseteq\\bigcup_j A_j\\}$ for every subset $B$.",
+      "cnl": "To prove existence, define $\\mu^*(B)=\\inf\\{\\sum_j\\mu(A_j):A_j\\in\\mathcal A,\\ B\\subseteq\\bigcup_j A_j\\}$ for each subset $B$."
     },
     {
       "id": "17",
       "op": "Derive",
-      "text": "The empty cover gives $\\mu^*(\\varnothing)=0$, and containment of cover families gives monotonicity."
+      "text": "The empty cover gives $\\mu^*(\\varnothing)=0$, and containment of cover families gives monotonicity.",
+      "cnl": "From the empty cover we obtain $\\mu^*(\\varnothing)=0$, and inclusion of the families of covers implies monotonicity."
     },
     {
       "id": "18",
       "op": "Choose",
-      "text": "When $\\sum_i\\mu^*(B_i)$ is finite, choose a cover of each $B_i$ costing at most $\\mu^*(B_i)+\\varepsilon 2^{-i}$ for $i\\ge1$."
+      "text": "When $\\sum_i\\mu^*(B_i)$ is finite, choose a cover of each $B_i$ costing at most $\\mu^*(B_i)+\\varepsilon 2^{-i}$ for $i\\ge1$.",
+      "cnl": "If $\\sum_i\\mu^*(B_i)$ is finite, choose for each $B_i$ a cover with cost at most $\\mu^*(B_i)+\\varepsilon 2^{-i}$ for every $i\\ge1$."
     },
     {
       "id": "19",
       "op": "Derive",
-      "text": "Combining the covers and letting $\\varepsilon\\downarrow0$ proves countable subadditivity; the infinite right side is automatic."
+      "text": "Combining the covers and letting $\\varepsilon\\downarrow0$ proves countable subadditivity; the infinite right side is automatic.",
+      "cnl": "Combine the covers and let $\\varepsilon\\downarrow0$ to obtain countable subadditivity, which holds automatically if the right side is infinite."
     },
     {
       "id": "20",
       "op": "Fix",
-      "text": "For $A\\in\\mathcal A$, a cover by $A$ itself gives $\\mu^*(A)\\le\\mu(A)$."
+      "text": "For $A\\in\\mathcal A$, a cover by $A$ itself gives $\\mu^*(A)\\le\\mu(A)$.",
+      "cnl": "Given $A\\in\\mathcal A$, use the cover consisting only of $A$ to deduce $\\mu^*(A)\\le\\mu(A)$."
     },
     {
       "id": "21",
       "op": "Construct",
-      "text": "From any algebra cover $(A_j)$ of $A$ form $C_j=(A\\cap A_j)\\setminus\\bigcup_{k<j} A_k$."
+      "text": "From any algebra cover $(A_j)$ of $A$ form $C_j=(A\\cap A_j)\\setminus\\bigcup_{k<j} A_k$.",
+      "cnl": "For any cover $(A_j)$ of $A$ by algebra sets define $C_j=(A\\cap A_j)\\setminus\\bigcup_{k<j} A_k$."
     },
     {
       "id": "22",
       "op": "Derive",
-      "text": "These disjoint algebra sets cover $A$, so $\\mu(A)=\\sum_j\\mu(C_j)\\le\\sum_j\\mu(A_j)$."
+      "text": "These disjoint algebra sets cover $A$, so $\\mu(A)=\\sum_j\\mu(C_j)\\le\\sum_j\\mu(A_j)$.",
+      "cnl": "The resulting disjoint algebra sets have union $A$, hence $\\mu(A)=\\sum_j\\mu(C_j)\\le\\sum_j\\mu(A_j)$."
     },
     {
       "id": "23",
       "op": "Conclude",
-      "text": "Taking the infimum gives $\\mu^*(A)=\\mu(A)$."
+      "text": "Taking the infimum gives $\\mu^*(A)=\\mu(A)$.",
+      "cnl": "Take the infimum over covers to obtain $\\mu^*(A)=\\mu(A)$."
     },
     {
       "id": "24",
       "op": "Define",
-      "text": "Call $E$ measurable if for every $B\\subseteq X$ one has $\\mu^*(B)\\ge\\mu^*(B\\cap E)+\\mu^*(B\\setminus E)$."
+      "text": "Call $E$ measurable if for every $B\\subseteq X$ one has $\\mu^*(B)\\ge\\mu^*(B\\cap E)+\\mu^*(B\\setminus E)$.",
+      "cnl": "Define $E$ to be measurable when each $B\\subseteq X$ satisfies $\\mu^*(B)\\ge\\mu^*(B\\cap E)+\\mu^*(B\\setminus E)$."
     },
     {
       "id": "25",
       "op": "Observe",
-      "text": "Subadditivity always supplies the reverse inequality."
+      "text": "Subadditivity always supplies the reverse inequality.",
+      "cnl": "The opposite inequality follows from subadditivity in every case."
     },
     {
       "id": "26",
       "op": "Derive",
-      "text": "Splitting each algebra cover member along any $A\\in\\mathcal A$ preserves its total cost by finite additivity."
+      "text": "Splitting each algebra cover member along any $A\\in\\mathcal A$ preserves its total cost by finite additivity.",
+      "cnl": "By finite additivity splitting each member of an algebra cover along a set $A\\in\\mathcal A$ leaves the cost unchanged."
     },
     {
       "id": "27",
       "op": "Conclude",
-      "text": "Taking infima shows that all algebra sets are measurable."
+      "text": "Taking infima shows that all algebra sets are measurable.",
+      "cnl": "Take infima to conclude that every set of the algebra is measurable."
     },
     {
       "id": "28",
       "op": "Derive",
-      "text": "The criterion is symmetric under complementation."
+      "text": "The criterion is symmetric under complementation.",
+      "cnl": "Replacing a set by its complement interchanges the two terms in the criterion."
     },
     {
       "id": "29",
       "op": "Derive",
-      "text": "For measurable $E,F$, split $B$ first along $E$ and its remainder along $F$; subadditivity combines the first two pieces into $B\\cap(E\\cup F)$."
+      "text": "For measurable $E,F$, split $B$ first along $E$ and its remainder along $F$; subadditivity combines the first two pieces into $B\\cap(E\\cup F)$.",
+      "cnl": "Given measurable $E,F$, split $B$ along $E$ and then split the remainder along $F$, using subadditivity to combine the first two pieces into $B\\cap(E\\cup F)$."
     },
     {
       "id": "30",
       "op": "Conclude",
-      "text": "The measurable sets form an algebra."
+      "text": "The measurable sets form an algebra.",
+      "cnl": "Hence the class of measurable sets is an algebra."
     },
     {
       "id": "31",
       "op": "Fix",
-      "text": "Take pairwise disjoint measurable $E_i$ with union $E$."
+      "text": "Take pairwise disjoint measurable $E_i$ with union $E$.",
+      "cnl": "Fix pairwise disjoint measurable sets $E_i$ whose union is $E$."
     },
     {
       "id": "32",
       "op": "Derive",
-      "text": "Repeated splitting and monotonicity give $\\mu^*(B)\\ge\\sum_{i=1}^m\\mu^*(B\\cap E_i)+\\mu^*(B\\setminus E)$ for every $m$."
+      "text": "Repeated splitting and monotonicity give $\\mu^*(B)\\ge\\sum_{i=1}^m\\mu^*(B\\cap E_i)+\\mu^*(B\\setminus E)$ for every $m$.",
+      "cnl": "By successive splitting and monotonicity we obtain $\\mu^*(B)\\ge\\sum_{i=1}^m\\mu^*(B\\cap E_i)+\\mu^*(B\\setminus E)$ for each $m$."
     },
     {
       "id": "33",
       "op": "Derive",
-      "text": "Pass to the supremum over $m$ and use subadditivity on $B\\cap E$ to see that $E$ is measurable."
+      "text": "Pass to the supremum over $m$ and use subadditivity on $B\\cap E$ to see that $E$ is measurable.",
+      "cnl": "Take the supremum over $m$ and apply subadditivity to $B\\cap E$ to prove measurability of $E$."
     },
     {
       "id": "34",
       "op": "Conclude",
-      "text": "Disjointifying any countable family now gives a $\\sigma$-algebra of measurable sets."
+      "text": "Disjointifying any countable family now gives a $\\sigma$-algebra of measurable sets.",
+      "cnl": "Disjointify an arbitrary countable family to conclude that the measurable sets form a $\\sigma$-algebra."
     },
     {
       "id": "35",
       "op": "Derive",
-      "text": "Using $B=E$ in the finite-sum bound and taking the limit gives $\\mu^*(E)\\ge\\sum_i\\mu^*(E_i)$."
+      "text": "Using $B=E$ in the finite-sum bound and taking the limit gives $\\mu^*(E)\\ge\\sum_i\\mu^*(E_i)$.",
+      "cnl": "Set $B=E$ in the finite-sum estimate and pass to the limit to deduce $\\mu^*(E)\\ge\\sum_i\\mu^*(E_i)$."
     },
     {
       "id": "36",
       "op": "Conclude",
-      "text": "Subadditivity gives equality, hence restricting $\\mu^*$ to $\\sigma(\\mathcal A)$ yields the required measure."
+      "text": "Subadditivity gives equality, hence restricting $\\mu^*$ to $\\sigma(\\mathcal A)$ yields the required measure.",
+      "cnl": "By subadditivity we have equality, so the restriction of $\\mu^*$ to $\\sigma(\\mathcal A)$ is the desired measure."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "A $\\sigma$-finite measure on an algebra"
+      "text": "A $\\sigma$-finite measure on an algebra",
+      "cnl": "Each $\\sigma$-finite measure defined on an algebra"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "extends uniquely to the generated $\\sigma$-algebra."
+      "text": "extends uniquely to the generated $\\sigma$-algebra.",
+      "cnl": "has exactly one extension to the $\\sigma$-algebra generated by that algebra."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "03",
+      "op": "Explain",
+      "text": "Each finite union has finite measure because its measure is at most the sum of the finitely many cover masses $\\mu(A_j)$.",
+      "cnl": "Bound each finite union by the finite sum of the masses $\\mu(A_j)$ to obtain finiteness."
+    },
+    {
+      "id": "X02",
+      "after": "05",
+      "op": "Derive",
+      "text": "Every $A\\in\\mathcal A$ satisfies the restricted equality since $A\\cap E_n\\in\\mathcal A$.",
+      "cnl": "For each $A\\in\\mathcal A$ the restricted measures agree because $A\\cap E_n\\in\\mathcal A$."
+    },
+    {
+      "id": "X03",
+      "after": "09",
+      "op": "Explain",
+      "text": "Intersecting all $\\lambda$-systems containing the algebra produces this smallest system.",
+      "cnl": "Take the intersection of all $\\lambda$-systems containing the algebra to obtain the least one."
+    },
+    {
+      "id": "X04",
+      "after": "10",
+      "op": "Derive",
+      "text": "For nested $B_1\\subseteq B_2$, the identity $A\\cap(B_2\\setminus B_1)=(A\\cap B_2)\\setminus(A\\cap B_1)$ verifies the difference condition.",
+      "cnl": "Given $B_1\\subseteq B_2$, apply $A\\cap(B_2\\setminus B_1)=(A\\cap B_2)\\setminus(A\\cap B_1)$ to verify closure under nested differences."
+    },
+    {
+      "id": "X05",
+      "after": "12",
+      "op": "Explain",
+      "text": "In the second pass the first pass already puts every algebra set $A$ in the class tested against the fixed $B$.",
+      "cnl": "For the second application, the first application gives membership of every algebra set $A$ in the class defined using the fixed $B$."
+    },
+    {
+      "id": "X06",
+      "after": "15",
+      "op": "Derive",
+      "text": "For each measurable $B$, the restricted sets satisfy $B\\cap E_n\\uparrow B$.",
+      "cnl": "For every measurable set $B$ we have $B\\cap E_n\\uparrow B$."
+    },
+    {
+      "id": "X07",
+      "after": "18",
+      "op": "Explain",
+      "text": "The definition by infimum allows any positive excess, and the chosen excesses sum to $\\varepsilon$.",
+      "cnl": "By the infimum property choose positive excesses with total $\\varepsilon$."
+    },
+    {
+      "id": "X08",
+      "after": "21",
+      "op": "Explain",
+      "text": "Each point of $A$ lies in exactly the piece indexed by the first cover member containing it.",
+      "cnl": "For each point of $A$ use the first cover member containing that point to identify its unique piece."
+    },
+    {
+      "id": "X09",
+      "after": "26",
+      "op": "Derive",
+      "text": "For a cover of $B$, the resulting two families separately cover $B\\cap A$ and $B\\setminus A$.",
+      "cnl": "After splitting a cover of $B$ the two families cover $B\\cap A$ and $B\\setminus A$ respectively."
+    },
+    {
+      "id": "X10",
+      "after": "29",
+      "op": "Explain",
+      "text": "The pieces being combined are $B\\cap E$ and $(B\\setminus E)\\cap F$, whose union is $B\\cap(E\\cup F)$.",
+      "cnl": "Combine the sets $B\\cap E$ and $(B\\setminus E)\\cap F$ to obtain their union $B\\cap(E\\cup F)$."
+    },
+    {
+      "id": "X11",
+      "after": "32",
+      "op": "Derive",
+      "text": "The finite-stage remainder contains $B\\setminus E$, so replacing it by this smaller set preserves the lower bound.",
+      "cnl": "Since the remainder at each finite stage contains $B\\setminus E$, monotonicity allows the replacement in the lower bound."
+    },
+    {
+      "id": "X12",
+      "after": "35",
+      "op": "Explain",
+      "text": "With $B=E$ the intersections are the individual $E_i$ and the remaining set is empty.",
+      "cnl": "When $B=E$, each intersection equals the corresponding $E_i$ and the remainder is empty."
     }
   ]
 }

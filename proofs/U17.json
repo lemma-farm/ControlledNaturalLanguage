@@ -11,142 +11,170 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Let $E/F$ be a finite normal extension with $F$ finite or of characteristic zero."
+      "text": "Let $E/F$ be a finite normal extension with $F$ finite or of characteristic zero.",
+      "cnl": "Fix a finite normal extension $E/F$ where $F$ is finite or has characteristic zero."
     },
     {
       "id": "02",
       "op": "Derive",
-      "text": "Since $F$ is perfect, $E/F$ is separable."
+      "text": "Since $F$ is perfect, $E/F$ is separable.",
+      "cnl": "By perfection of $F$, infer that $E/F$ is separable."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "Put $G=\\operatorname{Aut}_F(E)$."
+      "text": "Put $G=\\operatorname{Aut}_F(E)$.",
+      "cnl": "Define $G=\\operatorname{Aut}_F(E)$."
     },
     {
       "id": "04",
       "op": "Define",
-      "text": "For each intermediate field $K$, set $H_K=\\{\\sigma\\in G:\\sigma(x)=x\\text{ for every }x\\in K\\}$."
+      "text": "For each intermediate field $K$, set $H_K=\\{\\sigma\\in G:\\sigma(x)=x\\text{ for every }x\\in K\\}$.",
+      "cnl": "For each intermediate field $K$, define $H_K=\\{\\sigma\\in G:\\sigma(x)=x\\text{ for every }x\\in K\\}$."
     },
     {
       "id": "05",
       "op": "Define",
-      "text": "For every subgroup $H\\le G$, put $E^H=\\{x\\in E:\\sigma(x)=x\\text{ for all }\\sigma\\in H\\}$."
+      "text": "For every subgroup $H\\le G$, put $E^H=\\{x\\in E:\\sigma(x)=x\\text{ for all }\\sigma\\in H\\}$.",
+      "cnl": "For each subgroup $H\\le G$, define $E^H=\\{x\\in E:\\sigma(x)=x\\text{ for all }\\sigma\\in H\\}$."
     },
     {
       "id": "06",
       "op": "Observe",
-      "text": "The simultaneous fixed points form a field containing $F$, since automorphisms preserve the field operations."
+      "text": "The simultaneous fixed points form a field containing $F$, since automorphisms preserve the field operations.",
+      "cnl": "The common fixed points form a field containing $F$ because every automorphism respects the field operations."
     },
     {
       "id": "07",
       "op": "Derive",
-      "text": "Every $K$-embedding of $E$ into an algebraic closure preserves $E$ by normality over $F$."
+      "text": "Every $K$-embedding of $E$ into an algebraic closure preserves $E$ by normality over $F$.",
+      "cnl": "Each $K$-embedding of $E$ into an algebraic closure maps $E$ onto itself by normality over $F$."
     },
     {
       "id": "08",
       "op": "Derive",
-      "text": "As $E/K$ is separable, counting these embeddings gives $|H_K|=[E:K]$."
+      "text": "As $E/K$ is separable, counting these embeddings gives $|H_K|=[E:K]$.",
+      "cnl": "Use separability of $E/K$ to count the embeddings and obtain $|H_K|=[E:K]$."
     },
     {
       "id": "09",
       "op": "Fix",
-      "text": "Now take any subgroup $H\\le G$ of order $m$."
+      "text": "Now take any subgroup $H\\le G$ of order $m$.",
+      "cnl": "Fix an arbitrary subgroup $H\\le G$ with order $m$."
     },
     {
       "id": "10",
       "op": "Define",
-      "text": "Write $L=E^H$."
+      "text": "Write $L=E^H$.",
+      "cnl": "Define $L=E^H$."
     },
     {
       "id": "11",
       "op": "Derive",
-      "text": "The inclusion $H\\subseteq H_L$ gives $m\\le [E:L]$."
+      "text": "The inclusion $H\\subseteq H_L$ gives $m\\le [E:L]$.",
+      "cnl": "From $H\\subseteq H_L$ deduce $m\\le [E:L]$."
     },
     {
       "id": "12",
       "op": "Assume",
-      "text": "Suppose $[E:L]>m$."
+      "text": "Suppose $[E:L]>m$.",
+      "cnl": "Assume that $[E:L]>m$."
     },
     {
       "id": "13",
       "op": "Choose",
-      "text": "Pick $m+1$ elements $x_1,\\ldots,x_{m+1}$ of $E$ linearly independent over $L$."
+      "text": "Pick $m+1$ elements $x_1,\\ldots,x_{m+1}$ of $E$ linearly independent over $L$.",
+      "cnl": "Choose $m+1$ elements $x_1,\\ldots,x_{m+1}$ in $E$ that are linearly independent over $L$."
     },
     {
       "id": "14",
       "op": "Define",
-      "text": "Consider the homogeneous system over $E$ given by $$\\sum_{j=1}^{m+1}\\sigma(x_j)a_j=0\\qquad(\\sigma\\in H).$$"
+      "text": "Consider the homogeneous system over $E$ given by $$\\sum_{j=1}^{m+1}\\sigma(x_j)a_j=0\\qquad(\\sigma\\in H).$$",
+      "cnl": "Over $E$ form the homogeneous system $$\\sum_{j=1}^{m+1}\\sigma(x_j)a_j=0\\qquad(\\sigma\\in H).$$"
     },
     {
       "id": "15",
       "op": "Derive",
-      "text": "There is a nonzero solution because there are more unknowns than equations."
+      "text": "There is a nonzero solution because there are more unknowns than equations.",
+      "cnl": "Because the number of unknowns exceeds the number of equations, a nonzero solution exists."
     },
     {
       "id": "16",
       "op": "Choose",
-      "text": "Choose a nonzero solution $a$ with as few nonzero coordinates as possible."
+      "text": "Choose a nonzero solution $a$ with as few nonzero coordinates as possible.",
+      "cnl": "Choose a nonzero solution $a$ minimizing the number of nonzero entries."
     },
     {
       "id": "17",
       "op": "Choose",
-      "text": "Pick an index $k$ with $a_k\\ne 0$."
+      "text": "Pick an index $k$ with $a_k\\ne 0$.",
+      "cnl": "Choose a coordinate $k$ satisfying $a_k\\ne 0$."
     },
     {
       "id": "18",
       "op": "Normalize",
-      "text": "Divide the entire solution by $a_k$ so that $a_k=1$."
+      "text": "Divide the entire solution by $a_k$ so that $a_k=1$.",
+      "cnl": "Scale all coordinates by dividing by $a_k$ to obtain $a_k=1$."
     },
     {
       "id": "19",
       "op": "Fix",
-      "text": "Take $\\tau\\in H$."
+      "text": "Take $\\tau\\in H$.",
+      "cnl": "Fix any $\\tau\\in H$."
     },
     {
       "id": "20",
       "op": "Derive",
-      "text": "Applying $\\tau$ to the equations shows that $(\\tau(a_j))_j$ is a solution, since $\\sigma\\mapsto\\tau\\sigma$ permutes $H$."
+      "text": "Applying $\\tau$ to the equations shows that $(\\tau(a_j))_j$ is a solution, since $\\sigma\\mapsto\\tau\\sigma$ permutes $H$.",
+      "cnl": "Apply $\\tau$ to all equations to see that $(\\tau(a_j))_j$ is a solution, because $\\sigma\\mapsto\\tau\\sigma$ permutes $H$."
     },
     {
       "id": "21",
       "op": "Derive",
-      "text": "The difference $(\\tau(a_j)-a_j)_j$ is a solution by linearity."
+      "text": "The difference $(\\tau(a_j)-a_j)_j$ is a solution by linearity.",
+      "cnl": "By linearity, the difference vector $(\\tau(a_j)-a_j)_j$ also solves the system."
     },
     {
       "id": "22",
       "op": "Derive",
-      "text": "Its support is strictly smaller than that of $a$, since no new nonzero entry appears and coordinate $k$ vanishes."
+      "text": "Its support is strictly smaller than that of $a$, since no new nonzero entry appears and coordinate $k$ vanishes.",
+      "cnl": "Its support is properly contained in the support of $a$ because no entry becomes newly nonzero and the entry at $k$ is zero."
     },
     {
       "id": "23",
       "op": "Conclude",
-      "text": "Minimality forces $\\tau(a_j)=a_j$ for every $j$."
+      "text": "Minimality forces $\\tau(a_j)=a_j$ for every $j$.",
+      "cnl": "By minimality conclude $\\tau(a_j)=a_j$ for each $j$."
     },
     {
       "id": "24",
       "op": "Derive",
-      "text": "Since $\\tau$ was arbitrary, every coefficient belongs to $L$."
+      "text": "Since $\\tau$ was arbitrary, every coefficient belongs to $L$.",
+      "cnl": "As this holds for arbitrary $\\tau$, every coefficient lies in $L$."
     },
     {
       "id": "25",
       "op": "Derive",
-      "text": "The equation for the identity automorphism gives a nontrivial $L$-linear relation among the $x_j$, a contradiction."
+      "text": "The equation for the identity automorphism gives a nontrivial $L$-linear relation among the $x_j$, a contradiction.",
+      "cnl": "At the identity automorphism the equation gives a nontrivial relation over $L$ among the $x_j$, contradicting independence."
     },
     {
       "id": "26",
       "op": "Conclude",
-      "text": "Thus $[E:E^H]=|H|$."
+      "text": "Thus $[E:E^H]=|H|$.",
+      "cnl": "Conclude that $[E:E^H]=|H|$."
     },
     {
       "id": "27",
       "op": "Conclude",
-      "text": "Since $H\\subseteq H_{E^H}$ and the orders coincide, $H_{E^H}=H$."
+      "text": "Since $H\\subseteq H_{E^H}$ and the orders coincide, $H_{E^H}=H$.",
+      "cnl": "From $H\\subseteq H_{E^H}$ and equality of orders infer $H_{E^H}=H$."
     },
     {
       "id": "28",
       "op": "Fix",
-      "text": "Return to an arbitrary intermediate field $K$."
+      "text": "Return to an arbitrary intermediate field $K$.",
+      "cnl": "Fix an arbitrary intermediate field $K$ again."
     },
     {
       "id": "29",
@@ -155,52 +183,62 @@
       "hint": {
         "wording": "By definition",
         "field": "text"
-      }
+      },
+      "cnl": "By definition we have $K\\subseteq E^{H_K}$."
     },
     {
       "id": "30",
       "op": "Derive",
-      "text": "The fixed-field degree formula gives $[E:E^{H_K}]=|H_K|=[E:K]$."
+      "text": "The fixed-field degree formula gives $[E:E^{H_K}]=|H_K|=[E:K]$.",
+      "cnl": "Apply the fixed-field degree formula to obtain $[E:E^{H_K}]=|H_K|=[E:K]$."
     },
     {
       "id": "31",
       "op": "Conclude",
-      "text": "The tower law forces $E^{H_K}=K$, so the two assignments are inverse bijections."
+      "text": "The tower law forces $E^{H_K}=K$, so the two assignments are inverse bijections.",
+      "cnl": "By the tower law obtain $E^{H_K}=K$, proving that the two maps are inverse bijections."
     },
     {
       "id": "32",
       "op": "Derive",
-      "text": "If $K\\subseteq M$, fixing $M$ pointwise implies fixing $K$ pointwise, hence $H_M\\subseteq H_K$."
+      "text": "If $K\\subseteq M$, fixing $M$ pointwise implies fixing $K$ pointwise, hence $H_M\\subseteq H_K$.",
+      "cnl": "Given $K\\subseteq M$, each automorphism fixing $M$ pointwise fixes $K$ pointwise, so $H_M\\subseteq H_K$."
     },
     {
       "id": "33",
       "op": "Derive",
-      "text": "Conversely, $H_M\\subseteq H_K$ implies $K=E^{H_K}\\subseteq E^{H_M}=M$."
+      "text": "Conversely, $H_M\\subseteq H_K$ implies $K=E^{H_K}\\subseteq E^{H_M}=M$.",
+      "cnl": "In the reverse direction, from $H_M\\subseteq H_K$ infer $K=E^{H_K}\\subseteq E^{H_M}=M$."
     },
     {
       "id": "34",
       "op": "Derive",
-      "text": "The tower law gives $[K:F]=[E:F]/[E:K]=|G|/|H_K|=[G:H_K]$."
+      "text": "The tower law gives $[K:F]=[E:F]/[E:K]=|G|/|H_K|=[G:H_K]$.",
+      "cnl": "Apply the tower law to obtain $[K:F]=[E:F]/[E:K]=|G|/|H_K|=[G:H_K]$."
     },
     {
       "id": "35",
       "op": "Fix",
-      "text": "For the normality assertion, take $\\sigma\\in G$."
+      "text": "For the normality assertion, take $\\sigma\\in G$.",
+      "cnl": "To address normality, fix $\\sigma\\in G$."
     },
     {
       "id": "36",
       "op": "Derive",
-      "text": "Conjugating the pointwise fixing condition gives $H_{\\sigma(K)}=\\sigma H_K\\sigma^{-1}$."
+      "text": "Conjugating the pointwise fixing condition gives $H_{\\sigma(K)}=\\sigma H_K\\sigma^{-1}$.",
+      "cnl": "Conjugate the condition of fixing each point to obtain $H_{\\sigma(K)}=\\sigma H_K\\sigma^{-1}$."
     },
     {
       "id": "37",
       "op": "Derive",
-      "text": "Injectivity of the correspondence makes $H_K$ normal in $G$ exactly when every $\\sigma\\in G$ preserves $K$ setwise."
+      "text": "Injectivity of the correspondence makes $H_K$ normal in $G$ exactly when every $\\sigma\\in G$ preserves $K$ setwise.",
+      "cnl": "By injectivity of the correspondence, $H_K$ is normal in $G$ if and only if each $\\sigma\\in G$ maps $K$ onto itself."
     },
     {
       "id": "38",
       "op": "Derive",
-      "text": "Every $F$-embedding of $K$ into an algebraic closure extends to one of $E$, which lies in $G$ by normality."
+      "text": "Every $F$-embedding of $K$ into an algebraic closure extends to one of $E$, which lies in $G$ by normality.",
+      "cnl": "Every $F$-embedding of $K$ into an algebraic closure extends to an embedding of $E$ which belongs to $G$ by normality."
     },
     {
       "id": "39",
@@ -209,44 +247,173 @@
       "hint": {
         "wording": "By the embedding criterion",
         "field": "text"
-      }
+      },
+      "cnl": "By the criterion for embeddings, this setwise invariance holds if and only if $K/F$ is normal."
     },
     {
       "id": "40",
       "op": "Assume",
-      "text": "Finally suppose $K/F$ is normal."
+      "text": "Finally suppose $K/F$ is normal.",
+      "cnl": "For the last assertion assume that $K/F$ is normal."
     },
     {
       "id": "41",
       "op": "Define",
-      "text": "Restriction gives a homomorphism $\\rho:G\\to\\operatorname{Aut}_F(K)$ by $\\rho(\\sigma)=\\sigma|_K$."
+      "text": "Restriction gives a homomorphism $\\rho:G\\to\\operatorname{Aut}_F(K)$ by $\\rho(\\sigma)=\\sigma|_K$.",
+      "cnl": "Define the restriction homomorphism $\\rho:G\\to\\operatorname{Aut}_F(K)$ by $\\rho(\\sigma)=\\sigma|_K$."
     },
     {
       "id": "42",
       "op": "Derive",
-      "text": "The extension argument makes $\\rho$ surjective."
+      "text": "The extension argument makes $\\rho$ surjective.",
+      "cnl": "By the extension argument, $\\rho$ is onto."
     },
     {
       "id": "43",
       "op": "Derive",
-      "text": "Its kernel is precisely $H_K$ by the pointwise fixing condition."
+      "text": "Its kernel is precisely $H_K$ by the pointwise fixing condition.",
+      "cnl": "By the definition of pointwise fixing, the kernel equals $H_K$."
     },
     {
       "id": "44",
       "op": "Conclude",
-      "text": "The first isomorphism theorem yields $G/H_K\\cong\\operatorname{Aut}_F(K)$."
+      "text": "The first isomorphism theorem yields $G/H_K\\cong\\operatorname{Aut}_F(K)$.",
+      "cnl": "Apply the first isomorphism theorem to obtain $G/H_K\\cong\\operatorname{Aut}_F(K)$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "For a finite normal extension over a finite or characteristic-zero field,"
+      "text": "For a finite normal extension over a finite or characteristic-zero field,",
+      "cnl": "Given a finite normal extension whose base field is finite or has characteristic zero,"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "intermediate fields correspond in reverse order to subgroups."
+      "text": "intermediate fields correspond in reverse order to subgroups.",
+      "cnl": "the intermediate fields are in order-reversing correspondence with the subgroups."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "06",
+      "op": "Derive",
+      "text": "Each element of $F$ is fixed because every member of $H$ is an automorphism over the base field.",
+      "cnl": "Every element of $F$ is fixed by all members of $H$ since they are base-field automorphisms."
+    },
+    {
+      "id": "X02",
+      "after": "07",
+      "op": "Derive",
+      "text": "A map preserving $K$ pointwise also fixes $F$ because $F\\subseteq K$.",
+      "cnl": "A map fixing $K$ pointwise fixes $F$ by $F\\subseteq K$."
+    },
+    {
+      "id": "X03",
+      "after": "08",
+      "op": "Explain",
+      "text": "These embeddings account for exactly the automorphisms that fix $K$ pointwise.",
+      "cnl": "The embeddings in this count are precisely the automorphisms fixing $K$ pointwise."
+    },
+    {
+      "id": "X04",
+      "after": "11",
+      "op": "Derive",
+      "text": "Every element of $H$ fixes $L$ pointwise by the definition of the fixed field.",
+      "cnl": "By the fixed-field definition each element of $H$ fixes each element of $L$."
+    },
+    {
+      "id": "X05",
+      "after": "14",
+      "op": "Explain",
+      "text": "The system has one row per automorphism, hence $m$ rows for $m+1$ unknown coefficients.",
+      "cnl": "Indexing rows by automorphisms gives $m$ equations in $m+1$ unknowns."
+    },
+    {
+      "id": "X06",
+      "after": "16",
+      "op": "Explain",
+      "text": "Such a minimum exists because the possible positive support sizes lie in $\\{1,\\ldots,m+1\\}$.",
+      "cnl": "Choose a minimum among the possible support sizes in $\\{1,\\ldots,m+1\\}$."
+    },
+    {
+      "id": "X07",
+      "after": "18",
+      "op": "Derive",
+      "text": "Multiplication by the nonzero scalar $a_k^{-1}$ preserves the homogeneous equations and the support.",
+      "cnl": "Scaling by $a_k^{-1}$ preserves the equations and the set of nonzero coordinates."
+    },
+    {
+      "id": "X08",
+      "after": "20",
+      "op": "Derive",
+      "text": "The transformed equation for a row indexed by $\\sigma$ is $\\sum_j(\\tau\\sigma)(x_j)\\tau(a_j)=0$.",
+      "cnl": "Transform the row indexed by $\\sigma$ to obtain $\\sum_j(\\tau\\sigma)(x_j)\\tau(a_j)=0$."
+    },
+    {
+      "id": "X09",
+      "after": "22",
+      "op": "Derive",
+      "text": "The normalized coordinate disappears because $\\tau(1)-1=0$.",
+      "cnl": "At the normalized coordinate use $\\tau(1)-1=0$."
+    },
+    {
+      "id": "X10",
+      "after": "23",
+      "op": "Explain",
+      "text": "A nonzero difference would itself be a nonzero solution with smaller support than the chosen one.",
+      "cnl": "If the difference were nonzero, it would contradict the choice of a nonzero solution with minimal support."
+    },
+    {
+      "id": "X11",
+      "after": "25",
+      "op": "Derive",
+      "text": "The coefficient at $k$ remains $1$, so this relation cannot be the zero relation.",
+      "cnl": "Since the coefficient at $k$ equals $1$, the relation is nontrivial."
+    },
+    {
+      "id": "X12",
+      "after": "26",
+      "op": "Explain",
+      "text": "The contradiction excludes a degree larger than $m$, while the subgroup inclusion already gave the opposite weak inequality.",
+      "cnl": "Exclude degrees above $m$ and use the lower bound from subgroup inclusion."
+    },
+    {
+      "id": "X13",
+      "after": "30",
+      "op": "Derive",
+      "text": "The tower identity reads $[E:K]=[E:E^{H_K}][E^{H_K}:K]$, so the last factor is one.",
+      "cnl": "In $[E:K]=[E:E^{H_K}][E^{H_K}:K]$ cancel the equal positive degrees to get a final factor of one."
+    },
+    {
+      "id": "X14",
+      "after": "33",
+      "op": "Explain",
+      "text": "Requiring more automorphisms to fix an element can only shrink the set of allowable elements.",
+      "cnl": "Enlarging the subgroup can only decrease its fixed field."
+    },
+    {
+      "id": "X15",
+      "after": "36",
+      "op": "Derive",
+      "text": "For each $x\\in K$, the condition $\\tau(\\sigma(x))=\\sigma(x)$ is equivalent to $(\\sigma^{-1}\\tau\\sigma)(x)=x$.",
+      "cnl": "For any $x\\in K$, rewrite $\\tau(\\sigma(x))=\\sigma(x)$ equivalently as $(\\sigma^{-1}\\tau\\sigma)(x)=x$."
+    },
+    {
+      "id": "X16",
+      "after": "41",
+      "op": "Derive",
+      "text": "Setwise preservation ensures that restriction takes values in $\\operatorname{Aut}_F(K)$ and respects composition.",
+      "cnl": "By setwise preservation the restriction belongs to $\\operatorname{Aut}_F(K)$, and restriction commutes with composition."
+    },
+    {
+      "id": "X17",
+      "after": "42",
+      "op": "Explain",
+      "text": "Given an automorphism of $K$ over $F$, any extension to the larger field restricts back to that automorphism.",
+      "cnl": "Each automorphism of $K$ over $F$ is the restriction of its extension to the larger field."
     }
   ]
 }

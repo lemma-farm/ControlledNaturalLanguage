@@ -9,87 +9,104 @@
     {
       "id": "01",
       "op": "Explain",
-      "text": "We work with finite, nonempty, connected loopless multigraphs so that adding a parallel edge is allowed. Distinct parallel edges count as distinct choices in a matching."
+      "text": "We work with finite, nonempty, connected loopless multigraphs so that adding a parallel edge is allowed. Distinct parallel edges count as distinct choices in a matching.",
+      "cnl": "Use finite nonempty connected multigraphs without loops, allowing a parallel edge to be added. Treat distinct parallel edges as different matching choices."
     },
     {
       "id": "02",
       "op": "Assume",
-      "text": "Suppose there is a graph with a unique perfect matching and no bridge belonging to it."
+      "text": "Suppose there is a graph with a unique perfect matching and no bridge belonging to it.",
+      "cnl": "Assume that some graph has a unique perfect matching containing no bridge."
     },
     {
       "id": "03",
       "op": "Choose",
-      "text": "Choose such a graph $G$ minimizing its number of edges."
+      "text": "Choose such a graph $G$ minimizing its number of edges.",
+      "cnl": "Among these graphs choose $G$ with the fewest edges."
     },
     {
       "id": "04",
       "op": "Define",
-      "text": "Denote the perfect matching by $F$."
+      "text": "Denote the perfect matching by $F$.",
+      "cnl": "Let $F$ denote its perfect matching."
     },
     {
       "id": "05",
       "op": "Define",
-      "text": "Write $\\overline F=E(G)\\setminus F$."
+      "text": "Write $\\overline F=E(G)\\setminus F$.",
+      "cnl": "Define $\\overline F=E(G)\\setminus F$."
     },
     {
       "id": "06",
       "op": "Case",
-      "text": "First suppose some $a\\in\\overline F$ is a bridge."
+      "text": "First suppose some $a\\in\\overline F$ is a bridge.",
+      "cnl": "In the first case assume that an edge $a\\in\\overline F$ is a bridge."
     },
     {
       "id": "07",
       "op": "Choose",
-      "text": "Take a component $C$ of $G-a$."
+      "text": "Take a component $C$ of $G-a$.",
+      "cnl": "Choose a connected component $C$ of $G-a$."
     },
     {
       "id": "08",
       "op": "Derive",
-      "text": "The restriction of $F$ covers $C$ perfectly, because $a$ is absent from $F$."
+      "text": "The restriction of $F$ covers $C$ perfectly, because $a$ is absent from $F$.",
+      "cnl": "The restriction of $F$ to $C$ is a perfect matching since $a$ does not belong to $F$."
     },
     {
       "id": "09",
       "op": "Derive",
-      "text": "This matching is unique on $C$, since any alternative extends using $F$ on the other component."
+      "text": "This matching is unique on $C$, since any alternative extends using $F$ on the other component.",
+      "cnl": "The matching on $C$ is unique because any other one extends by taking $F$ on the other component."
     },
     {
       "id": "10",
       "op": "Apply",
-      "text": "Minimality supplies a matched bridge of $C$."
+      "text": "Minimality supplies a matched bridge of $C$.",
+      "cnl": "Apply minimality to obtain a bridge of $C$ in the matching."
     },
     {
       "id": "11",
       "op": "Contradict",
-      "text": "That edge is also a bridge in $G$, since a cycle leaving $C$ would have to cross $a$ twice."
+      "text": "That edge is also a bridge in $G$, since a cycle leaving $C$ would have to cross $a$ twice.",
+      "cnl": "This edge must be a bridge of $G$ because a cycle leaving $C$ would traverse $a$ twice."
     },
     {
       "id": "12",
       "op": "Case",
-      "text": "We may therefore assume that $G$ has no bridges at all."
+      "text": "We may therefore assume that $G$ has no bridges at all.",
+      "cnl": "It remains to consider the case where $G$ has no bridges."
     },
     {
       "id": "13",
       "op": "Derive",
-      "text": "Every vertex meets at least one edge of $\\overline F$, since a sole incident edge would be a matched bridge."
+      "text": "Every vertex meets at least one edge of $\\overline F$, since a sole incident edge would be a matched bridge.",
+      "cnl": "Each vertex is incident to an edge of $\\overline F$ because an edge incident to a vertex of degree one would be a matched bridge."
     },
     {
       "id": "14",
       "op": "Derive",
-      "text": "Some vertex meets two or more edges of $\\overline F$; otherwise $\\overline F$ itself would be another perfect matching."
+      "text": "Some vertex meets two or more edges of $\\overline F$; otherwise $\\overline F$ itself would be another perfect matching.",
+      "cnl": "At least one vertex is incident to two or more edges of $\\overline F$, since otherwise $\\overline F$ would be a second perfect matching."
     },
     {
       "id": "15",
       "op": "Count",
-      "text": "Summing degrees gives $2|\\overline F|>|V(G)|=2|F|$."
+      "text": "Summing degrees gives $2|\\overline F|>|V(G)|=2|F|$.",
+      "cnl": "Sum the unmatched degrees to obtain $2|\\overline F|>|V(G)|=2|F|$."
     },
     {
       "id": "16",
       "op": "Fix",
-      "text": "Consider any $a\\in\\overline F$."
+      "text": "Consider any $a\\in\\overline F$.",
+      "cnl": "Fix an arbitrary $a\\in\\overline F$."
     },
     {
       "id": "17",
       "op": "Derive",
-      "text": "Deleting $a$ leaves a smaller connected graph with the same unique perfect matching."
+      "text": "Deleting $a$ leaves a smaller connected graph with the same unique perfect matching.",
+      "cnl": "Removing $a$ gives a smaller connected graph whose unique perfect matching is unchanged."
     },
     {
       "id": "18",
@@ -98,7 +115,8 @@
       "hint": {
         "wording": "By minimality",
         "field": "text"
-      }
+      },
+      "cnl": "Use minimality to choose a bridge $b(a)\\in F$ in $G-a$ for every such $a$."
     },
     {
       "id": "19",
@@ -107,89 +125,213 @@
       "hint": {
         "wording": "By pigeonhole",
         "field": "text"
-      }
+      },
+      "cnl": "By the pigeonhole principle choose distinct $a_1,a_2\\in\\overline F$ with common image $b$."
     },
     {
       "id": "20",
       "op": "Derive",
-      "text": "In the connected graph $G-b$, both $a_1$ and $a_2$ are bridges, because deleting either one now disconnects the graph."
+      "text": "In the connected graph $G-b$, both $a_1$ and $a_2$ are bridges, because deleting either one now disconnects the graph.",
+      "cnl": "In the connected graph $G-b$ the edges $a_1$ and $a_2$ are bridges, since removing either one disconnects it."
     },
     {
       "id": "21",
       "op": "Count",
-      "text": "Deleting both bridges from $G-b$ produces three components."
+      "text": "Deleting both bridges from $G-b$ produces three components.",
+      "cnl": "After removing both bridges from $G-b$ there are three components."
     },
     {
       "id": "22",
       "op": "Derive",
-      "text": "Restoring $b$ leaves exactly two components: it can reduce the count by at most one, and deleting two edges from a bridgeless connected graph gives at most two."
+      "text": "Restoring $b$ leaves exactly two components: it can reduce the count by at most one, and deleting two edges from a bridgeless connected graph gives at most two.",
+      "cnl": "Adding $b$ back gives exactly two components because it reduces the count by at most one and deleting two edges from a bridgeless connected graph leaves at most two components."
     },
     {
       "id": "23",
       "op": "Define",
-      "text": "Call these components of $G-\\{a_1,a_2\\}$ the pieces $X,Y$."
+      "text": "Call these components of $G-\\{a_1,a_2\\}$ the pieces $X,Y$.",
+      "cnl": "Denote the components of $G-\\{a_1,a_2\\}$ by $X,Y$."
     },
     {
       "id": "24",
       "op": "Reindex",
-      "text": "Write $a_i=x_i y_i$ with $x_i\\in X$ and $y_i\\in Y$, since either edge alone reconnects the pieces."
+      "text": "Write $a_i=x_i y_i$ with $x_i\\in X$ and $y_i\\in Y$, since either edge alone reconnects the pieces.",
+      "cnl": "Since each crossing edge alone joins the pieces, label it $a_i=x_i y_i$ with $x_i\\in X$ and $y_i\\in Y$."
     },
     {
       "id": "25",
       "op": "Derive",
-      "text": "Each piece has a unique perfect matching inherited from $F$, as neither crossing edge is matched."
+      "text": "Each piece has a unique perfect matching inherited from $F$, as neither crossing edge is matched.",
+      "cnl": "Both pieces inherit unique perfect matchings from $F$ because neither crossing edge belongs to the matching."
     },
     {
       "id": "26",
       "op": "Define",
-      "text": "Form $H_X$ from $X$ by adding a distinguished edge $e_X=x_1x_2$ if $x_1\\ne x_2$, omitting a would-be loop."
+      "text": "Form $H_X$ from $X$ by adding a distinguished edge $e_X=x_1x_2$ if $x_1\\ne x_2$, omitting a would-be loop.",
+      "cnl": "Construct $H_X$ from $X$ by adding the marked edge $e_X=x_1x_2$ when $x_1\\ne x_2$ and by adding no loop otherwise."
     },
     {
       "id": "27",
       "op": "Derive",
-      "text": "No edge of $F$ inside $X$ is a bridge in $H_X$: any detour in $G$ avoiding that edge can replace its excursion through $Y$ by $e_X$, or omit the excursion if its endpoints coincide."
+      "text": "No edge of $F$ inside $X$ is a bridge in $H_X$: any detour in $G$ avoiding that edge can replace its excursion through $Y$ by $e_X$, or omit the excursion if its endpoints coincide.",
+      "cnl": "No edge of $F$ in $X$ is a bridge of $H_X$ because any path in $G$ avoiding that edge can replace its excursion through $Y$ by $e_X$ or omit the excursion when its endpoints coincide."
     },
     {
       "id": "28",
       "op": "Apply",
-      "text": "Since $H_X$ is connected and has fewer edges than $G$, minimality forces another perfect matching $M_X$ in $H_X$."
+      "text": "Since $H_X$ is connected and has fewer edges than $G$, minimality forces another perfect matching $M_X$ in $H_X$.",
+      "cnl": "Since $H_X$ is connected with fewer edges than $G$, apply minimality to obtain a second perfect matching $M_X$ of $H_X$."
     },
     {
       "id": "29",
       "op": "Derive",
-      "text": "Uniqueness inside $X$ forces $e_X$ to exist and belong to $M_X$."
+      "text": "Uniqueness inside $X$ forces $e_X$ to exist and belong to $M_X$.",
+      "cnl": "By uniqueness on $X$ the edge $e_X$ must exist and must belong to $M_X$."
     },
     {
       "id": "30",
       "op": "Derive",
-      "text": "Removing $e_X$ gives a matching of $X$ missing precisely the distinct vertices $x_1,x_2$."
+      "text": "Removing $e_X$ gives a matching of $X$ missing precisely the distinct vertices $x_1,x_2$.",
+      "cnl": "Delete $e_X$ to obtain a matching of $X$ exposing exactly the two distinct vertices $x_1,x_2$."
     },
     {
       "id": "31",
       "op": "Apply",
-      "text": "Interchanging the pieces gives a matching of $Y$ missing precisely the distinct vertices $y_1,y_2$."
+      "text": "Interchanging the pieces gives a matching of $Y$ missing precisely the distinct vertices $y_1,y_2$.",
+      "cnl": "Exchange the roles of the pieces to obtain a matching of $Y$ exposing exactly the distinct vertices $y_1,y_2$."
     },
     {
       "id": "32",
       "op": "Construct",
-      "text": "Unite these two partial matchings and insert $a_1,a_2$ to cover all four exposed vertices."
+      "text": "Unite these two partial matchings and insert $a_1,a_2$ to cover all four exposed vertices.",
+      "cnl": "Combine the partial matchings and add $a_1,a_2$ to match the four remaining vertices."
     },
     {
       "id": "33",
       "op": "Contradict",
-      "text": "The resulting perfect matching contains edges in $\\overline F$, contrary to uniqueness. This rules out the counterexample."
+      "text": "The resulting perfect matching contains edges in $\\overline F$, contrary to uniqueness. This rules out the counterexample.",
+      "cnl": "This perfect matching uses edges of $\\overline F$ and contradicts uniqueness. Hence no counterexample exists."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "A connected graph with a unique perfect matching"
+      "text": "A connected graph with a unique perfect matching",
+      "cnl": "Every connected graph having a unique perfect matching"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "has a bridge in that matching."
+      "text": "has a bridge in that matching.",
+      "cnl": "contains a bridge that belongs to this matching."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "02",
+      "op": "Explain",
+      "text": "The perfect matching joins every vertex to a partner, so a nonempty counterexample necessarily has an edge.",
+      "cnl": "Since each vertex is matched and the graph is nonempty, it has at least one edge."
+    },
+    {
+      "id": "X02",
+      "after": "06",
+      "op": "Derive",
+      "text": "Deletion of a bridge $a$ in a connected graph creates two components with no other edges between them.",
+      "cnl": "Removing the bridge $a$ produces exactly two components joined in the original graph only by that edge."
+    },
+    {
+      "id": "X03",
+      "after": "09",
+      "op": "Derive",
+      "text": "The graph $C$ is connected and has strictly fewer edges than $G$, since it omits at least the deleted bridge.",
+      "cnl": "The component $C$ is connected and has fewer edges than $G$ because it omits the bridge."
+    },
+    {
+      "id": "X04",
+      "after": "11",
+      "op": "Conclude",
+      "text": "This excludes every bridge outside $F$, and a bridge in $F$ was already excluded by the counterexample hypothesis.",
+      "cnl": "There is no bridge outside $F$, and the counterexample assumption rules out a bridge in $F$."
+    },
+    {
+      "id": "X05",
+      "after": "14",
+      "op": "Count",
+      "text": "Each unmatched edge contributes two to the sum of unmatched degrees, while the perfect matching contributes exactly one incidence per vertex.",
+      "cnl": "Count two incidences per unmatched edge and one matched incidence per vertex."
+    },
+    {
+      "id": "X06",
+      "after": "17",
+      "op": "Derive",
+      "text": "Any alternative perfect matching after deleting $a$ would also be a perfect matching of $G$.",
+      "cnl": "A second perfect matching after the removal of $a$ would also be a second perfect matching of $G$."
+    },
+    {
+      "id": "X07",
+      "after": "19",
+      "op": "Derive",
+      "text": "For each $i\\in\\{1,2\\}$, deleting $a_i$ and then $b$ disconnects the graph irrespective of deletion order.",
+      "cnl": "For every $i\\in\\{1,2\\}$ the removal of $a_i$ and $b$ disconnects the graph in either order."
+    },
+    {
+      "id": "X08",
+      "after": "20",
+      "op": "Explain",
+      "text": "Deleting one of these bridges cannot create a detour around the other, so the latter remains a bridge of its component.",
+      "cnl": "Since removing a bridge creates no new paths, the other edge remains a bridge in its component."
+    },
+    {
+      "id": "X09",
+      "after": "21",
+      "op": "Bound",
+      "text": "The first deletion from $G$ leaves a connected graph and the second can split it into at most two components.",
+      "cnl": "After one deletion from $G$ connectivity persists, and another deletion creates at most two components in total."
+    },
+    {
+      "id": "X10",
+      "after": "24",
+      "op": "Derive",
+      "text": "Every edge of $F$ lies entirely on one side of the cut, so every vertex is paired within its own piece.",
+      "cnl": "Since all edges of $F$ are internal to the pieces, each vertex has a partner in its own piece."
+    },
+    {
+      "id": "X11",
+      "after": "25",
+      "op": "Explain",
+      "text": "A second matching on either side would combine with the unchanged matching on the opposite side to violate uniqueness in $G$.",
+      "cnl": "Combining a different perfect matching on one side with the original on the other contradicts uniqueness in $G$."
+    },
+    {
+      "id": "X12",
+      "after": "26",
+      "op": "Count",
+      "text": "Passing to $H_X$ removes at least the two crossing edges and adds at most one edge.",
+      "cnl": "To obtain $H_X$ remove at least both crossing edges and insert at most one edge."
+    },
+    {
+      "id": "X13",
+      "after": "27",
+      "op": "Derive",
+      "text": "The inherited matching still covers $H_X$, and if it were unique this smaller graph would be a counterexample.",
+      "cnl": "The original matching on $H_X$ remains perfect, so uniqueness would produce a smaller counterexample."
+    },
+    {
+      "id": "X14",
+      "after": "28",
+      "op": "Derive",
+      "text": "If $M_X$ used only original edges, it would already be a second perfect matching of $X$.",
+      "cnl": "If $M_X$ contained no added edge, it would give a second perfect matching in $X$."
+    },
+    {
+      "id": "X15",
+      "after": "31",
+      "op": "Explain",
+      "text": "The pieces have disjoint vertex sets, so their two partial matchings share no endpoints.",
+      "cnl": "Since the vertex sets of the pieces are disjoint, the partial matchings have no common endpoint."
     }
   ]
 }

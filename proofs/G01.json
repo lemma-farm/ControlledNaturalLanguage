@@ -9,84 +9,158 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Let $G$ be a group and $F$ a field."
+      "text": "Let $G$ be a group and $F$ a field.",
+      "cnl": "Fix a group $G$ and a field $F$."
     },
     {
       "id": "02",
       "op": "Choose",
-      "text": "Take distinct homomorphisms $\\chi_1,\\ldots,\\chi_m:G\\to F^\\times$."
+      "text": "Take distinct homomorphisms $\\chi_1,\\ldots,\\chi_m:G\\to F^\\times$.",
+      "cnl": "Fix the pairwise distinct homomorphisms $\\chi_1,\\ldots,\\chi_m:G\\to F^\\times$."
     },
     {
       "id": "03",
       "op": "Assume",
-      "text": "Suppose $a_i\\in F$ satisfy $\\sum_{i=1}^m a_i\\chi_i(x)=0$ for every $x\\in G$."
+      "text": "Suppose $a_i\\in F$ satisfy $\\sum_{i=1}^m a_i\\chi_i(x)=0$ for every $x\\in G$.",
+      "cnl": "Assume that the coefficients $a_i\\in F$ satisfy $\\sum_{i=1}^m a_i\\chi_i(x)=0$ for each $x\\in G$."
     },
     {
       "id": "04",
       "op": "Induct",
-      "text": "We prove that all coefficients vanish by induction on the size of the family."
+      "text": "We prove that all coefficients vanish by induction on the size of the family.",
+      "cnl": "Proceed by induction on the number of characters to show that every coefficient is zero."
     },
     {
       "id": "05",
       "op": "Conclude",
-      "text": "The empty family has no coefficients to check."
+      "text": "The empty family has no coefficients to check.",
+      "cnl": "For an empty family the assertion holds vacuously."
     },
     {
       "id": "06",
       "op": "Derive",
-      "text": "For a singleton, evaluating at the identity gives $a_1=0$ since $\\chi_1(e)=1$."
+      "text": "For a singleton, evaluating at the identity gives $a_1=0$ since $\\chi_1(e)=1$.",
+      "cnl": "For one character, evaluate at the identity to obtain $a_1=0$ because $\\chi_1(e)=1$."
     },
     {
       "id": "07",
       "op": "Assume",
-      "text": "For $m\\ge 2$, assume the result for every family of $m-1$ distinct characters."
+      "text": "For $m\\ge 2$, assume the result for every family of $m-1$ distinct characters.",
+      "cnl": "When $m\\ge 2$, assume independence for every family of $m-1$ distinct characters."
     },
     {
       "id": "08",
       "op": "Choose",
-      "text": "Choose $g\\in G$ with $\\chi_m(g)\\ne\\chi_1(g)$, using distinctness."
+      "text": "Choose $g\\in G$ with $\\chi_m(g)\\ne\\chi_1(g)$, using distinctness.",
+      "cnl": "By distinctness choose $g\\in G$ such that $\\chi_m(g)\\ne\\chi_1(g)$."
     },
     {
       "id": "09",
       "op": "Apply",
-      "text": "Evaluate the relation at $gx$ to get $\\sum_i a_i\\chi_i(g)\\chi_i(x)=0$ for all $x$."
+      "text": "Evaluate the relation at $gx$ to get $\\sum_i a_i\\chi_i(g)\\chi_i(x)=0$ for all $x$.",
+      "cnl": "Substitute $gx$ into the relation to obtain $\\sum_i a_i\\chi_i(g)\\chi_i(x)=0$ for every $x$."
     },
     {
       "id": "10",
       "op": "Derive",
-      "text": "Subtract $\\chi_m(g)$ times the original relation to obtain $$\\sum_{i=1}^{m-1}a_i\\big(\\chi_i(g)-\\chi_m(g)\\big)\\chi_i(x)=0.$$"
+      "text": "Subtract $\\chi_m(g)$ times the original relation to obtain $$\\sum_{i=1}^{m-1}a_i\\big(\\chi_i(g)-\\chi_m(g)\\big)\\chi_i(x)=0.$$",
+      "cnl": "Subtract the original relation multiplied by $\\chi_m(g)$ to deduce $$\\sum_{i=1}^{m-1}a_i\\big(\\chi_i(g)-\\chi_m(g)\\big)\\chi_i(x)=0.$$"
     },
     {
       "id": "11",
       "op": "Apply",
-      "text": "Independence of the first $m-1$ characters gives $a_i(\\chi_i(g)-\\chi_m(g))=0$ for each $i<m$."
+      "text": "Independence of the first $m-1$ characters gives $a_i(\\chi_i(g)-\\chi_m(g))=0$ for each $i<m$.",
+      "cnl": "By independence of the first $m-1$ characters, conclude $a_i(\\chi_i(g)-\\chi_m(g))=0$ for every $i<m$."
     },
     {
       "id": "12",
       "op": "Derive",
-      "text": "The factor multiplying $a_1$ is nonzero, so $a_1=0$."
+      "text": "The factor multiplying $a_1$ is nonzero, so $a_1=0$.",
+      "cnl": "Since the multiplier of $a_1$ is nonzero, infer $a_1=0$."
     },
     {
       "id": "13",
       "op": "Derive",
-      "text": "The initial relation now reads $\\sum_{i=2}^m a_i\\chi_i=0$."
+      "text": "The initial relation now reads $\\sum_{i=2}^m a_i\\chi_i=0$.",
+      "cnl": "Reduce the original relation to $\\sum_{i=2}^m a_i\\chi_i=0$."
     },
     {
       "id": "14",
       "op": "Conclude",
-      "text": "Apply the induction hypothesis to this second family of $m-1$ characters to get $a_2=\\cdots=a_m=0$."
+      "text": "Apply the induction hypothesis to this second family of $m-1$ characters to get $a_2=\\cdots=a_m=0$.",
+      "cnl": "Apply the induction hypothesis to the other family of $m-1$ characters and conclude $a_2=\\cdots=a_m=0$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Distinct multiplicative characters"
+      "text": "Distinct multiplicative characters",
+      "cnl": "Any family of distinct multiplicative characters"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "are linearly independent."
+      "text": "are linearly independent.",
+      "cnl": "is linearly independent."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "02",
+      "op": "Explain",
+      "text": "We regard each character as a function into $F$ via the inclusion $F^\\times\\subset F$.",
+      "cnl": "Interpret each character as taking values in $F$ by the inclusion $F^\\times\\subset F$."
+    },
+    {
+      "id": "X02",
+      "after": "03",
+      "op": "Explain",
+      "text": "Equality to the zero function means that the same coefficients $a_i$ work at every input $x$.",
+      "cnl": "Use the same coefficients $a_i$ at each argument $x$ in the zero relation."
+    },
+    {
+      "id": "X03",
+      "after": "08",
+      "op": "Explain",
+      "text": "If the two values agreed for every $g$, the characters $\\chi_1$ and $\\chi_m$ would be equal as functions.",
+      "cnl": "Agreement at every $g$ would imply equality of the functions $\\chi_1$ and $\\chi_m$."
+    },
+    {
+      "id": "X04",
+      "after": "09",
+      "op": "Derive",
+      "text": "Multiplicativity rewrites the translated term as $a_i\\chi_i(gx)=a_i\\chi_i(g)\\chi_i(x)$.",
+      "cnl": "By multiplicativity the translated term satisfies $a_i\\chi_i(gx)=a_i\\chi_i(g)\\chi_i(x)$."
+    },
+    {
+      "id": "X05",
+      "after": "10",
+      "op": "Derive",
+      "text": "The last summand disappears because its new coefficient is $a_m(\\chi_m(g)-\\chi_m(g))=0$.",
+      "cnl": "Remove the last term since its coefficient satisfies $a_m(\\chi_m(g)-\\chi_m(g))=0$."
+    },
+    {
+      "id": "X06",
+      "after": "10",
+      "op": "Explain",
+      "text": "For the fixed $g$, the remaining coefficients do not depend on $x$, so this is a linear relation on the shorter family.",
+      "cnl": "With $g$ fixed, the coefficients are constant in $x$ and give a relation on the shorter family."
+    },
+    {
+      "id": "X07",
+      "after": "12",
+      "op": "Explain",
+      "text": "The choice of $g$ need not separate the characters with indices strictly between $1$ and $m$ from the last character.",
+      "cnl": "For this $g$, a character with index strictly between $1$ and $m$ may agree there with the last character."
+    },
+    {
+      "id": "X08",
+      "after": "13",
+      "op": "Derive",
+      "text": "Removing $\\chi_1$ leaves a pairwise distinct family that still contains $\\chi_m$.",
+      "cnl": "After deleting $\\chi_1$, the remaining characters are pairwise distinct and include $\\chi_m$."
     }
   ]
 }

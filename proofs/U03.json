@@ -1,6 +1,6 @@
 {
   "kind": "source",
-  "credit": "Jiří Lebl, Basic Analysis I, v6.3, © 2009–2026. Source theorem and proof retypeset with clause markup. Controlled English and outline adapted under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).",
+  "credit": "Jiří Lebl, Basic Analysis I, v6.3, © 2009–2026. Source theorem and proof retypeset with clause markup. Controlled English and editorial insertions adapted under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).",
   "tex": "https://github.com/jirilebl/ra/blob/master/ch-contfunc.tex#L1666-L1688",
   "imports": [
     "Lemma 3.3.7. A continuous real function on [a,b] negative at a and positive at b has a zero in (a,b).",
@@ -16,7 +16,6 @@
       "op": "Case",
       "text": "If $f(a) < y < f(b)$,",
       "cnl": "If $f(a) < y < f(b)$,",
-      "lean": "rcases endpoints with ⟨ha, hb⟩ | ⟨ha, hb⟩",
       "paragraph": false
     },
     {
@@ -25,7 +24,6 @@
       "op": "Define",
       "text": "then define $g(x) \\coloneqq f(x)-y$.",
       "cnl": "then define $g(x) \\coloneqq f(x)-y$.",
-      "lean": "· let g : ℝ → ℝ := fun x => f x - y",
       "paragraph": false
     },
     {
@@ -34,7 +32,6 @@
       "op": "Derive",
       "text": "Then $g(a) < 0$",
       "cnl": "Then $g(a)<0$",
-      "lean": "  have h₁ : g a < 0 := sub_neg.mpr ha",
       "paragraph": false
     },
     {
@@ -43,7 +40,6 @@
       "op": "Derive",
       "text": "and $g(b) > 0$,",
       "cnl": "and $g(b)>0$,",
-      "lean": "  have h₂ : 0 < g b := sub_pos.mpr hb",
       "paragraph": false
     },
     {
@@ -52,7 +48,6 @@
       "op": "Choose",
       "text": "and we apply Lemma 3.3.7 to $g$ to find $c$.",
       "cnl": "and we apply Lemma 3.3.7 to $g$ to find $c$.",
-      "lean": "  obtain ⟨c, hc, hz⟩ := zero_between g (hf.sub continuousOn_const) h₁ h₂",
       "paragraph": false,
       "hint": {
         "field": "cnl",
@@ -66,7 +61,6 @@
       "op": "Conditional",
       "text": "If $g(c) = 0$, then $f(c) = y$.",
       "cnl": "If $g(c) = 0$, then $f(c) = y$.",
-      "lean": "  exact ⟨c, hc, sub_eq_zero.mp hz⟩",
       "paragraph": false
     },
     {
@@ -75,7 +69,6 @@
       "op": "Case",
       "text": "Similarly, if $f(a) > y > f(b)$,",
       "cnl": "Similarly, if $f(a)>y>f(b)$,",
-      "lean": "· -- Reverse the order of subtraction.",
       "paragraph": true
     },
     {
@@ -84,7 +77,6 @@
       "op": "Define",
       "text": "then define $g(x) \\coloneqq y-f(x)$.",
       "cnl": "then define $g(x) \\coloneqq y-f(x)$.",
-      "lean": "  let g : ℝ → ℝ := fun x => y - f x",
       "paragraph": false
     },
     {
@@ -93,7 +85,6 @@
       "op": "Derive",
       "text": "Again, $g(a) < 0$",
       "cnl": "Again, $g(a)<0$",
-      "lean": "  have h₁ : g a < 0 := sub_neg.mpr ha",
       "paragraph": false
     },
     {
@@ -102,7 +93,6 @@
       "op": "Derive",
       "text": "and $g(b) > 0$,",
       "cnl": "and $g(b)>0$,",
-      "lean": "  have h₂ : 0 < g b := sub_pos.mpr hb",
       "paragraph": false
     },
     {
@@ -111,7 +101,6 @@
       "op": "Choose",
       "text": "and we apply Lemma 3.3.7 to find $c$.",
       "cnl": "and we apply Lemma 3.3.7 to find $c$.",
-      "lean": "  obtain ⟨c, hc, hz⟩ := zero_between g (continuousOn_const.sub hf) h₁ h₂",
       "paragraph": false,
       "hint": {
         "field": "cnl",
@@ -125,7 +114,6 @@
       "op": "Conditional",
       "text": "As before, if $g(c) = 0$, then $f(c) = y$.",
       "cnl": "As before, if $g(c) = 0$, then $f(c) = y$.",
-      "lean": "  exact ⟨c, hc, (sub_eq_zero.mp hz).symm⟩",
       "paragraph": false
     }
   ],
@@ -135,7 +123,6 @@
       "op": "Fix",
       "text": "Let $f \\colon [a,b] \\to \\mathbb R$",
       "cnl": "Let $f\\colon [a,b]\\to\\mathbb R$",
-      "lean": "example (a b : ℝ) (f : ℝ → ℝ)",
       "sentence": "H1"
     },
     {
@@ -143,7 +130,6 @@
       "op": "Assume",
       "text": "be a continuous function.",
       "cnl": "be a continuous function.",
-      "lean": "    (hf : ContinuousOn f (Set.Icc a b))",
       "sentence": "H1"
     },
     {
@@ -151,7 +137,6 @@
       "op": "Fix",
       "text": "Suppose $y \\in \\mathbb R$",
       "cnl": "Suppose $y\\in\\mathbb R$",
-      "lean": "    (y : ℝ)",
       "sentence": "H2"
     },
     {
@@ -159,7 +144,6 @@
       "op": "Condition",
       "text": "is such that $f(a) < y < f(b)$",
       "cnl": "satisfies either $f(a)<y<f(b)$",
-      "lean": "    (endpoints : (f a < y ∧ y < f b)",
       "sentence": "H2"
     },
     {
@@ -167,7 +151,6 @@
       "op": "Alternative",
       "text": "or $f(a) > y > f(b)$.",
       "cnl": "or $f(a)>y>f(b)$.",
-      "lean": "      ∨ (y < f a ∧ f b < y))",
       "sentence": "H2"
     },
     {
@@ -175,7 +158,6 @@
       "op": "Existence",
       "text": "Then there exists a $c \\in (a,b)$",
       "cnl": "Then there exists a $c\\in(a,b)$",
-      "lean": "    (zero_between : ZeroBetween a b) : ∃ c, c ∈ Set.Ioo a b ∧",
       "sentence": "H3"
     },
     {
@@ -183,7 +165,6 @@
       "op": "Conclusion",
       "text": "such that $f(c) = y$.",
       "cnl": "such that $f(c)=y$.",
-      "lean": "      f c = y := by",
       "sentence": "H3"
     }
   ],
@@ -192,7 +173,99 @@
     "id": "E01",
     "op": "Explain",
     "text": "The theorem says that a continuous function on a closed interval achieves all the values between the values at the endpoints.",
-    "cnl": "This theorem says that a continuous function on a closed interval takes all the values between its endpoint values.",
-    "lean": "-- Every strictly intermediate value is attained."
-  }
+    "cnl": "This theorem says that a continuous function on a closed interval takes all the values between its endpoint values."
+  },
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "05",
+      "op": "Check continuity",
+      "text": "To justify this application, recall that $f$ is continuous on $[a,b]$ by hypothesis.",
+      "cnl": "For this application, $f$ is continuous on $[a,b]$ by hypothesis."
+    },
+    {
+      "id": "X02",
+      "after": "05",
+      "op": "Check continuity",
+      "text": "The constant function $x\\mapsto y$ is continuous there as well.",
+      "cnl": "The constant function $x\\mapsto y$ is also continuous on this interval."
+    },
+    {
+      "id": "X03",
+      "after": "05",
+      "op": "Apply",
+      "text": "Subtracting the latter from the former preserves continuity, so $g$ is continuous on $[a,b]$.",
+      "cnl": "The difference of the first function and the second is continuous, so $g$ is continuous on $[a,b]$."
+    },
+    {
+      "id": "X04",
+      "after": "05",
+      "op": "Check signs",
+      "text": "Indeed, $g(a)=f(a)-y<0$ and $g(b)=f(b)-y>0$ follow from the two inequalities of this case.",
+      "cnl": "By the inequalities in this case, $g(a)=f(a)-y<0$ and $g(b)=f(b)-y>0$."
+    },
+    {
+      "id": "X05",
+      "after": "05",
+      "op": "Obtain witness",
+      "text": "With continuity of $g$ and these two signs established, Lemma 3.3.7 supplies $c\\in(a,b)$ with $g(c)=0$.",
+      "cnl": "Since $g$ is continuous and has the stated endpoint signs, Lemma 3.3.7 gives $c\\in(a,b)$ such that $g(c)=0$."
+    },
+    {
+      "id": "X06",
+      "after": "06",
+      "op": "Unfold",
+      "text": "For the point just obtained, $0=g(c)=f(c)-y$, and adding $y$ gives $y=f(c)$.",
+      "cnl": "At this point $0=g(c)=f(c)-y$, so adding $y$ yields $y=f(c)$."
+    },
+    {
+      "id": "X07",
+      "after": "06",
+      "op": "Conclude",
+      "text": "Thus $f(c)=y$ by symmetry, and the same $c$ lies in the required open interval.",
+      "cnl": "By symmetry $f(c)=y$, and this $c$ belongs to the required open interval."
+    },
+    {
+      "id": "X08",
+      "after": "11",
+      "op": "Check continuity",
+      "text": "In this case the constant function $x\\mapsto y$ is continuous on $[a,b]$, and $f$ is continuous there by hypothesis.",
+      "cnl": "Here $x\\mapsto y$ is a continuous constant function on $[a,b]$, and $f$ is continuous there by hypothesis."
+    },
+    {
+      "id": "X09",
+      "after": "11",
+      "op": "Apply",
+      "text": "This time we subtract $f$ from the constant function, so their difference $g$ is again continuous on $[a,b]$.",
+      "cnl": "Subtracting $f$ from the constant function again gives a continuous function $g$ on $[a,b]$."
+    },
+    {
+      "id": "X10",
+      "after": "11",
+      "op": "Check signs",
+      "text": "Reversing the subtraction gives $g(a)=y-f(a)<0$ and $g(b)=y-f(b)>0$ in this case.",
+      "cnl": "With the subtraction reversed, the inequalities in this case give $g(a)=y-f(a)<0$ and $g(b)=y-f(b)>0$."
+    },
+    {
+      "id": "X11",
+      "after": "11",
+      "op": "Obtain witness",
+      "text": "These are exactly the signs needed along with continuity in Lemma 3.3.7, which gives $c\\in(a,b)$ and $g(c)=0$.",
+      "cnl": "Continuity and these endpoint signs satisfy the hypotheses of Lemma 3.3.7, so we obtain $c\\in(a,b)$ with $g(c)=0$."
+    },
+    {
+      "id": "X12",
+      "after": "12",
+      "op": "Unfold",
+      "text": "For this choice of $c$ we have $0=g(c)=y-f(c)$, so adding $f(c)$ to both sides gives $f(c)=y$.",
+      "cnl": "For the chosen $c$, $0=g(c)=y-f(c)$, and adding $f(c)$ to both sides yields $f(c)=y$."
+    },
+    {
+      "id": "X13",
+      "after": "12",
+      "op": "Conclude",
+      "text": "The point belongs to $(a,b)$ in either case, and the two cases exhaust the alternatives in the hypothesis.",
+      "cnl": "In each case this point lies in $(a,b)$, and these cases cover both alternatives in the hypothesis."
+    }
+  ]
 }

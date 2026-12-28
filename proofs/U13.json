@@ -9,67 +9,80 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Let $V$ be an $n$-dimensional vector space over $\\mathbb F$."
+      "text": "Let $V$ be an $n$-dimensional vector space over $\\mathbb F$.",
+      "cnl": "Fix a vector space $V$ of dimension $n$ over $\\mathbb F$."
     },
     {
       "id": "02",
       "op": "Case",
-      "text": "For $n=0$, a form of degree zero is a scalar by convention, so its space has dimension one."
+      "text": "For $n=0$, a form of degree zero is a scalar by convention, so its space has dimension one.",
+      "cnl": "If $n=0$, a degree-zero form is by convention a scalar, so the space of these forms has dimension one."
     },
     {
       "id": "03",
       "op": "Assume",
-      "text": "Henceforth $n\\ge1$."
+      "text": "Henceforth $n\\ge1$.",
+      "cnl": "From now on assume $n\\ge1$."
     },
     {
       "id": "04",
       "op": "Choose",
-      "text": "Fix an ordered basis $(e_1,\\ldots,e_n)$ of $V$."
+      "text": "Fix an ordered basis $(e_1,\\ldots,e_n)$ of $V$.",
+      "cnl": "Choose an ordered basis $(e_1,\\ldots,e_n)$ of $V$."
     },
     {
       "id": "05",
       "op": "Define",
-      "text": "Denote the vector space of alternating $n$-linear forms by $\\mathcal A$."
+      "text": "Denote the vector space of alternating $n$-linear forms by $\\mathcal A$.",
+      "cnl": "Denote the space of all alternating $n$-linear forms by $\\mathcal A$."
     },
     {
       "id": "06",
       "op": "Define",
-      "text": "Consider the linear map $E:\\mathcal A\\to\\mathbb F$ given by $E(\\alpha)=\\alpha(e_1,\\ldots,e_n)$."
+      "text": "Consider the linear map $E:\\mathcal A\\to\\mathbb F$ given by $E(\\alpha)=\\alpha(e_1,\\ldots,e_n)$.",
+      "cnl": "Define the linear map $E:\\mathcal A\\to\\mathbb F$ by $E(\\alpha)=\\alpha(e_1,\\ldots,e_n)$."
     },
     {
       "id": "07",
       "op": "Explain",
-      "text": "We first check that this one value determines every other value of the form."
+      "text": "We first check that this one value determines every other value of the form.",
+      "cnl": "We first show that this value determines the form at every argument tuple."
     },
     {
       "id": "08",
       "op": "Fix",
-      "text": "Take $\\alpha\\in\\mathcal A$."
+      "text": "Take $\\alpha\\in\\mathcal A$.",
+      "cnl": "Fix a form $\\alpha\\in\\mathcal A$."
     },
     {
       "id": "09",
       "op": "Apply",
-      "text": "Alternation gives zero when the same vector $u+v$ is inserted in two distinct slots."
+      "text": "Alternation gives zero when the same vector $u+v$ is inserted in two distinct slots.",
+      "cnl": "If we insert $u+v$ in two distinct slots, the value is zero by alternation."
     },
     {
       "id": "10",
       "op": "Derive",
-      "text": "Expanding in those slots and discarding the two repeated-vector terms gives $$\\alpha(\\ldots,u,\\ldots,v,\\ldots)=-\\alpha(\\ldots,v,\\ldots,u,\\ldots).$$"
+      "text": "Expanding in those slots and discarding the two repeated-vector terms gives $$\\alpha(\\ldots,u,\\ldots,v,\\ldots)=-\\alpha(\\ldots,v,\\ldots,u,\\ldots).$$",
+      "cnl": "Expand in the two slots and omit the terms with repeated vectors to obtain $$\\alpha(\\ldots,u,\\ldots,v,\\ldots)=-\\alpha(\\ldots,v,\\ldots,u,\\ldots).$$"
     },
     {
       "id": "11",
       "op": "Derive",
-      "text": "Decomposing a permutation $\\sigma$ into transpositions therefore gives $\\alpha(e_{\\sigma(1)},\\ldots,e_{\\sigma(n)})=\\operatorname{sgn}(\\sigma)E(\\alpha)$."
+      "text": "Decomposing a permutation $\\sigma$ into transpositions therefore gives $\\alpha(e_{\\sigma(1)},\\ldots,e_{\\sigma(n)})=\\operatorname{sgn}(\\sigma)E(\\alpha)$.",
+      "cnl": "Expressing the permutation $\\sigma$ as a product of transpositions now gives $\\alpha(e_{\\sigma(1)},\\ldots,e_{\\sigma(n)})=\\operatorname{sgn}(\\sigma)E(\\alpha)$."
     },
     {
       "id": "12",
       "op": "Fix",
-      "text": "Take arbitrary vectors $v_1,\\ldots,v_n$."
+      "text": "Take arbitrary vectors $v_1,\\ldots,v_n$.",
+      "cnl": "Fix arbitrary vectors $v_1,\\ldots,v_n$."
     },
     {
       "id": "13",
       "op": "Define",
-      "text": "Write $v_j=\\sum_{i=1}^n a_{ij}e_i$."
+      "text": "Write $v_j=\\sum_{i=1}^n a_{ij}e_i$.",
+      "cnl": "Express them in coordinates as $v_j=\\sum_{i=1}^n a_{ij}e_i$."
     },
     {
       "id": "14",
@@ -78,89 +91,199 @@
       "hint": {
         "wording": "By multilinearity",
         "field": "text"
-      }
+      },
+      "cnl": "By multilinearity, we obtain $$\\alpha(v_1,\\ldots,v_n)=\\sum_{i_1,\\ldots,i_n=1}^n\\left(\\prod_{j=1}^n a_{i_j j}\\right)\\alpha(e_{i_1},\\ldots,e_{i_n}).$$"
     },
     {
       "id": "15",
       "op": "Derive",
-      "text": "Repeated indices contribute zero, so the surviving index tuples are permutations of $1,\\ldots,n$."
+      "text": "Repeated indices contribute zero, so the surviving index tuples are permutations of $1,\\ldots,n$.",
+      "cnl": "Terms with repeated indices vanish, so each remaining index tuple is a permutation of $1,\\ldots,n$."
     },
     {
       "id": "16",
       "op": "Derive",
-      "text": "Substituting the permutation rule yields $$\\alpha(v_1,\\ldots,v_n)=E(\\alpha)\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\prod_{j=1}^n a_{\\sigma(j),j}.$$"
+      "text": "Substituting the permutation rule yields $$\\alpha(v_1,\\ldots,v_n)=E(\\alpha)\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\prod_{j=1}^n a_{\\sigma(j),j}.$$",
+      "cnl": "Apply the permutation rule to obtain $$\\alpha(v_1,\\ldots,v_n)=E(\\alpha)\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\prod_{j=1}^n a_{\\sigma(j),j}.$$"
     },
     {
       "id": "17",
       "op": "Conclude",
-      "text": "Thus $E(\\alpha)=0$ implies $\\alpha=0$, proving injectivity and the bound $\\dim\\mathcal A\\le1$."
+      "text": "Thus $E(\\alpha)=0$ implies $\\alpha=0$, proving injectivity and the bound $\\dim\\mathcal A\\le1$.",
+      "cnl": "Hence $E(\\alpha)=0$ implies $\\alpha=0$, so the evaluation map is injective and $\\dim\\mathcal A\\le1$."
     },
     {
       "id": "18",
       "op": "Explain",
-      "text": "We still need an alternating form with nonzero evaluation."
+      "text": "We still need an alternating form with nonzero evaluation.",
+      "cnl": "It remains to produce an alternating form whose evaluation is nonzero."
     },
     {
       "id": "19",
       "op": "Define",
-      "text": "Define $D(v_1,\\ldots,v_n)=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\prod_{j=1}^n a_{\\sigma(j),j}$ using the same basis coordinates."
+      "text": "Define $D(v_1,\\ldots,v_n)=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\prod_{j=1}^n a_{\\sigma(j),j}$ using the same basis coordinates.",
+      "cnl": "Using the same basis coordinates, define $D(v_1,\\ldots,v_n)=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\prod_{j=1}^n a_{\\sigma(j),j}$."
     },
     {
       "id": "20",
       "op": "Derive",
-      "text": "Each product uses exactly one linear coordinate function of each argument, so $D$ is multilinear."
+      "text": "Each product uses exactly one linear coordinate function of each argument, so $D$ is multilinear.",
+      "cnl": "Each product contains one linear coordinate function of each argument, hence $D$ is multilinear."
     },
     {
       "id": "21",
       "op": "Assume",
-      "text": "Suppose $v_r=v_s$ for some $r\\ne s$."
+      "text": "Suppose $v_r=v_s$ for some $r\\ne s$.",
+      "cnl": "Assume that $v_r=v_s$ for some $r\\ne s$."
     },
     {
       "id": "22",
       "op": "Define",
-      "text": "Pair each $\\sigma$ with $\\sigma\\circ(r\\,s)$."
+      "text": "Pair each $\\sigma$ with $\\sigma\\circ(r\\,s)$.",
+      "cnl": "To each $\\sigma$ assign its partner $\\sigma\\circ(r\\,s)$."
     },
     {
       "id": "23",
       "op": "Derive",
-      "text": "This pairing is an involution without fixed points because $(r\\,s)$ is a nonidentity transposition."
+      "text": "This pairing is an involution without fixed points because $(r\\,s)$ is a nonidentity transposition.",
+      "cnl": "The pairing is a fixed-point-free involution since $(r\\,s)$ is a nonidentity transposition."
     },
     {
       "id": "24",
       "op": "Derive",
-      "text": "The two coordinate products agree because columns $r$ and $s$ are identical."
+      "text": "The two coordinate products agree because columns $r$ and $s$ are identical.",
+      "cnl": "Since the columns $r$ and $s$ are equal, the paired products have equal values."
     },
     {
       "id": "25",
       "op": "Derive",
-      "text": "Their signs are opposite, so each pair contributes zero."
+      "text": "Their signs are opposite, so each pair contributes zero.",
+      "cnl": "The signs of the paired products are opposite, so their sum is zero."
     },
     {
       "id": "26",
       "op": "Conclude",
-      "text": "Hence $D$ vanishes on repeated arguments and belongs to $\\mathcal A$."
+      "text": "Hence $D$ vanishes on repeated arguments and belongs to $\\mathcal A$.",
+      "cnl": "Thus $D$ vanishes whenever two arguments coincide and is an element of $\\mathcal A$."
     },
     {
       "id": "27",
       "op": "Derive",
-      "text": "At $(e_1,\\ldots,e_n)$ the coordinate matrix is the identity, so only the identity permutation contributes and $E(D)=1$."
+      "text": "At $(e_1,\\ldots,e_n)$ the coordinate matrix is the identity, so only the identity permutation contributes and $E(D)=1$.",
+      "cnl": "At $(e_1,\\ldots,e_n)$ the coordinate matrix is the identity, so the identity permutation alone contributes and $E(D)=1$."
     },
     {
       "id": "28",
       "op": "Conclude",
-      "text": "This nonzero form attains the upper bound, giving $\\dim\\mathcal A=1$."
+      "text": "This nonzero form attains the upper bound, giving $\\dim\\mathcal A=1$.",
+      "cnl": "The nonzero form realizes the upper bound, hence $\\dim\\mathcal A=1$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Alternating top-degree forms on a finite-dimensional space"
+      "text": "Alternating top-degree forms on a finite-dimensional space",
+      "cnl": "The alternating forms of top degree on a finite-dimensional vector space"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "form a one-dimensional space."
+      "text": "form a one-dimensional space.",
+      "cnl": "constitute a vector space of dimension one."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "06",
+      "op": "Derive",
+      "text": "Evaluation at a fixed tuple is linear because addition and scalar multiplication of forms are defined pointwise.",
+      "cnl": "Since the operations on forms are pointwise, evaluation at a fixed tuple is linear."
+    },
+    {
+      "id": "X02",
+      "after": "08",
+      "op": "Explain",
+      "text": "When $n=1$, the only permutation is the identity and the argument with two distinct slots is vacuous.",
+      "cnl": "For $n=1$, only the identity permutation occurs and there are no distinct slots to compare."
+    },
+    {
+      "id": "X03",
+      "after": "09",
+      "op": "Derive",
+      "text": "The expansion has four terms, of which the terms with $(u,u)$ and $(v,v)$ vanish separately.",
+      "cnl": "Of the four terms in the expansion, those with $(u,u)$ and $(v,v)$ are each zero."
+    },
+    {
+      "id": "X04",
+      "after": "10",
+      "op": "Explain",
+      "text": "Each transposition multiplies the value by $-1$, so a product of $k$ transpositions contributes the factor $(-1)^k$.",
+      "cnl": "A transposition contributes the factor $-1$, hence $k$ transpositions give the factor $(-1)^k$."
+    },
+    {
+      "id": "X05",
+      "after": "13",
+      "op": "Explain",
+      "text": "Choosing one summand from each of the $n$ coordinate expansions specifies the entire tuple $(i_1,\\ldots,i_n)$.",
+      "cnl": "Selecting one term in each of the $n$ expansions determines the index tuple $(i_1,\\ldots,i_n)$."
+    },
+    {
+      "id": "X06",
+      "after": "15",
+      "op": "Derive",
+      "text": "An injective choice of $n$ indices from a set of size $n$ must use every index exactly once.",
+      "cnl": "If $n$ indices are chosen without repetition from a set of size $n$, each index occurs once."
+    },
+    {
+      "id": "X07",
+      "after": "16",
+      "op": "Explain",
+      "text": "The sum multiplying $E(\\alpha)$ depends on the input vectors and the basis alone.",
+      "cnl": "The factor multiplying $E(\\alpha)$ depends only on the argument tuple and the basis."
+    },
+    {
+      "id": "X08",
+      "after": "17",
+      "op": "Derive",
+      "text": "The injective map identifies $\\mathcal A$ with a subspace of the one-dimensional space $\\mathbb F$.",
+      "cnl": "By injectivity, $\\mathcal A$ is isomorphic to a subspace of the one-dimensional space $\\mathbb F$."
+    },
+    {
+      "id": "X09",
+      "after": "19",
+      "op": "Explain",
+      "text": "For fixed values of all arguments except $v_j$, every factor except $a_{\\sigma(j),j}$ is constant in that argument.",
+      "cnl": "Fixing all arguments other than $v_j$ makes every factor other than $a_{\\sigma(j),j}$ constant in that argument."
+    },
+    {
+      "id": "X10",
+      "after": "22",
+      "op": "Derive",
+      "text": "Applying the pairing twice gives $\\sigma\\circ(r\\,s)\\circ(r\\,s)=\\sigma$.",
+      "cnl": "Two applications of the pairing yield $\\sigma\\circ(r\\,s)\\circ(r\\,s)=\\sigma$."
+    },
+    {
+      "id": "X11",
+      "after": "23",
+      "op": "Derive",
+      "text": "A fixed point would imply $\\sigma\\circ(r\\,s)=\\sigma$ and hence $(r\\,s)=\\mathrm{id}$ by cancellation.",
+      "cnl": "For a fixed point we would have $\\sigma\\circ(r\\,s)=\\sigma$, which gives $(r\\,s)=\\mathrm{id}$ by cancellation."
+    },
+    {
+      "id": "X12",
+      "after": "26",
+      "op": "Explain",
+      "text": "For the basis tuple, the coordinate $a_{ij}$ is $1$ when $i=j$ and $0$ otherwise.",
+      "cnl": "At the basis tuple, $a_{ij}$ equals $1$ if $i=j$ and equals $0$ otherwise."
+    },
+    {
+      "id": "X13",
+      "after": "26",
+      "op": "Derive",
+      "text": "Each nonidentity permutation moves some index $j$, forcing $a_{\\sigma(j),j}=0$ in its product.",
+      "cnl": "For a nonidentity permutation some index $j$ moves, so its product contains the factor $a_{\\sigma(j),j}=0$."
     }
   ]
 }

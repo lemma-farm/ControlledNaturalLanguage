@@ -12,62 +12,74 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Let $L/K$ be a finite Galois extension of number fields with group $G$."
+      "text": "Let $L/K$ be a finite Galois extension of number fields with group $G$.",
+      "cnl": "Fix a finite Galois extension $L/K$ of number fields with Galois group $G$."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "Write $I_F$ for the idèles and $C_F=I_F/F^\\times$ for the idèle classes of a field $F$."
+      "text": "Write $I_F$ for the idèles and $C_F=I_F/F^\\times$ for the idèle classes of a field $F$.",
+      "cnl": "Denote the idèle group by $I_F$ and the idèle class group by $C_F=I_F/F^\\times$ for a number field $F$."
     },
     {
       "id": "03",
       "op": "Identify",
-      "text": "The norm quotient $C_K/N_{L/K}C_L$ is $\\widehat H^0(G,C_L)$ because $C_L^G=C_K$."
+      "text": "The norm quotient $C_K/N_{L/K}C_L$ is $\\widehat H^0(G,C_L)$ because $C_L^G=C_K$.",
+      "cnl": "Identify the norm quotient $C_K/N_{L/K}C_L$ with $\\widehat H^0(G,C_L)$ using $C_L^G=C_K$."
     },
     {
       "id": "04",
       "op": "Reduce",
-      "text": "Restriction to a Sylow $p$-subgroup is injective on the $p$-primary part of each Tate cohomology group. It suffices to prove the three assertions for $p$-groups, since $|G|$ annihilates these groups."
+      "text": "Restriction to a Sylow $p$-subgroup is injective on the $p$-primary part of each Tate cohomology group. It suffices to prove the three assertions for $p$-groups, since $|G|$ annihilates these groups.",
+      "cnl": "Restriction to a Sylow $p$-subgroup is injective on the $p$-primary component of every Tate cohomology group. Reduce the three claims to $p$-groups because multiplication by $|G|$ kills these cohomology groups."
     },
     {
       "id": "05",
       "op": "Choose",
-      "text": "For a nontrivial $p$-group choose a normal subgroup $H$ of index $p$ with fixed field $F$."
+      "text": "For a nontrivial $p$-group choose a normal subgroup $H$ of index $p$ with fixed field $F$.",
+      "cnl": "In a nontrivial $p$-group take a normal subgroup $H$ of index $p$ and denote its fixed field by $F$."
     },
     {
       "id": "06",
       "op": "Assume",
-      "text": "Inductively assume the assertions for $L/F$ and suppose they hold for prime-degree cyclic extensions, including $F/K$."
+      "text": "Inductively assume the assertions for $L/F$ and suppose they hold for prime-degree cyclic extensions, including $F/K$.",
+      "cnl": "Assume the claims inductively for $L/F$ and assume them for every cyclic extension of prime degree, in particular $F/K$."
     },
     {
       "id": "07",
       "op": "Apply",
-      "text": "Inflation–restriction places $H^1(G,C_L)$ between the zero groups $H^1(G/H,C_F)$ and $H^1(H,C_L)$."
+      "text": "Inflation–restriction places $H^1(G,C_L)$ between the zero groups $H^1(G/H,C_F)$ and $H^1(H,C_L)$.",
+      "cnl": "By inflation–restriction, $H^1(G,C_L)$ lies in an exact sequence between the trivial groups $H^1(G/H,C_F)$ and $H^1(H,C_L)$."
     },
     {
       "id": "08",
       "op": "Derive",
-      "text": "Vanishing of $H^1(H,C_L)$ gives exactness of $0\\to H^2(G/H,C_F)\\to H^2(G,C_L)\\to H^2(H,C_L)$."
+      "text": "Vanishing of $H^1(H,C_L)$ gives exactness of $0\\to H^2(G/H,C_F)\\to H^2(G,C_L)\\to H^2(H,C_L)$.",
+      "cnl": "Since $H^1(H,C_L)$ vanishes, the sequence $0\\to H^2(G/H,C_F)\\to H^2(G,C_L)\\to H^2(H,C_L)$ is exact."
     },
     {
       "id": "09",
       "op": "Conclude",
-      "text": "The middle order thus divides $p|H|$."
+      "text": "The middle order thus divides $p|H|$.",
+      "cnl": "Hence the order of the middle group divides $p|H|$."
     },
     {
       "id": "10",
       "op": "Derive",
-      "text": "The index $[C_K:N_{L/K}C_L]$ factors through $N_{F/K}C_F$, whose quotient by $N_{L/K}C_L$ is an image of $C_F/N_{L/F}C_L$."
+      "text": "The index $[C_K:N_{L/K}C_L]$ factors through $N_{F/K}C_F$, whose quotient by $N_{L/K}C_L$ is an image of $C_F/N_{L/F}C_L$.",
+      "cnl": "Factor the index $[C_K:N_{L/K}C_L]$ through $N_{F/K}C_F$ and observe that the quotient of this intermediate group by $N_{L/K}C_L$ is an image of $C_F/N_{L/F}C_L$."
     },
     {
       "id": "11",
       "op": "Conclude",
-      "text": "The two factors divide $p$ and $|H|$ respectively, completing the inductive reduction."
+      "text": "The two factors divide $p$ and $|H|$ respectively, completing the inductive reduction.",
+      "cnl": "The respective factors divide $p$ and $|H|$, which proves the inductive reduction."
     },
     {
       "id": "12",
       "op": "Case",
-      "text": "Now take $L/K$ cyclic of prime degree $p$."
+      "text": "Now take $L/K$ cyclic of prime degree $p$.",
+      "cnl": "Now assume that $L/K$ is cyclic of prime degree $p$."
     },
     {
       "id": "13",
@@ -76,77 +88,92 @@
       "hint": {
         "wording": "By periodicity",
         "field": "text"
-      }
+      },
+      "cnl": "By cyclic periodicity we have $H^2(G,C_L)\\cong\\widehat H^0(G,C_L)$. Since the Herbrand quotient for this action is $p$, an index dividing $p$ must equal $p$ and gives vanishing of $H^1$."
     },
     {
       "id": "14",
       "op": "Define",
-      "text": "Set $K'=K(\\zeta_p)$ for a primitive $p$th root of unity and $L'=LK'$."
+      "text": "Set $K'=K(\\zeta_p)$ for a primitive $p$th root of unity and $L'=LK'$.",
+      "cnl": "Define $K'=K(\\zeta_p)$ using a primitive $p$th root of unity and set $L'=LK'$."
     },
     {
       "id": "15",
       "op": "Derive",
-      "text": "Since $m=[K':K]$ divides $p-1$, the fields $K'$ and $L$ are linearly disjoint over $K$."
+      "text": "Since $m=[K':K]$ divides $p-1$, the fields $K'$ and $L$ are linearly disjoint over $K$.",
+      "cnl": "As $m=[K':K]$ divides $p-1$, it follows that $K'$ and $L$ are linearly disjoint over $K$."
     },
     {
       "id": "16",
       "op": "Derive",
-      "text": "Extension followed by norm on the norm quotients acts by the $m$th power, invertible on the original quotient since all $p$th powers are norms."
+      "text": "Extension followed by norm on the norm quotients acts by the $m$th power, invertible on the original quotient since all $p$th powers are norms.",
+      "cnl": "On the norm quotients the composite of extension and norm raises classes to the $m$th power, which is invertible on the original quotient because all $p$th powers are norms."
     },
     {
       "id": "17",
       "op": "Reduce",
-      "text": "Consequently the original quotient embeds in the new one. We may assume $\\mu_p\\subset K$."
+      "text": "Consequently the original quotient embeds in the new one. We may assume $\\mu_p\\subset K$.",
+      "cnl": "Thus the original norm quotient injects into the new norm quotient. We may therefore assume that $\\mu_p\\subset K$."
     },
     {
       "id": "18",
       "op": "Choose",
-      "text": "Write $L=K(\\sqrt[p]{a})$ by Kummer theory."
+      "text": "Write $L=K(\\sqrt[p]{a})$ by Kummer theory.",
+      "cnl": "By Kummer theory express the extension as $L=K(\\sqrt[p]{a})$."
     },
     {
       "id": "19",
       "op": "Choose",
-      "text": "Choose a finite $S$ containing the archimedean places, places over $p$, support of $a$, and primes generating the ideal class group."
+      "text": "Choose a finite $S$ containing the archimedean places, places over $p$, support of $a$, and primes generating the ideal class group.",
+      "cnl": "Take a finite set $S$ containing all archimedean places, the places above $p$, the support of $a$ and a set of primes generating the ideal class group."
     },
     {
       "id": "20",
       "op": "Define",
-      "text": "Put $s=|S|$, and let $U_S$ denote the $S$-units of $K$."
+      "text": "Put $s=|S|$, and let $U_S$ denote the $S$-units of $K$.",
+      "cnl": "Define $s=|S|$ and write $U_S$ for the group of $S$-units in $K$."
     },
     {
       "id": "21",
       "op": "Derive",
-      "text": "The unit theorem gives $|U_S/U_S^p|=p^s$, with the torsion contributing one factor $p$."
+      "text": "The unit theorem gives $|U_S/U_S^p|=p^s$, with the torsion contributing one factor $p$.",
+      "cnl": "By the unit theorem we have $|U_S/U_S^p|=p^s$, of which one factor $p$ comes from torsion."
     },
     {
       "id": "22",
       "op": "Define",
-      "text": "Set $M=K(\\sqrt[p]{U_S})$, adjoining roots of all $S$-units."
+      "text": "Set $M=K(\\sqrt[p]{U_S})$, adjoining roots of all $S$-units.",
+      "cnl": "Define $M=K(\\sqrt[p]{U_S})$ by adjoining roots of every $S$-unit."
     },
     {
       "id": "23",
       "op": "Derive",
-      "text": "A $p$th root in $K$ of an $S$-unit is itself an $S$-unit, so Kummer theory gives $[M:K]=p^s$ and $L\\subseteq M$."
+      "text": "A $p$th root in $K$ of an $S$-unit is itself an $S$-unit, so Kummer theory gives $[M:K]=p^s$ and $L\\subseteq M$.",
+      "cnl": "Each $p$th root in $K$ of an $S$-unit is again an $S$-unit, so by Kummer theory $[M:K]=p^s$ and $L\\subseteq M$."
     },
     {
       "id": "24",
       "op": "Choose",
-      "text": "Choose $t=s-1$ primes outside $S$ whose Frobenius elements in $M/K$ form a basis for $\\operatorname{Gal}(M/L)$; call their set $T$."
+      "text": "Choose $t=s-1$ primes outside $S$ whose Frobenius elements in $M/K$ form a basis for $\\operatorname{Gal}(M/L)$; call their set $T$.",
+      "cnl": "Take $t=s-1$ primes outside $S$ whose Frobenius elements in $M/K$ form a basis of $\\operatorname{Gal}(M/L)$, and denote the set of primes by $T$."
     },
     {
       "id": "25",
       "op": "Explain",
-      "text": "Indeed, take a Frobenius basis over $L$ outside $S$ and project the primes to $K$. Each nontrivial local degree over $L$ is already $p$, the largest possible unramified degree in the exponent-$p$ group over $K$."
+      "text": "Indeed, take a Frobenius basis over $L$ outside $S$ and project the primes to $K$. Each nontrivial local degree over $L$ is already $p$, the largest possible unramified degree in the exponent-$p$ group over $K$.",
+      "cnl": "To do this, choose a Frobenius basis over $L$ away from $S$ and project the primes to $K$. Any nontrivial local degree over $L$ equals $p$ since this is the maximum unramified degree for the exponent-$p$ group over $K$."
     },
     {
       "id": "26",
       "op": "Derive",
-      "text": "Every $v\\in T$ splits completely in $L$, since its Frobenius fixes $L$."
+      "text": "Every $v\\in T$ splits completely in $L$, since its Frobenius fixes $L$.",
+      "cnl": "Each $v\\in T$ splits completely in $L$ because the corresponding Frobenius acts trivially on $L$."
     },
     {
       "id": "27",
       "op": "Derive",
-      "text": "An $S$-unit is a local $p$th power throughout $T$ precisely when a root in $M$ is fixed by that basis, equivalently when the root belongs to $L$."
+      "text": "An $S$-unit is a local $p$th power throughout $T$ precisely when a root in $M$ is fixed by that basis, equivalently when the root belongs to $L$.",
+      "cnl": "An $S$-unit is a local $p$th power at every place of $T$ if and only if a root in $M$ is fixed by the basis, or equivalently the root lies in $L$."
     },
     {
       "id": "28",
@@ -155,99 +182,239 @@
       "hint": {
         "wording": "By Kummer theory over $L$",
         "field": "text"
-      }
+      },
+      "cnl": "Apply Kummer theory over $L$ to see that the image of $U_S\\to\\prod_{v\\in T}U_v/U_v^p$ has order $[M:L]=p^t$, with $U_v$ the local unit group."
     },
     {
       "id": "29",
       "op": "Conclude",
-      "text": "The map is onto, since each factor has order $p$ by the local power-index formula."
+      "text": "The map is onto, since each factor has order $p$ by the local power-index formula.",
+      "cnl": "By the local power-index formula every target factor has order $p$, so the map is surjective."
     },
     {
       "id": "30",
       "op": "Define",
-      "text": "Let $E$ have components $K_v^{\\times p}$ on $S$, $K_v^\\times$ on $T$, and $U_v$ elsewhere."
+      "text": "Let $E$ have components $K_v^{\\times p}$ on $S$, $K_v^\\times$ on $T$, and $U_v$ elsewhere.",
+      "cnl": "Define $E$ by the components $K_v^{\\times p}$ at places of $S$, $K_v^\\times$ at places of $T$ and $U_v$ at every remaining place."
     },
     {
       "id": "31",
       "op": "Derive",
-      "text": "Then $E\\subseteq N_{L/K}I_L$ by the local norm index on $S$, splitting on $T$, and unramified unit norms elsewhere."
+      "text": "Then $E\\subseteq N_{L/K}I_L$ by the local norm index on $S$, splitting on $T$, and unramified unit norms elsewhere.",
+      "cnl": "Deduce $E\\subseteq N_{L/K}I_L$ from the local norm index at places of $S$, complete splitting at places of $T$ and the norm property of unramified units elsewhere."
     },
     {
       "id": "32",
       "op": "Define",
-      "text": "Write $I_A$ for idèles of $K$ that are units outside a finite set of places $A$."
+      "text": "Write $I_A$ for idèles of $K$ that are units outside a finite set of places $A$.",
+      "cnl": "Let $I_A$ denote the group of idèles of $K$ that are units away from a finite set $A$ of places."
     },
     {
       "id": "33",
       "op": "Derive",
-      "text": "Our class group choice gives $I_K=K^\\times I_S$."
+      "text": "Our class group choice gives $I_K=K^\\times I_S$.",
+      "cnl": "The chosen generators of the class group imply $I_K=K^\\times I_S$."
     },
     {
       "id": "34",
       "op": "Rewrite",
-      "text": "Taking the quotient by principal idèles gives $[I_K:K^\\times E]=[I_{S\\cup T}:E]/[U_{S\\cup T}:K^\\times\\cap E]$."
+      "text": "Taking the quotient by principal idèles gives $[I_K:K^\\times E]=[I_{S\\cup T}:E]/[U_{S\\cup T}:K^\\times\\cap E]$.",
+      "cnl": "Quotient by the principal idèles to obtain $[I_K:K^\\times E]=[I_{S\\cup T}:E]/[U_{S\\cup T}:K^\\times\\cap E]$."
     },
     {
       "id": "35",
       "op": "Compute",
-      "text": "The numerator is $\\prod_{v\\in S}p^2/|p|_v=p^{2s}$ by the local formula and the product formula."
+      "text": "The numerator is $\\prod_{v\\in S}p^2/|p|_v=p^{2s}$ by the local formula and the product formula.",
+      "cnl": "Apply the local index formula and the product formula to compute the numerator as $\\prod_{v\\in S}p^2/|p|_v=p^{2s}$."
     },
     {
       "id": "36",
       "op": "Fix",
-      "text": "To compute the denominator take $b\\in K^\\times\\cap E$."
+      "text": "To compute the denominator take $b\\in K^\\times\\cap E$.",
+      "cnl": "To evaluate the denominator fix an element $b\\in K^\\times\\cap E$."
     },
     {
       "id": "37",
       "op": "Define",
-      "text": "Put $B=K(\\sqrt[p]{b})$."
+      "text": "Put $B=K(\\sqrt[p]{b})$.",
+      "cnl": "Define the auxiliary extension by $B=K(\\sqrt[p]{b})$."
     },
     {
       "id": "38",
       "op": "Define",
-      "text": "Let $D$ have components $K_v^\\times$ on $S$, $U_v^p$ on $T$, and $U_v$ elsewhere."
+      "text": "Let $D$ have components $K_v^\\times$ on $S$, $U_v^p$ on $T$, and $U_v$ elsewhere.",
+      "cnl": "Define $D$ by the components $K_v^\\times$ at places of $S$, $U_v^p$ at places of $T$ and $U_v$ at all other places."
     },
     {
       "id": "39",
       "op": "Derive",
-      "text": "Then $D\\subseteq N_{B/K}I_B$: the extension splits on $S$, has local degree dividing $p$ on $T$, and is unramified elsewhere."
+      "text": "Then $D\\subseteq N_{B/K}I_B$: the extension splits on $S$, has local degree dividing $p$ on $T$, and is unramified elsewhere.",
+      "cnl": "We have $D\\subseteq N_{B/K}I_B$ since the extension splits at places of $S$, has local degree dividing $p$ at places of $T$ and is unramified elsewhere."
     },
     {
       "id": "40",
       "op": "Derive",
-      "text": "Surjectivity of the $S$-unit map onto the factors on $T$ gives $I_S=D U_S$."
+      "text": "Surjectivity of the $S$-unit map onto the factors on $T$ gives $I_S=D U_S$.",
+      "cnl": "Since the $S$-unit map onto the factors at places of $T$ is surjective, we obtain $I_S=D U_S$."
     },
     {
       "id": "41",
       "op": "Conclude",
-      "text": "Thus $K^\\times N_{B/K}I_B=I_K$, forcing $B=K$ by the first inequality for the cyclic extension $B/K$."
+      "text": "Thus $K^\\times N_{B/K}I_B=I_K$, forcing $B=K$ by the first inequality for the cyclic extension $B/K$.",
+      "cnl": "Hence $K^\\times N_{B/K}I_B=I_K$ and the first inequality implies $B=K$ for the cyclic extension $B/K$."
     },
     {
       "id": "42",
       "op": "Derive",
-      "text": "A root of $b$ in $K$ is a unit outside $S\\cup T$, so $K^\\times\\cap E=U_{S\\cup T}^p$; the reverse inclusion is componentwise."
+      "text": "A root of $b$ in $K$ is a unit outside $S\\cup T$, so $K^\\times\\cap E=U_{S\\cup T}^p$; the reverse inclusion is componentwise.",
+      "cnl": "Each root of $b$ in $K$ is a unit away from $S\\cup T$, giving $K^\\times\\cap E=U_{S\\cup T}^p$ with the reverse inclusion following on each component."
     },
     {
       "id": "43",
       "op": "Compute",
-      "text": "The denominator is therefore $p^{s+t}$ by the unit theorem."
+      "text": "The denominator is therefore $p^{s+t}$ by the unit theorem.",
+      "cnl": "The unit theorem now gives the denominator $p^{s+t}$."
     },
     {
       "id": "44",
       "op": "Conclude",
-      "text": "The norm index divides $p^{2s-(s+t)}=p$, establishing the prime-degree case and hence all three claims by the reductions above."
+      "text": "The norm index divides $p^{2s-(s+t)}=p$, establishing the prime-degree case and hence all three claims by the reductions above.",
+      "cnl": "The norm index therefore divides $p^{2s-(s+t)}=p$, which proves the prime-degree case and by reduction all three assertions."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Establish the second inequality for idèle classes"
+      "text": "Establish the second inequality for idèle classes",
+      "cnl": "Prove the second inequality for idèle classes"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "and its cohomological assertions."
+      "text": "and its cohomological assertions.",
+      "cnl": "together with the associated cohomological statements."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "03",
+      "op": "Explain",
+      "text": "The three goals are a finite norm index satisfying $[C_K:N_{L/K}C_L]\\mid[L:K]$, vanishing of $H^1(G,C_L)$ and finiteness of the second cohomology group with $|H^2(G,C_L)|\\mid[L:K]$.",
+      "cnl": "Prove that the norm index is finite with $[C_K:N_{L/K}C_L]\\mid[L:K]$, that $H^1(G,C_L)$ vanishes and that the second cohomology group is finite with $|H^2(G,C_L)|\\mid[L:K]$."
+    },
+    {
+      "id": "X02",
+      "after": "04",
+      "op": "Derive",
+      "text": "For a Sylow subgroup $P$, the restriction–corestriction composite multiplies by $[G:P]$, which is prime to the chosen prime.",
+      "cnl": "For the Sylow subgroup $P$ the composite of restriction and corestriction is multiplication by $[G:P]$, a number coprime to the prime in question."
+    },
+    {
+      "id": "X03",
+      "after": "08",
+      "op": "Derive",
+      "text": "The image in $H^2(H,C_L)$ has order dividing $|H|$ by induction, while the kernel has order dividing $p$ by the cyclic case.",
+      "cnl": "By induction the image in $H^2(H,C_L)$ has order dividing $|H|$, and by the cyclic case the kernel has order dividing $p$."
+    },
+    {
+      "id": "X04",
+      "after": "10",
+      "op": "Explain",
+      "text": "The surjection of quotients is induced by $N_{F/K}$ because $N_{F/K}N_{L/F}=N_{L/K}$.",
+      "cnl": "The norm $N_{F/K}$ induces a surjection on these quotients by the equality $N_{F/K}N_{L/F}=N_{L/K}$."
+    },
+    {
+      "id": "X05",
+      "after": "13",
+      "op": "Derive",
+      "text": "Writing $q$ for the norm index, the Herbrand quotient gives $q=p\\,|H^1(G,C_L)|$ once the index is finite.",
+      "cnl": "For a finite norm index $q$ use the Herbrand quotient to obtain $q=p\\,|H^1(G,C_L)|$."
+    },
+    {
+      "id": "X06",
+      "after": "16",
+      "op": "Derive",
+      "text": "Choose an integer $c$ with $cm\\equiv1\\pmod p$ to see that raising to the $c$th power inverts that composite.",
+      "cnl": "Take an integer $c$ satisfying $cm\\equiv1\\pmod p$ so that the $c$th power map is inverse to the composite."
+    },
+    {
+      "id": "X07",
+      "after": "21",
+      "op": "Explain",
+      "text": "The free part of $U_S$ has rank $s-1$, while its cyclic torsion subgroup contains $\\mu_p$.",
+      "cnl": "The group $U_S$ has free rank $s-1$ and its cyclic torsion subgroup contains $\\mu_p$."
+    },
+    {
+      "id": "X08",
+      "after": "23",
+      "op": "Derive",
+      "text": "The tower law now gives $[M:L]=p^{s-1}$, the number of elements of the elementary abelian group whose basis is needed next.",
+      "cnl": "Apply the tower law to get $[M:L]=p^{s-1}$, the order of the elementary abelian group for the next basis choice."
+    },
+    {
+      "id": "X15",
+      "after": "25",
+      "op": "Derive",
+      "text": "For a selected prime $w$ of $L$ above $v$ of $K$, the Frobenius elements in the unramified tower satisfy $\\operatorname{Fr}_{w}(M/L)=\\operatorname{Fr}_{v}(M/K)^{f(w/v)}$, where the exponent is the residue degree.",
+      "cnl": "For each chosen prime $w$ of $L$ over a prime $v$ of $K$ use $\\operatorname{Fr}_{w}(M/L)=\\operatorname{Fr}_{v}(M/K)^{f(w/v)}$ with the residue degree as exponent."
+    },
+    {
+      "id": "X16",
+      "after": "25",
+      "op": "Derive",
+      "text": "The residue degree is either $1$ or $p$, and the second possibility would kill the Frobenius in the exponent-$p$ group, contrary to its selection as a basis element.",
+      "cnl": "The residue degree is $1$ or $p$, and the latter is impossible since the exponent-$p$ group would give a trivial Frobenius basis element."
+    },
+    {
+      "id": "X17",
+      "after": "25",
+      "op": "Conclude",
+      "text": "The projected primes therefore retain the same basis elements, and no two can coincide because $M/K$ is abelian and the chosen elements are distinct.",
+      "cnl": "The basis elements are unchanged under projection, and since $M/K$ is abelian their distinctness forces the projected primes to be distinct."
+    },
+    {
+      "id": "X09",
+      "after": "27",
+      "op": "Derive",
+      "text": "The kernel of the local power-class map is consequently $U_S\\cap L^{\\times p}$.",
+      "cnl": "Thus the kernel of the map to local power classes equals $U_S\\cap L^{\\times p}$."
+    },
+    {
+      "id": "X10",
+      "after": "34",
+      "op": "Explain",
+      "text": "In the map $I_{S\\cup T}/E\\to I_K/(K^\\times E)$ the kernel is the image of $U_{S\\cup T}$ because these are exactly the principal idèles lying in the restricted idèle group.",
+      "cnl": "For $I_{S\\cup T}/E\\to I_K/(K^\\times E)$ the kernel equals the image of $U_{S\\cup T}$ since these units are precisely the principal idèles in the restricted group."
+    },
+    {
+      "id": "X11",
+      "after": "35",
+      "op": "Compute",
+      "text": "Each local factor at $v\\in S$ is $p^2/|p|_v$, and outside $S$ the normalized absolute value of the prime is one.",
+      "cnl": "For each $v\\in S$ use the local factor $p^2/|p|_v$ and observe that outside $S$ the normalized absolute value of the prime equals one."
+    },
+    {
+      "id": "X12",
+      "after": "40",
+      "op": "Explain",
+      "text": "Indeed, $I_S/D$ is exactly $\\prod_{v\\in T}U_v/U_v^p$, so every coset has a representative in $U_S$.",
+      "cnl": "Identify $I_S/D$ with $\\prod_{v\\in T}U_v/U_v^p$ to deduce that every coset is represented by an element of $U_S$."
+    },
+    {
+      "id": "X13",
+      "after": "41",
+      "op": "Derive",
+      "text": "The norm index for $B/K$ is one, whereas the first inequality bounds it below by $[B:K]$.",
+      "cnl": "For $B/K$ the norm index equals one and by the first inequality it is at least $[B:K]$."
+    },
+    {
+      "id": "X14",
+      "after": "44",
+      "op": "Derive",
+      "text": "The last exponent simplifies because $2s-(s+t)=s-t=1$.",
+      "cnl": "Use $2s-(s+t)=s-t=1$ to simplify the exponent in the last bound."
     }
   ]
 }

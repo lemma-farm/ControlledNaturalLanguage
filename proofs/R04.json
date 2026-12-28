@@ -9,52 +9,62 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Let $n\\ge1$ and identify the vertices of $Q_n$ with bit strings of length $n$, adjacent when they differ in exactly one coordinate."
+      "text": "Let $n\\ge1$ and identify the vertices of $Q_n$ with bit strings of length $n$, adjacent when they differ in exactly one coordinate.",
+      "cnl": "Fix $n\\ge1$ and represent the vertices of $Q_n$ by bit strings of length $n$, with adjacency defined by disagreement in exactly one coordinate."
     },
     {
       "id": "02",
       "op": "Choose",
-      "text": "Take an induced subgraph $H$ on $m=2^{n-1}+1$ vertices."
+      "text": "Take an induced subgraph $H$ on $m=2^{n-1}+1$ vertices.",
+      "cnl": "Choose an induced subgraph $H$ with $m=2^{n-1}+1$ vertices."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "Start with the matrix $A_1=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$."
+      "text": "Start with the matrix $A_1=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$.",
+      "cnl": "Define the initial matrix by $A_1=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$."
     },
     {
       "id": "04",
       "op": "Define",
-      "text": "For $k\\ge2$ set $A_k=\\begin{pmatrix}A_{k-1}&I\\\\I&-A_{k-1}\\end{pmatrix}$, where $I$ has size $2^{k-1}$."
+      "text": "For $k\\ge2$ set $A_k=\\begin{pmatrix}A_{k-1}&I\\\\I&-A_{k-1}\\end{pmatrix}$, where $I$ has size $2^{k-1}$.",
+      "cnl": "For $k\\ge2$ define $A_k=\\begin{pmatrix}A_{k-1}&I\\\\I&-A_{k-1}\\end{pmatrix}$, taking $I$ to have size $2^{k-1}$."
     },
     {
       "id": "05",
       "op": "Reindex",
-      "text": "Order strings by first bit and then recursively by the remaining bits."
+      "text": "Order strings by first bit and then recursively by the remaining bits.",
+      "cnl": "Sort the strings by their first bit and apply the same order recursively to the suffixes."
     },
     {
       "id": "06",
       "op": "Derive",
-      "text": "Each diagonal block encodes the edges within a half-cube up to sign, while the identity blocks pair equal suffixes across halves. Thus, inductively, $|(A_k)_{uv}|$ is precisely the adjacency indicator of $Q_k$."
+      "text": "Each diagonal block encodes the edges within a half-cube up to sign, while the identity blocks pair equal suffixes across halves. Thus, inductively, $|(A_k)_{uv}|$ is precisely the adjacency indicator of $Q_k$.",
+      "cnl": "The diagonal blocks give signed edges in the two half-cubes and the identity blocks join equal suffixes in opposite halves. By induction $|(A_k)_{uv}|$ equals the adjacency indicator of $Q_k$."
     },
     {
       "id": "07",
       "op": "Compute",
-      "text": "Direct multiplication gives $A_1^2=I_2$."
+      "text": "Direct multiplication gives $A_1^2=I_2$.",
+      "cnl": "By matrix multiplication obtain $A_1^2=I_2$."
     },
     {
       "id": "08",
       "op": "Assume",
-      "text": "In the induction step suppose $A_{k-1}^2=(k-1)I$."
+      "text": "In the induction step suppose $A_{k-1}^2=(k-1)I$.",
+      "cnl": "For the inductive step assume $A_{k-1}^2=(k-1)I$."
     },
     {
       "id": "09",
       "op": "Compute",
-      "text": "In $A_k^2$ the off-diagonal blocks cancel as $A_{k-1}-A_{k-1}=0$."
+      "text": "In $A_k^2$ the off-diagonal blocks cancel as $A_{k-1}-A_{k-1}=0$.",
+      "cnl": "The off-diagonal blocks of $A_k^2$ vanish because $A_{k-1}-A_{k-1}=0$."
     },
     {
       "id": "10",
       "op": "Compute",
-      "text": "Each diagonal block is $A_{k-1}^2+I=kI$."
+      "text": "Each diagonal block is $A_{k-1}^2+I=kI$.",
+      "cnl": "For each diagonal block obtain $A_{k-1}^2+I=kI$."
     },
     {
       "id": "11",
@@ -63,69 +73,168 @@
       "hint": {
         "wording": "By induction",
         "field": "text"
-      }
+      },
+      "cnl": "Conclude by induction that $A_n^2=nI$."
     },
     {
       "id": "12",
       "op": "Derive",
-      "text": "Symmetry and the square identity restrict the spectrum of $A_n$ to $\\{\\sqrt n,-\\sqrt n\\}$."
+      "text": "Symmetry and the square identity restrict the spectrum of $A_n$ to $\\{\\sqrt n,-\\sqrt n\\}$.",
+      "cnl": "By symmetry and the identity for its square, the spectrum of $A_n$ is contained in $\\{\\sqrt n,-\\sqrt n\\}$."
     },
     {
       "id": "13",
       "op": "Count",
-      "text": "The diagonal is zero, so the trace forces both signs to occur $2^{n-1}$ times."
+      "text": "The diagonal is zero, so the trace forces both signs to occur $2^{n-1}$ times.",
+      "cnl": "Since the diagonal vanishes, use the trace to deduce that each sign occurs $2^{n-1}$ times."
     },
     {
       "id": "14",
       "op": "Define",
-      "text": "Let $B=A_n[V(H),V(H)]$ be the principal submatrix indexed by the chosen vertices."
+      "text": "Let $B=A_n[V(H),V(H)]$ be the principal submatrix indexed by the chosen vertices.",
+      "cnl": "Define $B=A_n[V(H),V(H)]$ as the principal submatrix on the selected vertices."
     },
     {
       "id": "15",
       "op": "Apply",
-      "text": "In decreasing eigenvalue order, interlacing gives $\\lambda_1(B)\\ge\\lambda_{2^n-m+1}(A_n)$."
+      "text": "In decreasing eigenvalue order, interlacing gives $\\lambda_1(B)\\ge\\lambda_{2^n-m+1}(A_n)$.",
+      "cnl": "Order eigenvalues from largest to smallest and apply interlacing to obtain $\\lambda_1(B)\\ge\\lambda_{2^n-m+1}(A_n)$."
     },
     {
       "id": "16",
       "op": "Compute",
-      "text": "The index is $2^{n-1}$, the last occurrence of $\\sqrt n$."
+      "text": "The index is $2^{n-1}$, the last occurrence of $\\sqrt n$.",
+      "cnl": "Compute the index as $2^{n-1}$, which is the final position occupied by $\\sqrt n$."
     },
     {
       "id": "17",
       "op": "Choose",
-      "text": "Take a nonzero eigenvector $v$ for $\\lambda_1(B)$."
+      "text": "Take a nonzero eigenvector $v$ for $\\lambda_1(B)$.",
+      "cnl": "Choose an eigenvector $v$ different from zero for $\\lambda_1(B)$."
     },
     {
       "id": "18",
       "op": "Choose",
-      "text": "Choose a vertex $u$ maximizing $|v_u|$, so $|v_u|>0$."
+      "text": "Choose a vertex $u$ maximizing $|v_u|$, so $|v_u|>0$.",
+      "cnl": "Take a vertex $u$ at which $|v_u|$ is maximal, so that $|v_u|>0$."
     },
     {
       "id": "19",
       "op": "Expand",
-      "text": "In row $u$ the eigenvector equation reads $\\lambda_1(B)v_u=\\sum_{w\\sim_H u} B_{uw}v_w$ by the signed adjacency property."
+      "text": "In row $u$ the eigenvector equation reads $\\lambda_1(B)v_u=\\sum_{w\\sim_H u} B_{uw}v_w$ by the signed adjacency property.",
+      "cnl": "By signed adjacency, the equation in row $u$ is $\\lambda_1(B)v_u=\\sum_{w\\sim_H u} B_{uw}v_w$."
     },
     {
       "id": "20",
       "op": "Bound",
-      "text": "Each summand has magnitude at most $|v_u|$, hence $|\\lambda_1(B)|\\,|v_u|\\le\\deg_H(u)|v_u|$."
+      "text": "Each summand has magnitude at most $|v_u|$, hence $|\\lambda_1(B)|\\,|v_u|\\le\\deg_H(u)|v_u|$.",
+      "cnl": "Bound each term in absolute value by $|v_u|$ to deduce $|\\lambda_1(B)|\\,|v_u|\\le\\deg_H(u)|v_u|$."
     },
     {
       "id": "21",
       "op": "Conclude",
-      "text": "Cancel $|v_u|$ to get $\\Delta(H)\\ge\\deg_H(u)\\ge\\lambda_1(B)\\ge\\sqrt n$."
+      "text": "Cancel $|v_u|$ to get $\\Delta(H)\\ge\\deg_H(u)\\ge\\lambda_1(B)\\ge\\sqrt n$.",
+      "cnl": "Divide out $|v_u|$ and conclude $\\Delta(H)\\ge\\deg_H(u)\\ge\\lambda_1(B)\\ge\\sqrt n$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "An induced $n$-cube subgraph on $2^{n-1}+1$ vertices"
+      "text": "An induced $n$-cube subgraph on $2^{n-1}+1$ vertices",
+      "cnl": "Every induced subgraph of the $n$-cube with $2^{n-1}+1$ vertices"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "has maximum degree at least $\\sqrt n$."
+      "text": "has maximum degree at least $\\sqrt n$.",
+      "cnl": "has maximum degree greater than or equal to $\\sqrt n$."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "04",
+      "op": "Derive",
+      "text": "Each recursion doubles the dimension, so the matrix $A_k$ has $2^k$ rows and columns.",
+      "cnl": "Since each stage doubles the dimension, $A_k$ has size $2^k$ in each direction."
+    },
+    {
+      "id": "X02",
+      "after": "05",
+      "op": "Explain",
+      "text": "Two strings in different halves already differ in their first bit and are therefore adjacent exactly when their suffixes agree.",
+      "cnl": "Across the two halves the first bits differ, so adjacency is equivalent to equality of the remaining bits."
+    },
+    {
+      "id": "X03",
+      "after": "06",
+      "op": "Derive",
+      "text": "The base matrix is symmetric, and the block construction preserves symmetry because the two off-diagonal blocks are identical identity matrices.",
+      "cnl": "Symmetry holds at the first stage and persists at each stage since the off-diagonal blocks are both identity matrices."
+    },
+    {
+      "id": "X04",
+      "after": "11",
+      "op": "Compute",
+      "text": "For an eigenvector $v\\ne0$ of eigenvalue $\\lambda$, applying the matrix twice gives $\\lambda^2v=nv$.",
+      "cnl": "Given an eigenvector $v\\ne0$ for $\\lambda$, apply the matrix twice to derive $\\lambda^2v=nv$."
+    },
+    {
+      "id": "X05",
+      "after": "12",
+      "op": "Define",
+      "text": "Let $p$ and $r$ count the positive and negative eigenvalues respectively, with multiplicity.",
+      "cnl": "Denote the two multiplicities by $p$ for the positive sign and $r$ for the negative sign."
+    },
+    {
+      "id": "X06",
+      "after": "12",
+      "op": "Compute",
+      "text": "The spectral theorem gives $p+r=2^n$ and $\\operatorname{tr}(A_n)=(p-r)\\sqrt n$.",
+      "cnl": "Apply the spectral theorem to obtain $p+r=2^n$ and $\\operatorname{tr}(A_n)=(p-r)\\sqrt n$."
+    },
+    {
+      "id": "X07",
+      "after": "14",
+      "op": "Derive",
+      "text": "Restricting to the vertices of $H$ retains the signed entry for every edge of $H$ because the subgraph is induced.",
+      "cnl": "Restrict to $H$ and use inducedness to retain the signed entries of all edges in $H$."
+    },
+    {
+      "id": "X08",
+      "after": "15",
+      "op": "Compute",
+      "text": "Substitution of the vertex count gives $2^n-m+1=2^n-(2^{n-1}+1)+1=2^{n-1}$.",
+      "cnl": "Insert the value of the vertex count to obtain $2^n-m+1=2^n-(2^{n-1}+1)+1=2^{n-1}$."
+    },
+    {
+      "id": "X09",
+      "after": "16",
+      "op": "Derive",
+      "text": "In particular $\\lambda_1(B)\\ge\\sqrt n>0$, so its absolute value equals the eigenvalue itself.",
+      "cnl": "From $\\lambda_1(B)\\ge\\sqrt n>0$ conclude that the top eigenvalue equals its absolute value."
+    },
+    {
+      "id": "X10",
+      "after": "18",
+      "op": "Explain",
+      "text": "A maximum exists because the vertex set is finite, and it cannot be zero since that would make every coordinate vanish.",
+      "cnl": "Finiteness gives a maximum which is positive because the vector is nonzero."
+    },
+    {
+      "id": "X11",
+      "after": "19",
+      "op": "Bound",
+      "text": "For every neighbor $w$ the coefficient has magnitude one, so $|B_{uw}v_w|=|v_w|\\le |v_u|$.",
+      "cnl": "For each neighbor $w$ use the unit magnitude of the coefficient to derive $|B_{uw}v_w|=|v_w|\\le |v_u|$."
+    },
+    {
+      "id": "X12",
+      "after": "20",
+      "op": "Derive",
+      "text": "There are $\\deg_H(u)$ terms in that row sum, one for each neighbor of $u$.",
+      "cnl": "Count $\\deg_H(u)$ summands, indexed by the neighbors of $u$."
     }
   ]
 }

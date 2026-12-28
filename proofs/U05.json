@@ -9,92 +9,110 @@
     {
       "id": "01",
       "op": "Assume",
-      "text": "Suppose $f:A\\to B$ and $g:B\\to A$ are injective."
+      "text": "Suppose $f:A\\to B$ and $g:B\\to A$ are injective.",
+      "cnl": "Assume $f:A\\to B$ and $g:B\\to A$ are injective."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "Write $j:g(B)\\to B$ for the inverse of $g$ with codomain restricted to $g(B)$."
+      "text": "Write $j:g(B)\\to B$ for the inverse of $g$ with codomain restricted to $g(B)$.",
+      "cnl": "Let $j:g(B)\\to B$ denote the inverse of $g$ after restricting its codomain to $g(B)$."
     },
     {
       "id": "03",
       "op": "Explain",
-      "text": "A point outside $g(B)$ cannot be sent back by $j$, so we must use $f$ there."
+      "text": "A point outside $g(B)$ cannot be sent back by $j$, so we must use $f$ there.",
+      "cnl": "Outside $g(B)$, the map $j$ cannot send a point back, so we must use $f$ there."
     },
     {
       "id": "04",
       "op": "Define",
-      "text": "Start with $A_0=A\\setminus g(B)$."
+      "text": "Start with $A_0=A\\setminus g(B)$.",
+      "cnl": "Define $A_0=A\\setminus g(B)$."
     },
     {
       "id": "05",
       "op": "Define",
-      "text": "Set $A_{n+1}=g(f(A_n))$ for each $n\\ge0$."
+      "text": "Set $A_{n+1}=g(f(A_n))$ for each $n\\ge0$.",
+      "cnl": "For the recursion, set $A_{n+1}=g(f(A_n))$ for every $n\\ge0$."
     },
     {
       "id": "06",
       "op": "Define",
-      "text": "Put $C=\\bigcup_{n\\ge0}A_n$."
+      "text": "Put $C=\\bigcup_{n\\ge0}A_n$.",
+      "cnl": "Let $C=\\bigcup_{n\\ge0}A_n$."
     },
     {
       "id": "07",
       "op": "Derive",
-      "text": "Since $A_0\\subseteq C$, every point of $A\\setminus C$ belongs to the domain of $j$."
+      "text": "Since $A_0\\subseteq C$, every point of $A\\setminus C$ belongs to the domain of $j$.",
+      "cnl": "Since $A_0\\subseteq C$, each point of $A\\setminus C$ is in the domain of $j$."
     },
     {
       "id": "08",
       "op": "Define",
-      "text": "Define $h:A\\to B$ by $$h(x)=\\begin{cases}f(x)&x\\in C,\\\\ j(x)&x\\notin C.\\end{cases}$$"
+      "text": "Define $h:A\\to B$ by $$h(x)=\\begin{cases}f(x)&x\\in C,\\\\ j(x)&x\\notin C.\\end{cases}$$",
+      "cnl": "Define the map $h:A\\to B$ by $$h(x)=\\begin{cases}f(x)&x\\in C,\\\\ j(x)&x\\notin C.\\end{cases}$$"
     },
     {
       "id": "09",
       "op": "Derive",
-      "text": "Both restrictions of $h$ are injective because $f$ and $j$ are injective."
+      "text": "Both restrictions of $h$ are injective because $f$ and $j$ are injective.",
+      "cnl": "Each restriction of $h$ is injective since $f$ and $j$ are injective."
     },
     {
       "id": "10",
       "op": "Assume",
-      "text": "For a collision across the two pieces, suppose $x\\in C$, $y\\notin C$ and $f(x)=j(y)$."
+      "text": "For a collision across the two pieces, suppose $x\\in C$, $y\\notin C$ and $f(x)=j(y)$.",
+      "cnl": "To consider a collision between the pieces, assume $x\\in C$, $y\\notin C$ and $f(x)=j(y)$."
     },
     {
       "id": "11",
       "op": "Choose",
-      "text": "Choose $n$ such that $x\\in A_n$."
+      "text": "Choose $n$ such that $x\\in A_n$.",
+      "cnl": "Take $n$ such that $x\\in A_n$."
     },
     {
       "id": "12",
       "op": "Derive",
-      "text": "Applying $g$ gives $y=g(f(x))\\in A_{n+1}\\subseteq C$, a contradiction."
+      "text": "Applying $g$ gives $y=g(f(x))\\in A_{n+1}\\subseteq C$, a contradiction.",
+      "cnl": "Apply $g$ to obtain $y=g(f(x))\\in A_{n+1}\\subseteq C$, a contradiction."
     },
     {
       "id": "13",
       "op": "Conclude",
-      "text": "Thus $h$ is injective on all of $A$."
+      "text": "Thus $h$ is injective on all of $A$.",
+      "cnl": "Hence $h$ is injective on the whole of $A$."
     },
     {
       "id": "14",
       "op": "Fix",
-      "text": "To check surjectivity, take $b\\in B$."
+      "text": "To check surjectivity, take $b\\in B$.",
+      "cnl": "For surjectivity, fix $b\\in B$."
     },
     {
       "id": "15",
       "op": "Case",
-      "text": "If $g(b)\\notin C$, then $h(g(b))=j(g(b))=b$."
+      "text": "If $g(b)\\notin C$, then $h(g(b))=j(g(b))=b$.",
+      "cnl": "If $g(b)\\notin C$, then $h(g(b))=j(g(b))=b$."
     },
     {
       "id": "16",
       "op": "Case",
-      "text": "Now suppose $g(b)\\in C$."
+      "text": "Now suppose $g(b)\\in C$.",
+      "cnl": "In the other case, assume $g(b)\\in C$."
     },
     {
       "id": "17",
       "op": "Derive",
-      "text": "Since $g(b)\\in g(B)$, it cannot belong to $A_0$."
+      "text": "Since $g(b)\\in g(B)$, it cannot belong to $A_0$.",
+      "cnl": "Since $g(b)\\in g(B)$, this point does not belong to $A_0$."
     },
     {
       "id": "18",
       "op": "Choose",
-      "text": "Consequently $g(b)\\in A_{n+1}$ for some $n\\ge0$."
+      "text": "Consequently $g(b)\\in A_{n+1}$ for some $n\\ge0$.",
+      "cnl": "Hence $g(b)\\in A_{n+1}$ for some $n\\ge0$."
     },
     {
       "id": "19",
@@ -103,34 +121,112 @@
       "hint": {
         "wording": "By the recursion",
         "field": "text"
-      }
+      },
+      "cnl": "By the recursion, choose $x\\in A_n$ such that $g(f(x))=g(b)$."
     },
     {
       "id": "20",
       "op": "Derive",
-      "text": "Injectivity of $g$ gives $f(x)=b$."
+      "text": "Injectivity of $g$ gives $f(x)=b$.",
+      "cnl": "By injectivity of $g$, we have $f(x)=b$."
     },
     {
       "id": "21",
       "op": "Derive",
-      "text": "As $x\\in C$, we have $h(x)=b$."
+      "text": "As $x\\in C$, we have $h(x)=b$.",
+      "cnl": "Since $x\\in C$, we obtain $h(x)=b$."
     },
     {
       "id": "22",
       "op": "Conclude",
-      "text": "Both cases supply a preimage, so $h$ is a bijection."
+      "text": "Both cases supply a preimage, so $h$ is a bijection.",
+      "cnl": "Each case gives a preimage, so $h$ is a bijection."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Injections in both directions"
+      "text": "Injections in both directions",
+      "cnl": "The existence of injections in both directions"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "give a bijection."
+      "text": "give a bijection.",
+      "cnl": "implies the existence of a bijection."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "02",
+      "op": "Derive",
+      "text": "Each $a\\in g(B)$ has a unique preimage under $g$ by the definition of the image and injectivity.",
+      "cnl": "For every $a\\in g(B)$, there is exactly one preimage under $g$ by the image definition and injectivity."
+    },
+    {
+      "id": "X02",
+      "after": "02",
+      "op": "Derive",
+      "text": "Consequently $j(g(b))=b$ for $b\\in B$, while $g(j(a))=a$ for $a\\in g(B)$.",
+      "cnl": "Thus $j(g(b))=b$ for $b\\in B$ and $g(j(a))=a$ for $a\\in g(B)$."
+    },
+    {
+      "id": "X03",
+      "after": "05",
+      "op": "Explain",
+      "text": "Using $f$ at a point $x$ would collide with using $j$ at $g(f(x))$ whenever the two points are distinct.",
+      "cnl": "Using $f$ at $x$ and $j$ at $g(f(x))$ would give a collision if the two points were distinct."
+    },
+    {
+      "id": "X04",
+      "after": "06",
+      "op": "Derive",
+      "text": "The recursion ensures that $g(f(C))\\subseteq C$, since it advances every layer to the next one.",
+      "cnl": "By the recursion, $g(f(C))\\subseteq C$ since each layer maps into the next."
+    },
+    {
+      "id": "X05",
+      "after": "07",
+      "op": "Explain",
+      "text": "Indeed, a point outside $g(B)$ would already lie in $A_0$ and hence in $C$.",
+      "cnl": "A point outside $g(B)$ belongs to $A_0$ and therefore to $C$."
+    },
+    {
+      "id": "X06",
+      "after": "08",
+      "op": "Derive",
+      "text": "The two cases cover $A$ disjointly, and the second case uses $j$ only where it is defined.",
+      "cnl": "The cases partition $A$, and the second uses $j$ only on its domain."
+    },
+    {
+      "id": "X07",
+      "after": "11",
+      "op": "Derive",
+      "text": "Since $y\\notin C$, the inverse identity applies at $y$ and gives $g(j(y))=y$.",
+      "cnl": "Because $y\\notin C$, the inverse identity at $y$ yields $g(j(y))=y$."
+    },
+    {
+      "id": "X08",
+      "after": "13",
+      "op": "Explain",
+      "text": "A pair of inputs either lies in one piece or meets both pieces, so the preceding checks exhaust all possible collisions for $h$.",
+      "cnl": "Each pair lies in one piece or meets both, so these checks exhaust all possible collisions for $h$."
+    },
+    {
+      "id": "X09",
+      "after": "17",
+      "op": "Derive",
+      "text": "Membership in the union now supplies a positive layer index $m$, which can be written as $n+1$.",
+      "cnl": "By membership in the union, obtain a positive layer index $m$ of the form $n+1$."
+    },
+    {
+      "id": "X10",
+      "after": "19",
+      "op": "Derive",
+      "text": "The chosen $x$ belongs to $C$ because $A_n\\subseteq C$.",
+      "cnl": "We have $x$ in $C$ since $A_n\\subseteq C$."
     }
   ]
 }

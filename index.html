@@ -6,9 +6,10 @@
 <title>Controlled Natural Language · Proof reader</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135850'/%3E%3Ctext x='5' y='25' font-size='26' fill='white'%3E%E2%88%80%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/katex.min.css">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script defer src="vendor/katex.min.js"></script>
-<script defer src="reader.js?v=3"></script>
+<script defer src="alignment.js?v=4"></script>
+<script defer src="reader.js?v=4"></script>
 </head>
 <body>
 <header>
@@ -26,7 +27,7 @@
 <div class="line"><select id="level" aria-label="Level"><option value="">All levels</option><option value="U">Undergraduate</option><option value="G">Graduate</option><option value="R">Research</option></select>
 <select id="length" aria-label="Length"><option value="">All lengths</option><option value="short">1–4 pages</option><option value="long">5–10 pages</option></select></div>
 <select id="topic" aria-label="Topic"><option value="">All topics</option></select>
-<div class="line"><label><input id="pilots" type="checkbox"> CNL pilots</label><button id="clear">Reset</button></div>
+<div class="line"><label><input id="pilots" type="checkbox"> Source transcriptions</label><button id="clear">Reset</button></div>
 </div>
 <div id="results"></div>
 </aside>

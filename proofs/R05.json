@@ -11,159 +11,304 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Let $K\\subseteq\\mathbb F_q^n$ with $n\\ge1$ and $0<\\delta,\\gamma\\le1$."
+      "text": "Let $K\\subseteq\\mathbb F_q^n$ with $n\\ge1$ and $0<\\delta,\\gamma\\le1$.",
+      "cnl": "Fix $K\\subseteq\\mathbb F_q^n$ where $n\\ge1$ and $0<\\delta,\\gamma\\le1$."
     },
     {
       "id": "02",
       "op": "Assume",
-      "text": "As in Definition 1.2, suppose a set $L\\subseteq\\mathbb F_q^n$ of size at least $\\delta q^n$ has the following property: for each $y\\in L$ some line $z+\\mathbb F_q y$ meets $K$ in at least $\\gamma q$ points."
+      "text": "As in Definition 1.2, suppose a set $L\\subseteq\\mathbb F_q^n$ of size at least $\\delta q^n$ has the following property: for each $y\\in L$ some line $z+\\mathbb F_q y$ meets $K$ in at least $\\gamma q$ points.",
+      "cnl": "Following Definition 1.2, assume there is a set $L\\subseteq\\mathbb F_q^n$ of size at least $\\delta q^n$ such that for every $y\\in L$ some line $z+\\mathbb F_q y$ meets $K$ in at least $\\gamma q$ points."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "Set $d=\\lfloor q\\min(\\delta,\\gamma)\\rfloor-2$."
+      "text": "Set $d=\\lfloor q\\min(\\delta,\\gamma)\\rfloor-2$.",
+      "cnl": "Define $d=\\lfloor q\\min(\\delta,\\gamma)\\rfloor-2$."
     },
     {
       "id": "04",
       "op": "Explain",
-      "text": "Consider the nontrivial range $d\\ge0$; for negative degree there are no homogeneous monomials to count."
+      "text": "Consider the nontrivial range $d\\ge0$; for negative degree there are no homogeneous monomials to count.",
+      "cnl": "Restrict attention to $d\\ge0$ because there are no homogeneous monomials of negative degree."
     },
     {
       "id": "05",
       "op": "Derive",
-      "text": "We have $d+2\\le\\gamma q$ and $d<\\delta q$ by construction."
+      "text": "We have $d+2\\le\\gamma q$ and $d<\\delta q$ by construction.",
+      "cnl": "From the definition obtain $d+2\\le\\gamma q$ and $d<\\delta q$."
     },
     {
       "id": "06",
       "op": "Derive",
-      "text": "The incidence hypothesis ensures that $K$ is nonempty since $L$ is nonempty."
+      "text": "The incidence hypothesis ensures that $K$ is nonempty since $L$ is nonempty.",
+      "cnl": "By the incidence hypothesis, $K$ is nonempty since $L$ is nonempty."
     },
     {
       "id": "07",
       "op": "Case",
-      "text": "For $d=0$ the desired lower bound is $1$, which already follows."
+      "text": "For $d=0$ the desired lower bound is $1$, which already follows.",
+      "cnl": "In the case $d=0$ the required bound is $1$ and follows already."
     },
     {
       "id": "08",
       "op": "Assume",
-      "text": "Henceforth let $d\\ge1$."
+      "text": "Henceforth let $d\\ge1$.",
+      "cnl": "For the remaining case assume $d\\ge1$."
     },
     {
       "id": "09",
       "op": "Count",
-      "text": "The space of homogeneous polynomials of degree $d$ in $n$ variables has dimension $N=\\binom{d+n-1}{n-1}$ by counting exponent vectors."
+      "text": "The space of homogeneous polynomials of degree $d$ in $n$ variables has dimension $N=\\binom{d+n-1}{n-1}$ by counting exponent vectors.",
+      "cnl": "By counting exponent vectors, the homogeneous polynomials of degree $d$ in $n$ variables form a space of dimension $N=\\binom{d+n-1}{n-1}$."
     },
     {
       "id": "10",
       "op": "Assume",
-      "text": "Suppose toward a contradiction that $|K|<N$."
+      "text": "Suppose toward a contradiction that $|K|<N$.",
+      "cnl": "For a contradiction assume $|K|<N$."
     },
     {
       "id": "11",
       "op": "Choose",
-      "text": "Evaluation on $K$ then has a nonzero kernel element $g$, since the target has dimension $|K|$."
+      "text": "Evaluation on $K$ then has a nonzero kernel element $g$, since the target has dimension $|K|$.",
+      "cnl": "Choose a nonzero element of the kernel of evaluation on $K$, denoted by $g$, since the codomain has dimension $|K|$."
     },
     {
       "id": "12",
       "op": "Define",
-      "text": "Let $K^*=\\{cx:x\\in K,\\ c\\in\\mathbb F_q\\}$."
+      "text": "Let $K^*=\\{cx:x\\in K,\\ c\\in\\mathbb F_q\\}$.",
+      "cnl": "Define the set $K^*=\\{cx:x\\in K,\\ c\\in\\mathbb F_q\\}$."
     },
     {
       "id": "13",
       "op": "Derive",
-      "text": "Homogeneity gives $g(cx)=c^d g(x)$, so $g$ vanishes on $K^*$."
+      "text": "Homogeneity gives $g(cx)=c^d g(x)$, so $g$ vanishes on $K^*$.",
+      "cnl": "By homogeneity $g(cx)=c^d g(x)$, and therefore $g$ vanishes on $K^*$."
     },
     {
       "id": "14",
       "op": "Explain",
-      "text": "The key intermediate claim is that $g$ also vanishes on every vector in $L$."
+      "text": "The key intermediate claim is that $g$ also vanishes on every vector in $L$.",
+      "cnl": "The intermediate goal is to show that $g$ vanishes at all vectors in $L$ as well."
     },
     {
       "id": "15",
       "op": "Fix",
-      "text": "Fix $y\\in L$."
+      "text": "Fix $y\\in L$.",
+      "cnl": "Take an arbitrary $y\\in L$."
     },
     {
       "id": "16",
       "op": "Case",
-      "text": "For $y=0$ this follows from positive degree."
+      "text": "For $y=0$ this follows from positive degree.",
+      "cnl": "In the case $y=0$ the claim holds by positive degree."
     },
     {
       "id": "17",
       "op": "Assume",
-      "text": "Now take $y\\ne0$."
+      "text": "Now take $y\\ne0$.",
+      "cnl": "For the remaining case assume $y\\ne0$."
     },
     {
       "id": "18",
       "op": "Choose",
-      "text": "Choose $z$ with $|K\\cap(z+\\mathbb F_q y)|\\ge\\gamma q$."
+      "text": "Choose $z$ with $|K\\cap(z+\\mathbb F_q y)|\\ge\\gamma q$.",
+      "cnl": "Choose $z$ such that $|K\\cap(z+\\mathbb F_q y)|\\ge\\gamma q$."
     },
     {
       "id": "19",
       "op": "Count",
-      "text": "Since the line parametrization is injective, at least $d+2$ distinct parameters $a$ satisfy $z+ay\\in K$."
+      "text": "Since the line parametrization is injective, at least $d+2$ distinct parameters $a$ satisfy $z+ay\\in K$.",
+      "cnl": "By injectivity of the parametrization there are at least $d+2$ distinct $a$ for which $z+ay\\in K$."
     },
     {
       "id": "20",
       "op": "Choose",
-      "text": "Discard a possible zero parameter and select $d+1$ distinct nonzero parameters $a_1,\\ldots,a_{d+1}$ from the rest."
+      "text": "Discard a possible zero parameter and select $d+1$ distinct nonzero parameters $a_1,\\ldots,a_{d+1}$ from the rest.",
+      "cnl": "Remove zero if present and choose $d+1$ distinct nonzero values $a_1,\\ldots,a_{d+1}$ among the remaining parameters."
     },
     {
       "id": "21",
       "op": "Define",
-      "text": "Put $b_i=a_i^{-1}$ for these indices."
+      "text": "Put $b_i=a_i^{-1}$ for these indices.",
+      "cnl": "For all these indices define $b_i=a_i^{-1}$."
     },
     {
       "id": "22",
       "op": "Derive",
-      "text": "The rescaled point $y+b_i z=b_i(z+a_i y)$ lies in $K^*$ for each $i$."
+      "text": "The rescaled point $y+b_i z=b_i(z+a_i y)$ lies in $K^*$ for each $i$.",
+      "cnl": "The scaled point $y+b_i z=b_i(z+a_i y)$ belongs to $K^*$ for every $i$."
     },
     {
       "id": "23",
       "op": "Define",
-      "text": "Restrict $g$ to $h(t)=g(y+tz)$, a polynomial of degree at most $d$."
+      "text": "Restrict $g$ to $h(t)=g(y+tz)$, a polynomial of degree at most $d$.",
+      "cnl": "Define the restriction of $g$ by $h(t)=g(y+tz)$, which has degree at most $d$."
     },
     {
       "id": "24",
       "op": "Derive",
-      "text": "The $b_i$ are distinct roots of $h$, even if the parametrized points coincide when $z=0$."
+      "text": "The $b_i$ are distinct roots of $h$, even if the parametrized points coincide when $z=0$.",
+      "cnl": "The values $b_i$ are pairwise distinct roots of $h$ even when their corresponding points agree for $z=0$."
     },
     {
       "id": "25",
       "op": "Apply",
-      "text": "The univariate root bound forces $h$ to be the zero polynomial."
+      "text": "The univariate root bound forces $h$ to be the zero polynomial.",
+      "cnl": "By the root bound for a single variable, $h$ is identically zero."
     },
     {
       "id": "26",
       "op": "Conclude",
-      "text": "Therefore $g(y)=h(0)=0$, proving the intermediate claim."
+      "text": "Therefore $g(y)=h(0)=0$, proving the intermediate claim.",
+      "cnl": "This gives $g(y)=h(0)=0$ and establishes the intermediate claim."
     },
     {
       "id": "27",
       "op": "Bound",
-      "text": "Since $L$ consists of zeros, $g$ has at least $\\delta q^n$ zeros."
+      "text": "Since $L$ consists of zeros, $g$ has at least $\\delta q^n$ zeros.",
+      "cnl": "Every point in $L$ is a zero, so $g$ has at least $\\delta q^n$ zeros."
     },
     {
       "id": "28",
       "op": "Contradict",
-      "text": "Schwartz–Zippel allows at most $d q^{n-1}<\\delta q^n$ zeros for this nonzero $g$."
+      "text": "Schwartz–Zippel allows at most $d q^{n-1}<\\delta q^n$ zeros for this nonzero $g$.",
+      "cnl": "By Schwartz–Zippel there are at most $d q^{n-1}<\\delta q^n$ zeros of the nonzero polynomial $g$, a contradiction."
     },
     {
       "id": "29",
       "op": "Conclude",
-      "text": "Thus $|K|\\ge\\binom{d+n-1}{n-1}$."
+      "text": "Thus $|K|\\ge\\binom{d+n-1}{n-1}$.",
+      "cnl": "Conclude that $|K|\\ge\\binom{d+n-1}{n-1}$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Incidences with many lines"
+      "text": "Incidences with many lines",
+      "cnl": "If a set meets many lines in sufficiently many points,"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "force a lower bound on set size."
+      "text": "force a lower bound on set size.",
+      "cnl": "then its size has a lower bound."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "02",
+      "op": "Explain",
+      "text": "The base point $z$ may depend on the direction $y$, and no common base point is required.",
+      "cnl": "Allow $z$ to depend on $y$ without imposing a common base point."
+    },
+    {
+      "id": "X02",
+      "after": "03",
+      "op": "Bound",
+      "text": "The floor inequality gives $d+2\\le q\\min(\\delta,\\gamma)$, which does not exceed either scaled parameter.",
+      "cnl": "By the floor bound $d+2\\le q\\min(\\delta,\\gamma)$, and the right side is at most each scaled parameter."
+    },
+    {
+      "id": "X03",
+      "after": "06",
+      "op": "Count",
+      "text": "For degree zero the sole monomial is the constant $1$, so the target dimension is one.",
+      "cnl": "In degree zero count only the constant monomial $1$ and obtain dimension one."
+    },
+    {
+      "id": "X04",
+      "after": "08",
+      "op": "Explain",
+      "text": "Each monomial corresponds to a tuple of $n$ nonnegative exponents with sum $d$.",
+      "cnl": "Index the monomials by tuples of $n$ nonnegative integers whose sum is $d$."
+    },
+    {
+      "id": "X05",
+      "after": "10",
+      "op": "Derive",
+      "text": "The linear evaluation map has rank at most $|K|$, so its nullity is at least $N-|K|>0$.",
+      "cnl": "Bound the evaluation rank by $|K|$ to deduce that the kernel has dimension at least $N-|K|>0$."
+    },
+    {
+      "id": "X06",
+      "after": "11",
+      "op": "Derive",
+      "text": "Membership in the kernel means $g(x)=0$ for every $x\\in K$.",
+      "cnl": "By the kernel condition $g(x)=0$ for all $x\\in K$."
+    },
+    {
+      "id": "X07",
+      "after": "16",
+      "op": "Explain",
+      "text": "Every monomial of positive degree has at least one variable factor that vanishes at the origin.",
+      "cnl": "At the origin each positive-degree monomial has a zero factor."
+    },
+    {
+      "id": "X08",
+      "after": "18",
+      "op": "Derive",
+      "text": "If $z+ay=z+a'y$, then $(a-a')y=0$ forces $a=a'$ because the direction vector is nonzero.",
+      "cnl": "From $z+ay=z+a'y$ derive $(a-a')y=0$ and then $a=a'$ using the nonzero direction."
+    },
+    {
+      "id": "X09",
+      "after": "19",
+      "op": "Count",
+      "text": "At most one of the distinct parameters is zero, so at least $d+1$ remain after exclusion.",
+      "cnl": "Removing at most one zero parameter leaves at least $d+1$ parameters."
+    },
+    {
+      "id": "X10",
+      "after": "21",
+      "op": "Compute",
+      "text": "Since $b_i a_i=1$, distributing the scalar gives $b_i(z+a_i y)=b_i z+y$.",
+      "cnl": "Use $b_i a_i=1$ and distributivity to obtain $b_i(z+a_i y)=b_i z+y$."
+    },
+    {
+      "id": "X11",
+      "after": "22",
+      "op": "Derive",
+      "text": "Vanishing on the scalar closure now gives $g(y+b_i z)=0$ at every chosen parameter.",
+      "cnl": "Apply vanishing on the scalar closure to obtain $g(y+b_i z)=0$ for each chosen index."
+    },
+    {
+      "id": "X12",
+      "after": "23",
+      "op": "Bound",
+      "text": "Substituting affine linear expressions for the variables in a degree-$d$ monomial produces a polynomial in $t$ of degree at most $d$.",
+      "cnl": "Substitute affine expressions into a monomial of degree $d$ to obtain a polynomial in $t$ of degree at most $d$."
+    },
+    {
+      "id": "X13",
+      "after": "24",
+      "op": "Explain",
+      "text": "Inversion is injective on the nonzero field elements, so the $d+1$ distinct input parameters give equally many distinct reciprocal parameters.",
+      "cnl": "By injectivity of inversion the $d+1$ nonzero distinct parameters have distinct reciprocals."
+    },
+    {
+      "id": "X14",
+      "after": "26",
+      "op": "Derive",
+      "text": "The argument works separately for each direction, so $L\\subseteq\\{x:g(x)=0\\}$.",
+      "cnl": "Since the direction was arbitrary, conclude $L\\subseteq\\{x:g(x)=0\\}$."
+    },
+    {
+      "id": "X15",
+      "after": "27",
+      "op": "Bound",
+      "text": "Multiplying $d<\\delta q$ by the positive number $q^{n-1}$ gives $d q^{n-1}<\\delta q^n$.",
+      "cnl": "Multiply $d<\\delta q$ by $q^{n-1}$ to obtain $d q^{n-1}<\\delta q^n$."
+    },
+    {
+      "id": "X16",
+      "after": "04",
+      "op": "Explain",
+      "text": "For $d<0$ we interpret the lower bound as the count of degree-$d$ monomials, namely zero, so it holds for every set.",
+      "cnl": "When $d<0$, take the lower bound to be the number of degree-$d$ monomials, which is zero, so every set satisfies the bound."
     }
   ]
 }

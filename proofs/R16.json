@@ -10,244 +10,406 @@
     {
       "id": "01",
       "op": "Assume",
-      "text": "Let $H$ have $h\\ge2$ vertices and $e\\ge1$ edges. Take $0<\\epsilon<1/2$, since otherwise deleting all edges suffices."
+      "text": "Let $H$ have $h\\ge2$ vertices and $e\\ge1$ edges. Take $0<\\epsilon<1/2$, since otherwise deleting all edges suffices.",
+      "cnl": "Suppose $H$ has $h\\ge2$ vertices and $e\\ge1$ edges. Restrict to $0<\\epsilon<1/2$ because in the other case one may delete all edges."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "Write $E=\\log_2(1/\\epsilon)$ and $\\operatorname{tw}(1)=2$, $\\operatorname{tw}(j+1)=2^{\\operatorname{tw}(j)}$."
+      "text": "Write $E=\\log_2(1/\\epsilon)$ and $\\operatorname{tw}(1)=2$, $\\operatorname{tw}(j+1)=2^{\\operatorname{tw}(j)}$.",
+      "cnl": "Define $E=\\log_2(1/\\epsilon)$ and use the tower recursion $\\operatorname{tw}(1)=2$, $\\operatorname{tw}(j+1)=2^{\\operatorname{tw}(j)}$."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "Set $\\delta=1/\\operatorname{tw}(\\lceil5h^4E\\rceil)$."
+      "text": "Set $\\delta=1/\\operatorname{tw}(\\lceil5h^4E\\rceil)$.",
+      "cnl": "Choose the threshold $\\delta=1/\\operatorname{tw}(\\lceil5h^4E\\rceil)$."
     },
     {
       "id": "04",
       "op": "Assume",
-      "text": "Suppose $G$ on $n$ vertices has at most $\\delta n^h$ copies of $H$, yet deleting $\\epsilon n^2$ edges cannot remove them all."
+      "text": "Suppose $G$ on $n$ vertices has at most $\\delta n^h$ copies of $H$, yet deleting $\\epsilon n^2$ edges cannot remove them all.",
+      "cnl": "Assume that $G$ has $n$ vertices and at most $\\delta n^h$ copies of $H$, but that deleting $\\epsilon n^2$ edges does not destroy all the copies."
     },
     {
       "id": "05",
       "op": "Choose",
-      "text": "Take a maximal edge-disjoint family of $qn^2$ copies."
+      "text": "Take a maximal edge-disjoint family of $qn^2$ copies.",
+      "cnl": "Choose a maximal family of $qn^2$ pairwise edge-disjoint copies."
     },
     {
       "id": "06",
       "op": "Define",
-      "text": "Let $F$ consist of their edges on the original vertex set."
+      "text": "Let $F$ consist of their edges on the original vertex set.",
+      "cnl": "Define $F$ on the original vertex set using the edges of these copies."
     },
     {
       "id": "07",
       "op": "Derive",
-      "text": "Deleting $F$ destroys every copy by maximality, so $eq>\\epsilon$."
+      "text": "Deleting $F$ destroys every copy by maximality, so $eq>\\epsilon$.",
+      "cnl": "By maximality, removing $F$ eliminates all copies, hence $eq>\\epsilon$."
     },
     {
       "id": "08",
       "op": "Define",
-      "text": "Put $b=\\epsilon/h^2$ and $d=2eq$, the ordered edge density of $F$."
+      "text": "Put $b=\\epsilon/h^2$ and $d=2eq$, the ordered edge density of $F$.",
+      "cnl": "Define $b=\\epsilon/h^2$ and let $d=2eq$ be the ordered edge density of $F$."
     },
     {
       "id": "09",
       "op": "Derive",
-      "text": "We have $q>b$ and $2\\epsilon<d<h^2q$."
+      "text": "We have $q>b$ and $2\\epsilon<d<h^2q$.",
+      "cnl": "These definitions give $q>b$ and $2\\epsilon<d<h^2q$."
     },
     {
       "id": "10",
       "op": "Explain",
-      "text": "The goal is to force a nonpositive quantity above zero by repeatedly refining a partition of $F$."
+      "text": "The goal is to force a nonpositive quantity above zero by repeatedly refining a partition of $F$.",
+      "cnl": "We aim to refine a partition of $F$ repeatedly until a nonpositive quantity becomes positive."
     },
     {
       "id": "11",
       "op": "Define",
-      "text": "For parts $A,B$ let $p_{AB}$ be the fraction of ordered pairs in $A\\times B$ that are edges of $F$."
+      "text": "For parts $A,B$ let $p_{AB}$ be the fraction of ordered pairs in $A\\times B$ that are edges of $F$.",
+      "cnl": "For classes $A,B$ define $p_{AB}$ as the proportion of ordered pairs in $A\\times B$ that form edges in $F$."
     },
     {
       "id": "12",
       "op": "Define",
-      "text": "Put $f(x)=x\\log_2 x$ and $f(0)=0$."
+      "text": "Put $f(x)=x\\log_2 x$ and $f(0)=0$.",
+      "cnl": "Define $f(x)=x\\log_2 x$ with the convention $f(0)=0$."
     },
     {
       "id": "13",
       "op": "Define",
-      "text": "For a partition $P$ put $J(P)=\\sum_{A,B\\in P}|A||B|f(p_{AB})/n^2$."
+      "text": "For a partition $P$ put $J(P)=\\sum_{A,B\\in P}|A||B|f(p_{AB})/n^2$.",
+      "cnl": "Given a partition $P$ define $J(P)=\\sum_{A,B\\in P}|A||B|f(p_{AB})/n^2$."
     },
     {
       "id": "14",
       "op": "Apply",
-      "text": "Jensen’s inequality on each old rectangle shows that refinement never decreases $J$."
+      "text": "Jensen’s inequality on each old rectangle shows that refinement never decreases $J$.",
+      "cnl": "Applying Jensen’s inequality on each original rectangle shows that no refinement decreases $J$."
     },
     {
       "id": "15",
       "op": "Bound",
-      "text": "In particular $d\\log_2 d\\le J(P)\\le0$, the upper bound following from $p_{AB}\\le1$."
+      "text": "In particular $d\\log_2 d\\le J(P)\\le0$, the upper bound following from $p_{AB}\\le1$.",
+      "cnl": "Thus $d\\log_2 d\\le J(P)\\le0$, with the upper estimate obtained from $p_{AB}\\le1$."
     },
     {
       "id": "16",
       "op": "Define",
-      "text": "Let $R=\\lceil4h^4 E\\rceil$ and $a=(40/b)^{h^2}$."
+      "text": "Let $R=\\lceil4h^4 E\\rceil$ and $a=(40/b)^{h^2}$.",
+      "cnl": "Define the parameters $R=\\lceil4h^4 E\\rceil$ and $a=(40/b)^{h^2}$."
     },
     {
       "id": "17",
       "op": "Define",
-      "text": "Set $B_*=2^a$, $t=2^{B_*}$ and $D=2^{-a}$."
+      "text": "Set $B_*=2^a$, $t=2^{B_*}$ and $D=2^{-a}$.",
+      "cnl": "Use the constants $B_*=2^a$, $t=2^{B_*}$ and $D=2^{-a}$."
     },
     {
       "id": "18",
       "op": "Define",
-      "text": "For the size estimates put $W_0=2^{4B_*}$ and $W_{i+1}=2^{W_i}$."
+      "text": "For the size estimates put $W_0=2^{4B_*}$ and $W_{i+1}=2^{W_i}$.",
+      "cnl": "To bound the sizes, define $W_0=2^{4B_*}$ and $W_{i+1}=2^{W_i}$."
     },
     {
       "id": "19",
       "op": "Bound",
-      "text": "With $l=\\lceil h^4E\\rceil-2$ we have $a+2\\le\\operatorname{tw}(l-2)$, since $\\log_2(a+2)\\le 4h^4E\\le 2^{l-3}$ and $\\operatorname{tw}(j)\\ge2^{2^{j-1}}$ for $j\\ge1$."
+      "text": "With $l=\\lceil h^4E\\rceil-2$ we have $a+2\\le\\operatorname{tw}(l-2)$, since $\\log_2(a+2)\\le 4h^4E\\le 2^{l-3}$ and $\\operatorname{tw}(j)\\ge2^{2^{j-1}}$ for $j\\ge1$.",
+      "cnl": "For $l=\\lceil h^4E\\rceil-2$ we obtain $a+2\\le\\operatorname{tw}(l-2)$ using $\\log_2(a+2)\\le 4h^4E\\le 2^{l-3}$ and the bound $\\operatorname{tw}(j)\\ge2^{2^{j-1}}$ for $j\\ge1$."
     },
     {
       "id": "20",
       "op": "Derive",
-      "text": "Hence $W_0\\le\\operatorname{tw}(l)$, so $W_{R+1}\\le1/\\delta$ by $l+R+1\\le\\lceil5h^4 E\\rceil$."
+      "text": "Hence $W_0\\le\\operatorname{tw}(l)$, so $W_{R+1}\\le1/\\delta$ by $l+R+1\\le\\lceil5h^4 E\\rceil$.",
+      "cnl": "It follows that $W_0\\le\\operatorname{tw}(l)$ and therefore $W_{R+1}\\le1/\\delta$ since $l+R+1\\le\\lceil5h^4 E\\rceil$."
     },
     {
       "id": "21",
       "op": "Derive",
-      "text": "At least one copy exists, whence $n\\ge\\delta^{-1/h}\\ge32h^2/b$."
+      "text": "At least one copy exists, whence $n\\ge\\delta^{-1/h}\\ge32h^2/b$.",
+      "cnl": "There is at least one copy, so $n\\ge\\delta^{-1/h}\\ge32h^2/b$."
     },
     {
       "id": "22",
       "op": "Choose",
-      "text": "Partition the vertices at random into equal classes of size $r=\\lfloor qn/(16h^2)\\rfloor$ with at most one smaller remainder."
+      "text": "Partition the vertices at random into equal classes of size $r=\\lfloor qn/(16h^2)\\rfloor$ with at most one smaller remainder.",
+      "cnl": "Choose a random partition into classes of size $r=\\lfloor qn/(16h^2)\\rfloor$ except for at most one smaller class."
     },
     {
       "id": "23",
       "op": "Bound",
-      "text": "A fixed packed copy has two vertices in the same class with probability at most $\\binom h2(r-1)/(n-1)<1/16$ by the union bound."
+      "text": "A fixed packed copy has two vertices in the same class with probability at most $\\binom h2(r-1)/(n-1)<1/16$ by the union bound.",
+      "cnl": "By the union bound the probability that a given packed copy has two vertices in one class is at most $\\binom h2(r-1)/(n-1)<1/16$."
     },
     {
       "id": "24",
       "op": "Choose",
-      "text": "Fix an initial partition $P_0$ for which at least $15qn^2/16$ packed copies occupy distinct classes, by averaging."
+      "text": "Fix an initial partition $P_0$ for which at least $15qn^2/16$ packed copies occupy distinct classes, by averaging.",
+      "cnl": "By averaging choose an initial partition $P_0$ in which at least $15qn^2/16$ packed copies have their vertices in distinct classes."
     },
     {
       "id": "25",
       "op": "Bound",
-      "text": "The number of initial parts is at most $32h^2/b+1\\le\\sqrt{W_0}$."
+      "text": "The number of initial parts is at most $32h^2/b+1\\le\\sqrt{W_0}$.",
+      "cnl": "The initial part count is bounded by $32h^2/b+1\\le\\sqrt{W_0}$."
     },
     {
       "id": "26",
       "op": "Assume",
-      "text": "At stage $i<R$ suppose $P_i$ has $T\\le\\sqrt{W_i}$ parts of maximum size $s\\le qn/4$, with at most $qn/8$ vertices in smaller parts."
+      "text": "At stage $i<R$ suppose $P_i$ has $T\\le\\sqrt{W_i}$ parts of maximum size $s\\le qn/4$, with at most $qn/8$ vertices in smaller parts.",
+      "cnl": "At step $i<R$ assume that $P_i$ consists of $T\\le\\sqrt{W_i}$ parts with maximum size $s\\le qn/4$ and that at most $qn/8$ vertices belong to smaller parts."
     },
     {
       "id": "27",
       "op": "Explain",
-      "text": "These size conditions hold initially, and any copy separated initially remains separated under refinement."
+      "text": "These size conditions hold initially, and any copy separated initially remains separated under refinement.",
+      "cnl": "The initial partition meets these size bounds, and refinement preserves separation of initially separated copies."
     },
     {
       "id": "28",
       "op": "Bound",
-      "text": "At most $qn^2/8$ packed copies use an edge incident with a smaller part, by edge disjointness."
+      "text": "At most $qn^2/8$ packed copies use an edge incident with a smaller part, by edge disjointness.",
+      "cnl": "Edge disjointness implies that at most $qn^2/8$ packed copies have an edge meeting a smaller part."
     },
     {
       "id": "29",
       "op": "Bound",
-      "text": "At most $qn^2/4$ use an edge between distinct parts of density below $q/2$, since the total area of unordered distinct pairs is at most $n^2/2$."
+      "text": "At most $qn^2/4$ use an edge between distinct parts of density below $q/2$, since the total area of unordered distinct pairs is at most $n^2/2$.",
+      "cnl": "At most $qn^2/4$ packed copies use an edge across distinct parts of density less than $q/2$ because the total area of the unordered distinct pairs is bounded by $n^2/2$."
     },
     {
       "id": "30",
       "op": "Derive",
-      "text": "More than $qn^2/2$ separated packed copies thus use only edges between full parts with density at least $q/2$, provided all vertices are incident to edges."
+      "text": "More than $qn^2/2$ separated packed copies thus use only edges between full parts with density at least $q/2$, provided all vertices are incident to edges.",
+      "cnl": "If every vertex of the pattern graph lies on an edge, more than $qn^2/2$ separated packed copies therefore use only edges joining full parts of density at least $q/2$."
     },
     {
       "id": "31",
       "op": "Explain",
-      "text": "If $H$ has isolated vertices, use the same argument for its nonisolated vertices and place the isolated labels in arbitrary additional distinct full parts. There are enough full parts since $s\\le r$ and at least $(1-q/8)n$ vertices lie in them."
+      "text": "If $H$ has isolated vertices, use the same argument for its nonisolated vertices and place the isolated labels in arbitrary additional distinct full parts. There are enough full parts since $s\\le r$ and at least $(1-q/8)n$ vertices lie in them.",
+      "cnl": "If $H$ contains isolated vertices, apply the argument to the nonisolated vertices and assign the isolated labels to any further distinct full parts. Enough such parts exist because $s\\le r$ and they contain at least $(1-q/8)n$ vertices."
     },
     {
       "id": "32",
       "op": "Bound",
-      "text": "Since $s\\ge n/T$ and $a+h\\log_2 T\\le W_i$, we have $\\delta n^h\\le D s^h$."
+      "text": "Since $s\\ge n/T$ and $a+h\\log_2 T\\le W_i$, we have $\\delta n^h\\le D s^h$.",
+      "cnl": "From $s\\ge n/T$ and $a+h\\log_2 T\\le W_i$ deduce $\\delta n^h\\le D s^h$."
     },
     {
       "id": "33",
       "op": "Apply",
-      "text": "Fox’s Lemma 5 with $\\alpha=b/20$ on each such tuple of full parts gives an edge pair whose two classes split into at most $t$ pieces each, with at least $1/h^2$ of their rectangle in subrectangles of density below $\\alpha$."
+      "text": "Fox’s Lemma 5 with $\\alpha=b/20$ on each such tuple of full parts gives an edge pair whose two classes split into at most $t$ pieces each, with at least $1/h^2$ of their rectangle in subrectangles of density below $\\alpha$.",
+      "cnl": "For each such tuple of full parts apply Fox’s Lemma 5 with $\\alpha=b/20$ to obtain an edge pair whose classes each split into at most $t$ pieces, with at least $1/h^2$ of the rectangle covered by subrectangles of density less than $\\alpha$."
     },
     {
       "id": "34",
       "op": "Choose",
-      "text": "Fix one such splitting per distinct selected pair."
+      "text": "Fix one such splitting per distinct selected pair.",
+      "cnl": "For every distinct pair selected, choose one of these splittings."
     },
     {
       "id": "35",
       "op": "Derive",
-      "text": "Together those pairs contain at least $qn^2/2$ edges because each surviving packed copy supplies a different edge."
+      "text": "Together those pairs contain at least $qn^2/2$ edges because each surviving packed copy supplies a different edge.",
+      "cnl": "The selected pairs contain at least $qn^2/2$ edges in total since different surviving packed copies supply distinct edges."
     },
     {
       "id": "36",
       "op": "Define",
-      "text": "Refine every class simultaneously by all its chosen splittings, yielding at most $Tt^T$ parts."
+      "text": "Refine every class simultaneously by all its chosen splittings, yielding at most $Tt^T$ parts.",
+      "cnl": "Take the common refinement of the chosen splittings within each class to obtain at most $Tt^T$ parts."
     },
     {
       "id": "37",
       "op": "Derive",
-      "text": "For density $p\\ge q/2$ and subdensity $x\\le\\alpha\\le p/10$, the tangent remainder $f(x)-f(p)-f'(p)(x-p)$ is at least $p/2$, by evaluating its minimum on $[0,p/10]$ at $p/10$."
+      "text": "For density $p\\ge q/2$ and subdensity $x\\le\\alpha\\le p/10$, the tangent remainder $f(x)-f(p)-f'(p)(x-p)$ is at least $p/2$, by evaluating its minimum on $[0,p/10]$ at $p/10$.",
+      "cnl": "At density $p\\ge q/2$ and subdensity $x\\le\\alpha\\le p/10$, the tangent remainder $f(x)-f(p)-f'(p)(x-p)$ is bounded below by $p/2$ since its minimum over $[0,p/10]$ occurs at $p/10$."
     },
     {
       "id": "38",
       "op": "Derive",
-      "text": "Averaging cancels the tangent term, so a selected rectangle contributes a gain at least $|A||B|p/(2h^2n^2)$ even counting only one orientation."
+      "text": "Averaging cancels the tangent term, so a selected rectangle contributes a gain at least $|A||B|p/(2h^2n^2)$ even counting only one orientation.",
+      "cnl": "The average linear term cancels, hence each selected rectangle gains at least $|A||B|p/(2h^2n^2)$ when counted in just one orientation."
     },
     {
       "id": "39",
       "op": "Bound",
-      "text": "Other rectangles lose nothing by convexity, so the total increment is at least $q/(4h^2)$."
+      "text": "Other rectangles lose nothing by convexity, so the total increment is at least $q/(4h^2)$.",
+      "cnl": "Convexity prevents a decrease on every other rectangle, giving total gain at least $q/(4h^2)$."
     },
     {
       "id": "40",
       "op": "Choose",
-      "text": "If the refinement has $K$ parts, divide each into pieces of size $\\max(1,\\lfloor qn/(8K)\\rfloor)$ plus possible smaller remainders, giving $P_{i+1}$."
+      "text": "If the refinement has $K$ parts, divide each into pieces of size $\\max(1,\\lfloor qn/(8K)\\rfloor)$ plus possible smaller remainders, giving $P_{i+1}$.",
+      "cnl": "For a refinement with $K$ parts split each part into pieces of size $\\max(1,\\lfloor qn/(8K)\\rfloor)$ and a possible smaller remainder to form $P_{i+1}$."
     },
     {
       "id": "41",
       "op": "Derive",
-      "text": "The remainders contain at most $qn/8$ vertices altogether, and the maximum part size cannot increase."
+      "text": "The remainders contain at most $qn/8$ vertices altogether, and the maximum part size cannot increase.",
+      "cnl": "Together the smaller remainders contain at most $qn/8$ vertices and the largest part cannot grow."
     },
     {
       "id": "42",
       "op": "Bound",
-      "text": "The new part count is at most $(16/b+1)Tt^T$, since division into pieces of size $\\lfloor qn/(8K)\\rfloor\\ge1$ gives at most $16K/q+K$ pieces, and otherwise singletons suffice."
+      "text": "The new part count is at most $(16/b+1)Tt^T$, since division into pieces of size $\\lfloor qn/(8K)\\rfloor\\ge1$ gives at most $16K/q+K$ pieces, and otherwise singletons suffice.",
+      "cnl": "The resulting number of parts is bounded by $(16/b+1)Tt^T$ because pieces of size $\\lfloor qn/(8K)\\rfloor\\ge1$ give at most $16K/q+K$ pieces in total, and in the remaining case use singletons."
     },
     {
       "id": "43",
       "op": "Bound",
-      "text": "The base-two logarithm of this count is at most $2B_*T\\le W_i/2$, giving at most $\\sqrt{W_{i+1}}$ parts."
+      "text": "The base-two logarithm of this count is at most $2B_*T\\le W_i/2$, giving at most $\\sqrt{W_{i+1}}$ parts.",
+      "cnl": "The binary logarithm of the part count is at most $2B_*T\\le W_i/2$, so the count is at most $\\sqrt{W_{i+1}}$."
     },
     {
       "id": "44",
       "op": "Derive",
-      "text": "The hypotheses therefore persist for all $R$ refinements, with the gain preserved by Jensen’s inequality."
+      "text": "The hypotheses therefore persist for all $R$ refinements, with the gain preserved by Jensen’s inequality.",
+      "cnl": "The assumptions thus hold through $R$ refinement steps and Jensen’s inequality preserves each gain."
     },
     {
       "id": "45",
       "op": "Derive",
-      "text": "Summing gives $J(P_R)\\ge d\\log_2 d+Rq/(4h^2)\\ge d\\log_2 d+h^2q E>d\\log_2(d/\\epsilon)>0$."
+      "text": "Summing gives $J(P_R)\\ge d\\log_2 d+Rq/(4h^2)\\ge d\\log_2 d+h^2q E>d\\log_2(d/\\epsilon)>0$.",
+      "cnl": "Adding the increments yields $J(P_R)\\ge d\\log_2 d+Rq/(4h^2)\\ge d\\log_2 d+h^2q E>d\\log_2(d/\\epsilon)>0$."
     },
     {
       "id": "46",
       "op": "Conclude",
-      "text": "This contradicts nonpositivity, so at most $\\epsilon n^2$ edge deletions suffice."
+      "text": "This contradicts nonpositivity, so at most $\\epsilon n^2$ edge deletions suffice.",
+      "cnl": "This is incompatible with nonpositivity, so deleting at most $\\epsilon n^2$ edges suffices."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Few copies of a fixed graph"
+      "text": "Few copies of a fixed graph",
+      "cnl": "A sufficiently small number of copies of a fixed graph"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "can be eliminated by deleting few edges, with an explicit tower bound."
+      "text": "can be eliminated by deleting few edges, with an explicit tower bound.",
+      "cnl": "can be removed by deleting few edges, with an explicit bound given by a tower."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "05",
+      "op": "Explain",
+      "text": "Maximality here means that no further copy can be added without sharing an edge with a member of the family.",
+      "cnl": "A family is maximal here if each additional copy shares an edge with a chosen copy."
+    },
+    {
+      "id": "X02",
+      "after": "07",
+      "op": "Derive",
+      "text": "The family contributes exactly $eqn^2$ edges because each of its $qn^2$ members contributes $e$ edges without overlap.",
+      "cnl": "Count $eqn^2$ distinct edges by taking $qn^2$ copies with $e$ disjoint edges each."
+    },
+    {
+      "id": "X03",
+      "after": "09",
+      "op": "Derive",
+      "text": "The inequality $2e\\le h(h-1)<h^2$ converts the packing bound into the required comparison of densities.",
+      "cnl": "Apply $2e\\le h(h-1)<h^2$ to the packing bound to compare the stated densities."
+    },
+    {
+      "id": "X04",
+      "after": "14",
+      "op": "Explain",
+      "text": "The density of a parent rectangle is the area-weighted average of the densities of its child rectangles.",
+      "cnl": "Compute the parent density as the mean of the child densities weighted by area."
+    },
+    {
+      "id": "X05",
+      "after": "15",
+      "op": "Derive",
+      "text": "The partition with one class has value $f(d)$ and every partition refines it.",
+      "cnl": "The one-class partition has value $f(d)$ and is refined by every partition."
+    },
+    {
+      "id": "X06",
+      "after": "21",
+      "op": "Bound",
+      "text": "The copy count lies between one and $\\delta n^h$, forcing $n^h\\ge1/\\delta$.",
+      "cnl": "The count is at least one and at most $\\delta n^h$, hence $n^h\\ge1/\\delta$."
+    },
+    {
+      "id": "X07",
+      "after": "23",
+      "op": "Derive",
+      "text": "Once the class of one vertex is known, at most $r-1$ of the other $n-1$ positions are in that class.",
+      "cnl": "Given the first vertex’s class, at most $r-1$ of the remaining $n-1$ positions share it."
+    },
+    {
+      "id": "X08",
+      "after": "28",
+      "op": "Bound",
+      "text": "The vertices in small parts are incident with at most $(qn/8)n$ edges, counting an edge twice if necessary.",
+      "cnl": "Bound the number of edges at vertices in smaller parts by $(qn/8)n$, allowing double counting."
+    },
+    {
+      "id": "X09",
+      "after": "30",
+      "op": "Derive",
+      "text": "The retained proportion is at least $15/16-1/8-1/4=9/16$, which exceeds one half.",
+      "cnl": "Subtracting the losses leaves a fraction at least $15/16-1/8-1/4=9/16$, greater than one half."
+    },
+    {
+      "id": "X10",
+      "after": "32",
+      "op": "Explain",
+      "text": "Every transversal copy on the chosen tuple also belongs to the whole graph, so its count cannot exceed the global copy bound.",
+      "cnl": "Bound the transversal count by the global count because every transversal copy is a copy in the whole graph."
+    },
+    {
+      "id": "X11",
+      "after": "36",
+      "op": "Bound",
+      "text": "A single class takes part in at most $T$ splittings into at most $t$ pieces each, producing at most $t^T$ nonempty intersections.",
+      "cnl": "Each class has at most $T$ splittings of at most $t$ pieces each, hence at most $t^T$ nonempty intersections."
+    },
+    {
+      "id": "X12",
+      "after": "38",
+      "op": "Derive",
+      "text": "For child densities $x_j$ and relative areas $w_j$, the identity $\\sum_j w_j(x_j-p)=0$ eliminates the entire linear correction.",
+      "cnl": "For subdensities $x_j$ with relative area weights $w_j$, apply $\\sum_j w_j(x_j-p)=0$ to cancel the linear correction."
+    },
+    {
+      "id": "X13",
+      "after": "39",
+      "op": "Derive",
+      "text": "Summing the gains for the selected rectangles gives at least $(qn^2/2)/(2h^2n^2)=q/(4h^2)$.",
+      "cnl": "Add the selected rectangle gains to obtain a lower bound of $(qn^2/2)/(2h^2n^2)=q/(4h^2)$."
+    },
+    {
+      "id": "X14",
+      "after": "45",
+      "op": "Explain",
+      "text": "The total gain is greater than $d\\log_2(1/\\epsilon)$ because $h^2q>d$, while $d/\\epsilon>1$ makes the final logarithm positive.",
+      "cnl": "The accumulated gain exceeds $d\\log_2(1/\\epsilon)$ by $h^2q>d$, and $d/\\epsilon>1$ implies positivity of the last logarithm."
+    },
+    {
+      "id": "X15",
+      "after": "37",
+      "op": "Explain",
+      "text": "Compute the gain first for the splitting selected for this pair, where at least $1/h^2$ of its area has the required low density.",
+      "cnl": "First use the selected splitting for this pair, in which the low-density subrectangles cover at least $1/h^2$ of the area."
+    },
+    {
+      "id": "X16",
+      "after": "38",
+      "op": "Derive",
+      "text": "Jensen’s inequality preserves this gain under the common refinement even if some smaller rectangles have higher density.",
+      "cnl": "Apply Jensen’s inequality to retain the gain under further refinement, allowing individual subrectangles to become denser."
     }
   ]
 }

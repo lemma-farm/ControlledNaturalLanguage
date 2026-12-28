@@ -10,157 +10,188 @@
     {
       "id": "01",
       "op": "Assume",
-      "text": "Let the formula have $m\\ge1$ clauses, each involving $k$ distinct variables. The empty formula requires no work."
+      "text": "Let the formula have $m\\ge1$ clauses, each involving $k$ distinct variables. The empty formula requires no work.",
+      "cnl": "Suppose there are $m\\ge1$ clauses and each contains $k$ distinct variables. For the empty formula no action is needed."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "For each clause $C$, let $N[C]$ be the clauses sharing a variable with $C$, including $C$ itself."
+      "text": "For each clause $C$, let $N[C]$ be the clauses sharing a variable with $C$, including $C$ itself.",
+      "cnl": "For a clause $C$, define $N[C]$ as the set of clauses with a variable in common with $C$, including $C$."
     },
     {
       "id": "03",
       "op": "Assume",
-      "text": "Suppose $d=\\max_C |N[C]|\\le 2^{k-5}$."
+      "text": "Suppose $d=\\max_C |N[C]|\\le 2^{k-5}$.",
+      "cnl": "Assume the bound $d=\\max_C |N[C]|\\le 2^{k-5}$."
     },
     {
       "id": "04",
       "op": "Choose",
-      "text": "Fix one total ordering of the clauses."
+      "text": "Fix one total ordering of the clauses.",
+      "cnl": "Choose a fixed total order on the clauses."
     },
     {
       "id": "05",
       "op": "Define",
-      "text": "Give every variable a private stream of independent fair bits, initially using its first bit."
+      "text": "Give every variable a private stream of independent fair bits, initially using its first bit.",
+      "cnl": "Assign to each variable a separate stream of independent fair bits and use the first bit initially."
     },
     {
       "id": "06",
       "op": "Define",
-      "text": "A repair of a false clause $C$ advances every variable in $C$ by one bit."
+      "text": "A repair of a false clause $C$ advances every variable in $C$ by one bit.",
+      "cnl": "To repair a false clause $C$, advance the stream of each variable of $C$ by one position."
     },
     {
       "id": "07",
       "op": "Define",
-      "text": "After this advance, recursively repair the first false member of $N[C]$ until none remains, then return."
+      "text": "After this advance, recursively repair the first false member of $N[C]$ until none remains, then return.",
+      "cnl": "After advancing, repeatedly call the repair procedure on the first false clause in $N[C]$ and return when all are true."
     },
     {
       "id": "08",
       "op": "Define",
-      "text": "At top level repeatedly repair the first false clause in the whole formula."
+      "text": "At top level repeatedly repair the first false clause in the whole formula.",
+      "cnl": "At the outer level, repeatedly select the first false clause of the formula and repair it."
     },
     {
       "id": "09",
       "op": "Define",
-      "text": "Restart with fresh streams if a single top-level repair reaches $L=\\lceil\\log_2 m\\rceil+2$ invocations, including itself and all recursive calls."
+      "text": "Restart with fresh streams if a single top-level repair reaches $L=\\lceil\\log_2 m\\rceil+2$ invocations, including itself and all recursive calls.",
+      "cnl": "If a top-level repair reaches $L=\\lceil\\log_2 m\\rceil+2$ invocations counting itself and its recursive calls, start a new trial with fresh streams."
     },
     {
       "id": "10",
       "op": "Derive",
-      "text": "When a repair returns, every clause touching a variable advanced during that repair is true. Indeed, the last invocation that advanced such a variable checked the clause before returning, and no subsequent advance changed it."
+      "text": "When a repair returns, every clause touching a variable advanced during that repair is true. Indeed, the last invocation that advanced such a variable checked the clause before returning, and no subsequent advance changed it.",
+      "cnl": "On return from a repair, every clause involving a variable advanced by that repair is true. The last call advancing such a variable checked the clause before return, and later advances did not change it."
     },
     {
       "id": "11",
       "op": "Derive",
-      "text": "A completed top-level repair therefore removes at least one violation and introduces none."
+      "text": "A completed top-level repair therefore removes at least one violation and introduces none.",
+      "cnl": "Hence each completed outer repair removes one or more violations without adding any."
     },
     {
       "id": "12",
       "op": "Bound",
-      "text": "There are at most $m$ top-level repairs per trial, so the cutoff makes each trial polynomial in the input size."
+      "text": "There are at most $m$ top-level repairs per trial, so the cutoff makes each trial polynomial in the input size.",
+      "cnl": "Each trial has at most $m$ top-level repairs, so the cutoff bounds the trial time by a polynomial in the input size."
     },
     {
       "id": "13",
       "op": "Define",
-      "text": "Represent each top-level repair by its tree of calls with clauses as labels, retaining the partial last tree on a restart."
+      "text": "Represent each top-level repair by its tree of calls with clauses as labels, retaining the partial last tree on a restart.",
+      "cnl": "Record the calls of each top-level repair as a clause-labeled tree and keep the final incomplete tree when restarting."
     },
     {
       "id": "14",
       "op": "Derive",
-      "text": "Siblings have strictly increasing labels, since a completed call creates no new violation and makes its own label true."
+      "text": "Siblings have strictly increasing labels, since a completed call creates no new violation and makes its own label true.",
+      "cnl": "Sibling labels increase strictly because each finished call satisfies its own clause and creates no fresh violation."
     },
     {
       "id": "15",
       "op": "Derive",
-      "text": "The same argument puts the root labels in strictly increasing order."
+      "text": "The same argument puts the root labels in strictly increasing order.",
+      "cnl": "By the same reasoning, the root labels increase strictly."
     },
     {
       "id": "16",
       "op": "Define",
-      "text": "Join two trees when their labels involve some common variable."
+      "text": "Join two trees when their labels involve some common variable.",
+      "cnl": "Connect two trees if their labels share at least one variable."
     },
     {
       "id": "17",
       "op": "Choose",
-      "text": "On a restart, keep the connected component $W$ containing the interrupted tree."
+      "text": "On a restart, keep the connected component $W$ containing the interrupted tree.",
+      "cnl": "At a restart select the connected component $W$ that contains the incomplete tree."
     },
     {
       "id": "18",
       "op": "Derive",
-      "text": "Its total number $u$ of nodes is at least $L$."
+      "text": "Its total number $u$ of nodes is at least $L$.",
+      "cnl": "The number $u$ of nodes in this component is at least $L$."
     },
     {
       "id": "19",
       "op": "Derive",
-      "text": "Trees left out of $W$ never advance a stream used by $W$."
+      "text": "Trees left out of $W$ never advance a stream used by $W$.",
+      "cnl": "No tree outside $W$ advances a stream occurring in $W$."
     },
     {
       "id": "20",
       "op": "Define",
-      "text": "Read the retained trees in root order and each tree in preorder, sorting siblings by label, to recover the chronology of invocations."
+      "text": "Read the retained trees in root order and each tree in preorder, sorting siblings by label, to recover the chronology of invocations.",
+      "cnl": "Recover the call order by taking the retained trees in root order and traversing each in preorder with siblings sorted by label."
     },
     {
       "id": "21",
       "op": "Derive",
-      "text": "At each node the $k$ bits immediately before its advance are prescribed by falsity of the clause, with stream indices given by earlier occurrences of the respective variables."
+      "text": "At each node the $k$ bits immediately before its advance are prescribed by falsity of the clause, with stream indices given by earlier occurrences of the respective variables.",
+      "cnl": "At a node the false clause determines the $k$ bits before the advance, and previous occurrences of each variable determine its stream index."
     },
     {
       "id": "22",
       "op": "Derive",
-      "text": "All $ku$ prescribed positions are distinct, so a fixed candidate $W$ is consistent with probability $2^{-ku}$."
+      "text": "All $ku$ prescribed positions are distinct, so a fixed candidate $W$ is consistent with probability $2^{-ku}$.",
+      "cnl": "The $ku$ required stream positions are pairwise distinct, hence a given candidate $W$ is consistent with probability $2^{-ku}$."
     },
     {
       "id": "23",
       "op": "Explain",
-      "text": "We count possible components by encoding them as one tree with marked edges."
+      "text": "We count possible components by encoding them as one tree with marked edges.",
+      "cnl": "To count candidate components, encode each by a single tree with marked edges."
     },
     {
       "id": "24",
       "op": "Choose",
-      "text": "Start with one of the trees, adding the others in an order in which each new tree shares a variable with the assembled part. Connectivity permits this."
+      "text": "Start with one of the trees, adding the others in an order in which each new tree shares a variable with the assembled part. Connectivity permits this.",
+      "cnl": "Choose an initial tree and adjoin each remaining tree so that it shares a variable with the assembled trees. This order exists by connectivity."
     },
     {
       "id": "25",
       "op": "Choose",
-      "text": "For each addition pick a node in the new tree and a node in the assembled part sharing a variable."
+      "text": "For each addition pick a node in the new tree and a node in the assembled part sharing a variable.",
+      "cnl": "At each addition choose one node from the incoming tree and one from the assembled tree with a common variable."
     },
     {
       "id": "26",
       "op": "Define",
-      "text": "Reorient the new tree away from the chosen node, marking all reversed edges to preserve their original directions."
+      "text": "Reorient the new tree away from the chosen node, marking all reversed edges to preserve their original directions.",
+      "cnl": "Direct the incoming tree away from the selected node and mark each reversed edge so its original direction is recoverable."
     },
     {
       "id": "27",
       "op": "Define",
-      "text": "Attach this node as a child of the chosen old node, marking the connecting edge as a join."
+      "text": "Attach this node as a child of the chosen old node, marking the connecting edge as a join.",
+      "cnl": "Make the selected new node a child of the selected old node and mark this edge as a join."
     },
     {
       "id": "28",
       "op": "Derive",
-      "text": "Each edge now has one of three types, unchanged, reversed or join, and each child label belongs to its parent’s closed neighborhood."
+      "text": "Each edge now has one of three types, unchanged, reversed or join, and each child label belongs to its parent’s closed neighborhood.",
+      "cnl": "The three possible edge types are unchanged, reversed and join, and the label of each child lies in the closed neighborhood of its parent’s label."
     },
     {
       "id": "29",
       "op": "Derive",
-      "text": "Deleting joins and undoing reversals recovers the original rooted trees, whose chronological order is determined by their labels."
+      "text": "Deleting joins and undoing reversals recovers the original rooted trees, whose chronological order is determined by their labels.",
+      "cnl": "Remove the joins and reverse the marked reversals to recover the initial rooted trees, whose labels determine their time order."
     },
     {
       "id": "30",
       "op": "Bound",
-      "text": "Ordering the children for encoding gives at most $4^{u-1}$ tree shapes, since a depth-first tour records $2(u-1)$ down or up moves."
+      "text": "Ordering the children for encoding gives at most $4^{u-1}$ tree shapes, since a depth-first tour records $2(u-1)$ down or up moves.",
+      "cnl": "For ordered children there are at most $4^{u-1}$ tree shapes because a depth-first tour gives $2(u-1)$ upward or downward moves."
     },
     {
       "id": "31",
       "op": "Bound",
-      "text": "Including root label, neighbor indices and edge types gives at most $m(12d)^{u-1}\\le m2^{(k-1)u}$ components."
+      "text": "Including root label, neighbor indices and edge types gives at most $m(12d)^{u-1}\\le m2^{(k-1)u}$ components.",
+      "cnl": "Counting the root label, neighbor indices and edge types gives a bound of $m(12d)^{u-1}\\le m2^{(k-1)u}$ components."
     },
     {
       "id": "32",
@@ -169,29 +200,134 @@
       "hint": {
         "wording": "By the union bound",
         "field": "text"
-      }
+      },
+      "cnl": "The union bound gives a restart probability no greater than $\\sum_{u\\ge L}m2^{-u}=m2^{1-L}\\le1/2$."
     },
     {
       "id": "33",
       "op": "Derive",
-      "text": "Independent trials therefore take at most two attempts in expectation."
+      "text": "Independent trials therefore take at most two attempts in expectation.",
+      "cnl": "Thus the expected number of independent attempts is at most two."
     },
     {
       "id": "34",
       "op": "Conclude",
-      "text": "A successful trial ends only when all clauses are true, so the algorithm finds a satisfying assignment in expected polynomial time."
+      "text": "A successful trial ends only when all clauses are true, so the algorithm finds a satisfying assignment in expected polynomial time.",
+      "cnl": "Since a successful trial terminates only with every clause true, the algorithm produces a satisfying assignment in expected polynomial time."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "A sufficiently sparse $k$-CNF"
+      "text": "A sufficiently sparse $k$-CNF",
+      "cnl": "Every sufficiently sparse $k$-CNF"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "has an expected polynomial-time randomized solution."
+      "text": "has an expected polynomial-time randomized solution.",
+      "cnl": "admits a randomized algorithm that finds a solution in expected polynomial time."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "05",
+      "op": "Explain",
+      "text": "An advance reads the next unused bit of the same stream, so the new value is independent of every previously exposed value.",
+      "cnl": "On advancing a stream, read its next unused bit, which is independent of all previously read values."
+    },
+    {
+      "id": "X02",
+      "after": "07",
+      "op": "Derive",
+      "text": "The closed neighborhood includes the current clause $C$, so the recursive loop also tests whether its own resampling has failed.",
+      "cnl": "Because the neighborhood contains $C$, the loop checks the resampled clause itself for failure."
+    },
+    {
+      "id": "X03",
+      "after": "10",
+      "op": "Explain",
+      "text": "A clause outside the set of touched variables retains its truth value throughout the repair.",
+      "cnl": "A clause containing no advanced variable keeps its initial truth value for the duration of this repair."
+    },
+    {
+      "id": "X04",
+      "after": "12",
+      "op": "Bound",
+      "text": "Each trial uses at most $mL$ invocations, and a scan of all clauses suffices to find the required next violation.",
+      "cnl": "Bound the number of calls per trial by $mL$ and find the next required violation by scanning the formula."
+    },
+    {
+      "id": "X05",
+      "after": "14",
+      "op": "Derive",
+      "text": "At the next sibling choice the set of false neighbors is a subset of the previous set with its least element removed.",
+      "cnl": "For the next sibling the false neighbors lie in the former set after removing its least member."
+    },
+    {
+      "id": "X06",
+      "after": "17",
+      "op": "Explain",
+      "text": "Any discarded tree sharing a variable with a retained tree would be adjacent to it and therefore in the same component.",
+      "cnl": "A discarded tree with a variable in common with a retained tree would be its neighbor and belong to its component."
+    },
+    {
+      "id": "X07",
+      "after": "21",
+      "op": "Derive",
+      "text": "If $x$ has occurred in $j$ earlier calls, the next falsity test for $x$ reads position $j$ in its zero-based stream.",
+      "cnl": "If $x$ occurs in $j$ preceding calls, then the next test of $x$ reads zero-based position $j$."
+    },
+    {
+      "id": "X08",
+      "after": "22",
+      "op": "Explain",
+      "text": "Falsity fixes one bit per distinct variable, because every literal of a false disjunction must itself be false.",
+      "cnl": "A false disjunction has only false literals, so it prescribes one bit for each distinct variable."
+    },
+    {
+      "id": "X09",
+      "after": "26",
+      "op": "Explain",
+      "text": "A reversed edge still connects two clauses sharing a variable because the neighborhood relation is symmetric.",
+      "cnl": "Symmetry of the neighborhood relation preserves the common-variable condition when an edge is reversed."
+    },
+    {
+      "id": "X10",
+      "after": "29",
+      "op": "Derive",
+      "text": "Recoverability ensures that distinct components cannot use the same encoding, even when several encodings are available for one component.",
+      "cnl": "Since decoding recovers the component, no two distinct components have a common encoding even if the encoding is nonunique."
+    },
+    {
+      "id": "X11",
+      "after": "30",
+      "op": "Derive",
+      "text": "Each of the $u-1$ edges is crossed once away from the root and once toward it.",
+      "cnl": "Traverse each of the $u-1$ edges once in each direction relative to the root."
+    },
+    {
+      "id": "X12",
+      "after": "31",
+      "op": "Bound",
+      "text": "For a fixed shape and root label, each nonroot node has at most $d$ neighbor choices and three possible marks on its incoming edge.",
+      "cnl": "Given the shape and root label, allow at most $d$ choices for each nonroot label and three marks for its incoming edge."
+    },
+    {
+      "id": "X13",
+      "after": "32",
+      "op": "Derive",
+      "text": "For size $u$ the product of the count bound and the consistency probability simplifies to $m2^{-u}$.",
+      "cnl": "At size $u$ multiply the count and probability bounds to obtain $m2^{-u}$."
+    },
+    {
+      "id": "X14",
+      "after": "33",
+      "op": "Bound",
+      "text": "The chance that more than $j$ trials are needed is at most $2^{-j}$, whose sum over $j\\ge0$ is two.",
+      "cnl": "The probability of needing more than $j$ trials is bounded by $2^{-j}$, and summing over $j\\ge0$ gives two."
     }
   ]
 }

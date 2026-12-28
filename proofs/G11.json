@@ -12,77 +12,92 @@
     {
       "id": "01",
       "op": "Fix",
-      "text": "Take a square-integrable martingale difference array $X_{n,k}$ adapted to $\\mathcal F_{n,k}$ for $1\\le k\\le n$."
+      "text": "Take a square-integrable martingale difference array $X_{n,k}$ adapted to $\\mathcal F_{n,k}$ for $1\\le k\\le n$.",
+      "cnl": "Fix a square-integrable martingale difference array $X_{n,k}$ adapted to the filtration $\\mathcal F_{n,k}$ for indices $1\\le k\\le n$."
     },
     {
       "id": "02",
       "op": "Define",
-      "text": "Abbreviate conditional expectation given $\\mathcal F_{n,k-1}$ by $E_{k-1}$ within row $n$."
+      "text": "Abbreviate conditional expectation given $\\mathcal F_{n,k-1}$ by $E_{k-1}$ within row $n$.",
+      "cnl": "Denote conditional expectation given $\\mathcal F_{n,k-1}$ by $E_{k-1}$ in row $n$."
     },
     {
       "id": "03",
       "op": "Define",
-      "text": "Put $V_{n,j}=\\sum_{k\\le j}E_{k-1}X_{n,k}^2$."
+      "text": "Put $V_{n,j}=\\sum_{k\\le j}E_{k-1}X_{n,k}^2$.",
+      "cnl": "Define the conditional variance clock by $V_{n,j}=\\sum_{k\\le j}E_{k-1}X_{n,k}^2$."
     },
     {
       "id": "04",
       "op": "Assume",
-      "text": "Suppose $V_{n,\\lfloor nt\\rfloor}\\to t$ in probability for every $0\\le t\\le1$."
+      "text": "Suppose $V_{n,\\lfloor nt\\rfloor}\\to t$ in probability for every $0\\le t\\le1$.",
+      "cnl": "Assume that $V_{n,\\lfloor nt\\rfloor}\\to t$ in probability for each $0\\le t\\le1$."
     },
     {
       "id": "05",
       "op": "Define",
-      "text": "Set $L_n(a)=\\sum_{k\\le n}E_{k-1}(X_{n,k}^2\\mathbf1_{\\{|X_{n,k}|>a\\}})$."
+      "text": "Set $L_n(a)=\\sum_{k\\le n}E_{k-1}(X_{n,k}^2\\mathbf1_{\\{|X_{n,k}|>a\\}})$.",
+      "cnl": "Define the conditional tail sum by $L_n(a)=\\sum_{k\\le n}E_{k-1}(X_{n,k}^2\\mathbf1_{\\{|X_{n,k}|>a\\}})$."
     },
     {
       "id": "06",
       "op": "Assume",
-      "text": "Assume $L_n(a)\\to0$ in probability for each $a>0$."
+      "text": "Assume $L_n(a)\\to0$ in probability for each $a>0$.",
+      "cnl": "For the tail sums assume that $L_n(a)\\to0$ in probability for every $a>0$."
     },
     {
       "id": "07",
       "op": "Define",
-      "text": "Let $S_n$ interpolate the partial sums linearly at times $k/n$, starting from zero."
+      "text": "Let $S_n$ interpolate the partial sums linearly at times $k/n$, starting from zero.",
+      "cnl": "Define $S_n$ by linear interpolation of the partial sums at the times $k/n$ with initial value zero."
     },
     {
       "id": "08",
       "op": "Case",
-      "text": "First suppose $|X_{n,k}|\\le b_n$ for deterministic $b_n\\downarrow0$."
+      "text": "First suppose $|X_{n,k}|\\le b_n$ for deterministic $b_n\\downarrow0$.",
+      "cnl": "First assume that $|X_{n,k}|\\le b_n$ for a deterministic sequence $b_n\\downarrow0$."
     },
     {
       "id": "09",
       "op": "Stop",
-      "text": "Replace each increment by $X_{n,k}\\mathbf1_{\\{V_{n,k-1}\\le2\\}}$, a predictable truncation."
+      "text": "Replace each increment by $X_{n,k}\\mathbf1_{\\{V_{n,k-1}\\le2\\}}$, a predictable truncation.",
+      "cnl": "Apply predictable truncation by replacing each increment with $X_{n,k}\\mathbf1_{\\{V_{n,k-1}\\le2\\}}$."
     },
     {
       "id": "10",
       "op": "Derive",
-      "text": "The stopped row differs with probability at most $\\Pr(V_{n,n}>2)\\to0$."
+      "text": "The stopped row differs with probability at most $\\Pr(V_{n,n}>2)\\to0$.",
+      "cnl": "The probability of changing the row by stopping is bounded above by $\\Pr(V_{n,n}>2)\\to0$."
     },
     {
       "id": "11",
       "op": "Bound",
-      "text": "Its final conditional variance is at most $2+b_n^2$ because the last retained increment contributes at most $b_n^2$."
+      "text": "Its final conditional variance is at most $2+b_n^2$ because the last retained increment contributes at most $b_n^2$.",
+      "cnl": "The terminal conditional variance of the stopped row is bounded by $2+b_n^2$ since the last retained increment contributes at most $b_n^2$."
     },
     {
       "id": "12",
       "op": "Apply",
-      "text": "Use the conditional embedding to realize the stopped sums as $B_n(T_{n,j})$ for increasing random times starting at zero."
+      "text": "Use the conditional embedding to realize the stopped sums as $B_n(T_{n,j})$ for increasing random times starting at zero.",
+      "cnl": "By conditional embedding express the stopped sums as $B_n(T_{n,j})$ at increasing random times with initial time zero."
     },
     {
       "id": "13",
       "op": "Define",
-      "text": "Write $d_k=T_{n,k}-T_{n,k-1}$, with $E^*_{k-1}$ conditioning on the embedded past, including the relevant filtration data."
+      "text": "Write $d_k=T_{n,k}-T_{n,k-1}$, with $E^*_{k-1}$ conditioning on the embedded past, including the relevant filtration data.",
+      "cnl": "Define $d_k=T_{n,k}-T_{n,k-1}$ and let $E^*_{k-1}$ denote conditional expectation given the embedded past together with the relevant filtration data."
     },
     {
       "id": "14",
       "op": "Derive",
-      "text": "The embedding gives $E^*_{k-1}d_k=E_{k-1}X_{n,k}^2$ in the coupled stopped row."
+      "text": "The embedding gives $E^*_{k-1}d_k=E_{k-1}X_{n,k}^2$ in the coupled stopped row.",
+      "cnl": "For the coupled stopped row the embedding implies $E^*_{k-1}d_k=E_{k-1}X_{n,k}^2$."
     },
     {
       "id": "15",
       "op": "Bound",
-      "text": "The exit-time bound gives $E^*_{k-1}d_k^2\\le C E_{k-1}X_{n,k}^4\\le C b_n^2 E_{k-1}X_{n,k}^2$."
+      "text": "The exit-time bound gives $E^*_{k-1}d_k^2\\le C E_{k-1}X_{n,k}^4\\le C b_n^2 E_{k-1}X_{n,k}^2$.",
+      "cnl": "Apply the exit-time estimate to obtain $E^*_{k-1}d_k^2\\le C E_{k-1}X_{n,k}^4\\le C b_n^2 E_{k-1}X_{n,k}^2$."
     },
     {
       "id": "16",
@@ -91,124 +106,304 @@
       "hint": {
         "wording": "By orthogonality",
         "field": "text"
-      }
+      },
+      "cnl": "By orthogonality the second moment of $T_{n,j}-V_{n,j}$ at the terminal index is bounded by $Cb_n^2(2+b_n^2)$."
     },
     {
       "id": "17",
       "op": "Apply",
-      "text": "The maximal inequality now gives $\\max_{j\\le n}|T_{n,j}-V_{n,j}|\\to0$ in probability."
+      "text": "The maximal inequality now gives $\\max_{j\\le n}|T_{n,j}-V_{n,j}|\\to0$ in probability.",
+      "cnl": "Apply the maximal inequality to get $\\max_{j\\le n}|T_{n,j}-V_{n,j}|\\to0$ in probability."
     },
     {
       "id": "18",
       "op": "Derive",
-      "text": "Monotonicity sandwiches $V_{n,\\lfloor nt\\rfloor}$ between its values on any fixed finite mesh, giving uniform convergence in probability to $t$ as the mesh shrinks."
+      "text": "Monotonicity sandwiches $V_{n,\\lfloor nt\\rfloor}$ between its values on any fixed finite mesh, giving uniform convergence in probability to $t$ as the mesh shrinks.",
+      "cnl": "By monotonicity bound $V_{n,\\lfloor nt\\rfloor}$ above and below by its values at adjacent points of a fixed finite mesh, then shrink the mesh to obtain uniform convergence in probability to $t$."
     },
     {
       "id": "19",
       "op": "Conclude",
-      "text": "Thus $\\max_j|T_{n,j}-j/n|\\to0$ in probability."
+      "text": "Thus $\\max_j|T_{n,j}-j/n|\\to0$ in probability.",
+      "cnl": "Hence we have $\\max_j|T_{n,j}-j/n|\\to0$ in probability."
     },
     {
       "id": "20",
       "op": "Derive",
-      "text": "The Brownian modulus of continuity on $[0,2]$ bounds the interpolation error by the oscillation at that maximum time error plus $1/n$, on the event $T_{n,n}\\le2$."
+      "text": "The Brownian modulus of continuity on $[0,2]$ bounds the interpolation error by the oscillation at that maximum time error plus $1/n$, on the event $T_{n,n}\\le2$.",
+      "cnl": "Use the Brownian modulus of continuity on $[0,2]$ to bound the interpolation error by the oscillation at the maximum time discrepancy enlarged by $1/n$ whenever $T_{n,n}\\le2$."
     },
     {
       "id": "21",
       "op": "Conclude",
-      "text": "The interpolated process therefore converges in law in $C[0,1]$ to standard Brownian motion in the bounded case."
+      "text": "The interpolated process therefore converges in law in $C[0,1]$ to standard Brownian motion in the bounded case.",
+      "cnl": "Thus for bounded increments the interpolated process converges in distribution in $C[0,1]$ to standard Brownian motion."
     },
     {
       "id": "22",
       "op": "Case",
-      "text": "Return to the unrestricted array."
+      "text": "Return to the unrestricted array.",
+      "cnl": "Now consider the original array without the uniform increment bound."
     },
     {
       "id": "23",
       "op": "Choose",
-      "text": "By a diagonal choice take $a_n\\downarrow0$ so slowly that $L_n(a_n)/a_n^2\\to0$ in probability; use $a_n=1/r$ once $\\Pr(r^2L_n(1/r)>1/r)<1/r$ persists for all later rows."
+      "text": "By a diagonal choice take $a_n\\downarrow0$ so slowly that $L_n(a_n)/a_n^2\\to0$ in probability; use $a_n=1/r$ once $\\Pr(r^2L_n(1/r)>1/r)<1/r$ persists for all later rows.",
+      "cnl": "Choose $a_n\\downarrow0$ by diagonalization slowly enough that $L_n(a_n)/a_n^2\\to0$ in probability, using $a_n=1/r$ on a block of rows once $\\Pr(r^2L_n(1/r)>1/r)<1/r$ holds for that and all subsequent rows."
     },
     {
       "id": "24",
       "op": "Define",
-      "text": "Write $R_k=X_{n,k}\\mathbf1_{\\{|X_{n,k}|>a_n\\}}$."
+      "text": "Write $R_k=X_{n,k}\\mathbf1_{\\{|X_{n,k}|>a_n\\}}$.",
+      "cnl": "Define the discarded part by $R_k=X_{n,k}\\mathbf1_{\\{|X_{n,k}|>a_n\\}}$."
     },
     {
       "id": "25",
       "op": "Define",
-      "text": "Set $Y_k=X_{n,k}-R_k+E_{k-1}R_k$."
+      "text": "Set $Y_k=X_{n,k}-R_k+E_{k-1}R_k$.",
+      "cnl": "Define the recentered increment by $Y_k=X_{n,k}-R_k+E_{k-1}R_k$."
     },
     {
       "id": "26",
       "op": "Derive",
-      "text": "These are centered conditional on the past and are bounded by $2a_n$, since they are centered versions of the retained small increments."
+      "text": "These are centered conditional on the past and are bounded by $2a_n$, since they are centered versions of the retained small increments.",
+      "cnl": "These increments have conditional mean zero given the past and absolute value at most $2a_n$ because each is a centered retained increment."
     },
     {
       "id": "27",
       "op": "Bound",
-      "text": "The variance lost at each step is $E_{k-1}R_k^2+(E_{k-1}R_k)^2\\le2E_{k-1}R_k^2$."
+      "text": "The variance lost at each step is $E_{k-1}R_k^2+(E_{k-1}R_k)^2\\le2E_{k-1}R_k^2$.",
+      "cnl": "The decrease in conditional variance per increment is $E_{k-1}R_k^2+(E_{k-1}R_k)^2\\le2E_{k-1}R_k^2$."
     },
     {
       "id": "28",
       "op": "Apply",
-      "text": "The bounded case applies to $Y$ because its variance clock differs uniformly from $V$ by at most $2L_n(a_n)$."
+      "text": "The bounded case applies to $Y$ because its variance clock differs uniformly from $V$ by at most $2L_n(a_n)$.",
+      "cnl": "Apply the bounded case to $Y$ since its clock differs uniformly from $V$ by no more than $2L_n(a_n)$."
     },
     {
       "id": "29",
       "op": "Bound",
-      "text": "The accumulated absolute centering error is at most $L_n(a_n)/a_n$, hence tends to zero in probability."
+      "text": "The accumulated absolute centering error is at most $L_n(a_n)/a_n$, hence tends to zero in probability.",
+      "cnl": "The sum of the absolute centering errors is bounded by $L_n(a_n)/a_n$ and therefore converges in probability to zero."
     },
     {
       "id": "30",
       "op": "Define",
-      "text": "Let $q_k=E_{k-1}\\mathbf1_{\\{R_k\\ne0\\}}$ and $Q_j=\\sum_{k\\le j}q_k$."
+      "text": "Let $q_k=E_{k-1}\\mathbf1_{\\{R_k\\ne0\\}}$ and $Q_j=\\sum_{k\\le j}q_k$.",
+      "cnl": "Define the conditional jump probabilities by $q_k=E_{k-1}\\mathbf1_{\\{R_k\\ne0\\}}$ and their partial sums by $Q_j=\\sum_{k\\le j}q_k$."
     },
     {
       "id": "31",
       "op": "Bound",
-      "text": "Conditional Markov gives $Q_n\\le L_n(a_n)/a_n^2$."
+      "text": "Conditional Markov gives $Q_n\\le L_n(a_n)/a_n^2$.",
+      "cnl": "By the conditional Markov inequality we have $Q_n\\le L_n(a_n)/a_n^2$."
     },
     {
       "id": "32",
       "op": "Fix",
-      "text": "Fix $\\delta>0$."
+      "text": "Fix $\\delta>0$.",
+      "cnl": "Let $\\delta>0$ be arbitrary."
     },
     {
       "id": "33",
       "op": "Bound",
-      "text": "The chance of a discarded jump is at most $\\Pr(Q_n>\\delta)+\\sum_k E[\\mathbf1_{\\{Q_k\\le\\delta\\}}\\mathbf1_{\\{R_k\\ne0\\}}]$."
+      "text": "The chance of a discarded jump is at most $\\Pr(Q_n>\\delta)+\\sum_k E[\\mathbf1_{\\{Q_k\\le\\delta\\}}\\mathbf1_{\\{R_k\\ne0\\}}]$.",
+      "cnl": "Bound the probability of at least one discarded jump by $\\Pr(Q_n>\\delta)+\\sum_k E[\\mathbf1_{\\{Q_k\\le\\delta\\}}\\mathbf1_{\\{R_k\\ne0\\}}]$."
     },
     {
       "id": "34",
       "op": "Derive",
-      "text": "Predictability makes the sum equal to $E\\sum_k\\mathbf1_{\\{Q_k\\le\\delta\\}}q_k\\le\\delta$."
+      "text": "Predictability makes the sum equal to $E\\sum_k\\mathbf1_{\\{Q_k\\le\\delta\\}}q_k\\le\\delta$.",
+      "cnl": "By predictability this sum is equal to $E\\sum_k\\mathbf1_{\\{Q_k\\le\\delta\\}}q_k\\le\\delta$."
     },
     {
       "id": "35",
       "op": "Conclude",
-      "text": "Taking the upper limit and then $\\delta\\downarrow0$ shows that discarded jumps occur with vanishing probability."
+      "text": "Taking the upper limit and then $\\delta\\downarrow0$ shows that discarded jumps occur with vanishing probability.",
+      "cnl": "Take the upper limit and then let $\\delta\\downarrow0$ to conclude that the probability of any discarded jump tends to zero."
     },
     {
       "id": "36",
       "op": "Derive",
-      "text": "Outside that event the uniform distance between the two interpolations is bounded by the accumulated centering error."
+      "text": "Outside that event the uniform distance between the two interpolations is bounded by the accumulated centering error.",
+      "cnl": "If no jump is discarded, the accumulated absolute centering error bounds the uniform distance between the interpolations."
     },
     {
       "id": "37",
       "op": "Conclude",
-      "text": "Slutsky’s theorem transfers the Brownian limit from the interpolated $Y$ sums to $S_n$."
+      "text": "Slutsky’s theorem transfers the Brownian limit from the interpolated $Y$ sums to $S_n$.",
+      "cnl": "By Slutsky’s theorem the Brownian limit for the interpolated sums of $Y$ also holds for $S_n$."
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
       "op": "Given",
-      "text": "Obtain the martingale functional limit theorem"
+      "text": "Obtain the martingale functional limit theorem",
+      "cnl": "Prove the functional limit theorem for martingales"
     },
     {
       "id": "T02",
       "op": "Conclusion",
-      "text": "under Lindeberg–Feller assumptions."
+      "text": "under Lindeberg–Feller assumptions.",
+      "cnl": "assuming the Lindeberg–Feller hypotheses."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "09",
+      "op": "Explain",
+      "text": "The decision at time $k$ uses $V_{n,k-1}$, which is known before the current increment is observed.",
+      "cnl": "At time $k$ the stopping decision uses $V_{n,k-1}$, a quantity measurable before observing the increment."
+    },
+    {
+      "id": "X02",
+      "after": "10",
+      "op": "Derive",
+      "text": "The endpoint assumption $V_{n,n}\\to1$ in probability makes the stopping probability tend to zero.",
+      "cnl": "By $V_{n,n}\\to1$ in probability, the probability of stopping converges to zero."
+    },
+    {
+      "id": "X14",
+      "after": "11",
+      "op": "Explain",
+      "text": "Until the unrestricted case resumes, $X_{n,k}$ and $V_{n,j}$ denote the stopped increments and their own conditional variance clock.",
+      "cnl": "In the bounded case use $X_{n,k}$ for the stopped increments and $V_{n,j}$ for their conditional variance clock."
+    },
+    {
+      "id": "X15",
+      "after": "11",
+      "op": "Import",
+      "text": "We import a stronger conditional embedding than the joint-law statement of Theorem $8.2.1$, preserving the joint law of the increments and their predictable conditional distributions given the specified filtration.",
+      "cnl": "Import a conditional embedding stronger than the joint-law assertion of Theorem $8.2.1$ that preserves the joint law of the increments together with their conditional distributions given the specified past."
+    },
+    {
+      "id": "X16",
+      "after": "11",
+      "op": "Import",
+      "text": "This input also supplies the conditional first-moment identity and second-moment bound for the clock increments used below, with the original predictable data carried on the coupled space.",
+      "cnl": "Import as part of this coupling the conditional first-moment equality and second-moment estimate for the clock increments below, retaining the original predictable data on the coupled space."
+    },
+    {
+      "id": "X17",
+      "after": "12",
+      "op": "Explain",
+      "text": "The source uses Exercises $4.1.18$ and $4.1.16$ for regular conditional distributions, while Exercise $8.1.1$ relates the fourth-moment estimate to the exit-time calculation in Exercise $7.5.4$.",
+      "cnl": "For regular conditional distributions see Exercises $4.1.18$ and $4.1.16$, and for the fourth-moment estimate see Exercise $8.1.1$ using the exit-time calculation of Exercise $7.5.4$."
+    },
+    {
+      "id": "X03",
+      "after": "14",
+      "op": "Derive",
+      "text": "The partial sums of $d_k-E^*_{k-1}d_k$ therefore equal the differences $T_{n,j}-V_{n,j}$.",
+      "cnl": "It follows that summing $d_k-E^*_{k-1}d_k$ up to each index gives $T_{n,j}-V_{n,j}$."
+    },
+    {
+      "id": "X04",
+      "after": "16",
+      "op": "Explain",
+      "text": "For $k<\\ell$, conditioning the product of the centered increments on the past at $\\ell-1$ gives zero.",
+      "cnl": "When $k<\\ell$, the conditional expectation of the product of the centered increments given the past at $\\ell-1$ is zero."
+    },
+    {
+      "id": "X05",
+      "after": "18",
+      "op": "Derive",
+      "text": "On a fixed finite mesh the maximum of the pointwise errors goes to zero in probability by the union bound over the mesh points $t_i$.",
+      "cnl": "Apply the union bound at the finitely many points $t_i$ to obtain convergence of the maximum mesh error to zero in probability."
+    },
+    {
+      "id": "X06",
+      "after": "20",
+      "op": "Explain",
+      "text": "Between adjacent grid times the interpolant is a convex combination of the two values $B_n(T_{n,j})$ and $B_n(T_{n,j+1})$.",
+      "cnl": "On any grid interval the interpolated value is a convex combination of $B_n(T_{n,j})$ and $B_n(T_{n,j+1})$."
+    },
+    {
+      "id": "X07",
+      "after": "20",
+      "op": "Derive",
+      "text": "Every $B_n$ has the same path law, so its modulus at a deterministic radius tending to zero converges in probability to zero by almost sure uniform continuity on $[0,2]$.",
+      "cnl": "Since each $B_n$ has the same law, almost sure uniform continuity on $[0,2]$ gives convergence of the modulus to zero in probability as the deterministic radius decreases to zero."
+    },
+    {
+      "id": "X18",
+      "after": "20",
+      "op": "Define",
+      "text": "Write $R_n=\\max_{0\\le j\\le n}|T_{n,j}-j/n|+1/n$ and let $\\omega(B_n,r)$ be the largest oscillation on the indicated interval over pairs of times at distance at most $r$.",
+      "cnl": "Define $R_n=\\max_{0\\le j\\le n}|T_{n,j}-j/n|+1/n$ and denote by $\\omega(B_n,r)$ the supremum of the path differences in absolute value on this interval at time separations at most $r$."
+    },
+    {
+      "id": "X19",
+      "after": "20",
+      "op": "Bound",
+      "text": "For $\\delta,\\varepsilon>0$, monotonicity in the radius gives $\\Pr(\\omega(B_n,R_n)>\\varepsilon)\\le\\Pr(R_n>\\delta)+\\Pr(\\omega(B_n,\\delta)>\\varepsilon)$.",
+      "cnl": "Fix $\\delta,\\varepsilon>0$ and use monotonicity of the modulus to obtain $\\Pr(\\omega(B_n,R_n)>\\varepsilon)\\le\\Pr(R_n>\\delta)+\\Pr(\\omega(B_n,\\delta)>\\varepsilon)$."
+    },
+    {
+      "id": "X20",
+      "after": "20",
+      "op": "Derive",
+      "text": "Taking the upper limit as $n\\to\\infty$ and then letting $\\delta\\downarrow0$ proves convergence in probability of the random-radius modulus to zero.",
+      "cnl": "Take the upper limit as $n\\to\\infty$ and then send $\\delta\\downarrow0$ to conclude that the modulus at the random radius tends to zero in probability."
+    },
+    {
+      "id": "X08",
+      "after": "23",
+      "op": "Explain",
+      "text": "For each fixed $r$, the conditional Lindeberg assumption at $a=1/r$ supplies the required row threshold.",
+      "cnl": "For every fixed $r$ use the conditional Lindeberg hypothesis at $a=1/r$ to choose the required threshold in the rows."
+    },
+    {
+      "id": "X21",
+      "after": "23",
+      "op": "Choose",
+      "text": "Choose the thresholds $N_r$ strictly increasing, delaying each new block as necessary so that the probability bound holds for every $n\\ge N_r$.",
+      "cnl": "Take strictly increasing thresholds $N_r$ by delaying each block until its bound holds for all $n\\ge N_r$."
+    },
+    {
+      "id": "X22",
+      "after": "23",
+      "op": "Define",
+      "text": "Use $a_n=1$ before $N_1$ and $a_n=1/r$ on the disjoint blocks $N_r\\le n<N_{r+1}$.",
+      "cnl": "Set $a_n=1$ before the first threshold $N_1$ and set $a_n=1/r$ for $N_r\\le n<N_{r+1}$."
+    },
+    {
+      "id": "X09",
+      "after": "26",
+      "op": "Rewrite",
+      "text": "The identity $E_{k-1}X_{n,k}=0$ gives $Y_k=(X_{n,k}-R_k)-E_{k-1}(X_{n,k}-R_k)$.",
+      "cnl": "From $E_{k-1}X_{n,k}=0$ obtain the centered expression $Y_k=(X_{n,k}-R_k)-E_{k-1}(X_{n,k}-R_k)$."
+    },
+    {
+      "id": "X10",
+      "after": "27",
+      "op": "Derive",
+      "text": "The mixed term between retained and discarded parts vanishes since $(X_{n,k}-R_k)R_k=0$ pointwise.",
+      "cnl": "The pointwise equality $(X_{n,k}-R_k)R_k=0$ makes the mixed term between the two parts zero."
+    },
+    {
+      "id": "X11",
+      "after": "29",
+      "op": "Bound",
+      "text": "On the discarded event $|X_{n,k}|>a_n$ we have $|R_k|\\le R_k^2/a_n$.",
+      "cnl": "Whenever $|X_{n,k}|>a_n$, bound the absolute discarded increment by $|R_k|\\le R_k^2/a_n$."
+    },
+    {
+      "id": "X12",
+      "after": "33",
+      "op": "Explain",
+      "text": "If $Q_n\\le\\delta$, every earlier partial sum satisfies $Q_k\\le\\delta$, so the indicated union covers every discarded jump on this event.",
+      "cnl": "Given $Q_n\\le\\delta$, we have $Q_k\\le\\delta$ at every earlier index, so the union in the bound includes every discarded jump on this event."
+    },
+    {
+      "id": "X13",
+      "after": "34",
+      "op": "Derive",
+      "text": "The sum includes only the initial segment whose cumulative conditional probability stays at most $\\delta$.",
+      "cnl": "Only indices in the initial segment with cumulative conditional probability at most $\\delta$ contribute to the sum."
     }
   ]
 }

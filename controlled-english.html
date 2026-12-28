@@ -65,6 +65,7 @@ footer a{display:inline-block;margin-right:16px}
 <div class="kicker">On this page</div>
 <ol>
 <li><a href="#scope">Scope</a></li>
+<li><a href="#views">Four readings</a></li>
 <li><a href="#grammar">Proof grammar</a></li>
 <li><a href="#math">Math grammar</a></li>
 <li><a href="#roles">Vocabulary</a></li>
@@ -76,7 +77,7 @@ footer a{display:inline-block;margin-right:16px}
 </ol>
 </nav>
 <article>
-<div class="kicker">Language specification · Draft 0.1</div>
+<div class="kicker">Language specification · Draft 0.2</div>
 <h1>Controlled English for proofs</h1>
 <p class="lead">What does it mean to “choose a zero” in a proof? We need a point in the interval where the function vanishes. Naming a lemma gives an <a href="#hints">optional hint</a> about where to look for evidence. It leaves the claim itself unchanged.</p>
 <figure>
@@ -84,7 +85,7 @@ footer a{display:inline-block;margin-right:16px}
 <pre class="english"><code>By Lemma 3.3.7 applied to $g$, choose $c\in(a,b)$ such that $g(c)=0$.</code></pre>
 </figure>
 <p>This draft gives a precise reading to a small family of sentences like this one. Each rule describes what a reader may infer and what a future translator would need to prove in Lean.</p>
-<div class="note"><strong>Implementation status.</strong> The browser displays curated texts, alignments, definitions and illustrative Lean fragments. The atom inspector shows manually identified hints. The grammar and checking rules below are a proposal. The browser does not parse the corpus with these rules, generate proofs or certify them in Lean.</div>
+<div class="note"><strong>Implementation status.</strong> The browser displays curated texts, alignments, definitions and their library references. The atom inspector shows manually identified hints. The grammar and checking rules below are a proposal. The browser does not parse the corpus with these rules, generate proofs or certify them in Lean.</div>
 <section id="scope">
 <h2><span>01</span>Scope and units</h2>
 <p>A proof starts with a typed theorem context, a target proposition, a vocabulary and a table of named dependencies. These are inputs. Reconstructing the theorem context from a book is outside this draft.</p>
@@ -92,6 +93,16 @@ footer a{display:inline-block;margin-right:16px}
 <div class="note" id="omissions"><strong>Preserve omissions.</strong> Keep the author’s sentence boundaries, case scopes and logical force. An implicit premise stays implicit in the aligned English. Record it at the step that would need it, as optional expansion metadata. Preserve “if P, then Q” as an implication even when P seems obvious. Do not insert a proof of P, a reason, a witness property or a closing inference that the author omitted.</div>
 <p>A proof record in this proposal contains an ordered list of such addresses and their text. The address, source span and operation label are metadata. The logical part of the text determines the meaning. Optional hints retain the author’s suggestions about how to establish it. The label is a check on that reading. A sentence marked <code>Explain</code> may annotate a proof but cannot introduce a fact. A <code>Gap</code> records missing evidence and prevents certification.</p>
 <p>For a fixed vocabulary, theorem context and dependency table, an operation must have a unique grammatical interpretation, which may contain typed placeholders. Two competing grammatical interpretations require clarification. A single pronoun can have several possible referents within one such interpretation. The rules prescribe results and leave storage formats and internal representations open.</p>
+</section>
+<section id="views">
+<h2>Four aligned readings</h2>
+<p>Each pane chooses a language and a level of detail independently. Compare the <a href="./#U03">base readings</a>, <a href="./?left=expanded&amp;right=expandedCnl#U03.X03">both expansions</a> or <a href="./?left=text&amp;right=expandedCnl#U03.X05">two different levels</a>. The provenance above each pane identifies the underlying text. An independent reconstruction is new writing, even when it follows the source argument closely.</p>
+<table><thead><tr><th>Detail</th><th>Natural language</th><th>Controlled English</th></tr></thead>
+<tbody><tr><td>Base</td><td>Selected text, with its omissions and hints.</td><td>Same claims, scope and degree of detail, with a constrained phrasing.</td></tr>
+<tr><td>Expanded</td><td>Base prose plus editorial explanations.</td><td>Base controlled English plus the aligned statements of those same explanations.</td></tr></tbody></table>
+<p>Let <code>B</code> be the ordered base clauses. An insertion has its own stable address, two parallel wordings and an <code>after</code> address in <code>B</code>. After each base clause, emit its attached sentences in recorded order. No insertion replaces a word of a base clause. Erasing every inserted sentence, including its separating space, restores exactly the base reading in that language. Selecting a language before or after erasure gives the same result.</p>
+<p>Each added sentence is a proposed mathematical step, subject to the same evidence requirements as any other step. It may make an unstated dependency explicit. A search hint alone changes no logical goal. Distinguish both from a contextual placeholder that requires resolution before its proposition is known.</p>
+<p>For example, <a href="./#U03.X03">U03.X03</a> explains continuity of the difference at the application in <a href="./#U03.05">U03.05</a>. The expanded panes align the insertion directly. A base pane instead highlights the application. Neither base reading asserts continuity at the definition. Text flagged as a gap or sketch remains provisional even after expansion.</p>
 </section>
 <section id="grammar">
 <h2><span>02</span>Proof grammar</h2>
@@ -268,7 +279,7 @@ def ZeroBetween (a b : ℝ) : Prop :=
 </figure>
 <p>The order of the two conjuncts in the second branch follows <a href="./#U03.07">U03.07</a>. Reordering a conjunction requires an explicit conversion when an imported statement uses the reverse order. Define matching by bound-variable renaming, expansion of declared local definitions, function application reduction and normalization of the approved notation. Do not equate mathematically equivalent propositions by default.</p>
 <h3>Dependency contract</h3>
-<p>Give each dependency a source-qualified key, a typed signature, an ordered argument list, an evidence status and a reference to its origin. The worked Lean example explicitly declares the premise <code>zero_between : ZeroBetween a b</code> in its theorem signature. This is a separate modeling choice, independent of the words “By Lemma 3.3.7”. A search procedure that tries <code>zero_between g</code> must provide evidence for continuity and both signs to construct that particular proof term. Such intermediate search tasks belong to the attempted proof. They do not enter the logical goals of the annotated text. The local name <code>zero_between</code> is illustrative.</p>
+<p>Give each dependency a source-qualified key, a typed signature, an ordered argument list, an evidence status and a reference to its origin. For example, the dependency table could supply <code>zero_between : ZeroBetween a b</code>. This is a separate modeling choice, independent of the words “By Lemma 3.3.7”. A search procedure that tries <code>zero_between g</code> must provide evidence for continuity and both signs to construct that particular proof term. Such intermediate search tasks belong to the attempted proof. They do not enter the logical goals of the annotated text. The local name <code>zero_between</code> is illustrative.</p>
 <p>A source reference establishes provenance. To count as checked evidence it must resolve to a Lean declaration in a specified environment, a verified preceding proof or a stated parameter of the theorem. A proof with a parameter proves the conditional statement only. Record the Lean and Mathlib versions, imported modules and allowed axioms when checking. A complete translation requires a kernel-accepted term without placeholders, undeclared assumptions or remaining obligations.</p>
 </section>
 <section id="example">
@@ -285,31 +296,21 @@ Again, $g(a)&lt;0$ and $g(b)&gt;0$, and we apply Lemma 3.3.7 to find $c$.
 As before, if $g(c) = 0$, then $f(c) = y$.</code></pre></figure>
 <p>The compressed choice is outside the core grammar unless a contextual interpretation of the missing predicate is supplied. Preserve its span and leave the intended property of the point unresolved. In <a href="./#U03.06">U03.06</a> and <a href="./#U03.12">U03.12</a>, the proposition is <code>g c = 0 → f c = y</code>. It grants no fact <code>g c = 0</code> to the surrounding context. An explicit application to a proof of the antecedent would be a further operation.</p>
 <h3>Tracing the choice</h3>
-<p>In <a href="./#U03.05">U03.05</a> the author applies a lemma to obtain a point. The optional expansion shown at the top of this page makes the intended properties of that point explicit. Its sole logical obligation is <code>∃ c, c ∈ Set.Ioo a b ∧ g c = 0</code>. Erasing the prefix leaves <code>choose $c\in(a,b)$ such that $g(c)=0$.</code> One possible proof applies the separately supplied zero-finding lemma to the current <code>g</code>. Continuity is a prerequisite at the use of the lemma. In that attempted proof, <code>hg</code> is an extra Lean step derived from the given continuity of <code>f</code> and continuity of a constant using the branch-local definition. The two definitions at <a href="./#U03.02">U03.02</a> and <a href="./#U03.08">U03.08</a> reverse the order of subtraction. Each branch has its own <code>g</code> and its own witness. The sign hypotheses come from <a href="./#U03.03">U03.03</a> and <a href="./#U03.04">U03.04</a>. For the last line, the chosen point supplies membership directly. The remaining equation follows by unfolding <code>g</code> and applying the zero-difference rule.</p>
+<p>In <a href="./#U03.05">U03.05</a> the author applies a lemma to obtain a point. The optional expansion shown at the top of this page makes the intended properties of that point explicit. Its sole logical obligation is <code>∃ c, c ∈ Set.Ioo a b ∧ g c = 0</code>. Erasing the prefix leaves <code>choose $c\in(a,b)$ such that $g(c)=0$.</code> One possible proof applies the separately supplied zero-finding lemma to the current <code>g</code>. Continuity is a prerequisite at the use of the lemma. That prerequisite follows from the given continuity of <code>f</code> and continuity of a constant using the branch-local definition. The two definitions at <a href="./#U03.02">U03.02</a> and <a href="./#U03.08">U03.08</a> reverse the order of subtraction. Each branch has its own <code>g</code> and its own witness. The sign hypotheses come from <a href="./#U03.03">U03.03</a> and <a href="./#U03.04">U03.04</a>. For the last line, the chosen point supplies membership directly. The remaining equation follows by unfolding <code>g</code> and applying the zero-difference rule.</p>
 <figure>
-<figcaption>One possible Lean proof · conditional on the supplied lemma · uncompiled</figcaption>
-<pre><code>example (a b y : ℝ) (f : ℝ → ℝ)
-    (hf : ContinuousOn f (Set.Icc a b))
-    (endpoints : BetweenEnds y (f a) (f b))
-    (zero_between : ZeroBetween a b) :
-    ∃ c, c ∈ Set.Ioo a b ∧ f c = y := by
-  rcases endpoints with ⟨ha, hb⟩ | ⟨ha, hb⟩
-  · let g : ℝ → ℝ := fun x => f x - y
-    have hg : ContinuousOn g (Set.Icc a b) :=
-      hf.sub continuousOn_const
-    have h₁ : g a &lt; 0 := sub_neg.mpr ha
-    have h₂ : 0 &lt; g b := sub_pos.mpr hb
-    obtain ⟨c, hc, hz⟩ := zero_between g hg h₁ h₂
-    exact ⟨c, hc, sub_eq_zero.mp hz⟩
-  · let g : ℝ → ℝ := fun x => y - f x
-    have hg : ContinuousOn g (Set.Icc a b) :=
-      continuousOn_const.sub hf
-    have h₁ : g a &lt; 0 := sub_neg.mpr ha
-    have h₂ : 0 &lt; g b := sub_pos.mpr hb
-    obtain ⟨c, hc, hz⟩ := zero_between g hg h₁ h₂
-    exact ⟨c, hc, (sub_eq_zero.mp hz).symm⟩</code></pre>
+<figcaption>Scoped meanings and remaining work in the first branch</figcaption>
+<pre><code>U03.01    Assume f a &lt; y ∧ y &lt; f b in this case.
+U03.02    Bind g(x) := f(x) − y locally.
+U03.03    Goal g a &lt; 0.
+U03.04    Goal 0 &lt; g b.
+U03.05    Find c. The intended predicate is implicit.
+U03.X05   Expanded target ∃ c, c ∈ Set.Ioo a b ∧ g c = 0.
+U03.06    Goal g c = 0 → f c = y.
+U03.X07   Use the witness with its interval membership.</code></pre>
 </figure>
-<p>In <a href="./#U03.11">U03.11</a>, the same lemma is available but the locally bound <code>g</code> has changed. Its zero gives <code>y = f c</code>. The illustrative symmetry step spells out the inference behind <a href="./#U03.12">U03.12</a> because the target asks for <code>f c = y</code>.</p>
+<p>In <a href="./#U03.11">U03.11</a>, the same lemma is available but the locally bound <code>g</code> has changed. Its zero gives <code>y = f c</code>. The expanded argument at <a href="./#U03.X12">U03.X12</a> explains how this yields the requested equality. Both cases must establish the same existential conclusion.</p>
+<h3>A future Lean view</h3>
+<p>A future view should translate controlled English literally and deterministically into HumanProof-style declarative steps. Each step should retain its source address and local scope. Where automation fails, the corresponding obligations must remain open. No author should fill them in by hand for display. This is a design constraint for a future translator. The present reader has no proof engine.</p>
 </section>
 <section id="errors">
 <h2><span>08</span>Diagnostics and limits</h2>
