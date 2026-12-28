@@ -53,11 +53,12 @@ const LeanPane = (() => {
     check(rows.every(row=>row.lines.length),'An expected Picard clause is missing.');
     return rows;
   }
-  function prepare(doc,map,code,id='U03'){
-    const spec=sources[id];
+  function prepare(doc,map,code,id='U03',edition=null){
+    const spec=edition||sources[id];
     check(spec&&(spec.partial||map?.lean===spec.file)&&typeof code==='string'&&code.length&&map.code===code,
       'The Lean file differs from its alignment. Reload after regenerating the translation.');
-    if(!spec.partial)check(Array.isArray(map.rows)&&map.rows.length===doc.steps.length,'The alignment has a different number of clauses.');
+    const steps=spec.base?doc.steps.filter(s=>!s.after):doc.steps;
+    if(!spec.partial)check(Array.isArray(map.rows)&&map.rows.length===steps.length,'The alignment has a different number of clauses.');
     const lines=code.split('\n'),starts=[0];
     for(let i=1;i<lines.length;i++)starts.push(starts[i-1]+lines[i-1].length+1);
     const byId=new Map(),parts=lines.map(()=>[]),notes=new Map();
@@ -65,7 +66,7 @@ const LeanPane = (() => {
     for(const row of rows){
       const step=doc.byId.get(row.id);
       check(step&&!byId.has(row.id)&&step.text===row.text&&step.cnl===row.cnl&&
-        (spec.partial||doc.steps[byId.size]===step&&step.section===row.section&&(step.after??null)===(row.after??null)),
+        (spec.partial||steps[byId.size]===step&&step.section===row.section&&(step.after??null)===(row.after??null)),
         'The alignment is out of date for this reading.');
       check((spec.partial||row.verified===true)&&Array.isArray(row.lines)&&Array.isArray(row.ranges),
         'The alignment contains an unverified clause.');
@@ -95,6 +96,12 @@ const LeanPane = (() => {
       });
     });
     return {status:'ready',code,byId,fragments,notes,...spec};
+  }
+  function fromEdition(doc,map,id){
+    const file=map.basis+'.lean',label=(map.basis==='base'?'Base':'Expanded')+' · '+(map.check?.compiled?map.check.goals+' open goals':'unchecked draft');
+    try{
+      return prepare(doc,{...map,lean:file},map.code,id,{file,label,base:map.basis==='base',edition:true});
+    }catch(error){return {status:'error',reason:error.message};}
   }
   async function load(doc,offline,id='U03'){
     const mapPath='experiments/'+sources[id].map,filePath='experiments/'+sources[id].file;
@@ -157,7 +164,7 @@ const LeanPane = (() => {
   }
   function describe(state,step){
     if(state?.status!=='ready')return '';
-    if(!step)return state.partial?'Only five equalities are linked. The 18 conditions and conclusion are open.':file+' · Gray text is generated scaffolding.';
+    if(!step)return state.edition?state.label+' · Generated from typed controlled sentences':state.partial?'Only five equalities are linked. The 18 conditions and conclusion are open.':file+' · Gray text is generated scaffolding.';
     const row=state.byId.get(step.id);
     if(!row?.ranges.length)return step.id+' · No Human Lean emitted for this clause.';
     const numbers=[...new Set(row.lines)].sort((a,b)=>a-b);
@@ -165,6 +172,6 @@ const LeanPane = (() => {
       (row.section==='commentary'?' · Verbatim Hint · no change to goals':'')+
       (row.holes?.length?' · '+row.holes.length+' unresolved '+(row.holes.length===1?'slot':'slots'):'');
   }
-  return {file,label,sources,unavailable,prepare,load,render,describe};
+  return {file,label,sources,unavailable,prepare,load,render,describe,fromEdition};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=LeanPane;

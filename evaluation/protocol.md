@@ -1,0 +1,14 @@
+# What gets counted
+
+The frozen split uses whole documents. Both the base and expanded reading must pass for a document to pass. The author record is the source of the alignment. Editorial expansions appear only in the expanded input. The baseline had already been exposed to all sources, so the scores measure subsequent changes on fixed folds.
+
+There are two distinct input tracks.
+
+1. **Existing controlled text.** Use the exact pre-split controlled reading with its original vocabulary. Count complete clause parses, full-program generation and any deferred omissions separately. No curated mathematical annotations enter this track. A single missing operation prevents complete automatic coverage.
+2. **Typed controlled text.** A person or an agent translates the mathematics into explicit terms and binders, under the same atom locators. The resulting self-contained CNL document is an input to the compiler. This is a new authored reading. It is not evidence that the earlier English can be translated unaided. No theorem ID, atom index, expected Lean, proof-specific solver or phrase table is available to the compiler.
+
+Freeze the compiler before opening the next fold. Record the original-text score on that fold before repairing it. The typed track uses the same fixed grammar, with separately identified authoring and repair steps. Retain the first held-out score even when a later repair succeeds. All post-test work is labeled as remediation.
+
+A successful native draft has no errors other than deferred goals. A separate command elaborates the same argument in a temporary state, records the goals, checks their ordered displays against the native run and registers no theorem for the incomplete proof. Count this as a successful compilation only when the companion has no errors and agrees with the native result. Count a completed proof only if the unmodified theorem also checks without obligations. A type-correct proposition can be wrong or model the wrong mathematics. Model caveats and source errors require human review.
+
+The public tables contain counts and digests. Source text and the joined readers for rights-restricted works stay in the local bundle. The local bundle also contains controlled input files, generated programs, spans and full logs.

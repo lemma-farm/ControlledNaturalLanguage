@@ -1,0 +1,421 @@
+{
+  "stage": "development",
+  "track": "original controlled text",
+  "total": {
+    "documents": 17,
+    "readings": 34,
+    "generated": 0,
+    "fullyEmitted": 0,
+    "bothEmitted": 0
+  },
+  "documents": {
+    "U05": {
+      "base": {
+        "clauses": 59,
+        "parsed": 10,
+        "contextual": 0,
+        "rejected": 49,
+        "digest": "039cb69fc86489c4f8abc41c3407a97b367422e7d6e4d2f81e128b9aa323c000",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "P01",
+        "diagnostic": "Grammar"
+      },
+      "expanded": {
+        "clauses": 71,
+        "parsed": 11,
+        "contextual": 0,
+        "rejected": 60,
+        "digest": "1ef3e491e8e814e95e5d818f7597dc1dcc7c7a848c4f83e2f535d7a812856495",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "P01",
+        "diagnostic": "Grammar"
+      }
+    },
+    "U10": {
+      "base": {
+        "clauses": 93,
+        "parsed": 29,
+        "contextual": 1,
+        "rejected": 63,
+        "digest": "a6ac2d33f274175225c2efb558009eb9245bb671378f6a3c868820dfba1fc9a5",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "Grammar"
+      },
+      "expanded": {
+        "clauses": 109,
+        "parsed": 29,
+        "contextual": 1,
+        "rejected": 79,
+        "digest": "a6122ea8dd85126de9212c35d21746c1b7f96df3f560c066bca379811dbf72e8",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "Grammar"
+      }
+    },
+    "U06": {
+      "base": {
+        "clauses": 58,
+        "parsed": 1,
+        "contextual": 0,
+        "rejected": 57,
+        "digest": "91dffae7c5c941ef6642d0ca14ffa69313db39633fe801d508dce4cf92997e8b",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "P01",
+        "diagnostic": "Grammar"
+      },
+      "expanded": {
+        "clauses": 69,
+        "parsed": 1,
+        "contextual": 0,
+        "rejected": 68,
+        "digest": "8c9d7267af1e9d6c3441535ec0779d5d92a7592a76eacfc7b2da4d22245596dc",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "P01",
+        "diagnostic": "Grammar"
+      }
+    },
+    "U07": {
+      "base": {
+        "clauses": 39,
+        "parsed": 1,
+        "contextual": 1,
+        "rejected": 37,
+        "digest": "9bcbb0ad42190dba1382fd5f98e910d16288d3180593a7d3bda1bff495f6dea9",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "P01",
+        "diagnostic": "Grammar"
+      },
+      "expanded": {
+        "clauses": 50,
+        "parsed": 1,
+        "contextual": 1,
+        "rejected": 48,
+        "digest": "2aad0579e7dec6d60da943c48c50e9c421e33ac6edf0165251778f1d04034a99",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "P01",
+        "diagnostic": "Grammar"
+      }
+    },
+    "U17": {
+      "base": {
+        "clauses": 148,
+        "parsed": 8,
+        "contextual": 0,
+        "rejected": 140,
+        "digest": "eaf0c3745a87ad95953da834dc28c1d107ea0de1962d79ff9baa70a7041df2c8",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "Grammar"
+      },
+      "expanded": {
+        "clauses": 181,
+        "parsed": 8,
+        "contextual": 0,
+        "rejected": 173,
+        "digest": "3cdd78f4e2dad5f20eced9d2e9d1f504d024f1a759be3b26a3feb12e13ad8eac",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "Grammar"
+      }
+    },
+    "U01": {
+      "base": {
+        "clauses": 34,
+        "parsed": 19,
+        "contextual": 1,
+        "rejected": 14,
+        "digest": "27dc2cf16b46c490e3b3247b6e20402b75f72ef6c8a174c700871040d1284aa6",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "P01",
+        "diagnostic": "Grammar"
+      },
+      "expanded": {
+        "clauses": 43,
+        "parsed": 27,
+        "contextual": 2,
+        "rejected": 14,
+        "digest": "f0c76eae405ac7cf6c42f1d36b45e3980ed0c562c139fccbf1ce236c5da283db",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "P01",
+        "diagnostic": "Grammar"
+      }
+    },
+    "G09": {
+      "base": {
+        "clauses": 107,
+        "parsed": 2,
+        "contextual": 0,
+        "rejected": 105,
+        "digest": "5207c1897dad6c2e890c5d510d09edbf6233890d57dc302bdbd8cd744106ee37",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "Grammar"
+      },
+      "expanded": {
+        "clauses": 122,
+        "parsed": 2,
+        "contextual": 0,
+        "rejected": 120,
+        "digest": "e2e41efb2b24d2918f6ad64bd8e095ebb2305aac01254e254727e7edf1e9a1ee",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "Grammar"
+      }
+    },
+    "G05": {
+      "base": {
+        "clauses": 57,
+        "parsed": 9,
+        "contextual": 0,
+        "rejected": 48,
+        "digest": "f0bdd2360c6df2bda2634334b7590e1c06934245f58ecf65205eb1749d892ec7",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "Grammar"
+      },
+      "expanded": {
+        "clauses": 79,
+        "parsed": 9,
+        "contextual": 0,
+        "rejected": 70,
+        "digest": "28aaf3770dd295543bec879846e258cf18f98919d7e55b4ee28d4cc7b2c612f6",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "Grammar"
+      }
+    },
+    "G02": {
+      "base": {
+        "clauses": 22,
+        "parsed": 2,
+        "contextual": 0,
+        "rejected": 20,
+        "digest": "95ff5d8a1b034e8f67d71ea50c57beff1313d8355c53a05775297facc6f59a04",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "Grammar"
+      },
+      "expanded": {
+        "clauses": 32,
+        "parsed": 2,
+        "contextual": 0,
+        "rejected": 30,
+        "digest": "9a0b719259d1a2192ebc0bf735dd059ace82a3afb62a517f119dca9085ae0007",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "Grammar"
+      }
+    },
+    "G01": {
+      "base": {
+        "clauses": 21,
+        "parsed": 6,
+        "contextual": 0,
+        "rejected": 15,
+        "digest": "1e936462d5020796e7bdd8ac56c5d26c18d2f1d9baf94781427a40dc5c36b107",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T02",
+        "diagnostic": "Grammar"
+      },
+      "expanded": {
+        "clauses": 28,
+        "parsed": 6,
+        "contextual": 0,
+        "rejected": 22,
+        "digest": "279e9db50a0f1eee4d46fc653e83bf0a17ff4e1b7ac85619b12221369dc64659",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T02",
+        "diagnostic": "Grammar"
+      }
+    },
+    "G08": {
+      "base": {
+        "clauses": 119,
+        "parsed": 7,
+        "contextual": 1,
+        "rejected": 111,
+        "digest": "881c833c696591e3f4465a865a2e1dd32dfc9b5fef579973de3644e63592db56",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "Grammar"
+      },
+      "expanded": {
+        "clauses": 146,
+        "parsed": 7,
+        "contextual": 1,
+        "rejected": 138,
+        "digest": "3afa51eaf05b9f45ac92579cf36080f20dbbb86629d186ff64a0687a252a95bb",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "Grammar"
+      }
+    },
+    "G16": {
+      "base": {
+        "clauses": 177,
+        "parsed": 18,
+        "contextual": 0,
+        "rejected": 159,
+        "digest": "035f06826e397b50b8d1de06ee98b9f058b2ebc954b22d6d25cd730094874e75",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "TypeMismatch"
+      },
+      "expanded": {
+        "clauses": 202,
+        "parsed": 20,
+        "contextual": 0,
+        "rejected": 182,
+        "digest": "2e3e06256e1e0d77379908f993747912f0ce612d77b9fe887c78fc2e9ec657e7",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "TypeMismatch"
+      }
+    },
+    "R08": {
+      "base": {
+        "clauses": 80,
+        "parsed": 2,
+        "contextual": 0,
+        "rejected": 78,
+        "digest": "929ec783993d4277fd637a1fd14ccc17760aa06fbd9697fa6c9948adbb320f9d",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "Grammar"
+      },
+      "expanded": {
+        "clauses": 91,
+        "parsed": 2,
+        "contextual": 0,
+        "rejected": 89,
+        "digest": "6015d387f83debf6427124107186f14b79b715b8def4ec7af224526360e6ca0d",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "Grammar"
+      }
+    },
+    "R13": {
+      "base": {
+        "clauses": 224,
+        "parsed": 2,
+        "contextual": 0,
+        "rejected": 222,
+        "digest": "ea625c2c5336080d950becccc645488d0ab9cf49b02a268f8d83e6df872ddfa8",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "Grammar"
+      },
+      "expanded": {
+        "clauses": 236,
+        "parsed": 2,
+        "contextual": 0,
+        "rejected": 234,
+        "digest": "7cb92d636ea08d3ebb2f9f5ba647c934774b6007cb8cf59ce70f3db9c27c5f7e",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T01",
+        "diagnostic": "Grammar"
+      }
+    },
+    "R12": {
+      "base": {
+        "clauses": 75,
+        "parsed": 12,
+        "contextual": 0,
+        "rejected": 63,
+        "digest": "e68a2e964081b91df500f180961d25059eca5021789087440c38eb526d8cf1cd",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "02",
+        "diagnostic": "Grammar"
+      },
+      "expanded": {
+        "clauses": 87,
+        "parsed": 12,
+        "contextual": 0,
+        "rejected": 75,
+        "digest": "b36e1602094948716685a0b5e14d852bc7014bb078e23c48dd7a2a805847f99f",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "02",
+        "diagnostic": "Grammar"
+      }
+    },
+    "R04": {
+      "base": {
+        "clauses": 40,
+        "parsed": 4,
+        "contextual": 0,
+        "rejected": 36,
+        "digest": "ba8fc60677e86b34ef71ee67b1677aa258fbc8de0e666e3b87ee0dfd32d43416",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T02",
+        "diagnostic": "Grammar"
+      },
+      "expanded": {
+        "clauses": 51,
+        "parsed": 4,
+        "contextual": 0,
+        "rejected": 47,
+        "digest": "1854d9c72df3e95dd5e8ab222589b6952023c3d959ba5915e93ed4634ecd22bd",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "T02",
+        "diagnostic": "Grammar"
+      }
+    },
+    "R09": {
+      "base": {
+        "clauses": 98,
+        "parsed": 2,
+        "contextual": 0,
+        "rejected": 96,
+        "digest": "d0f6c1af364a38fb7135ce2a8e4762712fb3b2ae4c3f0f1d424bf46ff6cad568",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "01",
+        "diagnostic": "TypeMismatch"
+      },
+      "expanded": {
+        "clauses": 111,
+        "parsed": 2,
+        "contextual": 0,
+        "rejected": 109,
+        "digest": "f0b0fddf6cc23cfb624c02ce2dd4b68bb9bac5909476c9678d348e67a1b70e1a",
+        "generated": false,
+        "complete": false,
+        "firstRejection": "01",
+        "diagnostic": "TypeMismatch"
+      }
+    }
+  }
+}

@@ -15,5 +15,6 @@ data['experiments/picard/Picard.lean']=(root/'experiments/picard/Picard.lean').r
 (root/'.local/records.js').write_text('globalThis.localRecords='+json.dumps(data,ensure_ascii=True,separators=(',',':'))+';\n')
 html=(root/'index.html').read_text().replace('<head>','<head>\n<script src=".local/records.js"></script>',1)
 html=html.replace('Controlled Natural Language · Proof reader','Private source review · Controlled Natural Language')
+if (root/'.local/editions.js').exists():html=html.replace('</head>','<script src=".local/editions.js"></script>\n</head>')
 (root/'Local-reader.html').write_text(html)
 print('Wrote private Local-reader.html and .local/records.js for',len(index),'selections.')

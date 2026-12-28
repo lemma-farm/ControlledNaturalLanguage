@@ -1,0 +1,222 @@
+{
+  "syntheticOnly": true,
+  "batch": [
+    {
+      "file": "Bad.lean",
+      "sha256": "588e33233fb90dfeb343c2928a1d5f09042d1c4535b7faa7d16957d789189e9f",
+      "status": "invalid",
+      "goals": null,
+      "errors": [
+        "Type mismatch\n  True.intro\nhas type\n  True\nof sort `Prop` but is expected to have type\n  ℕ\nof sort `Type`",
+        "Type mismatch\n  False\nhas type\n  Prop\nbut is expected to have type\n  ℕ"
+      ]
+    },
+    {
+      "file": "Closed.lean",
+      "sha256": "e3b98b9b5a239a43f672c12591225f9a4c847b3a79db7bf21b456c52ba802c97",
+      "status": "closed",
+      "goals": [],
+      "errors": []
+    },
+    {
+      "file": "Open.lean",
+      "sha256": "e1a34456e2fd5c953873cdf8ae207c2b807402abd215d1f3319af1186df2f783",
+      "status": "open",
+      "goals": [
+        {
+          "context": [
+            {
+              "name": "a",
+              "type": "ℝ",
+              "value": null
+            },
+            {
+              "name": "h",
+              "type": "a > 0",
+              "value": null
+            },
+            {
+              "name": "b",
+              "type": "ℝ",
+              "value": "a + 1"
+            }
+          ],
+          "display": "case obligation.intermediate\na : ℝ\nh : a > 0\nb : ℝ := a + 1\n⊢ b ≤ 4",
+          "origin": "tactic",
+          "range": {
+            "end": {
+              "column": 29,
+              "line": 16
+            },
+            "start": {
+              "column": 4,
+              "line": 16
+            }
+          },
+          "tag": "obligation.intermediate",
+          "target": "b ≤ 4"
+        },
+        {
+          "context": [
+            {
+              "name": "a",
+              "type": "ℝ",
+              "value": null
+            },
+            {
+              "name": "h",
+              "type": "a > 0",
+              "value": null
+            },
+            {
+              "name": "b",
+              "type": "ℝ",
+              "value": "a + 1"
+            },
+            {
+              "name": "intermediate",
+              "type": "b ≤ 4",
+              "value": null
+            }
+          ],
+          "display": "case obligation.conclusion\na : ℝ\nh : a > 0\nb : ℝ := a + 1\nintermediate : b ≤ 4\n⊢ a ≤ 3",
+          "origin": "tactic",
+          "range": {
+            "end": {
+              "column": 12,
+              "line": 17
+            },
+            "start": {
+              "column": 4,
+              "line": 17
+            }
+          },
+          "tag": "obligation.conclusion",
+          "target": "a ≤ 3"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "Negation.lean",
+      "sha256": "e9b984c4cf2d7e1816a93429511749197aedcdc449b0c2df49963ca33e171544",
+      "status": "open",
+      "goals": [
+        {
+          "context": [
+            {
+              "name": "P",
+              "type": "Prop",
+              "value": null
+            },
+            {
+              "name": "Q",
+              "type": "Prop",
+              "value": null
+            },
+            {
+              "name": "hp",
+              "type": "P",
+              "value": null
+            }
+          ],
+          "display": "case obligation.step_1\nP Q : Prop\nhp : P\n⊢ ¬P",
+          "origin": "tactic",
+          "range": {
+            "end": {
+              "column": 23,
+              "line": 11
+            },
+            "start": {
+              "column": 6,
+              "line": 11
+            }
+          },
+          "tag": "obligation.step_1",
+          "target": "¬P"
+        },
+        {
+          "context": [
+            {
+              "name": "P",
+              "type": "Prop",
+              "value": null
+            },
+            {
+              "name": "Q",
+              "type": "Prop",
+              "value": null
+            },
+            {
+              "name": "hp",
+              "type": "P",
+              "value": null
+            },
+            {
+              "name": "step_1",
+              "type": "¬P",
+              "value": null
+            }
+          ],
+          "display": "case obligation.conclusion\nP Q : Prop\nhp : P\nstep_1 : ¬P\n⊢ Q",
+          "origin": "tactic",
+          "range": {
+            "end": {
+              "column": 14,
+              "line": 12
+            },
+            "start": {
+              "column": 6,
+              "line": 12
+            }
+          },
+          "tag": "obligation.conclusion",
+          "target": "Q"
+        },
+        {
+          "context": [
+            {
+              "name": "P",
+              "type": "Prop",
+              "value": null
+            },
+            {
+              "name": "Q",
+              "type": "Prop",
+              "value": null
+            },
+            {
+              "name": "hp",
+              "type": "P",
+              "value": null
+            },
+            {
+              "name": "nestedProof",
+              "type": "Q",
+              "value": null
+            }
+          ],
+          "display": "case obligation.conclusion\nP Q : Prop\nhp : P\nnestedProof : Q\n⊢ Q",
+          "origin": "tactic",
+          "range": {
+            "end": {
+              "column": 12,
+              "line": 13
+            },
+            "start": {
+              "column": 4,
+              "line": 13
+            }
+          },
+          "tag": "obligation.conclusion",
+          "target": "Q"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "guardRejections": 7,
+  "standaloneMatchesBatch": true,
+  "standaloneDraftExit": 1,
+  "standaloneCompanionExit": 0
+}

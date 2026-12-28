@@ -3,7 +3,12 @@ const $ = id => document.getElementById(id);
 const levels = {U:'Undergraduate', G:'Graduate', R:'Research'};
 const kinds = {source:'Source text', reconstruction:'Independent reconstruction', adaptation:'Adaptation', sketch:'Proof sketch'};
 const modes={...Alignment.modes,lean:{title:'Human Lean',field:'lean',expanded:true}};
-let leanReading=null;
+let leanReading=null,editions={},edition=null;
+function basis(){
+ const paired=views.find(v=>v!=='lean');
+ return !paired||Alignment.modes[paired]?.expanded?'expanded':'base';
+}
+function typedReading(){return edition?.[basis()]}
 const isLean=i=>views[i]==='lean';
 function permalink(atom){
   const u=new URL(location.href);
@@ -15,6 +20,10 @@ function rememberView(){
   history.replaceState(null,'',permalink(proof.steps[selected]?.id));
 }
 function ensureLean(){
+  if(edition){
+    leanReading=LeanPane.fromEdition(proof,typedReading(),entry.id);
+    return;
+  }
   if(leanReading)return;
   if(!Object.hasOwn(LeanPane.sources,entry.id)){
     leanReading={status:'unavailable',reason:LeanPane.unavailable};return;
@@ -38,7 +47,7 @@ function ensureLean(){
         });
         if(present)reveal(i,present.index);
       }
-      if(selected>=0)reveal(i,selected);
+      if(selected>=0){reveal(i,selected);if(edition)reveal(1-i,selected);}
     }
   });
 }
@@ -122,16 +131,25 @@ function meta(){
     el.innerHTML='<b>Human Lean</b>'+(x.id==='U03'?'<a href="roundtrip.html" class="roundtrip">Round trip ↗</a>':'')+[...links,['README.md','Reproduce checks']].map(([f,label])=>ext(base+f,label)).join('');
     $('meta').append(el);
   }
+  if(edition){
+    const wrap=document.createElement('div');wrap.className='lean-links';
+    const button=document.createElement('button');button.type='button';button.className='edition-switch';
+    button.textContent='Open typed CNL and Human Lean';
+    button.onclick=()=>{switchView(0,'cnl');switchView(1,'lean');};
+    const note=document.createElement('span');note.textContent=' · '+edition.base.stage+' · manually annotated formulas';
+    wrap.append(button,note);$('meta').append(wrap);
+  }
   $('about').onclick=()=>$('info').showModal();
   $('details').innerHTML='<h2>'+x.id+' · '+escapeHTML(x.title)+'</h2><p>'+escapeHTML(x.author+' · '+x.source)+'</p><p>'+escapeHTML(pageLabel(x)+' · '+x.section)+'</p><p>'+ext(x.url,'Original PDF')+(proof.tex?'　'+ext(proof.tex,'Author’s TeX'):'')+'</p><h3>Statement</h3><p>'+typeset(x.statement)+'</p><h3>What to tag</h3><p>'+escapeHTML(x.tag)+'</p><h3>'+kinds[proof.kind]+'</h3><p>'+escapeHTML(proof.credit).replace(/https:\/\/creativecommons.org\/licenses\/[\w./-]+/g,url=>ext(url,'License'))+'</p><h3>Imported results and prerequisites</h3><ul>'+proof.imports.map(t=>'<li>'+typeset(t)+'</li>').join('')+'</ul><p class="fine">Lengths count inclusive printed pages, including supporting results. Controlled English is manually aligned. Expanded views add editorial reasoning in green. The grammar covers a subset of the corpus. Dotted underlines identify draft clauses. Only linked Lean examples have separate test results.</p>';
   document.title=x.id+' · '+x.title+' — Controlled Natural Language';
 }
-const expanded=i=>isLean(i)?entry.id==='U03':Boolean(modes[views[i]].expanded);
+const expanded=i=>isLean(i)?(edition?basis()==='expanded':entry.id==='U03'):Boolean(modes[views[i]].expanded);
 const visibleSteps=()=>Alignment.project(proof,expanded(0)||expanded(1)?'expanded':'text');
-const corresponding=(i,k)=>isLean(i)?k:Alignment.counterpart(proof,k,views[i]);
+const corresponding=(i,k)=>isLean(i)?(edition&&basis()==='base'?Alignment.counterpart(proof,k,'cnl'):k):Alignment.counterpart(proof,k,views[i]);
 const units=i=>[...$('paper'+i).querySelectorAll('.unit')];
 function item(i,k){
   const paper=$('paper'+i);
+  if(isLean(i)&&edition)k=corresponding(i,k);
   if(!isLean(i))return paper.querySelector('[data-i="'+corresponding(i,k)+'"]');
   // A branch guard can occur both in the theorem and at the branch itself.
   // Prefer a clause's own command to a shared occurrence in the declaration.
@@ -178,6 +196,10 @@ function pane(i){
     if(s.sourceHeading)text='<b class="source-heading">'+escapeHTML(s.sourceHeading)+'</b> '+text;
     if(s.figure&&/^figures\/[A-Za-z0-9._-]+\.png$/.test(s.figure))
       text='<img class="illustration" src="'+(localRecord?'.local/':'')+s.figure+'" alt="'+escapeHTML(s.alt||'Source figure')+'">'+text;
+    if(key==='cnl'&&views.includes('lean')&&edition){
+      const formal=typedReading().rows.find(r=>r.id===s.id);
+      if(formal?.formal.length)text+='<span class="typed-cnl">'+formal.formal.map(c=>escapeHTML(c)).join('<br>')+'</span>';
+    }
     return '<span class="unit'+kind+'"'+draft+' data-i="'+s.index+'" data-op="'+escapeHTML(s.op)+'" data-atom="'+entry.id+'.'+s.id+'" data-sentence="'+(s.sentence||s.id)+'"'+extra+'>'+text+'</span>';
   }
   const paragraphs=rows=>rows.map((s,n)=>(n?s.breakBefore?'</p><p>':' ':'')+unit(s)).join('');
@@ -292,8 +314,11 @@ function switchView(i,key){
     history.replaceState(null,'','#'+entry.id+'.'+proof.steps[selected].id);
   }
   rememberView();
-  pane(i);highlight();scrollToAnchor(i,pos);
-  if(selected>=0)reveal(i,selected);
+  if(edition){
+    leanReading=null;pane(0);pane(1);
+  }else pane(i);
+  highlight();scrollToAnchor(i,pos);
+  if(selected>=0){reveal(i,selected);if(edition)reveal(1-i,selected);}
 }
 function highlight(){
   const k=hover>=0?hover:selected;
@@ -350,6 +375,14 @@ function highlight(){
   const context=active.after?'Insertion after <a href="#'+entry.id+'.'+active.after+'">'+entry.id+'.'+active.after+'</a>':/^[NTE]/.test(active.id)?'Statement':'Proof · S'+(active.sentence||active.id);
   const expansion=links.length?'<div class="hint"><b>Inspect insertions</b> '+links.map(t=>'<a href="#'+entry.id+'.'+t.id+'">'+t.id+' '+escapeHTML(t.op)+'</a>').join(' · ')+'</div>':active.expansion?'<div class="hint"><b>Optional expansion</b> '+typeset(active.expansion)+'</div>':'';
   $('inspector').innerHTML='<div class="inspecthead"><b>'+id+'</b><strong>'+escapeHTML(active.op)+'</strong><span>'+context+'</span>'+ParsePanel.status(active,expanded(0)||expanded(1))+(active.page?' <span>PDF '+escapeHTML(active.pdfPage||active.page)+'</span>':'')+'<span class="spacer"></span><a href="'+escapeHTML(permalink(active.id))+'">Permalink</a></div><div class="parallel"><div><small>'+(active.after?'Editorial insertion':kinds[proof.kind])+'</small>'+typeset(active.text)+'</div><div><small>'+(ParsePanel.result(active,expanded(0)||expanded(1)?'expandedCnl':'cnl')?.status==='unsupported'?'Draft · unsupported':'Controlled English')+'</small>'+typeset(active.cnl)+'</div></div>'+hint+expansion;
+  if(edition&&active){
+    const record=typedReading().rows.find(r=>r.id===active.id);
+    if(record?.formal.length){
+      const note=document.createElement('div');note.className='hint formal-note';
+      const command=document.createElement('code');command.textContent=record.formal.join(' ');
+      note.append('Typed CNL · ',command);$('inspector').append(note);
+    }
+  }
 }
 function showAtoms(on){
   $('atoms').checked=on;
@@ -413,6 +446,7 @@ async function route(){
     const directory=privateFile?'.local/proofs/':fallbackMode&&x.archivedFallback?'fallbacks/':'proofs/';
     const data=await Promise.all([json(directory+x.id+'.json'),json('definitions/'+x.id+'.json')]);
     if(current!==request)return;
+    edition=(!fallbackMode&&data[0].kind==='source')?editions[x.id]:null;
     entry=x;localRecord=privateFile;leanReading=null;proof=Alignment.prepare(data[0]);defs=data[1];hover=selected=-1;
     ParsePanel.load(proof,defs,vocab);
     meta();list();dictionary();
@@ -434,7 +468,11 @@ async function route(){
 async function start(){
   ParsePanel.start();
   [catalog,vocab,sources]=await Promise.all([json('catalog.json'),json('vocabulary.json'),json('sources.json')]);
-  if(privateMode)localIndex=await json('.local/index.json');
+  if(privateMode){
+    localIndex=await json('.local/index.json');
+    if(offline)editions=globalThis.formalEditions||{};
+    else if(params.has('formal'))editions=await json('.local/editions.json');
+  }
   transcriptions=catalog.filter(x=>fallbackMode?x.authorText&&!x.archivedFallback:x.authorText||localIndex[x.id]?.aligned).map(x=>x.id);
   for(const t of [...new Set(catalog.map(x=>x.topic))].sort())$('topic').add(new Option(t,t));
   const controls=['search','level','length','topic','pilots'];

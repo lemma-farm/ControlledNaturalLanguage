@@ -5,3 +5,19 @@ The fixed [manifest](split.json) was supplied by the coordinator. Run `node eval
 The team had inspected all 50 sources and their parser results before randomization. U03 and U08 had dedicated experiments. These exposures preclude a claim of historically unseen data. All baseline work is retained. The prospective protocol separates new work by document and freezes code before each new fold is opened.
 
 Build on the 17 development items. Record the initial validation results on the next 17 before improving the mapping. Freeze the resulting version before a single first test on the last 16. Keep that score unchanged and report subsequent repairs separately. Text alignment, translation, Lean elaboration with open obligations, compilation of the gap-registering build and proof completion are separate outcomes. No result from earlier pilots counts as a new measured result.
+
+## Reproduction
+
+Read the [scoring protocol](protocol.md), [authoring grammar](authoring.md) and [Lean build instructions](lean/README.md). The web report is [here](https://lemma-farm.github.io/ControlledNaturalLanguage/evaluation/). To run a self-contained example at the project root, use Node.js.
+
+```sh
+node evaluation/freeze.cjs
+node evaluation/test.cjs
+node evaluation/language.cjs evaluation/example.cnl
+```
+
+The parser reads only the text of the controlled document. The emitter receives a typed syntax tree. A sentence may state a target, fix variables, introduce hypotheses or name definitions. Universal quantification, existential quantification and conditionals are recursive. Inside a scoped claim the next steps address that claim, and the final conclusion is a request to discharge the goal. The formula sublanguage uses Lean notation. Its syntax and types receive their definitive checks in Lean. In particular, changing a number, term, variable or relation changes the generated code. Unknown operations fail explicitly.
+
+For local source editions, `node evaluation/build.cjs U01` joins the manually annotated controlled clauses to their existing locations, renders two standalone controlled documents, reparses each one and checks that compilation is unchanged. The generator produces corresponding Lean and JSON maps under the ignored `.local/runs/development/U01` folder. The standalone command `node evaluation/language.cjs .local/runs/development/U01/base.cnl` reproduces the base output without access to any author record, address or previous output.
+
+The private reader uses `node evaluation/pack.cjs U01` to prepare an offline edition. It displays the typed reading alongside the editorial CNL when Human Lean is paired with a controlled reading. Pick the expanded reading to include the insertions. The underlying sources and the two independently generated programs stay separate.

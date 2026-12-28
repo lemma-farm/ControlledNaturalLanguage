@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Translation evaluation · Controlled Natural Language</title>
+<style>
+*{box-sizing:border-box}body{max-width:980px;margin:0 auto;padding:30px 5% 90px;background:#faf9f5;color:#182f33;font:17px/1.6 system-ui}a{color:#145e57;text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px}h1,h2{font-family:Georgia,serif;line-height:1.13;font-weight:450}h1{font-size:clamp(36px,6vw,57px);letter-spacing:-.03em}h2{font-size:30px;margin:37px 0 15px}p{max-width:78ch}section{border-top:1px solid #c8d6d2;margin-top:30px}.key{color:#16685f;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}table{width:100%;text-align:left;border-collapse:collapse;font:15px/1.5 system-ui}td,th{border-bottom:1px solid #d6dfdb;padding:10px 6px;vertical-align:top}code,pre{font:14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}pre{background:#edf3ef;padding:18px}summary{cursor:pointer;color:#115e55}small{color:#536766} .scroll{overflow:auto}
+</style></head>
+<body><nav><a href="../">Proof reader</a><a href="../controlled-english.html#implementation">Specification</a><a href="../grammar/">Grammar inventory</a><a href="https://github.com/lemma-farm/ControlledNaturalLanguage/tree/main/evaluation">Code and instructions</a></nav>
+<h1>From controlled text to Human Lean</h1>
+<p class="key">Prospective evaluation · 50 proofs</p>
+<p>The split assigns whole proofs to development, validation and test. Both the base and expanded reading must pass. Earlier work examined all 50 sources and included dedicated Bolzano and Picard experiments. Only changes made after the split are prospective.</p>
+<p><a href="split.json">Fixed assignments</a> · <a href="freeze.cjs">Reproduce the shuffle</a> · <a href="https://github.com/lemma-farm/ControlledNaturalLanguage/blob/main/evaluation/protocol.md">Scoring protocol</a></p>
+<section><h2>Results by fold</h2>
+<p>Automatic generation uses existing controlled English. A second track adds manually authored terms and binders in a standalone controlled file. A successful build on that track measures the compiler and those annotations together.</p>
+<div id="results"></div>
+<p><small>An open draft may report only unsolved goals. Each companion build registers the remaining goals, checks their contexts against the draft and creates no theorem from the gaps. A proof counts as closed only if the original declaration also succeeds with no obligations.</small></p></section>
+<section><h2>The executable map</h2>
+<p>The compiler reads a sequence of typed declarations and argument steps. It has no proof IDs or lookup table of translations. The source alignment is applied separately. Mathematical terms use Lean notation and are typechecked by Lean. The following example illustrates how the controlled language handles scope.</p>
+<pre>We have for every `k : ℕ`, if `0 &lt; k`, then `k &lt; k + k`.</pre>
+<pre>have step_2 : ∀ k : ℕ, 0 &lt; k → k &lt; k + k</pre>
+<p><a href="example.cnl">Complete example input</a> · <a href="example.lean">Generated draft</a> · <a href="language.cjs">Parser</a> · <a href="map.cjs">Emitter</a> · <a href="lean/GapCheck.lean">Lean gap recorder</a></p>
+<p>A reviewed explanation becomes one inert string. A missing premise stays a mathematical obligation. Typed formulas can still misstate the intended argument. Source correspondence and mathematical fidelity require separate review.</p></section>
+<script>
+fetch('status.json',{cache:'no-store'}).then(r=>r.json()).then(data=>{
+const box=document.querySelector('#results');
+for(const f of data){
+const h=document.createElement('h3');h.textContent=f.label+' · '+f.count+' proofs';box.append(h);
+const p=document.createElement('p');p.textContent=f.summary;box.append(p);
+if(f.files.length){const nav=document.createElement('nav');for(const [label,file] of f.files){const a=document.createElement('a');a.textContent=label;a.href=file;nav.append(a)}box.append(nav)}
+}
+}).catch(()=>document.querySelector('#results').textContent='The current scores could not load. See the repository for the recorded results.');
+</script></body></html>

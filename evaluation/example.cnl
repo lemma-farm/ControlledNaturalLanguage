@@ -1,0 +1,14 @@
+Controlled mathematics 1.
+Context.
+Define `doubleNat (x : ℕ) : ℕ` as `x + x`.
+Argument.
+Fix `(x : ℕ)`.
+Assume `(positive : 0 < x)`.
+We must show `x < doubleNat x`.
+Explanation "The next calculation uses the definition of doubling.".
+Define `z : ℕ` as `doubleNat x`.
+We have `z = x + x`.
+We have for every `k : ℕ`, if `0 < k`, then `k < k + k`.
+We have `x < z`.
+Conclude.
+End.

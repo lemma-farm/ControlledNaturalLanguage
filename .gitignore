@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 Local-reader.html
+evaluation/lean/*.olean
+evaluation/lean/*.ilean
