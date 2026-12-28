@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNL to Human Lean · Translation workbench</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px clamp(14px,4vw,70px) 80px;max-width:1600px;background:#faf9f5;color:#182f33;font:16px/1.55 system-ui}a{color:#155a53;text-underline-offset:3px}nav,.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px}h1{font:normal clamp(31px,4vw,52px)/1.1 Georgia,serif;margin:35px 0 15px}p{max-width:80ch}h2{font:normal 27px Georgia,serif}button,label.file{color:#164d47;background:#fff;border:1px solid #bdd0ca;border-radius:5px;padding:7px 12px;font:600 14px system-ui;cursor:pointer}button:disabled{opacity:.5}#status{font-size:14px;color:#236250;margin:15px 0}#status.bad{color:#95390c}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:15px 0}.pair>div{min-width:0}textarea,pre{font:14px/1.65 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;display:block;width:100%;margin:8px 0 0;padding:16px;background:white;height:clamp(340px,51vh,740px);overflow:auto;border:1px solid #b5c5bf;border-radius:6px;color:inherit}pre{background:#f0f5f2}mark{background:#ffdf97;color:inherit}code{font:14px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:1px solid #cfdbd6;vertical-align:top}th{font-size:13px;text-transform:uppercase;letter-spacing:.04em}summary{cursor:pointer;font-weight:600}small{color:#53716c}#trace td{max-width:38vw;overflow-wrap:anywhere}.scroll{overflow:auto}#file{max-width:230px}details{margin:15px 0}#guide td:first-child{width:36%}@media(max-width:760px){.pair{grid-template-columns:1fr}pre,textarea{height:310px;font-size:13px}td{padding:7px}#trace td{max-width:none}}
+</style>
+<script src="compiler.js"></script></head>
+<body>
+<nav><a href="../index.html">Proof reader</a><a href="index.html">Evaluation</a><a href="#guide">Mapping rules</a></nav>
+<h1>Controlled mathematics to Human Lean</h1>
+<p>Edit a sentence or load a standalone CNL file. Select a sentence in the input to highlight the Lean it generates. The translation runs locally. Lean elaboration and proof checking are separate steps.</p>
+<div class="bar"><button id="reset">Restore example</button><label for="file">Load CNL</label><input id="file" type="file" accept=".cnl,.txt"><button id="save">Save Lean draft</button></div>
+<div class="pair"><div><label for="input"><strong>Typed CNL</strong></label><textarea id="input" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea></div><div><strong>Human Lean</strong> <small> · generated draft</small><pre id="output" tabindex="0"></pre></div></div>
+<div role="status" id="status"></div>
+<details><summary>Inspect the syntax tree and emitted lines</summary><div class="scroll"><table id="trace"><thead><tr><th>Operation</th><th>Controlled sentence</th><th>Lean lines</th></tr></thead><tbody></tbody></table></div></details>
+<h2 id="guide">Mapping rules</h2>
+<p>Each line is a sentence. Backticks delimit mathematical terms in Lean notation. The compiler constructs a theorem header from the binders and one target. It numbers unnamed steps in reading order. An expansion is a separate input document.</p>
+<div class="scroll"><table><thead><tr><th>Typed input</th><th>Syntax node</th><th>Generated form</th></tr></thead><tbody id="rules"></tbody></table></div>
+<p>A structure declaration and its fields become a Lean structure before the theorem. Imports, namespaces and scopes select the mathematical context. A missing final conclusion generates <code>conclude</code>. A reviewed explanation has no proof effect. Unrecognized commands stop translation.</p>
+<p>The compiler never looks up an example by its title, number or wording. The alignment layer relates source addresses to the emitted ranges. A continuation can share another atom’s range. Lines and scopes carry no assertion of mathematical correctness.</p>
+<nav><a href="language.cjs">Standalone parser</a><a href="map.cjs">Lean emitter</a><a href="example.cnl">Example file</a><a href="https://github.com/lemma-farm/ControlledNaturalLanguage/blob/main/evaluation/lean/README.md">Checking a draft</a></nav>
+<script src="translate.js"></script></body></html>

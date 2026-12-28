@@ -1,0 +1,19 @@
+{
+  "id": "G13",
+  "commit": "19edb42611311f3aacc85ade53efd15faa443025",
+  "annotation": "d0bf1d315b48b25c7a7a1d21730fcb93ae1a8c9d23347b6583e9263f05857f18",
+  "base": {
+    "generated": true,
+    "sha256": "f57fde07070081a625f2eb890078be78125a696b88996f4ba89d12fc82e142ce",
+    "controlled": "0dde48ead34cbfbdc31b945bebccf1323d06d0812f4afb3eeca2a6da4ecd5f20",
+    "rows": 136,
+    "notes": 3
+  },
+  "expanded": {
+    "generated": true,
+    "sha256": "fd873cff337f2d19a742adadde9f67d2df39deb75658dbaf5ab22c6f881e22c2",
+    "controlled": "a078068e1dfc8523abcd4aa6c31e86e19cf88a11acadae822c06c8e5fab25d64",
+    "rows": 156,
+    "notes": 3
+  }
+}

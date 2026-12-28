@@ -4,7 +4,9 @@
 
 This project studies how mathematical proof writing can be annotated and expressed in controlled English. Try [choosing a zero in the intermediate value theorem](https://lemma-farm.github.io/ControlledNaturalLanguage/#U03.05) or [a uniform limit in Picard’s theorem](https://lemma-farm.github.io/ControlledNaturalLanguage/#U08.46). Both examples preserve Jiří Lebl’s proof wording with retypeset mathematics. [The irrationality of √2](https://lemma-farm.github.io/ControlledNaturalLanguage/#U01) is an independently written third pilot.
 
-[Inspect the tested Lean examples and open goals](experiments/README.md)
+[Try the executable CNL-to-Lean map](https://lemma-farm.github.io/ControlledNaturalLanguage/evaluation/translate.html) · [Evaluation and frozen splits](https://lemma-farm.github.io/ControlledNaturalLanguage/evaluation/) · [Earlier Lean experiments](experiments/README.md)
+
+The [typed reading](evaluation/README.md) supplies explicit mathematical terms and binders. It coexists with the original controlled English. The translator runs in the browser or from the command line. In a linked edition, select **Goals & model notes** to inspect the recorded targets and the interpretation of the text. A successful companion build can still leave every proof step open.
 
 ## Source coverage
 
@@ -49,12 +51,6 @@ Serve the repository root with `python3 -m http.server 4173 --bind 127.0.0.1`. O
 - Use dollar signs for inline math and double dollar signs for display math. Escape TeX backslashes in JSON. No raw HTML is needed.
 
 For the optional browser smoke test, make Playwright and its Chromium browser available, start the server, then run `node tests/browser.cjs`. Its first argument can override the default local URL.
-
-## Local source access
-
-Choose **Check edition** to view the source PDF directly or open an exact local copy in your browser. The file stays local and its hash must match. Embedding depends on the publisher and browser. For local facsimiles run `python3 scripts/prepare.py --download` with Poppler and curl installed, then serve on loopback and open [private mode](http://127.0.0.1:4173/?local=1#U01). The script checks each edition, renders the selected pages and keeps text extraction separate from the page images. A changed edition stops the import. The cache is ignored by Git. Private aligned texts are present only on the prepared machine. The optional `--aligned DIRECTORY` argument imports previously reviewed JSON, notes and figures. The public download alone gives page images, without the private annotations.
-
-Use `node tests/sources.cjs --local` for the local reading checks and local syntax counts. Use `node tests/calc.cjs` and `node tests/hints.cjs` for inferred facts, open edge goals, structured hints and erasure. The [calculation specification](controlled-english.html#calculations) describes the semantics. No Lean process runs in the reader.
 
 ## Local source access
 

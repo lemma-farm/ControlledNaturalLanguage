@@ -1,0 +1,19 @@
+{
+  "id": "G15",
+  "commit": "19edb42611311f3aacc85ade53efd15faa443025",
+  "annotation": "6fd1678c91bcc0cf84d01a591aed9547fc90ebc7007aebb40aa1ec631a5f1ab9",
+  "base": {
+    "generated": true,
+    "sha256": "db7ab9936433b22e8ea1d304be99256ee3502716827eb938c695d12d2ce1dd4c",
+    "controlled": "699a1e190a6f4ba7196c8dd611889f5a5605844a543701285489e461390de2a1",
+    "rows": 186,
+    "notes": 0
+  },
+  "expanded": {
+    "generated": true,
+    "sha256": "70f9ef2440211e6ff7fa80b9f9e14aaed7f74aba2b4ed6ce73b2ef313472b5be",
+    "controlled": "ee1960e8df616889b53af8b439d10a0f6fe02c7ad78cc05e7b68ec7225128cd3",
+    "rows": 204,
+    "notes": 0
+  }
+}

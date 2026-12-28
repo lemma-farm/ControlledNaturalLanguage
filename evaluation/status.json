@@ -225,7 +225,7 @@
   {
     "label": "Test",
     "count": 16,
-    "summary": "Before typed annotation, 0 of 32 readings generated code. 0 emitted every operation. 0 of 16 documents met that condition in both readings. The independent first typed submissions have 4 verified pairs among 4 scored. Remaining results are pending.",
+    "summary": "Before typed annotation, 0 of 32 readings generated code. 0 emitted every operation. 0 of 16 documents met that condition in both readings. On the first typed attempt, 7 of 11 scored pairs passed both checks (14 readings). Remaining results are pending.",
     "files": [
       [
         "Original readings",
@@ -239,6 +239,85 @@
         "First typed test",
         "results/test-first.json"
       ]
+    ],
+    "first": [
+      {
+        "id": "U08",
+        "readings": [
+          "Passed · 60 open",
+          "Passed · 90 open"
+        ]
+      },
+      {
+        "id": "U11",
+        "readings": [
+          "Input gate rejected",
+          "Input gate rejected"
+        ]
+      },
+      {
+        "id": "U14",
+        "readings": [
+          "Elaboration failed",
+          "Elaboration failed"
+        ]
+      },
+      {
+        "id": "U16",
+        "readings": [
+          "Elaboration failed",
+          "Elaboration failed"
+        ]
+      },
+      {
+        "id": "U02",
+        "readings": [
+          "Passed · 31 open",
+          "Passed · 40 open"
+        ]
+      },
+      {
+        "id": "U12",
+        "readings": [
+          "Elaboration failed",
+          "Elaboration failed"
+        ]
+      },
+      {
+        "id": "G03",
+        "readings": [
+          "Passed · 21 open",
+          "Passed · 32 open"
+        ]
+      },
+      {
+        "id": "G06",
+        "readings": [
+          "Passed · 36 open",
+          "Passed · 51 open"
+        ]
+      },
+      {
+        "id": "R11",
+        "readings": [
+          "Passed · 87 open",
+          "Passed · 103 open"
+        ]
+      },
+      {
+        "id": "R03",
+        "readings": [
+          "Passed · 40 open",
+          "Passed · 53 open"
+        ]
+      },
+      {
+        "id": "R05",
+        "readings": [
+          "Passed · 34 open",
+          "Passed · 45 open"
+        ]
+      }
     ]
   }
 ]

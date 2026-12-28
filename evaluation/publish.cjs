@@ -22,7 +22,11 @@ for(const [i,group] of groups.entries()){
   const first=file('evaluation','results','test-first.json');
   if(fs.existsSync(first)){
    const study=read(first);
-   status.summary+=' The independent first typed submissions have '+study.totals.bothCompiled+' verified pairs among '+study.scoredPairs.length+' scored. Remaining results are pending.';
+   status.summary+=' On the first typed attempt, '+study.totals.bothCompiled+' of '+study.scoredPairs.length+' scored pairs passed both checks ('+study.totals.compiled+' readings).'+(study.scoredPairs.length<count?' Remaining results are pending.':'');
+   status.first=study.scoredPairs.map(id=>({id,readings:['base','expanded'].map(k=>{
+    const r=study.documents[id][k];
+    return r.compiled?'Passed · '+r.goals+' open':!r.generated?'Generation failed':r.status==='rejected'?'Input gate rejected':'Elaboration failed';
+   })}));
    status.files.push(['First typed test','results/test-first.json']);
   }
  }
@@ -69,6 +73,7 @@ for(const [i,group] of groups.entries()){
  }
 }
 fs.writeFileSync(file('evaluation','status.json'),JSON.stringify(statuses,null,2)+'\n');
+fs.writeFileSync(file('evaluation','offline-status.js'),'globalThis.savedEvaluation='+JSON.stringify(statuses)+';\n');
 const manifest='globalThis.publishedEditions='+JSON.stringify(available)+';\n';
 fs.writeFileSync(file('evaluation','published.js'),manifest);
 const html=file('index.html');

@@ -1,0 +1,19 @@
+{
+  "id": "U14",
+  "commit": "19edb42611311f3aacc85ade53efd15faa443025",
+  "annotation": "c55a04e26870f3654efa1b39aefc90af0cd1c0c793fb0bb70376df9b6ca58d32",
+  "base": {
+    "generated": true,
+    "sha256": "f997cd170a6e5d02f50ad0b37cfedff77101858a5c05abd09e724d957d1930f9",
+    "controlled": "7bc25c0c2a98cbf801a0aee02b00ecaf4f46f4d566e5e30174a7793f813b98f0",
+    "rows": 87,
+    "notes": 0
+  },
+  "expanded": {
+    "generated": true,
+    "sha256": "8081757b6562a5d980cc0ecb70d3504368d441937c97256d0d811eda2ca09cd2",
+    "controlled": "fb53aea5b6a71960ba25fe3cdf7813b0e01fdadc970e77b942a979f91ca31431",
+    "rows": 103,
+    "notes": 0
+  }
+}

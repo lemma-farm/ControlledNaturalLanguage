@@ -1,0 +1,19 @@
+{
+  "id": "U16",
+  "commit": "19edb42611311f3aacc85ade53efd15faa443025",
+  "annotation": "2e98dda95506d1244895ceb5cffaceb1d875c0ec792bd49879643721202ec45a",
+  "base": {
+    "generated": true,
+    "sha256": "2276a7c181ffdcf36f5bd115b56849e927d266de985a1da814799287b6162e44",
+    "controlled": "060f7e1b442e1c4b4d77231d18f1d89613c1116692f339d634b1ebbaec7f5ba6",
+    "rows": 141,
+    "notes": 0
+  },
+  "expanded": {
+    "generated": true,
+    "sha256": "ee5ed9d161edcf773c34712181c8b76de0194739c905fd31b1d773baf1ce6d30",
+    "controlled": "ae6d5e103bb1285e8c122588d44f83d65518fcb353fe2f1bc684e3c6181121d3",
+    "rows": 162,
+    "notes": 0
+  }
+}

@@ -66,3 +66,4 @@ dialog{max-width:min(580px,94vw);padding:28px;border:none;border-radius:12px;bac
 #goal-review li{margin-bottom:8px}#goal-review ul{padding-left:20px}
 .goal-item{border-top:1px solid var(--rule);padding:12px 0}
 .goal-item small{margin-right:12px;color:var(--pine)}.goal-item code{display:block;white-space:pre-wrap;margin:8px 0;font:14px/1.5 ui-monospace,Menlo,monospace}
+.study-nav{font:600 12px/1.35 system-ui}.study-nav a{color:var(--pine);text-underline-offset:2px}

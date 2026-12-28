@@ -1,0 +1,19 @@
+{
+  "id": "U12",
+  "commit": "19edb42611311f3aacc85ade53efd15faa443025",
+  "annotation": "ad8c60fd4683380b164e0cbffb2b2e637de08ecc352438db7d2e98403945335b",
+  "base": {
+    "generated": true,
+    "sha256": "a05e8013850a6cd95a373a0bce15f2b4f367716c90cc83946ba358dc800d904f",
+    "controlled": "29229a94946baa625d01b928f8b572e8198aa843023b51bcc8495c51a4e6e4d8",
+    "rows": 135,
+    "notes": 2
+  },
+  "expanded": {
+    "generated": true,
+    "sha256": "ebd9577a43bb2ee02c001851da247cdb90a67abe76189da91db0413fffaad251",
+    "controlled": "d161b6c31f9b8b23d9069cd6b52ed066021d65babf569788051607c42b16047e",
+    "rows": 158,
+    "notes": 2
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "U08",
+  "commit": "19edb42611311f3aacc85ade53efd15faa443025",
+  "annotation": "967b7306cde7495d54f4920d0561b591c18006c33bde94bbfc29279ece8fe73d",
+  "base": {
+    "generated": true,
+    "sha256": "f9eb65e1377146a9bee3df522a1787e92907fc7f07e7859fb33e28ed1db27f65",
+    "controlled": "3f0ffc46be829c09e43e0400f679cd07b790c3e406cc314ab8cd7a2bdb337ea3",
+    "rows": 81,
+    "notes": 1
+  },
+  "expanded": {
+    "generated": true,
+    "sha256": "fa0b732f2dc0b3413b95c9557cc60c5e057615925b4c47fa2497f339fcbac4c6",
+    "controlled": "7f249cbe9d056dcdb9658592330148118de0d80b998f650c706c3830b54b8b33",
+    "rows": 111,
+    "notes": 1
+  }
+}
