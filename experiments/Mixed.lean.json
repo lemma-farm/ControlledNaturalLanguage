@@ -1,0 +1,80 @@
+{
+  "trace": [
+    {
+      "position": 1,
+      "kind": "Fix",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "parameter"
+      ]
+    },
+    {
+      "position": 2,
+      "kind": "Fix",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "parameter"
+      ]
+    },
+    {
+      "position": 3,
+      "kind": "Fix",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "parameter"
+      ]
+    },
+    {
+      "position": 4,
+      "kind": "Fix",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "parameter"
+      ]
+    },
+    {
+      "position": 5,
+      "kind": "Assert",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "theorem target"
+      ]
+    },
+    {
+      "position": 6,
+      "kind": "Assert",
+      "section": "body",
+      "holes": [],
+      "advisory": [
+        {
+          "raw": "(by a proposed estimate)",
+          "origin": {
+            "atom": 6,
+            "start": 15,
+            "end": 39
+          },
+          "scope": [],
+          "kind": "Unresolved",
+          "resolution": "unresolved"
+        }
+      ],
+      "actions": [
+        "calculation with 3 links"
+      ]
+    }
+  ],
+  "model": {
+    "domain": "total real functions, continuity restricted to declared intervals",
+    "openIntervalConventions": []
+  }
+}

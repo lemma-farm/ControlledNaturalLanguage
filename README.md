@@ -8,7 +8,7 @@ This project studies how mathematical proof writing can be annotated and express
 
 ## Source coverage
 
-**9 of 50 public selections have aligned author wording.** These are U03, U06, U07, U08, U10, U14, U15, U18, R11. The other 41 records are editorial fallbacks. The [edition manifest](sources.json) gives the physical PDF pages, SHA-256 digest and reuse note for every selection. The [per-record audit](SOURCES.md) separates local preparation from public coverage. The reader keeps displaced versions under **Archived fallback**.
+**11 of 50 public selections have aligned author wording.** These are U03, U06, U07, U08, U10, U14, U15, U16, U18, R09, R11. The other 39 records are editorial fallbacks. The [edition manifest](sources.json) gives the physical PDF pages, SHA-256 digest and reuse note for every selection. The [per-record audit](SOURCES.md) separates local preparation from public coverage. The reader keeps displaced versions under **Archived fallback**.
 
 A dotted underline identifies a draft that the parser does not accept. Open the atom to see the diagnostic. U03 and U08 have trees for both entire readings, including mathematical expressions. Contextual holes, unknown types and open obligations remain explicit. A source transcription and a syntax tree are separate results.
 
@@ -45,6 +45,12 @@ Serve the repository root with `python3 -m http.server 4173 --bind 127.0.0.1`. O
 - Use dollar signs for inline math and double dollar signs for display math. Escape TeX backslashes in JSON. No raw HTML is needed.
 
 For the optional browser smoke test, make Playwright and its Chromium browser available, start the server, then run `node tests/browser.cjs`. Its first argument can override the default local URL.
+
+## Local source access
+
+Choose **Check edition** to view the source PDF directly or open an exact local copy in your browser. The file stays local and its hash must match. Embedding depends on the publisher and browser. For local facsimiles run `python3 scripts/prepare.py --download` with Poppler and curl installed, then serve on loopback and open [private mode](http://127.0.0.1:4173/?local=1#U01). The script checks each edition, renders the selected pages and keeps text extraction separate from the page images. A changed edition stops the import. The cache is ignored by Git. Private aligned texts are present only on the prepared machine. The optional `--aligned DIRECTORY` argument imports previously reviewed JSON, notes and figures. The public download alone gives page images, without the private annotations.
+
+Use `node tests/sources.cjs --local` for the local reading checks and local syntax counts. Use `node tests/calc.cjs` and `node tests/hints.cjs` for inferred facts, open edge goals, structured hints and erasure. The [calculation specification](controlled-english.html#calculations) describes the semantics. No Lean process runs in the reader.
 
 ## Local source access
 

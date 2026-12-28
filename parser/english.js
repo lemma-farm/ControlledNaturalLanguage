@@ -2,7 +2,7 @@
 // Each invocation parses one controlled-English fragment. No IDs or operation annotations are inputs.
 const ProofEnglish = (() => {
   const M = typeof module !== 'undefined' ? require('./math.js') : ProofMath;
-  const version = '0.1.0';
+  const version = '0.2.0';
   const realFunction = 'Real → Real', regionType = 'Set Real';
   const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
   function fail(code,message,offset,candidates) {
@@ -542,7 +542,9 @@ const ProofEnglish = (() => {
     }
     let ast;
     try {
-      ast=result(tokens);
+      const arithmetic=typeof module!=='undefined'?require('./arithmetic.js'):
+        typeof ProofArithmetic!=='undefined'?ProofArithmetic:null;
+      ast=arithmetic?.parse(tokens,{math,env,node,fail,text,hint,hole,context:c})||result(tokens);
     } catch(error) {
       // Only offer unrecognized syntax to the extension. Never mask a type,
       // binding, ambiguity or math diagnostic from a recognized production.

@@ -193,16 +193,20 @@ const ProofCalc=(()=>{
       parsed.context.hints.push(...notes);
     }
     const {ast,context:next}=parsed;
-    const previous=context?.calculation;
+    const scope=(next.scope||[]).map(s=>s.index);
+    const visible=x=>(x.scope||[]).every((key,i)=>scope[i]===key);
+    const previous=context?.calculation&&visible(context.calculation)?context.calculation:null;
+    next.facts=(context?.facts||[]).filter(visible);
     const calc=infer(ast,previous,next.index,text);
     delete next.calculation;
     if(calc){
+      calc.scope=scope;
       ast.calc=calc;
       next.calculation=calc;
       // Replace the previous prefix of the same calculation, leaving every
       // earlier independent fact and any ambient target untouched.
-      const facts=(context?.facts||[]).filter(f=>f.id!==calc.id);
-      if(calc.conclusion)facts.push({kind:'Have',id:calc.id,origin:'Calc',status:'open',
+      const facts=next.facts.filter(f=>f.id!==calc.id);
+      if(calc.conclusion)facts.push({kind:'Have',scope,id:calc.id,origin:'Calc',status:'open',
         conclusion:calc.conclusion,requirements:calc.requirements,obligations:calc.edges.length});
       next.facts=facts;
     }

@@ -1,0 +1,9 @@
+{
+  "statement": [
+    "Suppose $p\\in\\mathbb R$.",
+    "Suppose $q\\in\\mathbb R$.",
+    "Assume $p<q$.",
+    "Then $p-q<0$."
+  ],
+  "body": ["Then $p-q<0$."]
+}

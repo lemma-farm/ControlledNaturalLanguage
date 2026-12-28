@@ -1,313 +1,1618 @@
 {
-  "kind": "reconstruction",
-  "credit": "Independent reconstruction of the jug theorem in Lehman, Leighton & Meyer, Mathematics for Computer Science, June 2018, Theorem 9.2.5. The general construction here works directly with the designated target jug.",
+  "kind": "source",
+  "flow": true,
+  "heading": "The water jug problem",
+  "credit": "Eric Lehman, F. Thomson Leighton and Albert R. Meyer, Mathematics for Computer Science, 6 June 2018, pp. 345–352. © 2018 the authors. Source and controlled English adaptation under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Retypeset tables, formulae and moves, added segmentation and optional explanations.",
   "imports": [
-    "Bézout’s identity for positive integers",
-    "Division algorithm for integers",
-    "Induction on a finite sequence of moves"
+    "Die Hard state machine, §6.2.3",
+    "Closure of common divisibility under linear combinations, Lemma 9.1.2.2",
+    "Division Theorem 9.1.4",
+    "Invariant Principle"
   ],
   "steps": [
     {
-      "id": "01",
-      "op": "Fix",
-      "text": "Let the target jug have positive integer capacity $a$ and the other jug positive integer capacity $b$.",
-      "cnl": "Fix positive integer capacities $a$ for the target jug and $b$ for the other jug."
-    },
-    {
       "id": "02",
-      "op": "Fix",
-      "text": "Take an integer target $0\\le c\\le a$.",
-      "cnl": "Fix an integer target satisfying $0\\le c\\le a$."
+      "sentence": "02",
+      "op": "Assume",
+      "text": "Suppose that we have water jugs with capacities $a$ and $b$ with $b\\ge a$.",
+      "cnl": "Take jugs of capacities $a$ and $b$ such that $b\\ge a$.",
+      "page": 345,
+      "pdfPage": 353,
+      "paragraph": true
     },
     {
       "id": "03",
-      "op": "Define",
-      "text": "Put $d=\\gcd(a,b)$.",
-      "cnl": "Define $d=\\gcd(a,b)$."
+      "sentence": "03",
+      "op": "Example",
+      "text": "Let’s carry out some sample operations of the state machine and see what happens, assuming the $b$-jug is big enough: $$\\begin{aligned}(0,0)&\\to(a,0)&&\\text{fill first jug}\\\\&\\to(0,a)&&\\text{pour first into second}\\\\&\\to(a,a)&&\\text{fill first jug}\\\\&\\to(2a-b,b)&&\\text{pour first into second (assuming }2a\\ge b\\text{)}\\\\&\\to(2a-b,0)&&\\text{empty second jug}\\\\&\\to(0,2a-b)&&\\text{pour first into second}\\\\&\\to(a,2a-b)&&\\text{fill first}\\\\&\\to(3a-2b,b)&&\\text{pour first into second (assuming }3a\\ge 2b\\text{)}\\end{aligned}$$",
+      "cnl": "Assuming the $b$-jug is sufficiently large, carry out the following state transitions. $$\\begin{aligned}(0,0)&\\to(a,0)&&\\text{fill first jug}\\\\&\\to(0,a)&&\\text{pour first into second}\\\\&\\to(a,a)&&\\text{fill first jug}\\\\&\\to(2a-b,b)&&\\text{pour first into second (assuming }2a\\ge b\\text{)}\\\\&\\to(2a-b,0)&&\\text{empty second jug}\\\\&\\to(0,2a-b)&&\\text{pour first into second}\\\\&\\to(a,2a-b)&&\\text{fill first}\\\\&\\to(3a-2b,b)&&\\text{pour first into second (assuming }3a\\ge 2b\\text{)}\\end{aligned}$$",
+      "page": 345,
+      "pdfPage": 353,
+      "paragraph": true
     },
     {
       "id": "04",
-      "op": "Define",
-      "text": "A state $(x,y)$ records the current amounts in the jugs of capacities $a,b$, respectively.",
-      "cnl": "Use the state $(x,y)$ to denote the amounts in the jugs with capacities $a,b$ in that order."
+      "sentence": "04",
+      "op": "Observe",
+      "text": "What leaps out is that at every step, the amount of water in each jug is a linear combination of $a$ and $b$.",
+      "cnl": "At each step each jug contains a linear combination of $a$ and $b$.",
+      "page": 345,
+      "pdfPage": 353,
+      "paragraph": false
     },
     {
       "id": "05",
-      "op": "Explain",
-      "text": "A move fills a jug, empties a jug, or pours from one jug to the other until the source is empty or the destination is full.",
-      "cnl": "A legal move fills one jug, empties one jug, or pours between the jugs until the source empties or the destination fills."
+      "sentence": "05",
+      "op": "Induct",
+      "text": "This is easy to prove by induction on the number of transitions:",
+      "cnl": "Prove this by induction on the transition count.",
+      "page": 345,
+      "pdfPage": 353,
+      "paragraph": true
     },
     {
       "id": "06",
+      "sentence": "06",
       "op": "Claim",
-      "text": "Both coordinates of every reachable state are multiples of $d$.",
-      "cnl": "Claim that each coordinate of any reachable state is a multiple of $d$."
+      "text": "Lemma 9.1.6 (Water Jugs).",
+      "cnl": "Lemma 9.1.6 (Water Jugs).",
+      "page": 345,
+      "pdfPage": 353,
+      "paragraph": true
     },
     {
       "id": "07",
-      "op": "Observe",
-      "text": "The initial state $(0,0)$ satisfies the claim.",
-      "cnl": "The claim holds in the starting state $(0,0)$."
+      "sentence": "07",
+      "op": "Claim",
+      "text": "In the Die Hard state machine of Section 6.2.3 with jugs of sizes $a$ and $b$, the amount of water in each jug is always a linear combination of $a$ and $b$.",
+      "cnl": "In the Die Hard state machine of Section 6.2.3 with jug capacities $a$ and $b$, each jug always contains a linear combination of $a$ and $b$.",
+      "page": 345,
+      "pdfPage": 353,
+      "paragraph": true
     },
     {
       "id": "08",
-      "op": "Assume",
-      "text": "Suppose $d\\mid x$ and $d\\mid y$ before a move.",
-      "cnl": "Assume $d\\mid x$ and $d\\mid y$ immediately before a move."
+      "sentence": "08",
+      "op": "Induct",
+      "text": "Proof. The induction hypothesis $P(n)$ is the proposition that after $n$ transitions, the amount of water in each jug is a linear combination of $a$ and $b$.",
+      "cnl": "Proof. Let $P(n)$ assert that after $n$ moves both amounts are linear combinations of $a$ and $b$.",
+      "page": 345,
+      "pdfPage": 353,
+      "paragraph": true
     },
     {
       "id": "09",
+      "sentence": "09",
       "op": "Case",
-      "text": "Filling or emptying replaces one coordinate by $0$, $a$ or $b$, each divisible by $d$.",
-      "cnl": "A fill or an emptying sets one coordinate to $0$, $a$ or $b$, each a multiple of $d$."
+      "text": "Base case ($n=0$): $P(0)$ is true, because both jugs are initially empty, and $0\\cdot a+0\\cdot b=0$.",
+      "cnl": "Base case ($n=0$). We have $P(0)$ since both jugs start empty and $0\\cdot a+0\\cdot b=0$.",
+      "page": 345,
+      "pdfPage": 353,
+      "paragraph": true
     },
     {
       "id": "10",
-      "op": "Case",
-      "text": "A pour into the target jug transfers $\\min(y,a-x)$, a multiple of $d$ since both candidates are multiples of $d$.",
-      "cnl": "A pour into the target transfers $\\min(y,a-x)$, which is divisible by $d$ because both possible amounts are multiples of $d$."
+      "sentence": "10",
+      "op": "Assume",
+      "text": "Inductive step: Suppose the machine is in state $(x,y)$ after $n$ steps, that is, the little jug contains $x$ gallons and the big one contains $y$ gallons.",
+      "cnl": "Inductive step. Suppose the state after the specified moves is $(x,y)$, with $n$ moves completed and $x$ gallons in the smaller jug and $y$ in the larger jug.",
+      "page": 345,
+      "pdfPage": 353,
+      "paragraph": true
     },
     {
       "id": "11",
-      "op": "Case",
-      "text": "A pour in the other direction transfers $\\min(x,b-y)$, also divisible by $d$.",
-      "cnl": "A pour out of the target transfers $\\min(x,b-y)$, again a multiple of $d$."
+      "sentence": "11",
+      "op": "Cases",
+      "text": "There are two cases:",
+      "cnl": "Distinguish two cases.",
+      "page": 345,
+      "pdfPage": 353,
+      "paragraph": false
     },
     {
       "id": "12",
-      "op": "Derive",
-      "text": "Subtracting and adding the transferred amount therefore preserves the claim.",
-      "cnl": "Thus subtracting the transfer from one amount and adding it to the other preserves the claim."
+      "sentence": "12",
+      "op": "Case",
+      "text": "• If we fill a jug from the fountain or empty a jug into the fountain, then that jug is empty or full.",
+      "cnl": "• Filling a jug from the fountain or emptying it into the fountain leaves it full or empty.",
+      "page": 345,
+      "pdfPage": 353,
+      "paragraph": true
     },
     {
       "id": "13",
-      "op": "Conclude",
-      "text": "Induction on the number of moves shows that attaining $x=c$ requires $d\\mid c$.",
-      "cnl": "By induction on the move count, reaching $x=c$ implies $d\\mid c$."
+      "sentence": "13",
+      "op": "Derive",
+      "text": "The amount in the other jug remains a linear combination of $a$ and $b$.",
+      "cnl": "The other amount continues to be a linear combination of $a$ and $b$.",
+      "page": 345,
+      "pdfPage": 353,
+      "paragraph": false
     },
     {
       "id": "14",
-      "op": "Assume",
-      "text": "Conversely suppose $d\\mid c$.",
-      "cnl": "For the converse assume $d\\mid c$."
+      "sentence": "14",
+      "op": "Conclude",
+      "text": "So $P(n+1)$ holds.",
+      "cnl": "Hence $P(n+1)$.",
+      "page": 345,
+      "pdfPage": 353,
+      "paragraph": false
     },
     {
       "id": "15",
+      "sentence": "15",
       "op": "Case",
-      "text": "If $c=0$, leave both jugs empty.",
-      "cnl": "In the case $c=0$, keep both jugs empty."
+      "text": "• Otherwise, we pour water from one jug to another until one is empty or the other is full.",
+      "cnl": "• Otherwise pour from one jug to the other until the first empties or the second fills.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": true
     },
     {
       "id": "16",
-      "op": "Case",
-      "text": "If $c=a$, fill the target jug.",
-      "cnl": "In the case $c=a$, fill the target jug."
+      "sentence": "16",
+      "op": "Assume",
+      "text": "By our assumption, the amount $x$ and $y$ in each jug is a linear combination of $a$ and $b$ before we begin pouring.",
+      "cnl": "By hypothesis both starting amounts $x$ and $y$ are linear combinations of $a$ and $b$.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": true
     },
     {
       "id": "17",
-      "op": "Assume",
-      "text": "It remains to treat $0<c<a$.",
-      "cnl": "Consider the remaining case $0<c<a$."
+      "sentence": "17",
+      "op": "Derive",
+      "text": "After pouring, one jug is either empty (contains 0 gallons) or full (contains $a$ or $b$ gallons).",
+      "cnl": "After the pour one jug is empty with zero gallons or full with $a$ or $b$ gallons.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": false
     },
     {
       "id": "18",
-      "op": "Choose",
-      "text": "By Bézout’s identity scaled by $c/d$, choose integers $u,v$ with $ua+vb=c$.",
-      "hint": {
-        "wording": "By Bézout’s identity scaled by $c/d$",
-        "field": "text"
-      },
-      "cnl": "Scale Bézout’s identity by $c/d$ to choose integers $u,v$ satisfying $ua+vb=c$."
+      "sentence": "18",
+      "op": "Derive",
+      "text": "Thus, the other jug contains either $x+y$, $x+y-a$ or $x+y-b$ gallons, all of which are linear combinations of $a$ and $b$ since $x$ and $y$ are.",
+      "cnl": "The other amount is therefore $x+y$, $x+y-a$ or $x+y-b$ gallons, each a linear combination of $a$ and $b$ because $x$ and $y$ are such combinations.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": false
     },
     {
       "id": "19",
-      "op": "Choose",
-      "text": "Choose a nonnegative $n$ congruent to $v$ modulo $a$.",
-      "cnl": "Take a nonnegative integer $n$ congruent to $v$ modulo $a$."
+      "sentence": "19",
+      "op": "Conclude",
+      "text": "So $P(n+1)$ holds in this case as well.",
+      "cnl": "Hence $P(n+1)$ also in this case.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": false
     },
     {
       "id": "20",
-      "op": "Derive",
-      "text": "It follows that $nb\\equiv c\\pmod a$.",
-      "cnl": "Deduce that $nb\\equiv c\\pmod a$."
+      "sentence": "20",
+      "op": "Conclude",
+      "text": "Since $P(n+1)$ holds in any case, this proves the inductive step, completing the proof by induction. □",
+      "cnl": "Since $P(n+1)$ holds in both cases, the inductive step and the induction are complete. □",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": false
     },
     {
       "id": "21",
-      "op": "Define",
-      "text": "A round starts at $(r,0)$ with $0\\le r<a$ by filling the $b$-jug.",
-      "cnl": "To begin a round from $(r,0)$ with $0\\le r<a$, fill the jug of capacity $b$."
+      "sentence": "21",
+      "op": "Explain",
+      "text": "So we have established that the jug problem has a preserved invariant, namely, the amount of water in every jug is a linear combination of the capacities of the jugs.",
+      "cnl": "The preserved invariant states that the amount in either jug is a linear combination of the capacities.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": false
     },
     {
       "id": "22",
-      "op": "Define",
-      "text": "Pour the $b$-jug into the target, emptying the target each time it fills and resuming until the $b$-jug is empty.",
-      "cnl": "Pour from the $b$-jug into the target, emptying the target whenever full and continuing until the $b$-jug is empty."
+      "sentence": "22",
+      "op": "Claim",
+      "text": "Lemma 9.1.6 has an important corollary: Corollary. In trying to get 4 gallons from 12- and 18-gallon jugs, and likewise to get 32 gallons from 899- and 1147-gallon jugs, Bruce will die!",
+      "cnl": "Lemma 9.1.6 has the following consequence. Corollary. Bruce dies if he tries to obtain 4 gallons with the 12- and 18-gallon jugs or 32 gallons with the 899- and 1147-gallon jugs.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": true
     },
     {
       "id": "23",
-      "op": "Explain",
-      "text": "Empty the target even when it fills on the last drop, so the final target amount is strictly below $a$.",
-      "cnl": "If the last drop fills the target, empty it as well so the target ends with less than $a$."
+      "sentence": "23",
+      "op": "Apply",
+      "text": "Proof. By the Water Jugs Lemma 9.1.6, with 12- and 18-gallon jugs, the amount in any jug is a linear combination of 12 and 18.",
+      "cnl": "Proof. By Lemma 9.1.6 each amount in the 12- and 18-gallon jugs is a linear combination of 12 and 18.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": false
     },
     {
       "id": "24",
+      "sentence": "24",
       "op": "Derive",
-      "text": "The round terminates because each emptying discards $a>0$ from the finite total $r+b$ and a pour without a full target exhausts the source.",
-      "cnl": "The round ends since each emptying removes $a>0$ from the finite total $r+b$ and a pour leaving the target unfilled empties the source."
+      "text": "This is always a multiple of 6 by Lemma 9.1.2.2, so Bruce can’t get 4 gallons.",
+      "cnl": "Lemma 9.1.2.2 makes each such amount a multiple of 6, excluding 4 gallons.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": false
     },
     {
       "id": "25",
+      "sentence": "25",
       "op": "Derive",
-      "text": "If the target was emptied $q$ times, the final state is $(r+b-qa,0)$ by conservation of water between emptyings.",
-      "cnl": "After $q$ emptyings of the target the round ends at $(r+b-qa,0)$, since pours conserve the total volume."
+      "text": "Likewise, the amount in any jug using 899- and 1147-gallon jugs is a multiple of 31, so he can’t get 32 either. □",
+      "cnl": "For the 899- and 1147-gallon jugs every amount is a multiple of 31, excluding 32 gallons. □",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": false
     },
     {
       "id": "26",
-      "op": "Conclude",
-      "text": "By uniqueness of remainders the new target amount is $(r+b)\\bmod a$.",
-      "hint": {
-        "wording": "By uniqueness of remainders",
-        "field": "text"
-      },
-      "cnl": "By uniqueness of the remainder, the new target amount equals $(r+b)\\bmod a$."
+      "sentence": "26",
+      "op": "Explain",
+      "text": "But the Water Jugs Lemma doesn’t tell the complete story.",
+      "cnl": "The Water Jugs Lemma alone does not settle every case.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": false
     },
     {
       "id": "27",
-      "op": "Derive",
-      "text": "Starting at $(0,0)$, induction gives target amount $(kb)\\bmod a$ after $k$ rounds.",
-      "cnl": "Beginning at $(0,0)$, prove by induction that the target contains $(kb)\\bmod a$ after $k$ rounds."
+      "sentence": "27",
+      "op": "Example",
+      "text": "For example, it leaves open the question of getting 3 gallons into a jug using just 21- and 26-gallon jugs: the only positive factor of both 21 and 26 is 1, and of course 1 divides 3, so the Lemma neither rules out nor confirms the possibility of getting 3 gallons.",
+      "cnl": "For instance the only common positive factor of 21 and 26 is 1, which divides 3, so the lemma neither excludes nor establishes obtaining 3 gallons with these jugs.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": true
     },
     {
       "id": "28",
-      "op": "Apply",
-      "text": "Taking $k=n$ gives exactly $c$ in the target jug because $0<c<a$ and $nb\\equiv c\\pmod a$.",
-      "cnl": "Set $k=n$ to obtain precisely $c$ in the target, using $0<c<a$ and $nb\\equiv c\\pmod a$."
+      "sentence": "28",
+      "op": "Explain",
+      "text": "A bigger issue is that we’ve just managed to recast a pretty understandable question about water jugs into a technical question about linear combinations.",
+      "cnl": "We have replaced an accessible question about water jugs with a technical question about linear combinations.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": false
     },
     {
       "id": "29",
+      "sentence": "29",
       "op": "Explain",
-      "text": "For example, with $a=26$ and $b=21$, fifteen rounds leave $15\\cdot21-12\\cdot26=3$ in the target.",
-      "cnl": "In the example $a=26$ and $b=21$, the target amount after fifteen rounds is $15\\cdot21-12\\cdot26=3$."
+      "text": "This might not seem like a lot of progress.",
+      "cnl": "This may seem like limited progress.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": false
     },
     {
       "id": "30",
+      "sentence": "30",
+      "op": "Explain",
+      "text": "Fortunately, linear combinations are closely related to something more familiar, greatest common divisors, and will help us solve the general water jug problem.",
+      "cnl": "The relation of linear combinations to greatest common divisors will help solve the general problem.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": false
+    },
+    {
+      "id": "31",
+      "sentence": "31",
+      "op": "Heading",
+      "text": "9.2 The Greatest Common Divisor",
+      "cnl": "9.2 The Greatest Common Divisor",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": true
+    },
+    {
+      "id": "32",
+      "sentence": "32",
+      "op": "Define",
+      "text": "A common divisor of $a$ and $b$ is a number that divides them both.",
+      "cnl": "A common divisor of $a$ and $b$ divides both numbers.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": false
+    },
+    {
+      "id": "33",
+      "sentence": "33",
+      "op": "Define",
+      "text": "The greatest common divisor of $a$ and $b$ is written $\\gcd(a,b)$.",
+      "cnl": "Write the greatest common divisor of $a$ and $b$ as $\\gcd(a,b)$.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": false
+    },
+    {
+      "id": "34",
+      "sentence": "34",
+      "op": "Example",
+      "text": "For example, $\\gcd(18,24)=6$.",
+      "cnl": "For instance $\\gcd(18,24)=6$.",
+      "page": 346,
+      "pdfPage": 354,
+      "paragraph": true
+    },
+    {
+      "id": "35",
+      "sentence": "35",
+      "op": "Claim",
+      "text": "As long as $a$ and $b$ are not both 0, they will have a gcd.",
+      "cnl": "If $a$ and $b$ are not both zero, their gcd exists.",
+      "page": 347,
+      "pdfPage": 355,
+      "paragraph": true
+    },
+    {
+      "id": "36",
+      "sentence": "36",
+      "op": "Explain",
+      "text": "The gcd turns out to be very valuable for reasoning about the relationship between $a$ and $b$ and for reasoning about integers in general.",
+      "cnl": "The gcd helps us reason about $a$ and $b$ and about integers in general.",
+      "page": 347,
+      "pdfPage": 355,
+      "paragraph": false
+    },
+    {
+      "id": "37",
+      "sentence": "37",
+      "op": "Explain",
+      "text": "We’ll be making lots of use of gcd’s in what follows.",
+      "cnl": "We will use greatest common divisors frequently below.",
+      "page": 347,
+      "pdfPage": 355,
+      "paragraph": false
+    },
+    {
+      "id": "38",
+      "sentence": "38",
+      "op": "Derive",
+      "text": "Some immediate consequences of the definition of gcd are that $$\\begin{aligned}\\gcd(n,1)&=1\\\\\\gcd(n,n)&=\\gcd(n,0)=|n|\\qquad\\text{for }n\\ne0,\\end{aligned}$$ where the last equality follows from the fact that everything is a divisor of 0.",
+      "cnl": "The gcd definition gives $$\\begin{aligned}\\gcd(n,1)&=1\\\\\\gcd(n,n)&=\\gcd(n,0)=|n|\\qquad\\text{for }n\\ne0,\\end{aligned}$$ where the last equality holds because every number divides zero.",
+      "page": 347,
+      "pdfPage": 355,
+      "paragraph": false
+    },
+    {
+      "id": "39",
+      "sentence": "39",
+      "op": "Heading",
+      "text": "9.2.1 Euclid’s Algorithm",
+      "cnl": "9.2.1 Euclid’s Algorithm",
+      "page": 347,
+      "pdfPage": 355,
+      "paragraph": true
+    },
+    {
+      "id": "40",
+      "sentence": "40",
+      "op": "Goal",
+      "text": "The first thing to figure out is how to find gcd’s.",
+      "cnl": "First determine how to compute a gcd.",
+      "page": 347,
+      "pdfPage": 355,
+      "paragraph": false
+    },
+    {
+      "id": "41",
+      "sentence": "41",
+      "op": "Note",
+      "text": "A good way called Euclid’s algorithm has been known for several thousand years.",
+      "cnl": "Euclid’s algorithm has provided a method for several thousand years.",
+      "page": 347,
+      "pdfPage": 355,
+      "paragraph": true
+    },
+    {
+      "id": "42",
+      "sentence": "42",
+      "op": "Explain",
+      "text": "It is based on the following elementary observation.",
+      "cnl": "It relies on the next elementary fact.",
+      "page": 347,
+      "pdfPage": 355,
+      "paragraph": false
+    },
+    {
+      "id": "43",
+      "sentence": "43",
+      "op": "Claim",
+      "text": "Lemma 9.2.1. For $b\\ne0$, $$\\gcd(a,b)=\\gcd(b,\\operatorname{rem}(a,b)).$$",
+      "cnl": "Lemma 9.2.1. If $b\\ne0$, then $$\\gcd(a,b)=\\gcd(b,\\operatorname{rem}(a,b)).$$",
+      "page": 347,
+      "pdfPage": 355,
+      "paragraph": true
+    },
+    {
+      "id": "44",
+      "sentence": "44",
+      "op": "Apply",
+      "text": "Proof. By the Division Theorem 9.1.4, $$\\tag{9.2}a=qb+r$$ where $r=\\operatorname{rem}(a,b)$.",
+      "cnl": "Proof. By the Division Theorem 9.1.4, $$\\tag{9.2}a=qb+r$$ with $r=\\operatorname{rem}(a,b)$.",
+      "page": 347,
+      "pdfPage": 355,
+      "paragraph": false
+    },
+    {
+      "id": "45",
+      "sentence": "45",
+      "op": "Derive",
+      "text": "So $a$ is a linear combination of $b$ and $r$, which implies that any divisor of $b$ and $r$ is a divisor of $a$ by Lemma 9.1.2.2. Likewise, $r$ is a linear combination $a-qb$ of $a$ and $b$, so any divisor of $a$ and $b$ is a divisor of $r$.",
+      "cnl": "Since $a$ is a linear combination of $b$ and $r$, Lemma 9.1.2.2 implies that each common divisor of $b$ and $r$ divides $a$. Conversely, $r$ is the linear combination $a-qb$ of $a$ and $b$, so every common divisor of $a$ and $b$ divides $r$.",
+      "page": 347,
+      "pdfPage": 355,
+      "paragraph": false
+    },
+    {
+      "id": "46",
+      "sentence": "46",
       "op": "Conclude",
-      "text": "The construction and the invariant prove the equivalence.",
-      "cnl": "Conclude the equivalence from the construction and the invariant."
+      "text": "This means that $a$ and $b$ have the same common divisors as $b$ and $r$, and so they have the same greatest common divisor. □",
+      "cnl": "Thus $a$ and $b$ have the same common divisors as $b$ and $r$ and hence the same gcd. □",
+      "page": 347,
+      "pdfPage": 355,
+      "paragraph": false
+    },
+    {
+      "id": "47",
+      "sentence": "47",
+      "op": "Explain",
+      "text": "Lemma 9.2.1 is useful for quickly computing the greatest common divisor of two numbers.",
+      "cnl": "Lemma 9.2.1 permits fast computation of the gcd of two numbers.",
+      "page": 347,
+      "pdfPage": 355,
+      "paragraph": false
+    },
+    {
+      "id": "48",
+      "sentence": "48",
+      "op": "Example",
+      "text": "For example, we could compute the greatest common divisor of 1147 and 899 by repeatedly applying it: $$\\begin{aligned}\\gcd(1147,899)&=\\gcd(899,\\underbrace{\\operatorname{rem}(1147,899)}_{=248})\\\\&=\\gcd(248,\\operatorname{rem}(899,248)=155)\\\\&=\\gcd(155,\\operatorname{rem}(248,155)=93)\\\\&=\\gcd(93,\\operatorname{rem}(155,93)=62)\\\\&=\\gcd(62,\\operatorname{rem}(93,62)=31)\\\\&=\\gcd(31,\\operatorname{rem}(62,31)=0)\\\\&=31\\end{aligned}$$",
+      "cnl": "For example apply it repeatedly to 1147 and 899 to obtain $$\\begin{aligned}\\gcd(1147,899)&=\\gcd(899,\\underbrace{\\operatorname{rem}(1147,899)}_{=248})\\\\&=\\gcd(248,\\operatorname{rem}(899,248)=155)\\\\&=\\gcd(155,\\operatorname{rem}(248,155)=93)\\\\&=\\gcd(93,\\operatorname{rem}(155,93)=62)\\\\&=\\gcd(62,\\operatorname{rem}(93,62)=31)\\\\&=\\gcd(31,\\operatorname{rem}(62,31)=0)\\\\&=31\\end{aligned}$$",
+      "page": 347,
+      "pdfPage": 355,
+      "paragraph": true
+    },
+    {
+      "id": "49",
+      "sentence": "49",
+      "op": "Explain",
+      "text": "This calculation that $\\gcd(1147,899)=31$ was how we figured out that with water jugs of sizes 1147 and 899, Bruce dies trying to get 32 gallons.",
+      "cnl": "The calculation $\\gcd(1147,899)=31$ explains why Bruce cannot get 32 gallons with jugs of capacities 1147 and 899.",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": true
+    },
+    {
+      "id": "50",
+      "sentence": "50",
+      "op": "Example",
+      "text": "On the other hand, applying Euclid’s algorithm to 26 and 21 gives $$\\gcd(26,21)=\\gcd(21,5)=\\gcd(5,1)=1,$$ so we can’t use the reasoning above to rule out Bruce getting 3 gallons into the big jug.",
+      "cnl": "Applying Euclid’s algorithm to 26 and 21 gives $$\\gcd(26,21)=\\gcd(21,5)=\\gcd(5,1)=1,$$ so this argument cannot exclude obtaining 3 gallons in the larger jug.",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": true
+    },
+    {
+      "id": "51",
+      "sentence": "51",
+      "op": "Claim",
+      "text": "As a matter of fact, because the gcd here is 1, Bruce will be able to get any number of gallons into the big jug up to its capacity.",
+      "cnl": "Since the gcd is 1, Bruce can in fact obtain any whole number of gallons up to the large jug’s capacity.",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": true
+    },
+    {
+      "id": "52",
+      "sentence": "52",
+      "op": "Explain",
+      "text": "To explain this, we will need a little more number theory.",
+      "cnl": "We need further number theory to explain this.",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": false
+    },
+    {
+      "id": "53",
+      "sentence": "53",
+      "op": "Heading",
+      "text": "Euclid’s Algorithm as a State Machine",
+      "cnl": "Euclid’s Algorithm as a State Machine",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": true
+    },
+    {
+      "id": "54",
+      "sentence": "54",
+      "op": "Explain",
+      "text": "Euclid’s algorithm can easily be formalized as a state machine.",
+      "cnl": "Represent Euclid’s algorithm as a state machine.",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": false
+    },
+    {
+      "id": "55",
+      "sentence": "55",
+      "op": "Define",
+      "text": "The set of states is $\\mathbb N^2$ and there is one transition rule: $$\\tag{9.3}(x,y)\\to(y,\\operatorname{rem}(x,y)),$$ for $y>0$.",
+      "cnl": "Its state space is $\\mathbb N^2$ and its sole transition rule is $$\\tag{9.3}(x,y)\\to(y,\\operatorname{rem}(x,y)),$$ for $y>0$.",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": false
+    },
+    {
+      "id": "56",
+      "sentence": "56",
+      "op": "Apply",
+      "text": "By Lemma 9.2.1, the gcd stays the same from one state to the next.",
+      "cnl": "By Lemma 9.2.1 each transition preserves the gcd.",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": false
+    },
+    {
+      "id": "57",
+      "sentence": "57",
+      "op": "Derive",
+      "text": "That means the predicate $$\\gcd(x,y)=\\gcd(a,b)$$ is a preserved invariant on the states $(x,y)$.",
+      "cnl": "Hence $$\\gcd(x,y)=\\gcd(a,b)$$ is a preserved invariant on states $(x,y)$.",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": false
+    },
+    {
+      "id": "58",
+      "sentence": "58",
+      "op": "Observe",
+      "text": "This preserved invariant is, of course, true in the start state $(a,b)$.",
+      "cnl": "This invariant holds at the initial state $(a,b)$.",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": false
+    },
+    {
+      "id": "59",
+      "sentence": "59",
+      "op": "Apply",
+      "text": "So by the Invariant Principle, if $y$ ever becomes 0, the invariant will be true and so $$x=\\gcd(x,0)=\\gcd(a,b).$$ Namely, the value of $x$ will be the desired gcd.",
+      "cnl": "By the Invariant Principle, if $y$ becomes zero then $$x=\\gcd(x,0)=\\gcd(a,b).$$ Thus $x$ equals the required gcd.",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": false
+    },
+    {
+      "id": "60",
+      "sentence": "60",
+      "op": "Claim",
+      "text": "What’s more $x$ and therefore also $y$, gets to be 0 pretty fast.",
+      "cnl": "Moreover $x$ and therefore $y$ reach zero quickly.",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": true
+    },
+    {
+      "id": "61",
+      "sentence": "61",
+      "op": "Derive",
+      "text": "To see why, note that starting from $(x,y)$, two transitions leads to a state whose the first coordinate is $\\operatorname{rem}(x,y)$, which is at most half the size of $x$.⁴",
+      "cnl": "Starting from $(x,y)$, two steps give a first coordinate $\\operatorname{rem}(x,y)$ of size at most half that of $x$.⁴",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": false
+    },
+    {
+      "id": "62",
+      "sentence": "62",
+      "op": "Derive",
+      "text": "Since $x$ starts off equal to $a$ and gets halved or smaller every two steps, it will reach its minimum value—which is $\\gcd(a,b)$—after at most $2\\log a$ transitions.",
+      "cnl": "Since $x$ begins at $a$ and decreases by at least half every two moves, it reaches its minimum $\\gcd(a,b)$ within $2\\log a$ transitions.",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": false
+    },
+    {
+      "id": "63",
+      "sentence": "63",
+      "op": "Bound",
+      "text": "After that, the algorithm takes at most one more transition to terminate.",
+      "cnl": "At most one further transition is needed to terminate.",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": false
+    },
+    {
+      "id": "64",
+      "sentence": "64",
+      "op": "Conclude",
+      "text": "In other words, Euclid’s algorithm terminates after at most $1+2\\log a$ transitions.⁵",
+      "cnl": "Thus Euclid’s algorithm terminates in at most $1+2\\log a$ transitions.⁵",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": false
+    },
+    {
+      "id": "65",
+      "sentence": "65",
+      "op": "Note",
+      "text": "⁴ In other words, $$\\tag{9.4}\\operatorname{rem}(x,y)\\le x/2\\qquad\\text{for }0<y\\le x.$$",
+      "cnl": "⁴ Equivalently, $$\\tag{9.4}\\operatorname{rem}(x,y)\\le x/2\\qquad\\text{for }0<y\\le x.$$",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": true
+    },
+    {
+      "id": "66",
+      "sentence": "66",
+      "op": "Case",
+      "text": "This is immediate if $y\\le x/2$, since the remainder of $x$ divided by $y$ is less than $y$ by definition.",
+      "cnl": "If $y\\le x/2$, the remainder of $x$ divided by $y$ is strictly below $y$ by definition.",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": true
+    },
+    {
+      "id": "67",
+      "sentence": "67",
+      "op": "Case",
+      "text": "On the other hand, if $y>x/2$, then $\\operatorname{rem}(x,y)=x-y<x/2$.",
+      "cnl": "If $y>x/2$, then $\\operatorname{rem}(x,y)=x-y<x/2$.",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": true
+    },
+    {
+      "id": "68",
+      "sentence": "68",
+      "op": "Note",
+      "text": "⁵ A tighter analysis shows that at most $\\log_{\\varphi}(a)$ transitions are possible where $\\varphi$ is the golden ratio $(1+\\sqrt5)/2$, see Problem 9.14.",
+      "cnl": "⁵ A sharper bound is $\\log_{\\varphi}(a)$ transitions, where $\\varphi$ denotes the golden ratio $(1+\\sqrt5)/2$, as in Problem 9.14.",
+      "page": 348,
+      "pdfPage": 356,
+      "paragraph": true
+    },
+    {
+      "id": "69",
+      "sentence": "69",
+      "op": "Heading",
+      "text": "9.2.2 The Pulverizer",
+      "cnl": "9.2.2 The Pulverizer",
+      "page": 349,
+      "pdfPage": 357,
+      "paragraph": true
+    },
+    {
+      "id": "70",
+      "sentence": "70",
+      "op": "Explain",
+      "text": "We will get a lot of mileage out of the following key fact:",
+      "cnl": "We will use the following important fact repeatedly.",
+      "page": 349,
+      "pdfPage": 357,
+      "paragraph": false
+    },
+    {
+      "id": "71",
+      "sentence": "71",
+      "op": "Claim",
+      "text": "Theorem 9.2.2. The greatest common divisor of $a$ and $b$ is a linear combination of $a$ and $b$.",
+      "cnl": "Theorem 9.2.2. The gcd of $a$ and $b$ is an integer linear combination of $a$ and $b$.",
+      "page": 349,
+      "pdfPage": 357,
+      "paragraph": true
+    },
+    {
+      "id": "72",
+      "sentence": "72",
+      "op": "Claim",
+      "text": "That is, $$\\gcd(a,b)=sa+tb,$$ for some integers $s$ and $t$.⁶",
+      "cnl": "Equivalently $$\\gcd(a,b)=sa+tb,$$ for certain integers $s$ and $t$.⁶",
+      "page": 349,
+      "pdfPage": 357,
+      "paragraph": true
+    },
+    {
+      "id": "73",
+      "sentence": "73",
+      "op": "Apply",
+      "text": "We already know from Lemma 9.1.2.2 that every linear combination of $a$ and $b$ is divisible by any common factor of $a$ and $b$, so it is certainly divisible by the greatest of these common divisors.",
+      "cnl": "By Lemma 9.1.2.2 each linear combination of $a$ and $b$ is divisible by every common factor of $a$ and $b$, in particular by their greatest common divisor.",
+      "page": 349,
+      "pdfPage": 357,
+      "paragraph": false
+    },
+    {
+      "id": "74",
+      "sentence": "74",
+      "op": "Derive",
+      "text": "Since any constant multiple of a linear combination is also a linear combination, Theorem 9.2.2 implies that any multiple of the gcd is a linear combination, giving:",
+      "cnl": "Since constant multiples of linear combinations remain linear combinations, Theorem 9.2.2 gives this property for every multiple of the gcd.",
+      "page": 349,
+      "pdfPage": 357,
+      "paragraph": false
+    },
+    {
+      "id": "75",
+      "sentence": "75",
+      "op": "Claim",
+      "text": "Corollary 9.2.3. An integer is a linear combination of $a$ and $b$ iff it is a multiple of $\\gcd(a,b)$.",
+      "cnl": "Corollary 9.2.3. An integer is a linear combination of $a$ and $b$ exactly when it is a multiple of $\\gcd(a,b)$.",
+      "page": 349,
+      "pdfPage": 357,
+      "paragraph": true
+    },
+    {
+      "id": "76",
+      "sentence": "76",
+      "op": "Goal",
+      "text": "We’ll prove Theorem 9.2.2 directly by explaining how to find $s$ and $t$.",
+      "cnl": "Prove Theorem 9.2.2 directly by constructing $s$ and $t$.",
+      "page": 349,
+      "pdfPage": 357,
+      "paragraph": false
+    },
+    {
+      "id": "77",
+      "sentence": "77",
+      "op": "Note",
+      "text": "This job is tackled by a mathematical tool that dates back to sixth-century India, where it was called kuttaka, which means “the Pulverizer.” Today, the Pulverizer is more commonly known as the “Extended Euclidean Gcd Algorithm,” because it is so close to Euclid’s algorithm.",
+      "cnl": "The method dates to sixth-century India under the name kuttaka, meaning “the Pulverizer.” Its proximity to Euclid’s algorithm explains the current name “Extended Euclidean Gcd Algorithm.”",
+      "page": 349,
+      "pdfPage": 357,
+      "paragraph": true
+    },
+    {
+      "id": "78",
+      "sentence": "78",
+      "op": "Example",
+      "text": "For example, following Euclid’s algorithm, we can compute the gcd of 259 and 70 as follows: $$\\begin{aligned}\\gcd(259,70)&=\\gcd(70,49)&&\\text{since }\\operatorname{rem}(259,70)=49\\\\&=\\gcd(49,21)&&\\text{since }\\operatorname{rem}(70,49)=21\\\\&=\\gcd(21,7)&&\\text{since }\\operatorname{rem}(49,21)=7\\\\&=\\gcd(7,0)&&\\text{since }\\operatorname{rem}(21,7)=0\\\\&=7.\\end{aligned}$$",
+      "cnl": "For example apply Euclid’s algorithm to 259 and 70 as follows. $$\\begin{aligned}\\gcd(259,70)&=\\gcd(70,49)&&\\text{since }\\operatorname{rem}(259,70)=49\\\\&=\\gcd(49,21)&&\\text{since }\\operatorname{rem}(70,49)=21\\\\&=\\gcd(21,7)&&\\text{since }\\operatorname{rem}(49,21)=7\\\\&=\\gcd(7,0)&&\\text{since }\\operatorname{rem}(21,7)=0\\\\&=7.\\end{aligned}$$",
+      "page": 349,
+      "pdfPage": 357,
+      "paragraph": true
+    },
+    {
+      "id": "79",
+      "sentence": "79",
+      "op": "Explain",
+      "text": "The Pulverizer goes through the same steps, but requires some extra bookkeeping along the way: as we compute $\\gcd(a,b)$, we keep track of how to write each of the remainders (49, 21, and 7, in the example) as a linear combination of $a$ and $b$.",
+      "cnl": "The Pulverizer repeats these steps while computing $\\gcd(a,b)$ and tracks each remainder (here 49, 21 and 7) as a linear combination of $a$ and $b$.",
+      "page": 349,
+      "pdfPage": 357,
+      "paragraph": false
+    },
+    {
+      "id": "80",
+      "sentence": "80",
+      "op": "Explain",
+      "text": "This is worthwhile, because our objective is to write the last nonzero remainder,",
+      "cnl": "We do this to express the last nonzero remainder,",
+      "page": 349,
+      "pdfPage": 357,
+      "paragraph": false
+    },
+    {
+      "id": "81",
+      "sentence": "81",
+      "op": "Note",
+      "text": "⁶ This result is often referred to as Bezout’s lemma, which is a misattribution since it was first published in the West 150 years earlier by someone else, and was described a thousand years before that by Indian mathematicians Aryabhata and Bhaskara.",
+      "cnl": "⁶ The authors call the name Bezout’s lemma a misattribution because someone else published it in the West 150 years earlier, and Indian mathematicians Aryabhata and Bhaskara described it a thousand years earlier still.",
+      "page": 349,
+      "pdfPage": 357,
+      "paragraph": true
+    },
+    {
+      "id": "82",
+      "sentence": "82",
+      "op": "Explain",
+      "text": "which is the gcd, as such a linear combination.",
+      "cnl": "which equals the gcd, as a linear combination of this kind.",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": true
+    },
+    {
+      "id": "83",
+      "sentence": "83",
+      "op": "Example",
+      "text": "For our example, here is this extra bookkeeping: $$\\begin{array}{ccl}x&y&(\\operatorname{rem}(x,y))=x-q\\cdot y\\\\\\hline259&70&49=a-3\\cdot b\\\\70&49&21=b-1\\cdot49\\\\&&\\phantom{21}=b-1\\cdot(a-3\\cdot b)\\\\&&\\phantom{21}=-1\\cdot a+4\\cdot b\\\\49&21&7=49-2\\cdot21\\\\&&\\phantom{7}=(a-3\\cdot b)-2\\cdot(-1\\cdot a+4\\cdot b)\\\\&&\\phantom{7}=\\boxed{3\\cdot a-11\\cdot b}\\\\21&7&0\\end{array}$$",
+      "cnl": "The additional calculations for this example are $$\\begin{array}{ccl}x&y&(\\operatorname{rem}(x,y))=x-q\\cdot y\\\\\\hline259&70&49=a-3\\cdot b\\\\70&49&21=b-1\\cdot49\\\\&&\\phantom{21}=b-1\\cdot(a-3\\cdot b)\\\\&&\\phantom{21}=-1\\cdot a+4\\cdot b\\\\49&21&7=49-2\\cdot21\\\\&&\\phantom{7}=(a-3\\cdot b)-2\\cdot(-1\\cdot a+4\\cdot b)\\\\&&\\phantom{7}=\\boxed{3\\cdot a-11\\cdot b}\\\\21&7&0\\end{array}$$",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": true
+    },
+    {
+      "id": "84",
+      "sentence": "84",
+      "op": "Define",
+      "text": "We began by initializing two variables, $x=a$ and $y=b$.",
+      "cnl": "Initialize the variables by $x=a$ and $y=b$.",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": false
+    },
+    {
+      "id": "85",
+      "sentence": "85",
+      "op": "Explain",
+      "text": "In the first two columns above, we carried out Euclid’s algorithm.",
+      "cnl": "The first two columns record Euclid’s algorithm.",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": false
+    },
+    {
+      "id": "86",
+      "sentence": "86",
+      "op": "Derive",
+      "text": "At each step, we computed $\\operatorname{rem}(x,y)$ which equals $x-\\operatorname{qcnt}(x,y)\\cdot y$.",
+      "cnl": "At each step compute $\\operatorname{rem}(x,y)$ as $x-\\operatorname{qcnt}(x,y)\\cdot y$.",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": false
+    },
+    {
+      "id": "87",
+      "sentence": "87",
+      "op": "Rewrite",
+      "text": "Then, in this linear combination of $x$ and $y$, we replaced $x$ and $y$ by equivalent linear combinations of $a$ and $b$, which we already had computed.",
+      "cnl": "In this combination of $x$ and $y$ replace $x$ and $y$ by the previously computed combinations of $a$ and $b$.",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": false
+    },
+    {
+      "id": "88",
+      "sentence": "88",
+      "op": "Conclude",
+      "text": "After simplifying, we were left with a linear combination of $a$ and $b$ equal to $\\operatorname{rem}(x,y)$, as desired.",
+      "cnl": "Simplification yields a linear combination of $a$ and $b$ equal to $\\operatorname{rem}(x,y)$.",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": false
+    },
+    {
+      "id": "89",
+      "sentence": "89",
+      "op": "Explain",
+      "text": "The final solution is boxed.",
+      "cnl": "The box marks the final result.",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": false
+    },
+    {
+      "id": "90",
+      "sentence": "90",
+      "op": "Explain",
+      "text": "This should make it pretty clear how and why the Pulverizer works.",
+      "cnl": "This illustrates how the Pulverizer works and why.",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": false
+    },
+    {
+      "id": "91",
+      "sentence": "91",
+      "op": "Exercise",
+      "text": "If you have doubts, you may work through Problem 9.13, where the Pulverizer is formalized as a state machine and then verified using an invariant that is an extension of the one used for Euclid’s algorithm.",
+      "cnl": "For further verification use Problem 9.13, which describes a state machine for the Pulverizer and verifies it by extending the invariant for Euclid’s algorithm.",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": false
+    },
+    {
+      "id": "92",
+      "sentence": "92",
+      "op": "Explain",
+      "text": "Since the Pulverizer requires only a little more computation than Euclid’s algorithm, you can “pulverize” very large numbers very quickly by using this algorithm.",
+      "cnl": "The Pulverizer adds little computation to Euclid’s algorithm and hence works quickly even on very large numbers.",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": false
+    },
+    {
+      "id": "93",
+      "sentence": "93",
+      "op": "Note",
+      "text": "As we will soon see, its speed makes the Pulverizer a very useful tool in the field of cryptography.",
+      "cnl": "The text will later discuss the utility of this speed for cryptography.",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": true
+    },
+    {
+      "id": "94",
+      "sentence": "94",
+      "op": "Explain",
+      "text": "Now we can restate the Water Jugs Lemma 9.1.6 in terms of the greatest common divisor:",
+      "cnl": "We can now express Lemma 9.1.6 using the gcd.",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": false
+    },
+    {
+      "id": "95",
+      "sentence": "95",
+      "op": "Claim",
+      "text": "Corollary 9.2.4. Suppose that we have water jugs with capacities $a$ and $b$.",
+      "cnl": "Corollary 9.2.4. Take jugs of capacities $a$ and $b$.",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": true
+    },
+    {
+      "id": "96",
+      "sentence": "96",
+      "op": "Claim",
+      "text": "Then the amount of water in each jug is always a multiple of $\\gcd(a,b)$.",
+      "cnl": "Each jug always holds a multiple of $\\gcd(a,b)$.",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": true
+    },
+    {
+      "id": "97",
+      "sentence": "97",
+      "op": "Example",
+      "text": "For example, there is no way to form 4 gallons using 3- and 6-gallon jugs, because 4 is not a multiple of $\\gcd(3,6)=3$.",
+      "cnl": "For instance, jugs of capacities 3 and 6 cannot yield 4 gallons since 4 is not a multiple of $\\gcd(3,6)=3$.",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": true
+    },
+    {
+      "id": "98",
+      "sentence": "98",
+      "op": "Heading",
+      "text": "9.2.3 One Solution for All Water Jug Problems",
+      "cnl": "9.2.3 One Solution for All Water Jug Problems",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": true
+    },
+    {
+      "id": "99",
+      "sentence": "99",
+      "op": "Apply",
+      "text": "Corollary 9.2.3 says that 3 can be written as a linear combination of 21 and 26, since 3 is a multiple of $\\gcd(21,26)=1$.",
+      "cnl": "By Corollary 9.2.3, the number 3 is a linear combination of 21 and 26 since it is a multiple of $\\gcd(21,26)=1$.",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": false
+    },
+    {
+      "id": "100",
+      "sentence": "100",
+      "op": "Choose",
+      "text": "So the Pulverizer will give us integers $s$ and $t$ such that $$\\tag{9.5}3=s\\cdot21+t\\cdot26$$",
+      "cnl": "Use the Pulverizer to find integers $s$ and $t$ satisfying $$\\tag{9.5}3=s\\cdot21+t\\cdot26$$",
+      "page": 350,
+      "pdfPage": 358,
+      "paragraph": false
+    },
+    {
+      "id": "101",
+      "sentence": "101",
+      "op": "Observe",
+      "text": "The coefficient $s$ could be either positive or negative.",
+      "cnl": "The coefficient $s$ may have either sign.",
+      "page": 351,
+      "pdfPage": 359,
+      "paragraph": true
+    },
+    {
+      "id": "102",
+      "sentence": "102",
+      "op": "Rewrite",
+      "text": "However, we can readily transform this linear combination into an equivalent linear combination $$\\tag{9.6}3=s'\\cdot21+t'\\cdot26$$ where the coefficient $s'$ is positive.",
+      "cnl": "Replace this expression by the equivalent combination $$\\tag{9.6}3=s'\\cdot21+t'\\cdot26$$ in which $s'$ is positive.",
+      "page": 351,
+      "pdfPage": 359,
+      "paragraph": false
+    },
+    {
+      "id": "103",
+      "sentence": "103",
+      "op": "Derive",
+      "text": "The trick is to notice that if in equation (9.5) we increase $s$ by 26 and decrease $t$ by 21, then the value of the expression $s\\cdot21+t\\cdot26$ is unchanged overall.",
+      "cnl": "In equation (9.5) adding 26 to $s$ and subtracting 21 from $t$ preserves the value of $s\\cdot21+t\\cdot26$.",
+      "page": 351,
+      "pdfPage": 359,
+      "paragraph": false
+    },
+    {
+      "id": "104",
+      "sentence": "104",
+      "op": "Derive",
+      "text": "Thus, by repeatedly increasing the value of $s$ (by 26 at a time) and decreasing the value of $t$ (by 21 at a time), we get a linear combination $s'\\cdot21+t'\\cdot26=3$ where the coefficient $s'$ is positive. (Of course $t'$ must then be negative; otherwise, this expression would be much greater than 3.) Now we can form 3 gallons using jugs with capacities 21 and 26: We simply repeat the following steps $s'$ times:",
+      "cnl": "Repeatedly increase $s$ by 26 and decrease $t$ by 21 to obtain $s'\\cdot21+t'\\cdot26=3$ with $s'$ positive. (Then $t'$ is negative, since otherwise the expression would exceed 3.) To obtain 3 gallons with jugs of capacities 21 and 26, repeat the following steps $s'$ times.",
+      "page": 351,
+      "pdfPage": 359,
+      "paragraph": false
+    },
+    {
+      "id": "105",
+      "sentence": "105",
+      "op": "Action",
+      "text": "1. Fill the 21-gallon jug.",
+      "cnl": "1. Fill the jug of capacity 21.",
+      "page": 351,
+      "pdfPage": 359,
+      "paragraph": true
+    },
+    {
+      "id": "106",
+      "sentence": "106",
+      "op": "Action",
+      "text": "2. Pour all the water in the 21-gallon jug into the 26-gallon jug.",
+      "cnl": "2. Transfer all water from the 21-gallon jug to the 26-gallon jug.",
+      "page": 351,
+      "pdfPage": 359,
+      "paragraph": true
+    },
+    {
+      "id": "107",
+      "sentence": "107",
+      "op": "Action",
+      "text": "If at any time the 26-gallon jug becomes full, empty it out, and continue pouring the 21-gallon jug into the 26-gallon jug.",
+      "cnl": "Whenever the 26-gallon jug fills, empty it and resume pouring from the 21-gallon jug into it.",
+      "page": 351,
+      "pdfPage": 359,
+      "paragraph": true
+    },
+    {
+      "id": "108",
+      "sentence": "108",
+      "op": "Claim",
+      "text": "At the end of this process, we must have emptied the 26-gallon jug exactly $-t'$ times.",
+      "cnl": "By the end we must have emptied the 26-gallon jug exactly $-t'$ times.",
+      "page": 351,
+      "pdfPage": 359,
+      "paragraph": true
+    },
+    {
+      "id": "109",
+      "sentence": "109",
+      "op": "Explain",
+      "text": "Here’s why: we’ve taken $s'\\cdot21$ gallons of water from the fountain, and we’ve poured out some multiple of 26 gallons.",
+      "cnl": "We have drawn $s'\\cdot21$ gallons from the fountain and discarded a multiple of 26 gallons.",
+      "page": 351,
+      "pdfPage": 359,
+      "paragraph": false
+    },
+    {
+      "id": "110",
+      "sentence": "110",
+      "op": "Derive",
+      "text": "If we emptied fewer than $-t'$ times, then by (9.6), the big jug would be left with at least $3+26$ gallons, which is more than it can hold; if we emptied it more times, the big jug would be left containing at most $3-26$ gallons, which is nonsense.",
+      "cnl": "With fewer than $-t'$ emptyings equation (9.6) leaves at least $3+26$ gallons, exceeding capacity, and with more emptyings at most $3-26$ gallons, an impossible negative amount.",
+      "page": 351,
+      "pdfPage": 359,
+      "paragraph": false
+    },
+    {
+      "id": "111",
+      "sentence": "111",
+      "op": "Conclude",
+      "text": "But once we have emptied the 26-gallon jug exactly $-t'$ times, equation (9.6) implies that there are exactly 3 gallons left.",
+      "cnl": "After exactly $-t'$ emptyings of the 26-gallon jug, equation (9.6) leaves exactly 3 gallons.",
+      "page": 351,
+      "pdfPage": 359,
+      "paragraph": false
+    },
+    {
+      "id": "112",
+      "sentence": "112",
+      "op": "Explain",
+      "text": "Remarkably, we don’t even need to know the coefficients $s'$ and $t'$ in order to use this strategy!",
+      "cnl": "The procedure does not require knowledge of $s'$ and $t'$.",
+      "page": 351,
+      "pdfPage": 359,
+      "paragraph": false
+    },
+    {
+      "id": "113",
+      "sentence": "113",
+      "op": "Explain",
+      "text": "Instead of repeating the outer loop $s'$ times, we could just repeat until we obtain 3 gallons, since that must happen eventually.",
+      "cnl": "Instead of running the outer loop $s'$ times, repeat until 3 gallons are obtained, which must eventually occur.",
+      "page": 351,
+      "pdfPage": 359,
+      "paragraph": false
+    },
+    {
+      "id": "114",
+      "sentence": "114",
+      "op": "Explain",
+      "text": "Of course, we have to keep track of the amounts in the two jugs so we know when we’re done.",
+      "cnl": "Track the water in both jugs to detect when to stop.",
+      "page": 351,
+      "pdfPage": 359,
+      "paragraph": false
+    },
+    {
+      "id": "115",
+      "sentence": "115",
+      "op": "Explain",
+      "text": "Here’s the",
+      "cnl": "Here is the",
+      "page": 351,
+      "pdfPage": 359,
+      "paragraph": false
+    },
+    {
+      "id": "116",
+      "sentence": "116",
+      "op": "Explain",
+      "text": "solution using this approach starting with empty jugs, that is, at $(0,0)$:",
+      "cnl": "solution from the empty state, namely $(0,0)$.",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "117",
+      "sentence": "117",
+      "op": "Action",
+      "text": "$$\\xrightarrow{\\text{fill 21}}(21,0)\\xrightarrow{\\text{pour 21 into 26}}(0,21)$$",
+      "cnl": "$$\\xrightarrow{\\text{fill 21}}(21,0)\\xrightarrow{\\text{pour 21 into 26}}(0,21)$$",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "118",
+      "sentence": "118",
+      "op": "Action",
+      "text": "$$\\xrightarrow{\\text{fill 21}}(21,21)\\xrightarrow{\\text{pour 21 to 26}}(16,26)\\xrightarrow{\\text{empty 26}}(16,0)\\xrightarrow{\\text{pour 21 to 26}}(0,16)$$",
+      "cnl": "$$\\xrightarrow{\\text{fill 21}}(21,21)\\xrightarrow{\\text{pour 21 to 26}}(16,26)\\xrightarrow{\\text{empty 26}}(16,0)\\xrightarrow{\\text{pour 21 to 26}}(0,16)$$",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "119",
+      "sentence": "119",
+      "op": "Action",
+      "text": "$$\\xrightarrow{\\text{fill 21}}(21,16)\\xrightarrow{\\text{pour 21 to 26}}(11,26)\\xrightarrow{\\text{empty 26}}(11,0)\\xrightarrow{\\text{pour 21 to 26}}(0,11)$$",
+      "cnl": "$$\\xrightarrow{\\text{fill 21}}(21,16)\\xrightarrow{\\text{pour 21 to 26}}(11,26)\\xrightarrow{\\text{empty 26}}(11,0)\\xrightarrow{\\text{pour 21 to 26}}(0,11)$$",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "120",
+      "sentence": "120",
+      "op": "Action",
+      "text": "$$\\xrightarrow{\\text{fill 21}}(21,11)\\xrightarrow{\\text{pour 21 to 26}}(6,26)\\xrightarrow{\\text{empty 26}}(6,0)\\xrightarrow{\\text{pour 21 to 26}}(0,6)$$",
+      "cnl": "$$\\xrightarrow{\\text{fill 21}}(21,11)\\xrightarrow{\\text{pour 21 to 26}}(6,26)\\xrightarrow{\\text{empty 26}}(6,0)\\xrightarrow{\\text{pour 21 to 26}}(0,6)$$",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "121",
+      "sentence": "121",
+      "op": "Action",
+      "text": "$$\\xrightarrow{\\text{fill 21}}(21,6)\\xrightarrow{\\text{pour 21 to 26}}(1,26)\\xrightarrow{\\text{empty 26}}(1,0)\\xrightarrow{\\text{pour 21 to 26}}(0,1)$$",
+      "cnl": "$$\\xrightarrow{\\text{fill 21}}(21,6)\\xrightarrow{\\text{pour 21 to 26}}(1,26)\\xrightarrow{\\text{empty 26}}(1,0)\\xrightarrow{\\text{pour 21 to 26}}(0,1)$$",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "122",
+      "sentence": "122",
+      "op": "Action",
+      "text": "$$\\xrightarrow{\\text{fill 21}}(21,1)\\xrightarrow{\\text{pour 21 to 26}}(0,22)$$",
+      "cnl": "$$\\xrightarrow{\\text{fill 21}}(21,1)\\xrightarrow{\\text{pour 21 to 26}}(0,22)$$",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "123",
+      "sentence": "123",
+      "op": "Action",
+      "text": "$$\\xrightarrow{\\text{fill 21}}(21,22)\\xrightarrow{\\text{pour 21 to 26}}(17,26)\\xrightarrow{\\text{empty 26}}(17,0)\\xrightarrow{\\text{pour 21 to 26}}(0,17)$$",
+      "cnl": "$$\\xrightarrow{\\text{fill 21}}(21,22)\\xrightarrow{\\text{pour 21 to 26}}(17,26)\\xrightarrow{\\text{empty 26}}(17,0)\\xrightarrow{\\text{pour 21 to 26}}(0,17)$$",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "124",
+      "sentence": "124",
+      "op": "Action",
+      "text": "$$\\xrightarrow{\\text{fill 21}}(21,17)\\xrightarrow{\\text{pour 21 to 26}}(12,26)\\xrightarrow{\\text{empty 26}}(12,0)\\xrightarrow{\\text{pour 21 to 26}}(0,12)$$",
+      "cnl": "$$\\xrightarrow{\\text{fill 21}}(21,17)\\xrightarrow{\\text{pour 21 to 26}}(12,26)\\xrightarrow{\\text{empty 26}}(12,0)\\xrightarrow{\\text{pour 21 to 26}}(0,12)$$",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "125",
+      "sentence": "125",
+      "op": "Action",
+      "text": "$$\\xrightarrow{\\text{fill 21}}(21,12)\\xrightarrow{\\text{pour 21 to 26}}(7,26)\\xrightarrow{\\text{empty 26}}(7,0)\\xrightarrow{\\text{pour 21 to 26}}(0,7)$$",
+      "cnl": "$$\\xrightarrow{\\text{fill 21}}(21,12)\\xrightarrow{\\text{pour 21 to 26}}(7,26)\\xrightarrow{\\text{empty 26}}(7,0)\\xrightarrow{\\text{pour 21 to 26}}(0,7)$$",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "126",
+      "sentence": "126",
+      "op": "Action",
+      "text": "$$\\xrightarrow{\\text{fill 21}}(21,7)\\xrightarrow{\\text{pour 21 to 26}}(2,26)\\xrightarrow{\\text{empty 26}}(2,0)\\xrightarrow{\\text{pour 21 to 26}}(0,2)$$",
+      "cnl": "$$\\xrightarrow{\\text{fill 21}}(21,7)\\xrightarrow{\\text{pour 21 to 26}}(2,26)\\xrightarrow{\\text{empty 26}}(2,0)\\xrightarrow{\\text{pour 21 to 26}}(0,2)$$",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "127",
+      "sentence": "127",
+      "op": "Action",
+      "text": "$$\\xrightarrow{\\text{fill 21}}(21,2)\\xrightarrow{\\text{pour 21 to 26}}(0,23)$$",
+      "cnl": "$$\\xrightarrow{\\text{fill 21}}(21,2)\\xrightarrow{\\text{pour 21 to 26}}(0,23)$$",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "128",
+      "sentence": "128",
+      "op": "Action",
+      "text": "$$\\xrightarrow{\\text{fill 21}}(21,23)\\xrightarrow{\\text{pour 21 to 26}}(18,26)\\xrightarrow{\\text{empty 26}}(18,0)\\xrightarrow{\\text{pour 21 to 26}}(0,18)$$",
+      "cnl": "$$\\xrightarrow{\\text{fill 21}}(21,23)\\xrightarrow{\\text{pour 21 to 26}}(18,26)\\xrightarrow{\\text{empty 26}}(18,0)\\xrightarrow{\\text{pour 21 to 26}}(0,18)$$",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "129",
+      "sentence": "129",
+      "op": "Action",
+      "text": "$$\\xrightarrow{\\text{fill 21}}(21,18)\\xrightarrow{\\text{pour 21 to 26}}(13,26)\\xrightarrow{\\text{empty 26}}(13,0)\\xrightarrow{\\text{pour 21 to 26}}(0,13)$$",
+      "cnl": "$$\\xrightarrow{\\text{fill 21}}(21,18)\\xrightarrow{\\text{pour 21 to 26}}(13,26)\\xrightarrow{\\text{empty 26}}(13,0)\\xrightarrow{\\text{pour 21 to 26}}(0,13)$$",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "130",
+      "sentence": "130",
+      "op": "Action",
+      "text": "$$\\xrightarrow{\\text{fill 21}}(21,13)\\xrightarrow{\\text{pour 21 to 26}}(8,26)\\xrightarrow{\\text{empty 26}}(8,0)\\xrightarrow{\\text{pour 21 to 26}}(0,8)$$",
+      "cnl": "$$\\xrightarrow{\\text{fill 21}}(21,13)\\xrightarrow{\\text{pour 21 to 26}}(8,26)\\xrightarrow{\\text{empty 26}}(8,0)\\xrightarrow{\\text{pour 21 to 26}}(0,8)$$",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "131",
+      "sentence": "131",
+      "op": "Action",
+      "text": "$$\\xrightarrow{\\text{fill 21}}(21,8)\\xrightarrow{\\text{pour 21 to 26}}(3,26)\\xrightarrow{\\text{empty 26}}(3,0)\\xrightarrow{\\text{pour 21 to 26}}(0,3)$$",
+      "cnl": "$$\\xrightarrow{\\text{fill 21}}(21,8)\\xrightarrow{\\text{pour 21 to 26}}(3,26)\\xrightarrow{\\text{empty 26}}(3,0)\\xrightarrow{\\text{pour 21 to 26}}(0,3)$$",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "132",
+      "sentence": "132",
+      "op": "Claim",
+      "text": "The same approach works regardless of the jug capacities and even regardless of the amount we’re trying to produce!",
+      "cnl": "The same method applies to arbitrary capacities and target amounts.",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "133",
+      "sentence": "133",
+      "op": "Action",
+      "text": "Simply repeat these two steps until the desired amount of water is obtained:",
+      "cnl": "Repeat the next two operations until the desired amount is reached.",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "134",
+      "sentence": "134",
+      "op": "Action",
+      "text": "1. Fill the smaller jug.",
+      "cnl": "1. Fill the jug of smaller capacity.",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "135",
+      "sentence": "135",
+      "op": "Action",
+      "text": "2. Pour all the water in the smaller jug into the larger jug.",
+      "cnl": "2. Transfer all water from the smaller jug to the larger one.",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "136",
+      "sentence": "136",
+      "op": "Action",
+      "text": "If at any time the larger jug becomes full, empty it out, and continue pouring the smaller jug into the larger jug.",
+      "cnl": "Whenever the larger jug fills, empty it and resume pouring from the smaller jug.",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "137",
+      "sentence": "137",
+      "op": "Derive",
+      "text": "By the same reasoning as before, this method eventually generates every multiple—up to the size of the larger jug—of the greatest common divisor of the jug capacities, all the quantities we can possibly produce.",
+      "cnl": "By the preceding reasoning the method eventually obtains every multiple of the gcd up to the larger capacity, which accounts for all attainable amounts.",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": false
+    },
+    {
+      "id": "138",
+      "sentence": "138",
+      "op": "Explain",
+      "text": "No ingenuity is needed at all!",
+      "cnl": "No further ingenuity is required.",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": false
+    },
+    {
+      "id": "139",
+      "sentence": "139",
+      "op": "Explain",
+      "text": "So now we have the complete water jug story:",
+      "cnl": "This gives the full result for water jugs.",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": false
+    },
+    {
+      "id": "140",
+      "sentence": "140",
+      "op": "Claim",
+      "text": "Theorem 9.2.5. Suppose that we have water jugs with capacities $a$ and $b$.",
+      "cnl": "Theorem 9.2.5. Let the jug capacities be $a$ and $b$.",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
+    },
+    {
+      "id": "141",
+      "sentence": "141",
+      "op": "Claim",
+      "text": "For any $c\\in[0..a]$, it is possible to get $c$ gallons in the size $a$ jug iff $c$ is a multiple of $\\gcd(a,b)$.",
+      "cnl": "For each $c\\in[0..a]$, one can obtain $c$ gallons in the jug of size $a$ if and only if $c$ is a multiple of $\\gcd(a,b)$.",
+      "page": 352,
+      "pdfPage": 360,
+      "paragraph": true
     }
   ],
   "statementSteps": [
     {
       "id": "T01",
-      "op": "Given",
-      "text": "A feasible jug amount is attainable",
-      "cnl": "A target amount within the jug’s capacity can be obtained"
-    },
-    {
-      "id": "T02",
-      "op": "Conclusion",
-      "text": "exactly when divisible by the capacities’ gcd.",
-      "cnl": "if and only if the greatest common divisor of the capacities divides that amount."
+      "sentence": "T01",
+      "op": "Heading",
+      "text": "A Water Jug Invariant",
+      "cnl": "A Water Jug Invariant",
+      "page": 345,
+      "pdfPage": 353,
+      "paragraph": true
     }
   ],
   "insertions": [
     {
       "id": "X01",
-      "after": "03",
-      "op": "Derive",
-      "text": "The definition gives $d>0$, $d\\mid a$ and $d\\mid b$.",
-      "cnl": "By the gcd definition we have $d>0$, $d\\mid a$ and $d\\mid b$."
+      "after": "04",
+      "op": "Define",
+      "text": "Here a linear combination has the form $sa+tb$ with $s,t\\in\\mathbb Z$, so negative coefficients are allowed.",
+      "cnl": "Use the form $sa+tb$ with $s,t\\in\\mathbb Z$ for a linear combination, allowing negative coefficients.",
+      "page": 345,
+      "pdfPage": 353
     },
     {
       "id": "X02",
-      "after": "07",
-      "op": "Explain",
-      "text": "Zero is a multiple of every positive integer because $0=0\\cdot d$.",
-      "cnl": "The identity $0=0\\cdot d$ witnesses divisibility of zero."
+      "after": "13",
+      "op": "Derive",
+      "text": "The three possible amounts in a newly emptied or filled jug have coefficient pairs $(0,0),(1,0),(0,1)$.",
+      "cnl": "Represent the three possible amounts after a fill or an emptying by the pairs $(0,0),(1,0),(0,1)$.",
+      "page": 345,
+      "pdfPage": 353
     },
     {
       "id": "X03",
-      "after": "10",
-      "op": "Derive",
-      "text": "In the target jug the unused capacity $a-x$ is divisible by $d$ as a difference of two multiples.",
-      "cnl": "The difference $a-x$ of two multiples is divisible by $d$."
+      "after": "17",
+      "op": "Explain",
+      "text": "Pouring between jugs preserves the total volume $x+y$.",
+      "cnl": "The total volume $x+y$ is unchanged by a transfer.",
+      "page": 346,
+      "pdfPage": 354
     },
     {
       "id": "X04",
-      "after": "11",
-      "op": "Explain",
-      "text": "The minimum of two multiples of $d$ is itself a multiple because it equals one of them.",
-      "cnl": "The minimum equals one of the two multiples of $d$ and hence is a multiple."
+      "after": "25",
+      "op": "Check",
+      "text": "In the second example $899=29\\cdot31$ and $1147=37\\cdot31$, whereas $32=31+1$.",
+      "cnl": "For the second pair compute $899=29\\cdot31$ and $1147=37\\cdot31$, but $32=31+1$.",
+      "page": 346,
+      "pdfPage": 354
     },
     {
       "id": "X05",
-      "after": "12",
-      "op": "Derive",
-      "text": "For example, transferring $t$ into the target changes the state to $(x+t,y-t)$.",
-      "cnl": "A transfer of $t$ into the target produces state $(x+t,y-t)$."
+      "after": "27",
+      "op": "Explain",
+      "text": "A necessary condition does not yet give a sequence of permitted moves.",
+      "cnl": "The necessary divisibility condition alone gives no construction by moves.",
+      "page": 346,
+      "pdfPage": 354
     },
     {
       "id": "X06",
-      "after": "17",
-      "op": "Derive",
-      "text": "Divisibility and positivity make $c/d$ a positive integer in this case.",
-      "cnl": "In this case $c/d$ is a positive integer by divisibility and positivity."
+      "after": "46",
+      "op": "Explain",
+      "text": "The two divisibility implications follow by substituting $a=qb+r$ in one direction and $r=a-qb$ in the other.",
+      "cnl": "Use $a=qb+r$ for one divisibility implication and $r=a-qb$ for the reverse implication.",
+      "page": 347,
+      "pdfPage": 355
     },
     {
       "id": "X07",
-      "after": "18",
-      "op": "Derive",
-      "text": "Reduction modulo $a$ removes the term $ua$ and leaves $vb\\equiv c\\pmod a$.",
-      "cnl": "Reduce modulo $a$ to discard $ua$ and obtain $vb\\equiv c\\pmod a$."
+      "after": "60",
+      "op": "Note",
+      "text": "In fact the coordinate that reaches zero is $y$, while $x$ retains the positive gcd when the inputs are positive.",
+      "cnl": "For positive inputs read the terminal condition as zero in $y$ and the positive gcd in $x$.",
+      "page": 348,
+      "pdfPage": 356
     },
     {
       "id": "X08",
-      "after": "19",
-      "op": "Explain",
-      "text": "Taking $n=v\\bmod a$ works even when the Bézout coefficient is negative.",
-      "cnl": "The choice $n=v\\bmod a$ is valid even for a negative coefficient."
+      "after": "61",
+      "op": "Note",
+      "text": "The halving estimate assumes $0<y\\le x$, so first exchange the inputs if the second is larger.",
+      "cnl": "Require $0<y\\le x$ for this estimate and interchange the inputs first if necessary.",
+      "page": 348,
+      "pdfPage": 356
     },
     {
       "id": "X09",
-      "after": "20",
-      "op": "Derive",
-      "text": "Indeed, $nb-vb=(n-v)b$ is divisible by $a$.",
-      "cnl": "Use $nb-vb=(n-v)b$ to infer divisibility by $a$."
+      "after": "64",
+      "op": "Explain",
+      "text": "For ordered positive inputs, after $2k$ available steps the first coordinate is at most $a/2^k$ and is still a positive multiple of the gcd.",
+      "cnl": "With ordered positive inputs, if $2k$ steps occur, bound the first coordinate by $a/2^k$ and use its positive divisibility by the gcd.",
+      "page": 348,
+      "pdfPage": 356
     },
     {
       "id": "X10",
-      "after": "22",
-      "op": "Explain",
-      "text": "When $b>a$, several target emptyings may be needed during one round.",
-      "cnl": "If $b>a$, a single round may require multiple emptyings of the target."
+      "after": "75",
+      "op": "Derive",
+      "text": "If $d=sa+tb$, multiplying by any integer $k$ gives $kd=(ks)a+(kt)b$.",
+      "cnl": "Given $d=sa+tb$, take any integer $k$ and obtain $kd=(ks)a+(kt)b$.",
+      "page": 349,
+      "pdfPage": 357
     },
     {
       "id": "X11",
-      "after": "25",
-      "op": "Derive",
-      "text": "The terminal rule and nonnegative volumes give $0\\le r+b-qa<a$.",
-      "cnl": "By the stopping rule and nonnegativity, obtain $0\\le r+b-qa<a$."
+      "after": "84",
+      "op": "Define",
+      "text": "Initially the coefficient pairs of the two variables are $(1,0)$ and $(0,1)$.",
+      "cnl": "Start the two variables with coefficient pairs $(1,0)$ and $(0,1)$.",
+      "page": 350,
+      "pdfPage": 358
     },
     {
       "id": "X12",
-      "after": "26",
+      "after": "88",
       "op": "Derive",
-      "text": "The next round can start immediately because the second jug is empty and the target contains less than $a$.",
-      "cnl": "The empty second jug and target amount below $a$ satisfy the next round’s starting conditions."
+      "text": "When $x=ua+vb$ and $y=ra+sb$, the new remainder has coefficient pair $(u-qr,v-qs)$.",
+      "cnl": "For $x=ua+vb$ and $y=ra+sb$, use the remainder coefficients $(u-qr,v-qs)$.",
+      "page": 350,
+      "pdfPage": 358
     },
     {
       "id": "X13",
-      "after": "26",
-      "op": "Derive",
-      "text": "With no rounds completed the target amount is $0=(0b)\\bmod a$.",
-      "cnl": "At zero rounds the starting amount satisfies $0=(0b)\\bmod a$."
+      "after": "89",
+      "op": "Check",
+      "text": "The boxed expression gives $3\\cdot259-11\\cdot70=777-770=7$.",
+      "cnl": "Verify the boxed expression by $3\\cdot259-11\\cdot70=777-770=7$.",
+      "page": 350,
+      "pdfPage": 358
     },
     {
       "id": "X14",
-      "after": "26",
+      "after": "103",
       "op": "Derive",
-      "text": "For the induction step the next amount is $((kb\\bmod a)+b)\\bmod a=((k+1)b)\\bmod a$.",
-      "cnl": "Apply the round rule and reduce to obtain $((kb\\bmod a)+b)\\bmod a=((k+1)b)\\bmod a$."
+      "text": "The two changes cancel because $26\\cdot21-21\\cdot26=0$.",
+      "cnl": "Compute the total change as $26\\cdot21-21\\cdot26=0$.",
+      "page": 351,
+      "pdfPage": 359
+    },
+    {
+      "id": "X15",
+      "after": "109",
+      "op": "Define",
+      "text": "After all transfers and $m$ emptyings the volume remaining in the large jug is $21s'-26m$.",
+      "cnl": "For $m$ emptyings and all transfers complete, express the volume in the larger jug as $21s'-26m$.",
+      "page": 351,
+      "pdfPage": 359
+    },
+    {
+      "id": "X16",
+      "after": "111",
+      "op": "Example",
+      "text": "One choice is $s'=15$ and $t'=-12$, since $315-312=3$.",
+      "cnl": "Take $s'=15$ and $t'=-12$ as an example, using $315-312=3$.",
+      "page": 351,
+      "pdfPage": 359
+    },
+    {
+      "id": "X17",
+      "after": "131",
+      "op": "Check",
+      "text": "The final pair $(0,3)$ records an empty smaller jug and three gallons in the larger one.",
+      "cnl": "Read $(0,3)$ as zero gallons in the small jug and three in the large jug.",
+      "page": 352,
+      "pdfPage": 360
+    },
+    {
+      "id": "X18",
+      "after": "137",
+      "op": "Derive",
+      "text": "For positive capacities $a\\le b$ the large jug contains the remainder of $na$ on division by $b$ after $n$ full rounds, counting a full jug as emptied.",
+      "cnl": "For positive capacities $a\\le b$, reduce $na$ modulo $b$ to obtain the large jug’s volume after $n$ rounds including every emptying.",
+      "page": 352,
+      "pdfPage": 360
+    },
+    {
+      "id": "X19",
+      "after": "137",
+      "op": "Derive",
+      "text": "For a target $0<c<b$ divisible by the gcd, write $c=sa+tb$ and add a multiple of $b$ to $s$ to obtain a positive round count with the same remainder.",
+      "cnl": "Given a multiple $0<c<b$ of the gcd, express $c=sa+tb$ and increase the coefficient by an appropriate multiple of $b$ so that $s$ becomes positive without changing the remainder.",
+      "page": 352,
+      "pdfPage": 360
+    },
+    {
+      "id": "X20",
+      "after": "137",
+      "op": "Explain",
+      "text": "The endpoints require only the initial empty state for $0$ or a direct fill for $b$.",
+      "cnl": "Use the initial state for $0$ and fill the larger jug directly for $b$.",
+      "page": 352,
+      "pdfPage": 360
+    },
+    {
+      "id": "X21",
+      "after": "141",
+      "op": "Derive",
+      "text": "If the desired jug is the smaller one and $c\\le a$, transfer the measured amount from the larger jug into the now empty smaller one.",
+      "cnl": "For the smaller target jug with $c\\le a$, pour the measured amount from the larger jug into the empty smaller jug.",
+      "page": 352,
+      "pdfPage": 360
     }
-  ]
+  ],
+  "theorem": "A Water Jug Invariant"
 }

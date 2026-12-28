@@ -1,0 +1,38 @@
+{
+  "trace": [
+    {
+      "position": 1,
+      "kind": "Fix",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "parameter"
+      ]
+    },
+    {
+      "position": 2,
+      "kind": "Assert",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "theorem target"
+      ]
+    },
+    {
+      "position": 3,
+      "kind": "Assert",
+      "section": "body",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "obligation cnl1"
+      ]
+    }
+  ],
+  "model": {
+    "domain": "total real functions, continuity restricted to declared intervals",
+    "openIntervalConventions": []
+  }
+}

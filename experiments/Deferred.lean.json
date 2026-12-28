@@ -1,0 +1,496 @@
+{
+  "trace": [
+    {
+      "position": 1,
+      "kind": "Fix",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "parameter"
+      ]
+    },
+    {
+      "position": 2,
+      "kind": "Assume",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "hypothesis"
+      ]
+    },
+    {
+      "position": 3,
+      "kind": "Fix",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "parameter"
+      ]
+    },
+    {
+      "position": 4,
+      "kind": "AlternativeStart",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "joined with following clause"
+      ]
+    },
+    {
+      "position": 5,
+      "kind": "Assume",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "hypothesis"
+      ]
+    },
+    {
+      "position": 6,
+      "kind": "ExistentialBinder",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "joined with following clause"
+      ]
+    },
+    {
+      "position": 7,
+      "kind": "Exists",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "theorem target"
+      ]
+    },
+    {
+      "position": 8,
+      "kind": "Explain",
+      "section": "commentary",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "explanation only"
+      ]
+    },
+    {
+      "position": 9,
+      "kind": "Case",
+      "section": "body",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "case cnl4"
+      ]
+    },
+    {
+      "position": 10,
+      "kind": "Define",
+      "section": "body",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "local definition"
+      ]
+    },
+    {
+      "position": 11,
+      "kind": "Assert",
+      "section": "body",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "obligation cnl6"
+      ]
+    },
+    {
+      "position": 12,
+      "kind": "Conjoin",
+      "section": "body",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "obligation cnl7"
+      ]
+    },
+    {
+      "position": 13,
+      "kind": "Choose",
+      "section": "body",
+      "holes": [
+        "witnessProperty"
+      ],
+      "advisory": [
+        {
+          "raw": "Lemma 3.3.7",
+          "origin": {
+            "atom": 13,
+            "start": 13,
+            "end": 24
+          },
+          "scope": [
+            9
+          ],
+          "kind": "DeclarationRef",
+          "resolution": "unresolved",
+          "label": "Lemma 3.3.7"
+        }
+      ],
+      "actions": [
+        "wait for explicit witness property"
+      ]
+    },
+    {
+      "position": 14,
+      "kind": "Assert",
+      "section": "body",
+      "holes": [],
+      "advisory": [
+        {
+          "raw": "by hypothesis",
+          "origin": {
+            "atom": 14,
+            "start": 51,
+            "end": 64
+          },
+          "scope": [
+            9
+          ],
+          "kind": "Unresolved",
+          "resolution": "unresolved"
+        }
+      ],
+      "actions": [
+        "obligation cnl8"
+      ]
+    },
+    {
+      "position": 15,
+      "kind": "Assert",
+      "section": "body",
+      "holes": [
+        "domain"
+      ],
+      "advisory": [],
+      "actions": [
+        "unresolved claim omitted: ContinuousOn"
+      ]
+    },
+    {
+      "position": 16,
+      "kind": "Infer",
+      "section": "body",
+      "holes": [
+        "minuend",
+        "subtrahend"
+      ],
+      "advisory": [],
+      "actions": [
+        "obligation cnl9",
+        "reason is advisory"
+      ]
+    },
+    {
+      "position": 17,
+      "kind": "Assert",
+      "section": "body",
+      "holes": [],
+      "advisory": [
+        {
+          "raw": "By the inequalities in this case",
+          "origin": {
+            "atom": 17,
+            "start": 0,
+            "end": 32
+          },
+          "scope": [
+            9
+          ],
+          "kind": "Unresolved",
+          "resolution": "unresolved"
+        }
+      ],
+      "actions": [
+        "obligation cnl10",
+        "obligation cnl11"
+      ]
+    },
+    {
+      "position": 18,
+      "kind": "Choose",
+      "section": "body",
+      "holes": [
+        "domain",
+        "signs"
+      ],
+      "advisory": [
+        {
+          "raw": "Lemma 3.3.7",
+          "origin": {
+            "atom": 18,
+            "start": 59,
+            "end": 70
+          },
+          "scope": [
+            9
+          ],
+          "kind": "DeclarationRef",
+          "resolution": "unresolved",
+          "label": "Lemma 3.3.7"
+        }
+      ],
+      "actions": [
+        "existence obligation"
+      ]
+    },
+    {
+      "position": 19,
+      "kind": "Implies",
+      "section": "body",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "obligation cnl14"
+      ]
+    },
+    {
+      "position": 20,
+      "kind": "Transform",
+      "section": "body",
+      "holes": [
+        "point"
+      ],
+      "advisory": [],
+      "actions": [
+        "obligation cnl15",
+        "obligation cnl16",
+        "operation is advisory"
+      ]
+    },
+    {
+      "position": 21,
+      "kind": "And",
+      "section": "body",
+      "holes": [
+        "domain"
+      ],
+      "advisory": [
+        {
+          "raw": "By symmetry",
+          "origin": {
+            "atom": 21,
+            "start": 0,
+            "end": 11
+          },
+          "scope": [
+            9
+          ],
+          "kind": "Unresolved",
+          "resolution": "unresolved"
+        }
+      ],
+      "actions": [
+        "obligation cnl17",
+        "unresolved claim omitted: Member"
+      ]
+    },
+    {
+      "position": 22,
+      "kind": "Case",
+      "section": "body",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "case cnl5"
+      ]
+    },
+    {
+      "position": 23,
+      "kind": "Define",
+      "section": "body",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "local definition"
+      ]
+    },
+    {
+      "position": 24,
+      "kind": "Assert",
+      "section": "body",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "obligation cnl18"
+      ]
+    },
+    {
+      "position": 25,
+      "kind": "Conjoin",
+      "section": "body",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "obligation cnl19"
+      ]
+    },
+    {
+      "position": 26,
+      "kind": "Choose",
+      "section": "body",
+      "holes": [
+        "argument",
+        "witnessProperty"
+      ],
+      "advisory": [
+        {
+          "raw": "Lemma 3.3.7",
+          "origin": {
+            "atom": 26,
+            "start": 13,
+            "end": 24
+          },
+          "scope": [
+            22
+          ],
+          "kind": "DeclarationRef",
+          "resolution": "unresolved",
+          "label": "Lemma 3.3.7"
+        }
+      ],
+      "actions": [
+        "wait for explicit witness property"
+      ]
+    },
+    {
+      "position": 27,
+      "kind": "And",
+      "section": "body",
+      "holes": [
+        "domain"
+      ],
+      "advisory": [
+        {
+          "raw": "by hypothesis",
+          "origin": {
+            "atom": 27,
+            "start": 92,
+            "end": 105
+          },
+          "scope": [
+            22
+          ],
+          "kind": "Unresolved",
+          "resolution": "unresolved"
+        }
+      ],
+      "actions": [
+        "obligation cnl20",
+        "unresolved claim omitted: ContinuousOn"
+      ]
+    },
+    {
+      "position": 28,
+      "kind": "ContinuousDifference",
+      "section": "body",
+      "holes": [
+        "minuend"
+      ],
+      "advisory": [],
+      "actions": [
+        "obligation cnl21",
+        "reason is advisory"
+      ]
+    },
+    {
+      "position": 29,
+      "kind": "Infer",
+      "section": "body",
+      "holes": [
+        "casePremises"
+      ],
+      "advisory": [],
+      "actions": [
+        "obligation cnl22",
+        "obligation cnl23",
+        "reason is advisory"
+      ]
+    },
+    {
+      "position": 30,
+      "kind": "Choose",
+      "section": "body",
+      "holes": [
+        "continuity",
+        "signs"
+      ],
+      "advisory": [
+        {
+          "raw": "Lemma 3.3.7",
+          "origin": {
+            "atom": 30,
+            "start": 62,
+            "end": 73
+          },
+          "scope": [
+            22
+          ],
+          "kind": "DeclarationRef",
+          "resolution": "unresolved",
+          "label": "Lemma 3.3.7"
+        }
+      ],
+      "actions": [
+        "existence obligation"
+      ]
+    },
+    {
+      "position": 31,
+      "kind": "Implies",
+      "section": "body",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "obligation cnl26"
+      ]
+    },
+    {
+      "position": 32,
+      "kind": "Transform",
+      "section": "body",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "obligation cnl27",
+        "obligation cnl28",
+        "operation is advisory"
+      ]
+    },
+    {
+      "position": 33,
+      "kind": "And",
+      "section": "body",
+      "holes": [
+        "point"
+      ],
+      "advisory": [],
+      "actions": [
+        "case summary only, no fact added",
+        "case summary only, no fact added"
+      ]
+    }
+  ],
+  "model": {
+    "domain": "total real functions, continuity restricted to declared intervals",
+    "openIntervalConventions": [
+      "a ≤ b"
+    ]
+  }
+}

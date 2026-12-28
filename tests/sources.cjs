@@ -39,7 +39,7 @@ for (const x of catalog){
     for(const r of out.values())stat[mode][r.status]++;
   }
   summaries.push(stat);
-  if(problems.length)console.log(id,problems.length,problems.slice(0,6));
+  assert.deepEqual(problems,[],id+' page or formula mismatch');
 }
 if(process.argv.includes('--local'))fs.writeFileSync('.local/coverage.json',JSON.stringify(summaries,null,2)+'\n');
 console.log(summaries.map(r=>r.id).join(' '),summaries.length,'authored records tested');

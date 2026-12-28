@@ -1,0 +1,4 @@
+{
+  "statement": ["Suppose $z\\in\\mathbb R$.", "Then $z=z$."],
+  "body": ["Then $z=z$."]
+}

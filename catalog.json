@@ -226,7 +226,8 @@
     "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf#page=353",
     "statement": "A feasible jug amount is attainable exactly when divisible by the capacities’ gcd.",
     "tag": "Distinguish a worked example from the implicit general construction. The statement comes last.",
-    "authorText": false
+    "authorText": true,
+    "archivedFallback": true
   },
   {
     "id": "U17",
@@ -605,7 +606,8 @@
     "url": "https://arxiv.org/pdf/1909.04774#page=3",
     "statement": "Random sampling leaves a small expected remainder in a sufficiently large spread family.",
     "tag": "Strengthen the induction target to geometric decay. Supply Def. 3 and the §3 coding bound.",
-    "authorText": false
+    "authorText": true,
+    "archivedFallback": true
   },
   {
     "id": "R10",

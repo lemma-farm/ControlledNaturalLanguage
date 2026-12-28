@@ -1,0 +1,10 @@
+{
+  "statement": [
+    "Suppose $a\\in\\mathbb R$.",
+    "Suppose $b\\in\\mathbb R$.",
+    "Suppose $c\\in\\mathbb R$.",
+    "Suppose $d\\in\\mathbb R$.",
+    "Then $d=a$."
+  ],
+  "body": ["$$a=b\\le c<d$$ (by a proposed estimate)."]
+}

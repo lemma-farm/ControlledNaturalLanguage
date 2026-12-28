@@ -1,6 +1,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const url=process.argv[2]||'http://127.0.0.1:4173/';
+const local=process.argv.includes('--local');
 (async()=>{
  const browser=await chromium.launch();
  try{
@@ -8,7 +9,7 @@ const url=process.argv[2]||'http://127.0.0.1:4173/';
   p.setDefaultTimeout(45000);
   p.on('pageerror',err=>errors.push(err.message));
   p.on('response',resp=>{if(resp.status()>=400)errors.push([resp.status(),resp.url()]);});
-  await p.goto(url+'?left=text&right=expandedCnl#U03.X03');
+  await p.goto(url+'?'+(local?'local=1&':'')+'left=text&right=expandedCnl#U03.X03');
   await p.waitForSelector('#paper1 .addition');
   const loc=s=>p.locator(s);
   const set=(i,v)=>loc('#view'+i).selectOption(v);
@@ -40,6 +41,7 @@ const url=process.argv[2]||'http://127.0.0.1:4173/';
   for(const id of ids){
     await p.evaluate(id=>{location.hash=id;},id);
     await p.waitForSelector('#paper0 [data-atom^="'+id+'."]');
+    if(local)assert.equal(await p.evaluate(()=>proof.kind),'source',id+' requires author text');
     const stats=await p.evaluate(()=>{
       const keys=['text','cnl','expanded','expandedCnl'];
       const ensure=(ok,msg)=>{if(!ok)throw Error(entry.id+' '+msg);};
@@ -88,6 +90,14 @@ const url=process.argv[2]||'http://127.0.0.1:4173/';
         if(info.every(x=>x[2]>500))assert(Math.abs(info[0][0]-info[1][0])<8,id+' '+JSON.stringify(info));
       }
     }
+  }
+  if(local){
+    const files=await p.evaluate(()=>Object.values(localIndex).flatMap(d=>d.pages.map(pg=>pg.image)));
+    for(let i=0;i<files.length;i+=6)await p.evaluate(async names=>Promise.all(names.map(async name=>{
+      const img=new Image();img.src='.local/pages/'+name;await img.decode();
+      if(img.naturalHeight<1000)throw Error('Missing page '+name);
+    })),files.slice(i,i+6));
+    console.log(files.length,'local source pages decoded');
   }
   assert.equal(count,200);assert.deepEqual(errors,[]);
   console.log({readings:count,insertions:total,pairedSelectors:80,errors});

@@ -16,7 +16,7 @@ for(const [i,name] of ['left','right'].entries()){
 }
 const escapeHTML = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const json = async path => {
-  const response = await fetch(path+'?v=7');
+  const response = await fetch(path+'?v=8');
   if (!response.ok) throw new Error(path+' · '+response.status);
   return response.json();
 };
@@ -73,13 +73,13 @@ function meta(){
   }
   if(x.id==='U03'||x.id==='U08'){
     const base='https://github.com/lemma-farm/ControlledNaturalLanguage/blob/main/experiments/';
-    const links=x.id==='U03'?[['SignControl.lean','Sign · checked'],['U03Auto.lean','Bolzano · 3 open goals'],['U03Deferred.lean','13 deferred']]:[['CalcU08.lean','Picard calculation · structure only']];
+    const links=x.id==='U03'?[['Sign.lean','Sign · checked'],['Deferred.lean','Generated · 24 open'],['translate.cjs','Translator'],['U03Auto.lean','Pilot · 3 open'],['SignControl.lean','Pilot sign'],['U03Deferred.lean','13 deferred']]:[['CalcU08.lean','Picard calculation · structure only']];
     const el=document.createElement('div');el.className='lean-links';
     el.innerHTML='<b>Lean</b>'+[...links,['README.md','Reproduce checks']].map(([f,label])=>ext(base+f,label)).join('');
     $('meta').append(el);
   }
   $('about').onclick=()=>$('info').showModal();
-  $('details').innerHTML='<h2>'+x.id+' · '+escapeHTML(x.title)+'</h2><p>'+escapeHTML(x.author+' · '+x.source)+'</p><p>'+escapeHTML(pageLabel(x)+' · '+x.section)+'</p><p>'+ext(x.url,'Original PDF')+(proof.tex?'　'+ext(proof.tex,'Author’s TeX'):'')+'</p><h3>Statement</h3><p>'+typeset(x.statement)+'</p><h3>What to tag</h3><p>'+escapeHTML(x.tag)+'</p><h3>'+kinds[proof.kind]+'</h3><p>'+escapeHTML(proof.credit).replace(/https:\/\/creativecommons.org\/licenses\/[\w./-]+/g,url=>ext(url,'License'))+'</p><h3>Imported results and prerequisites</h3><ul>'+proof.imports.map(t=>'<li>'+typeset(t)+'</li>').join('')+'</ul><p class="fine">Lengths count inclusive printed pages, including supporting results. Controlled English is manually aligned. Expanded views add editorial reasoning in green. The formal grammar covers a subset of the corpus. No Lean translation has been checked.</p>';
+  $('details').innerHTML='<h2>'+x.id+' · '+escapeHTML(x.title)+'</h2><p>'+escapeHTML(x.author+' · '+x.source)+'</p><p>'+escapeHTML(pageLabel(x)+' · '+x.section)+'</p><p>'+ext(x.url,'Original PDF')+(proof.tex?'　'+ext(proof.tex,'Author’s TeX'):'')+'</p><h3>Statement</h3><p>'+typeset(x.statement)+'</p><h3>What to tag</h3><p>'+escapeHTML(x.tag)+'</p><h3>'+kinds[proof.kind]+'</h3><p>'+escapeHTML(proof.credit).replace(/https:\/\/creativecommons.org\/licenses\/[\w./-]+/g,url=>ext(url,'License'))+'</p><h3>Imported results and prerequisites</h3><ul>'+proof.imports.map(t=>'<li>'+typeset(t)+'</li>').join('')+'</ul><p class="fine">Lengths count inclusive printed pages, including supporting results. Controlled English is manually aligned. Expanded views add editorial reasoning in green. The grammar covers a subset of the corpus. Dotted underlines identify draft clauses. Only linked Lean examples have separate test results.</p>';
   document.title=x.id+' · '+x.title+' — Controlled Natural Language';
 }
 const expanded=i=>Boolean(modes[views[i]].expanded);
@@ -93,7 +93,7 @@ function pane(i){
   const stats=mode.field==='cnl'?ParsePanel.stats(views[i]):null;
   const label=stats?stats.drafts?stats.drafts+' drafts / '+stats.total:stats.total+' parsed · '+stats.holes+' with holes':localRecord?'Local author text':kinds[proof.kind];
   const options=Object.entries(modes).map(([k,m])=>
-    '<option value="'+k+'" '+(k===views[i]?'selected':'')+'>'+m.title+'</option>').join('');
+    '<option value="'+k+'" '+(k===views[i]?'selected':'')+'>'+m.title+(m.field==='cnl'&&ParsePanel.stats(k).drafts?' · draft':'')+'</option>').join('');
   const side=i?'Right':'Left';
   const note=mode.expanded?'<span class="legend">+'+proof.insertions.length+' insertions</span>':'';
   $('pane'+i).innerHTML='<div class="panehead"><select aria-label="'+side+' representation" id="view'+i+'">'+options+'</select><small>'+label+note+'</small></div><div class="paper" tabindex="0" id="paper'+i+'" aria-label="'+side+' proof"></div>';
@@ -223,7 +223,7 @@ function highlight(){
   const links=proof.byParent.get(active.id)||[];
   const context=active.after?'Insertion after <a href="#'+entry.id+'.'+active.after+'">'+entry.id+'.'+active.after+'</a>':/^[NTE]/.test(active.id)?'Statement':'Proof · S'+(active.sentence||active.id);
   const expansion=links.length?'<div class="hint"><b>Inspect insertions</b> '+links.map(t=>'<a href="#'+entry.id+'.'+t.id+'">'+t.id+' '+escapeHTML(t.op)+'</a>').join(' · ')+'</div>':active.expansion?'<div class="hint"><b>Optional expansion</b> '+typeset(active.expansion)+'</div>':'';
-  $('inspector').innerHTML='<div class="inspecthead"><b>'+id+'</b><strong>'+escapeHTML(active.op)+'</strong><span>'+context+'</span>'+ParsePanel.status(active,expanded(0)||expanded(1))+(active.page?' <span>PDF '+escapeHTML(active.pdfPage||active.page)+'</span>':'')+'<span class="spacer"></span><a href="#'+id+'">Permalink</a></div><div class="parallel"><div><small>'+(active.after?'Editorial insertion':kinds[proof.kind])+'</small>'+typeset(active.text)+'</div><div><small>Controlled English</small>'+typeset(active.cnl)+'</div></div>'+hint+expansion;
+  $('inspector').innerHTML='<div class="inspecthead"><b>'+id+'</b><strong>'+escapeHTML(active.op)+'</strong><span>'+context+'</span>'+ParsePanel.status(active,expanded(0)||expanded(1))+(active.page?' <span>PDF '+escapeHTML(active.pdfPage||active.page)+'</span>':'')+'<span class="spacer"></span><a href="#'+id+'">Permalink</a></div><div class="parallel"><div><small>'+(active.after?'Editorial insertion':kinds[proof.kind])+'</small>'+typeset(active.text)+'</div><div><small>'+(ParsePanel.result(active,expanded(0)||expanded(1)?'expandedCnl':'cnl')?.status==='unsupported'?'Draft · unsupported':'Controlled English')+'</small>'+typeset(active.cnl)+'</div></div>'+hint+expansion;
 }
 function showAtoms(on){
   $('atoms').checked=on;

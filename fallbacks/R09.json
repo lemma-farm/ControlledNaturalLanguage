@@ -1,0 +1,423 @@
+{
+  "kind": "adaptation",
+  "credit": "Adapted from Anup Rao, Coding for Sunflowers, Discrete Analysis 2020:2, Definition 3 and §§3–4, DOI 10.19086/da.11887. © 2020 A. Rao, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Rewritten and segmented with explicit coding constants, lengths and a direct count.",
+  "imports": [
+    "Kraft’s inequality and concavity of the logarithm",
+    "Markov’s inequality",
+    "Sampling without replacement"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Assume",
+      "text": "Take $k\\ge1$, $0<\\gamma,\\varepsilon<1/2$ and $r=\\beta\\gamma^{-1}\\log_2(k/\\varepsilon)$ for a sufficiently large absolute $\\beta$.",
+      "cnl": "Assume $k\\ge1$, $0<\\gamma,\\varepsilon<1/2$ and $r=\\beta\\gamma^{-1}\\log_2(k/\\varepsilon)$, where $\\beta$ is a sufficiently large absolute constant."
+    },
+    {
+      "id": "02",
+      "op": "Assume",
+      "text": "Let $S_1,\\ldots,S_\\ell$ be $k$-subsets of $[n]$ with $\\ell\\ge r^k$. Each nonempty $B$ is contained in at most $r^{k-|B|}$ members, counting indices.",
+      "cnl": "Take $S_1,\\ldots,S_\\ell$ to be sets of size $k$ in $[n]$ with $\\ell\\ge r^k$. Assume that each nonempty $B$ belongs as a subset to at most $r^{k-|B|}$ members, counted by index."
+    },
+    {
+      "id": "03",
+      "op": "Choose",
+      "text": "Draw $X$ uniformly from the indices, independently of a uniform sample $W$ of a prescribed size at least $\\gamma n$.",
+      "cnl": "Choose a uniform index $X$ independently of a uniform set $W$ of the prescribed size at least $\\gamma n$."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "Among $S_y\\subseteq S_x\\cup W$, choose the first index minimizing $|S_y\\setminus W|$ and call the remainder $\\chi(x,W)=S_y\\setminus W$.",
+      "cnl": "Among the sets $S_y\\subseteq S_x\\cup W$ choose the least index attaining the minimum of $|S_y\\setminus W|$ and define the remainder by $\\chi(x,W)=S_y\\setminus W$."
+    },
+    {
+      "id": "05",
+      "op": "Observe",
+      "text": "This remainder lies in $S_x$, and enlarging $W$ can only decrease its minimum size.",
+      "cnl": "The remainder is a subset of $S_x$, and its minimum size does not increase when $W$ grows."
+    },
+    {
+      "id": "06",
+      "op": "Define",
+      "text": "Put $\\kappa=2^{94}$ and $\\rho=2^{48}$. All logarithms below are binary.",
+      "cnl": "Define $\\kappa=2^{94}$ and $\\rho=2^{48}$. Use base two for all subsequent logarithms."
+    },
+    {
+      "id": "07",
+      "op": "Claim",
+      "text": "We prove $\\mathbb E|\\chi(X,W)|\\le k(2/3)^m$ whenever $0\\le m\\le r\\gamma/\\kappa$ is integral and $|W|\\ge\\kappa mn/r$.",
+      "cnl": "We claim $\\mathbb E|\\chi(X,W)|\\le k(2/3)^m$ for every integer in the range $0\\le m\\le r\\gamma/\\kappa$ whenever $|W|\\ge\\kappa mn/r$."
+    },
+    {
+      "id": "08",
+      "op": "Check",
+      "text": "For $m=0$ every remainder has size at most $k$.",
+      "cnl": "If $m=0$, each remainder has at most $k$ elements."
+    },
+    {
+      "id": "09",
+      "op": "Induct",
+      "text": "Assume the bound at $m-1$ with $m\\ge1$.",
+      "cnl": "Assume the estimate holds at $m-1$ for $m\\ge1$."
+    },
+    {
+      "id": "10",
+      "op": "Choose",
+      "text": "Sample a uniform $U$ of size $u=\\lceil\\kappa(m-1)n/r\\rceil$.",
+      "cnl": "Choose $U$ uniformly among the sets of size $u=\\lceil\\kappa(m-1)n/r\\rceil$."
+    },
+    {
+      "id": "11",
+      "op": "Choose",
+      "text": "Add a uniform $v=(|W|-u)$-subset $V$ of its complement. By symmetry the union has the required law.",
+      "cnl": "With $v=(|W|-u)$, choose a uniform subset $V$ of that size from the complement and adjoin it. Symmetry gives the prescribed distribution for the union."
+    },
+    {
+      "id": "12",
+      "op": "Count",
+      "text": "Summing the singleton spread bounds gives $\\ell k\\le nr^{k-1}$, so $n\\ge rk$.",
+      "cnl": "Sum the spread inequalities for singletons to obtain $\\ell k\\le nr^{k-1}$ and hence $n\\ge rk$."
+    },
+    {
+      "id": "13",
+      "op": "Derive",
+      "text": "Consequently $u\\le n/2$ and $q=rv/n\\ge\\kappa/2$.",
+      "cnl": "It follows that $u\\le n/2$ and $q=rv/n\\ge\\kappa/2$."
+    },
+    {
+      "id": "14",
+      "op": "Fix",
+      "text": "Condition on $U$ and abbreviate $D_x=\\chi(x,U)$.",
+      "cnl": "Given $U$, use the notation $D_x=\\chi(x,U)$."
+    },
+    {
+      "id": "15",
+      "op": "Case",
+      "text": "If one $D_x$ is empty, some member lies in $U$, so all remainders vanish before and after the addition.",
+      "cnl": "If some $D_x$ is empty, a member is contained in $U$, and all remainders are empty both before and after the addition."
+    },
+    {
+      "id": "16",
+      "op": "Define",
+      "text": "Otherwise set $s=|D_X|\\ge1$ and $t=|\\chi(X,U\\cup V)|\\le s$.",
+      "cnl": "In the remaining case define $s=|D_X|\\ge1$ and $t=|\\chi(X,U\\cup V)|\\le s$."
+    },
+    {
+      "id": "17",
+      "op": "Define",
+      "text": "Write $N=n-u$ and $L=\\log(\\ell\\binom Nv)$, the entropy of the uniform pair $(X,V)$ given $U$.",
+      "cnl": "Set $N=n-u$ and let $L=\\log(\\ell\\binom Nv)$ be the entropy of the uniform pair $(X,V)$ conditional on $U$."
+    },
+    {
+      "id": "18",
+      "op": "Explain",
+      "text": "A prefix-free code for this pair has mean length at least $L$. Indeed Kraft bounds the sum of the negative powers of two of the lengths by one, and Jensen’s inequality gives the mean bound.",
+      "cnl": "Every prefix-free encoding of the pair has expected length at least $L$. By Kraft’s inequality the powers of two with exponents equal to the negated lengths sum to at most one, so Jensen’s inequality gives this lower bound."
+    },
+    {
+      "id": "19",
+      "op": "Define",
+      "text": "Put $T=V\\cup D_X$.",
+      "cnl": "Define the set $T=V\\cup D_X$."
+    },
+    {
+      "id": "20",
+      "op": "Define",
+      "text": "For each $A\\subseteq D_X$ of size $t$, let $C_A$ count indices $y$ with $A\\subseteq D_y\\subseteq T$ and $|D_y|=s$.",
+      "cnl": "For each $A\\subseteq D_X$ of size $t$, define $C_A$ as the number of indices $y$ satisfying $A\\subseteq D_y\\subseteq T$ and $|D_y|=s$."
+    },
+    {
+      "id": "21",
+      "op": "Define",
+      "text": "Set $M=\\ell(\\rho v/n)^s q^{-t}$.",
+      "cnl": "Define the threshold $M=\\ell(\\rho v/n)^s q^{-t}$."
+    },
+    {
+      "id": "22",
+      "op": "Encode",
+      "text": "Send one bit indicating whether every $C_A\\le M$ or some $C_A>M$.",
+      "cnl": "Use one bit to distinguish the case where every $C_A\\le M$ from the case where some $C_A>M$."
+    },
+    {
+      "id": "23",
+      "op": "Case",
+      "text": "In the first branch send $s,t$ in unary, costing at most $2s+2$ bits.",
+      "cnl": "In the first case encode $s,t$ in unary using at most $2s+2$ bits."
+    },
+    {
+      "id": "24",
+      "op": "Encode",
+      "text": "Send the rank of $T$ among subsets of the complement of $U$ of sizes $v$ through $v+s$.",
+      "cnl": "Encode the position of $T$ in the list of subsets of the complement of $U$ whose sizes range from $v$ to $v+s$."
+    },
+    {
+      "id": "25",
+      "op": "Bound",
+      "text": "Padding with an initial segment of $s$ dummy points bounds this list by $\\binom{N+s}{v+s}\\le\\binom Nv(2n/v)^s$.",
+      "cnl": "Pad each subset with an initial segment of the $s$ dummy points to bound the number of entries by $\\binom{N+s}{v+s}\\le\\binom Nv(2n/v)^s$."
+    },
+    {
+      "id": "26",
+      "op": "Choose",
+      "text": "From $T$ alone select a shortest $D_j\\subseteq T$, breaking ties by index. The candidate $D_X$ guarantees $|D_j|\\le s$.",
+      "cnl": "With the first sample fixed, use only $T$ to choose a smallest $D_j\\subseteq T$, breaking ties by the least index. Since $D_X$ is eligible, $|D_j|\\le s$."
+    },
+    {
+      "id": "27",
+      "op": "Derive",
+      "text": "Since $D_j=S_h\\setminus U$ for some $S_h\\subseteq U\\cup V\\cup S_X$, minimality gives $t\\le|D_j\\setminus V|\\le|D_j\\cap D_X|$.",
+      "cnl": "We have $D_j=S_h\\setminus U$ for some $S_h\\subseteq U\\cup V\\cup S_X$, so by minimality $t\\le|D_j\\setminus V|\\le|D_j\\cap D_X|$."
+    },
+    {
+      "id": "28",
+      "op": "Encode",
+      "text": "Send a mask on $D_j$ identifying the first $t$ elements of $D_j\\cap D_X$ as $A$, using at most $s$ bits.",
+      "cnl": "Use a mask on $D_j$ to designate the first $t$ elements of $D_j\\cap D_X$ as $A$, using at most $s$ bits."
+    },
+    {
+      "id": "29",
+      "op": "Encode",
+      "text": "Send the rank of $X$ among the $C_A\\le M$ candidates, which are now known to the decoder.",
+      "cnl": "Encode the position of $X$ in the list of $C_A\\le M$ candidates now available to the decoder."
+    },
+    {
+      "id": "30",
+      "op": "Encode",
+      "text": "Send a mask for $V\\cap D_X$ on $D_X$. Together with $T$ this recovers $V$.",
+      "cnl": "Encode the subset $V\\cap D_X$ by a mask on $D_X$. This mask and $T$ determine $V$."
+    },
+    {
+      "id": "31",
+      "op": "Bound",
+      "text": "Including ceilings for the two ranks and the branch bit, this costs at most $L+53s+5-t\\log q\\le L+60s-92t$ bits.",
+      "cnl": "Allowing for rounding both rank lengths up and for the branch bit gives a total of at most $L+53s+5-t\\log q\\le L+60s-92t$ bits."
+    },
+    {
+      "id": "32",
+      "op": "Case",
+      "text": "In the other branch, first send $X$ by rank and a mask on $D_X$ for a witnessing $A$.",
+      "cnl": "In the second case first encode the rank of $X$ and use a mask on $D_X$ to specify a witness $A$."
+    },
+    {
+      "id": "33",
+      "op": "Observe",
+      "text": "For fixed $X,A$, both $s$ and $t=|A|$ are now known. We must bound the fraction of $V$ with $C_A>M$.",
+      "cnl": "Once $X,A$ are fixed, $s$ and $t=|A|$ are known. It remains to bound the proportion of $V$ satisfying $C_A>M$."
+    },
+    {
+      "id": "34",
+      "op": "Group",
+      "text": "Partition candidate indices by $B=D_y\\cap D_X$, where $A\\subseteq B\\subseteq D_X$.",
+      "cnl": "Group the candidate indices according to $B=D_y\\cap D_X$ with $A\\subseteq B\\subseteq D_X$."
+    },
+    {
+      "id": "35",
+      "op": "Bound",
+      "text": "For each $B$, at most $\\ell r^{-|B|}$ indices are possible since $B\\subseteq S_y$ and $\\ell\\ge r^k$. This bound includes $B=\\varnothing$.",
+      "cnl": "For fixed $B$, the number of indices is at most $\\ell r^{-|B|}$ because $B\\subseteq S_y$ and $\\ell\\ge r^k$. This estimate also holds for $B=\\varnothing$."
+    },
+    {
+      "id": "36",
+      "op": "Bound",
+      "text": "The $s-|B|$ remaining points must belong to $V$, an event of probability at most $(v/N)^{s-|B|}$.",
+      "cnl": "The other $s-|B|$ points must lie in $V$, which has probability at most $(v/N)^{s-|B|}$."
+    },
+    {
+      "id": "37",
+      "op": "Sum",
+      "text": "Using $N\\ge n/2$, $q\\ge1$ and at most $2^s$ choices of $B$ gives $\\mathbb E_V C_A\\le\\ell(4v/n)^s q^{-t}$.",
+      "cnl": "Apply $N\\ge n/2$ and $q\\ge1$ and count at most $2^s$ possibilities for $B$ to obtain $\\mathbb E_V C_A\\le\\ell(4v/n)^s q^{-t}$."
+    },
+    {
+      "id": "38",
+      "op": "Apply",
+      "text": "Markov’s inequality bounds the fraction of admissible $V$ by $(4/\\rho)^s=2^{-46s}$.",
+      "cnl": "Apply Markov’s inequality to bound the proportion of eligible $V$ by $(4/\\rho)^s=2^{-46s}$."
+    },
+    {
+      "id": "39",
+      "op": "Encode",
+      "text": "Send the rank of $V$ in that restricted list, bringing the second branch to at most $L+3-45s\\le L+60s-92t$ bits.",
+      "cnl": "Encode the position of $V$ among the eligible sets so that the second case uses at most $L+3-45s\\le L+60s-92t$ bits."
+    },
+    {
+      "id": "40",
+      "op": "Check",
+      "text": "The branch, unary fields and ranks of known lengths can all be decoded sequentially, so the code is prefix-free.",
+      "cnl": "Decoding the branch, the unary fields and the ranks of determined lengths in order makes the code prefix-free."
+    },
+    {
+      "id": "41",
+      "op": "Derive",
+      "text": "Comparing mean length with $L$ yields $\\mathbb E[t\\mid U]\\le(60/92)\\mathbb E[s\\mid U]\\le(2/3)\\mathbb E[s\\mid U]$.",
+      "cnl": "Compare the expected length to $L$ to deduce $\\mathbb E[t\\mid U]\\le(60/92)\\mathbb E[s\\mid U]\\le(2/3)\\mathbb E[s\\mid U]$."
+    },
+    {
+      "id": "42",
+      "op": "Apply",
+      "text": "Average over $U$ and use the induction hypothesis to obtain the claimed geometric bound.",
+      "cnl": "Take the expectation over $U$ and apply the induction hypothesis to conclude the geometric estimate."
+    },
+    {
+      "id": "43",
+      "op": "Choose",
+      "text": "Take $m=\\lfloor r\\gamma/\\kappa\\rfloor$ with $\\beta=4\\kappa$. Then $m\\ge3\\log_2(k/\\varepsilon)$.",
+      "cnl": "Choose $m=\\lfloor r\\gamma/\\kappa\\rfloor$ and $\\beta=4\\kappa$. This gives $m\\ge3\\log_2(k/\\varepsilon)$."
+    },
+    {
+      "id": "44",
+      "op": "Conclude",
+      "text": "Thus $\\mathbb E|\\chi(X,W)|<\\varepsilon$, since $(2/3)^3<1/2$.",
+      "cnl": "Conclude $\\mathbb E|\\chi(X,W)|<\\varepsilon$ from the geometric estimate and the inequality $(2/3)^3<1/2$."
+    },
+    {
+      "id": "45",
+      "op": "Corollary",
+      "text": "A sample containing no member has remainder size at least one, so its probability is less than $\\varepsilon$.",
+      "cnl": "If a sample contains no member, the remainder has size at least one, so the probability of such a sample is below $\\varepsilon$."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Random sampling",
+      "cnl": "A random sample"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "leaves a small expected remainder in a sufficiently large spread family.",
+      "cnl": "yields a remainder of small expected size for a sufficiently large spread family."
+    }
+  ],
+  "insertions": [
+    {
+      "id": "X01",
+      "after": "04",
+      "op": "Check",
+      "text": "The choice $y=x$ is admissible, so the minimum is over a nonempty finite collection.",
+      "cnl": "Since $y=x$ is an admissible index, the finite collection has a minimum."
+    },
+    {
+      "id": "X02",
+      "after": "05",
+      "op": "Derive",
+      "text": "A minimizing set for $W$ stays admissible when the sample grows, and fewer of its points may remain outside.",
+      "cnl": "When $W$ is enlarged, the old minimizing set remains admissible and its number of uncovered points cannot increase."
+    },
+    {
+      "id": "X03",
+      "after": "11",
+      "op": "Explain",
+      "text": "Every fixed set of size $u+v$ has the same number $\\binom{u+v}{u}$ of decompositions into the two successive samples.",
+      "cnl": "For each set of size $u+v$, there are exactly $\\binom{u+v}{u}$ choices for the first sample and hence for the decomposition."
+    },
+    {
+      "id": "X04",
+      "after": "12",
+      "op": "Count",
+      "text": "Each index contributes exactly $k$ incidences to the sum over the $n$ singleton sets.",
+      "cnl": "In the sum over singletons, count $k$ incidences per index across the $n$ singletons."
+    },
+    {
+      "id": "X05",
+      "after": "13",
+      "op": "Derive",
+      "text": "Rounding the first sample size up loses at most one point, giving $v\\ge\\kappa n/r-1\\ge\\kappa n/(2r)$.",
+      "cnl": "The ceiling increases the first sample size by at most one, so $v\\ge\\kappa n/r-1\\ge\\kappa n/(2r)$."
+    },
+    {
+      "id": "X06",
+      "after": "15",
+      "op": "Derive",
+      "text": "A member contained in $U$ is admissible for every starting index and has no points outside either sample.",
+      "cnl": "If a member lies in $U$, it is eligible at every index and leaves zero points outside either sample."
+    },
+    {
+      "id": "X07",
+      "after": "18",
+      "op": "Explain",
+      "text": "For code lengths $b_i$ on $J$ equiprobable inputs, convexity gives $2^{-\\sum_i b_i/J}\\le J^{-1}\\sum_i2^{-b_i}\\le1/J$.",
+      "cnl": "Given lengths $b_i$ for $J$ equally likely inputs, use convexity and Kraft’s inequality to obtain $2^{-\\sum_i b_i/J}\\le J^{-1}\\sum_i2^{-b_i}\\le1/J$."
+    },
+    {
+      "id": "X08",
+      "after": "25",
+      "op": "Derive",
+      "text": "The ratio of the two binomial coefficients is $\\prod_{i=1}^{s}(N+i)/(v+i)$, with each factor at most $2n/v$.",
+      "cnl": "Divide the two binomial coefficients to get $\\prod_{i=1}^{s}(N+i)/(v+i)$, whose factors are bounded by $2n/v$."
+    },
+    {
+      "id": "X09",
+      "after": "27",
+      "op": "Derive",
+      "text": "Since $D_j\\subseteq V\\cup D_X$, every point of $D_j$ outside $V$ belongs to $D_X$.",
+      "cnl": "From $D_j\\subseteq V\\cup D_X$ infer that all elements of $D_j$ not in $V$ lie in $D_X$."
+    },
+    {
+      "id": "X10",
+      "after": "30",
+      "op": "Explain",
+      "text": "The exact reconstruction is $V=(T\\setminus D_X)\\cup(V\\cap D_X)$.",
+      "cnl": "Recover the second sample by the identity $V=(T\\setminus D_X)\\cup(V\\cap D_X)$."
+    },
+    {
+      "id": "X11",
+      "after": "31",
+      "op": "Compute",
+      "text": "The two rank estimates share the factor $(2n/v)^s(\\rho v/n)^s=(2\\rho)^s=2^{49s}$, accounting for $49s$ extra bits.",
+      "cnl": "Combine the factors in the rank estimates as $(2n/v)^s(\\rho v/n)^s=(2\\rho)^s=2^{49s}$, adding $49s$ bits."
+    },
+    {
+      "id": "X12",
+      "after": "35",
+      "op": "Explain",
+      "text": "The empty intersection needs no spread assumption because it occurs for at most $\\ell$ indices in total.",
+      "cnl": "For the empty intersection use the total of $\\ell$ indices directly."
+    },
+    {
+      "id": "X13",
+      "after": "36",
+      "op": "Derive",
+      "text": "When the required points are exposed one at a time, each successive conditional inclusion probability is at most $v/N$ under sampling without replacement.",
+      "cnl": "Under sampling without replacement, each required point conditional on the previous inclusions has probability at most $v/N$ of inclusion."
+    },
+    {
+      "id": "X14",
+      "after": "37",
+      "op": "Bound",
+      "text": "For fixed $B$ the contribution is at most $\\ell(2v/n)^s(2q)^{-|B|}\\le\\ell(2v/n)^s q^{-t}$ since $|B|\\ge t$.",
+      "cnl": "For each $B$ bound the contribution by $\\ell(2v/n)^s(2q)^{-|B|}\\le\\ell(2v/n)^s q^{-t}$ using $|B|\\ge t$."
+    },
+    {
+      "id": "X15",
+      "after": "41",
+      "op": "Derive",
+      "text": "Subtract the entropy lower bound from the upper bound on the mean length to get $0\\le60\\mathbb E[s\\mid U]-92\\mathbb E[t\\mid U]$.",
+      "cnl": "Comparing the mean code length with the entropy and cancelling their common term gives $0\\le60\\mathbb E[s\\mid U]-92\\mathbb E[t\\mid U]$."
+    },
+    {
+      "id": "X16",
+      "after": "43",
+      "op": "Check",
+      "text": "Writing $b=\\log_2(k/\\varepsilon)>1$, the floor satisfies $\\lfloor4b\\rfloor\\ge4b-1\\ge3b$.",
+      "cnl": "For $b=\\log_2(k/\\varepsilon)>1$ we have $\\lfloor4b\\rfloor\\ge4b-1\\ge3b$."
+    },
+    {
+      "id": "X17",
+      "after": "45",
+      "op": "Apply",
+      "text": "Markov’s inequality at threshold one bounds the failure probability by $\\mathbb E|\\chi(X,W)|$.",
+      "cnl": "Apply Markov’s inequality with threshold one to bound the probability of failure by $\\mathbb E|\\chi(X,W)|$."
+    },
+    {
+      "id": "X18",
+      "after": "25",
+      "op": "Explain",
+      "text": "The decoder already knows $U$ because the code is constructed conditionally on that sample.",
+      "cnl": "Treat $U$ as known to the decoder since the encoding is conditional on the first sample."
+    }
+  ]
+}

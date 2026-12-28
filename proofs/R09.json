@@ -1,423 +1,1003 @@
 {
-  "kind": "adaptation",
-  "credit": "Adapted from Anup Rao, Coding for Sunflowers, Discrete Analysis 2020:2, Definition 3 and §§3–4, DOI 10.19086/da.11887. © 2020 A. Rao, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Rewritten and segmented with explicit coding constants, lengths and a direct count.",
+  "kind": "source",
+  "title": "Coding for Sunflowers",
+  "credit": "Anup Rao, Coding for Sunflowers, Discrete Analysis 2020:2, DOI 10.19086/da.11887. © 2020 A. Rao. CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). The original text is retypeset and segmented. Controlled English and inserted explanations are editorial adaptations.",
+  "tex": "https://arxiv.org/src/1909.04774v2",
+  "source": "https://arxiv.org/pdf/1909.04774v2",
   "imports": [
-    "Kraft’s inequality and concavity of the logarithm",
-    "Markov’s inequality",
-    "Sampling without replacement"
+    "An r-spread sequence of k-sets has at most r^(k−|Z|) members containing each nonempty Z, counting indices.",
+    "The proof uses the prefix-free coding bound in Lemma 5."
   ],
-  "steps": [
-    {
-      "id": "01",
-      "op": "Assume",
-      "text": "Take $k\\ge1$, $0<\\gamma,\\varepsilon<1/2$ and $r=\\beta\\gamma^{-1}\\log_2(k/\\varepsilon)$ for a sufficiently large absolute $\\beta$.",
-      "cnl": "Assume $k\\ge1$, $0<\\gamma,\\varepsilon<1/2$ and $r=\\beta\\gamma^{-1}\\log_2(k/\\varepsilon)$, where $\\beta$ is a sufficiently large absolute constant."
-    },
-    {
-      "id": "02",
-      "op": "Assume",
-      "text": "Let $S_1,\\ldots,S_\\ell$ be $k$-subsets of $[n]$ with $\\ell\\ge r^k$. Each nonempty $B$ is contained in at most $r^{k-|B|}$ members, counting indices.",
-      "cnl": "Take $S_1,\\ldots,S_\\ell$ to be sets of size $k$ in $[n]$ with $\\ell\\ge r^k$. Assume that each nonempty $B$ belongs as a subset to at most $r^{k-|B|}$ members, counted by index."
-    },
-    {
-      "id": "03",
-      "op": "Choose",
-      "text": "Draw $X$ uniformly from the indices, independently of a uniform sample $W$ of a prescribed size at least $\\gamma n$.",
-      "cnl": "Choose a uniform index $X$ independently of a uniform set $W$ of the prescribed size at least $\\gamma n$."
-    },
-    {
-      "id": "04",
-      "op": "Define",
-      "text": "Among $S_y\\subseteq S_x\\cup W$, choose the first index minimizing $|S_y\\setminus W|$ and call the remainder $\\chi(x,W)=S_y\\setminus W$.",
-      "cnl": "Among the sets $S_y\\subseteq S_x\\cup W$ choose the least index attaining the minimum of $|S_y\\setminus W|$ and define the remainder by $\\chi(x,W)=S_y\\setminus W$."
-    },
-    {
-      "id": "05",
-      "op": "Observe",
-      "text": "This remainder lies in $S_x$, and enlarging $W$ can only decrease its minimum size.",
-      "cnl": "The remainder is a subset of $S_x$, and its minimum size does not increase when $W$ grows."
-    },
-    {
-      "id": "06",
-      "op": "Define",
-      "text": "Put $\\kappa=2^{94}$ and $\\rho=2^{48}$. All logarithms below are binary.",
-      "cnl": "Define $\\kappa=2^{94}$ and $\\rho=2^{48}$. Use base two for all subsequent logarithms."
-    },
-    {
-      "id": "07",
-      "op": "Claim",
-      "text": "We prove $\\mathbb E|\\chi(X,W)|\\le k(2/3)^m$ whenever $0\\le m\\le r\\gamma/\\kappa$ is integral and $|W|\\ge\\kappa mn/r$.",
-      "cnl": "We claim $\\mathbb E|\\chi(X,W)|\\le k(2/3)^m$ for every integer in the range $0\\le m\\le r\\gamma/\\kappa$ whenever $|W|\\ge\\kappa mn/r$."
-    },
-    {
-      "id": "08",
-      "op": "Check",
-      "text": "For $m=0$ every remainder has size at most $k$.",
-      "cnl": "If $m=0$, each remainder has at most $k$ elements."
-    },
-    {
-      "id": "09",
-      "op": "Induct",
-      "text": "Assume the bound at $m-1$ with $m\\ge1$.",
-      "cnl": "Assume the estimate holds at $m-1$ for $m\\ge1$."
-    },
-    {
-      "id": "10",
-      "op": "Choose",
-      "text": "Sample a uniform $U$ of size $u=\\lceil\\kappa(m-1)n/r\\rceil$.",
-      "cnl": "Choose $U$ uniformly among the sets of size $u=\\lceil\\kappa(m-1)n/r\\rceil$."
-    },
-    {
-      "id": "11",
-      "op": "Choose",
-      "text": "Add a uniform $v=(|W|-u)$-subset $V$ of its complement. By symmetry the union has the required law.",
-      "cnl": "With $v=(|W|-u)$, choose a uniform subset $V$ of that size from the complement and adjoin it. Symmetry gives the prescribed distribution for the union."
-    },
-    {
-      "id": "12",
-      "op": "Count",
-      "text": "Summing the singleton spread bounds gives $\\ell k\\le nr^{k-1}$, so $n\\ge rk$.",
-      "cnl": "Sum the spread inequalities for singletons to obtain $\\ell k\\le nr^{k-1}$ and hence $n\\ge rk$."
-    },
-    {
-      "id": "13",
-      "op": "Derive",
-      "text": "Consequently $u\\le n/2$ and $q=rv/n\\ge\\kappa/2$.",
-      "cnl": "It follows that $u\\le n/2$ and $q=rv/n\\ge\\kappa/2$."
-    },
-    {
-      "id": "14",
-      "op": "Fix",
-      "text": "Condition on $U$ and abbreviate $D_x=\\chi(x,U)$.",
-      "cnl": "Given $U$, use the notation $D_x=\\chi(x,U)$."
-    },
-    {
-      "id": "15",
-      "op": "Case",
-      "text": "If one $D_x$ is empty, some member lies in $U$, so all remainders vanish before and after the addition.",
-      "cnl": "If some $D_x$ is empty, a member is contained in $U$, and all remainders are empty both before and after the addition."
-    },
-    {
-      "id": "16",
-      "op": "Define",
-      "text": "Otherwise set $s=|D_X|\\ge1$ and $t=|\\chi(X,U\\cup V)|\\le s$.",
-      "cnl": "In the remaining case define $s=|D_X|\\ge1$ and $t=|\\chi(X,U\\cup V)|\\le s$."
-    },
-    {
-      "id": "17",
-      "op": "Define",
-      "text": "Write $N=n-u$ and $L=\\log(\\ell\\binom Nv)$, the entropy of the uniform pair $(X,V)$ given $U$.",
-      "cnl": "Set $N=n-u$ and let $L=\\log(\\ell\\binom Nv)$ be the entropy of the uniform pair $(X,V)$ conditional on $U$."
-    },
-    {
-      "id": "18",
-      "op": "Explain",
-      "text": "A prefix-free code for this pair has mean length at least $L$. Indeed Kraft bounds the sum of the negative powers of two of the lengths by one, and Jensen’s inequality gives the mean bound.",
-      "cnl": "Every prefix-free encoding of the pair has expected length at least $L$. By Kraft’s inequality the powers of two with exponents equal to the negated lengths sum to at most one, so Jensen’s inequality gives this lower bound."
-    },
-    {
-      "id": "19",
-      "op": "Define",
-      "text": "Put $T=V\\cup D_X$.",
-      "cnl": "Define the set $T=V\\cup D_X$."
-    },
-    {
-      "id": "20",
-      "op": "Define",
-      "text": "For each $A\\subseteq D_X$ of size $t$, let $C_A$ count indices $y$ with $A\\subseteq D_y\\subseteq T$ and $|D_y|=s$.",
-      "cnl": "For each $A\\subseteq D_X$ of size $t$, define $C_A$ as the number of indices $y$ satisfying $A\\subseteq D_y\\subseteq T$ and $|D_y|=s$."
-    },
-    {
-      "id": "21",
-      "op": "Define",
-      "text": "Set $M=\\ell(\\rho v/n)^s q^{-t}$.",
-      "cnl": "Define the threshold $M=\\ell(\\rho v/n)^s q^{-t}$."
-    },
-    {
-      "id": "22",
-      "op": "Encode",
-      "text": "Send one bit indicating whether every $C_A\\le M$ or some $C_A>M$.",
-      "cnl": "Use one bit to distinguish the case where every $C_A\\le M$ from the case where some $C_A>M$."
-    },
-    {
-      "id": "23",
-      "op": "Case",
-      "text": "In the first branch send $s,t$ in unary, costing at most $2s+2$ bits.",
-      "cnl": "In the first case encode $s,t$ in unary using at most $2s+2$ bits."
-    },
-    {
-      "id": "24",
-      "op": "Encode",
-      "text": "Send the rank of $T$ among subsets of the complement of $U$ of sizes $v$ through $v+s$.",
-      "cnl": "Encode the position of $T$ in the list of subsets of the complement of $U$ whose sizes range from $v$ to $v+s$."
-    },
-    {
-      "id": "25",
-      "op": "Bound",
-      "text": "Padding with an initial segment of $s$ dummy points bounds this list by $\\binom{N+s}{v+s}\\le\\binom Nv(2n/v)^s$.",
-      "cnl": "Pad each subset with an initial segment of the $s$ dummy points to bound the number of entries by $\\binom{N+s}{v+s}\\le\\binom Nv(2n/v)^s$."
-    },
-    {
-      "id": "26",
-      "op": "Choose",
-      "text": "From $T$ alone select a shortest $D_j\\subseteq T$, breaking ties by index. The candidate $D_X$ guarantees $|D_j|\\le s$.",
-      "cnl": "With the first sample fixed, use only $T$ to choose a smallest $D_j\\subseteq T$, breaking ties by the least index. Since $D_X$ is eligible, $|D_j|\\le s$."
-    },
-    {
-      "id": "27",
-      "op": "Derive",
-      "text": "Since $D_j=S_h\\setminus U$ for some $S_h\\subseteq U\\cup V\\cup S_X$, minimality gives $t\\le|D_j\\setminus V|\\le|D_j\\cap D_X|$.",
-      "cnl": "We have $D_j=S_h\\setminus U$ for some $S_h\\subseteq U\\cup V\\cup S_X$, so by minimality $t\\le|D_j\\setminus V|\\le|D_j\\cap D_X|$."
-    },
-    {
-      "id": "28",
-      "op": "Encode",
-      "text": "Send a mask on $D_j$ identifying the first $t$ elements of $D_j\\cap D_X$ as $A$, using at most $s$ bits.",
-      "cnl": "Use a mask on $D_j$ to designate the first $t$ elements of $D_j\\cap D_X$ as $A$, using at most $s$ bits."
-    },
-    {
-      "id": "29",
-      "op": "Encode",
-      "text": "Send the rank of $X$ among the $C_A\\le M$ candidates, which are now known to the decoder.",
-      "cnl": "Encode the position of $X$ in the list of $C_A\\le M$ candidates now available to the decoder."
-    },
-    {
-      "id": "30",
-      "op": "Encode",
-      "text": "Send a mask for $V\\cap D_X$ on $D_X$. Together with $T$ this recovers $V$.",
-      "cnl": "Encode the subset $V\\cap D_X$ by a mask on $D_X$. This mask and $T$ determine $V$."
-    },
-    {
-      "id": "31",
-      "op": "Bound",
-      "text": "Including ceilings for the two ranks and the branch bit, this costs at most $L+53s+5-t\\log q\\le L+60s-92t$ bits.",
-      "cnl": "Allowing for rounding both rank lengths up and for the branch bit gives a total of at most $L+53s+5-t\\log q\\le L+60s-92t$ bits."
-    },
-    {
-      "id": "32",
-      "op": "Case",
-      "text": "In the other branch, first send $X$ by rank and a mask on $D_X$ for a witnessing $A$.",
-      "cnl": "In the second case first encode the rank of $X$ and use a mask on $D_X$ to specify a witness $A$."
-    },
-    {
-      "id": "33",
-      "op": "Observe",
-      "text": "For fixed $X,A$, both $s$ and $t=|A|$ are now known. We must bound the fraction of $V$ with $C_A>M$.",
-      "cnl": "Once $X,A$ are fixed, $s$ and $t=|A|$ are known. It remains to bound the proportion of $V$ satisfying $C_A>M$."
-    },
-    {
-      "id": "34",
-      "op": "Group",
-      "text": "Partition candidate indices by $B=D_y\\cap D_X$, where $A\\subseteq B\\subseteq D_X$.",
-      "cnl": "Group the candidate indices according to $B=D_y\\cap D_X$ with $A\\subseteq B\\subseteq D_X$."
-    },
-    {
-      "id": "35",
-      "op": "Bound",
-      "text": "For each $B$, at most $\\ell r^{-|B|}$ indices are possible since $B\\subseteq S_y$ and $\\ell\\ge r^k$. This bound includes $B=\\varnothing$.",
-      "cnl": "For fixed $B$, the number of indices is at most $\\ell r^{-|B|}$ because $B\\subseteq S_y$ and $\\ell\\ge r^k$. This estimate also holds for $B=\\varnothing$."
-    },
-    {
-      "id": "36",
-      "op": "Bound",
-      "text": "The $s-|B|$ remaining points must belong to $V$, an event of probability at most $(v/N)^{s-|B|}$.",
-      "cnl": "The other $s-|B|$ points must lie in $V$, which has probability at most $(v/N)^{s-|B|}$."
-    },
-    {
-      "id": "37",
-      "op": "Sum",
-      "text": "Using $N\\ge n/2$, $q\\ge1$ and at most $2^s$ choices of $B$ gives $\\mathbb E_V C_A\\le\\ell(4v/n)^s q^{-t}$.",
-      "cnl": "Apply $N\\ge n/2$ and $q\\ge1$ and count at most $2^s$ possibilities for $B$ to obtain $\\mathbb E_V C_A\\le\\ell(4v/n)^s q^{-t}$."
-    },
-    {
-      "id": "38",
-      "op": "Apply",
-      "text": "Markov’s inequality bounds the fraction of admissible $V$ by $(4/\\rho)^s=2^{-46s}$.",
-      "cnl": "Apply Markov’s inequality to bound the proportion of eligible $V$ by $(4/\\rho)^s=2^{-46s}$."
-    },
-    {
-      "id": "39",
-      "op": "Encode",
-      "text": "Send the rank of $V$ in that restricted list, bringing the second branch to at most $L+3-45s\\le L+60s-92t$ bits.",
-      "cnl": "Encode the position of $V$ among the eligible sets so that the second case uses at most $L+3-45s\\le L+60s-92t$ bits."
-    },
-    {
-      "id": "40",
-      "op": "Check",
-      "text": "The branch, unary fields and ranks of known lengths can all be decoded sequentially, so the code is prefix-free.",
-      "cnl": "Decoding the branch, the unary fields and the ranks of determined lengths in order makes the code prefix-free."
-    },
-    {
-      "id": "41",
-      "op": "Derive",
-      "text": "Comparing mean length with $L$ yields $\\mathbb E[t\\mid U]\\le(60/92)\\mathbb E[s\\mid U]\\le(2/3)\\mathbb E[s\\mid U]$.",
-      "cnl": "Compare the expected length to $L$ to deduce $\\mathbb E[t\\mid U]\\le(60/92)\\mathbb E[s\\mid U]\\le(2/3)\\mathbb E[s\\mid U]$."
-    },
-    {
-      "id": "42",
-      "op": "Apply",
-      "text": "Average over $U$ and use the induction hypothesis to obtain the claimed geometric bound.",
-      "cnl": "Take the expectation over $U$ and apply the induction hypothesis to conclude the geometric estimate."
-    },
-    {
-      "id": "43",
-      "op": "Choose",
-      "text": "Take $m=\\lfloor r\\gamma/\\kappa\\rfloor$ with $\\beta=4\\kappa$. Then $m\\ge3\\log_2(k/\\varepsilon)$.",
-      "cnl": "Choose $m=\\lfloor r\\gamma/\\kappa\\rfloor$ and $\\beta=4\\kappa$. This gives $m\\ge3\\log_2(k/\\varepsilon)$."
-    },
-    {
-      "id": "44",
-      "op": "Conclude",
-      "text": "Thus $\\mathbb E|\\chi(X,W)|<\\varepsilon$, since $(2/3)^3<1/2$.",
-      "cnl": "Conclude $\\mathbb E|\\chi(X,W)|<\\varepsilon$ from the geometric estimate and the inequality $(2/3)^3<1/2$."
-    },
-    {
-      "id": "45",
-      "op": "Corollary",
-      "text": "A sample containing no member has remainder size at least one, so its probability is less than $\\varepsilon$.",
-      "cnl": "If a sample contains no member, the remainder has size at least one, so the probability of such a sample is below $\\varepsilon$."
-    }
-  ],
+  "heading": "Lemma 4.",
   "statementSteps": [
     {
       "id": "T01",
-      "op": "Given",
-      "text": "Random sampling",
-      "cnl": "A random sample"
+      "page": 2,
+      "op": "Claim",
+      "text": "There is a universal constant $\\beta>1$ such that the following holds.",
+      "cnl": "There exists an absolute constant $\\beta>1$ with the following property.",
+      "paragraph": true
     },
     {
       "id": "T02",
+      "page": 2,
+      "op": "Fix",
+      "text": "Let $0 <\\gamma,\\epsilon<1/2$.",
+      "cnl": "Assume $0 <\\gamma,\\epsilon<1/2$.",
+      "paragraph": false
+    },
+    {
+      "id": "T03",
+      "page": 2,
+      "op": "Claim",
+      "text": "If $r= r(k,\\gamma,\\epsilon) = \\beta \\cdot (1/\\gamma) \\cdot \\log(k/\\epsilon)$, and $S_1,\\ldots, S_\\ell \\subseteq [n]$ is an $r$-spread sequence of at least $r^k$ sets of size $k$, $X \\in [\\ell]$ is uniformly random, and $W \\subseteq [n]$ is a uniformly random set of size at least $\\gamma n$ independent of $X$, then $\\mathbb E\\left[|\\chi(X,W)|\\right] < \\epsilon.$",
+      "cnl": "Suppose $r= r(k,\\gamma,\\epsilon) = \\beta \\cdot (1/\\gamma) \\cdot \\log(k/\\epsilon)$ and take $S_1,\\ldots, S_\\ell \\subseteq [n]$ to be an $r$-spread sequence of at least $r^k$ sets of size $k$, with a uniform index $X \\in [\\ell]$ and a uniform set $W \\subseteq [n]$ of size at least $\\gamma n$ independent of $X$, then $\\mathbb E\\left[|\\chi(X,W)|\\right] < \\epsilon.$",
+      "paragraph": false
+    },
+    {
+      "id": "T04",
+      "page": 2,
       "op": "Conclusion",
-      "text": "leaves a small expected remainder in a sufficiently large spread family.",
-      "cnl": "yields a remainder of small expected size for a sufficiently large spread family."
+      "text": "In particular, $\\Pr_W[\\exists y, S_y \\subseteq W] > 1- \\epsilon$.",
+      "cnl": "In particular we obtain $\\Pr_W[\\exists y, S_y \\subseteq W] > 1- \\epsilon$.",
+      "paragraph": false
+    }
+  ],
+  "steps": [
+    {
+      "id": "08",
+      "page": 3,
+      "op": "Define",
+      "text": "A prefix-free encoding is a map $E:[t]\\rightarrow \\{0,1\\}^*$ into the set of all binary strings, such that if $i \\neq j$, $E(i)$ is not a prefix of $E(j)$.",
+      "cnl": "Call an encoding $E:[t]\\rightarrow \\{0,1\\}^*$ into binary strings prefix-free if whenever $i \\neq j$, the string $E(i)$ is not a prefix of $E(j)$.",
+      "paragraph": true,
+      "section": "3 · Prefix-free encodings"
+    },
+    {
+      "id": "09",
+      "page": 3,
+      "op": "Explain",
+      "text": "Another way to view such an encoding is as a map from the set $[t]$ to the vertices of the infinite binary tree.",
+      "cnl": "Equivalently, map $[t]$ to the vertices of the infinite binary tree.",
+      "paragraph": false,
+      "section": "3 · Prefix-free encodings"
+    },
+    {
+      "id": "10",
+      "page": 3,
+      "op": "Define",
+      "text": "The encoding is prefix-free if $E(i)$ is never an ancestor of $E(j)$ in the tree.",
+      "cnl": "The prefix-free condition requires that $E(i)$ never be an ancestor of $E(j)$ in that tree.",
+      "paragraph": false,
+      "section": "3 · Prefix-free encodings"
+    },
+    {
+      "id": "11",
+      "page": 3,
+      "op": "Cite",
+      "text": "Shannon [14] proved that one can always find a prefix-free encoding such that the expected length of the encoding of a random variable $X \\in [t]$ exceeds the entropy of $X$ by at most $1$.",
+      "cnl": "By Shannon [14], a prefix-free encoding exists whose expected length for $X \\in [t]$ exceeds the entropy of $X$ by at most $1$.",
+      "paragraph": true
+    },
+    {
+      "id": "12",
+      "page": 3,
+      "op": "Claim",
+      "text": "Conversely, every encoding must have average length that is at least as large as the entropy.",
+      "cnl": "Conversely, the mean length of every such encoding is at least the entropy.",
+      "paragraph": false
+    },
+    {
+      "id": "13",
+      "page": 3,
+      "op": "Explain",
+      "text": "For our purposes, we only need the converse under the uniform distribution.",
+      "cnl": "We need only the converse for the uniform distribution.",
+      "paragraph": false
+    },
+    {
+      "id": "14",
+      "page": 3,
+      "op": "Explain",
+      "text": "The proof is short, so we include it here.",
+      "cnl": "We include its short proof.",
+      "paragraph": false
+    },
+    {
+      "id": "15",
+      "page": 3,
+      "op": "Define",
+      "text": "All logarithms are taken base $2$.",
+      "cnl": "Use logarithms to base $2$ throughout.",
+      "paragraph": false
+    },
+    {
+      "id": "16",
+      "page": 3,
+      "op": "Fix",
+      "text": "Let $E:[t] \\rightarrow \\{0,1\\}^*$ be any prefix-free encoding, and $\\ell_i$ be the length of $E(i)$.",
+      "cnl": "Fix a prefix-free encoding $E:[t] \\rightarrow \\{0,1\\}^*$ and let $\\ell_i$ denote the length of $E(i)$.",
+      "paragraph": true,
+      "section": "Lemma 5"
+    },
+    {
+      "id": "17",
+      "page": 3,
+      "op": "Claim",
+      "text": "Then $(1/t) \\cdot \\sum_{i = 1}^t \\ell_i \\geq \\log t$.",
+      "cnl": "We claim $(1/t) \\cdot \\sum_{i = 1}^t \\ell_i \\geq \\log t$.",
+      "paragraph": false,
+      "section": "Lemma 5"
+    },
+    {
+      "id": "18",
+      "page": 3,
+      "op": "Apply",
+      "text": "We have $$ \\log t - (1/t) \\cdot \\sum_{i=1}^t \\ell_i =(1/t) \\cdot \\sum_{i=1}^t \\log (t \\cdot 2^{-\\ell_i}) \\leq \\log \\Big(\\sum_{i=1}^t 2^{-\\ell_i}\\Big), $$ where the inequality follows from the concavity of the logarithm function.",
+      "cnl": "We obtain $$ \\log t - (1/t) \\cdot \\sum_{i=1}^t \\ell_i =(1/t) \\cdot \\sum_{i=1}^t \\log (t \\cdot 2^{-\\ell_i}) \\leq \\log \\Big(\\sum_{i=1}^t 2^{-\\ell_i}\\Big), $$ by concavity of the logarithm.",
+      "paragraph": true,
+      "section": "Proof of Lemma 5"
+    },
+    {
+      "id": "19",
+      "page": 3,
+      "op": "Cite",
+      "text": "The fact that this last quantity is at most $0$ is known as Kraft's inequality [8].",
+      "cnl": "Kraft’s inequality [8] states that the final quantity is at most $0$.",
+      "paragraph": false,
+      "section": "Proof of Lemma 5"
+    },
+    {
+      "id": "20",
+      "page": 3,
+      "op": "Choose",
+      "text": "Consider picking a uniformly random binary string longer than all the encodings.",
+      "cnl": "Choose a uniform random binary string of length greater than every codeword length.",
+      "paragraph": false,
+      "section": "Proof of Lemma 5"
+    },
+    {
+      "id": "21",
+      "page": 3,
+      "op": "Derive",
+      "text": "Because the encodings are prefix-free, the probability that this random string contains the encoding of some element of $[t]$ as a prefix is exactly $\\sum_{i =t}^t 2^{-\\ell_i}$.",
+      "cnl": "Since the code is prefix-free, the probability of starting with a codeword of an element of $[t]$ equals $\\sum_{i =t}^t 2^{-\\ell_i}$.",
+      "paragraph": false,
+      "section": "Proof of Lemma 5"
+    },
+    {
+      "id": "22",
+      "page": 3,
+      "op": "Conclude",
+      "text": "So, this number is at most $1$, and the above expression is at most $0$.",
+      "cnl": "Thus this probability is at most $1$ and the expression above is at most $0$.",
+      "paragraph": false,
+      "section": "Proof of Lemma 5"
+    },
+    {
+      "id": "23",
+      "page": 3,
+      "op": "Reduce",
+      "text": "Removing sets from the sequence can only increase $\\mathbb E\\left[|\\chi(X,W)|\\right]$, so without loss of generality, suppose $\\ell = \\lceil r^k\\rceil$.",
+      "cnl": "Removing sets can only increase $\\mathbb E\\left[|\\chi(X,W)|\\right]$, so assume without loss of generality that $\\ell = \\lceil r^k\\rceil$.",
+      "paragraph": true,
+      "section": "4 · Proof of Lemma 4"
+    },
+    {
+      "id": "24",
+      "page": 3,
+      "op": "Claim",
+      "text": "We shall prove that there is a constant $\\kappa >1$ such that the following holds.",
+      "cnl": "We will show that some constant $\\kappa >1$ satisfies the following condition.",
+      "paragraph": false,
+      "section": "4 · Proof of Lemma 4"
+    },
+    {
+      "id": "25",
+      "page": 3,
+      "op": "Claim",
+      "text": "For each integer $m$ with $0 \\leq m \\leq r\\gamma/\\kappa$, if $W$ is a uniformly random set of size at least $\\kappa m n/r$, then $\\mathbb E\\left[|\\chi(X,W)|\\right] \\leq k \\cdot (2/3)^m$.",
+      "cnl": "For every integer $m$ satisfying $0 \\leq m \\leq r\\gamma/\\kappa$, if $W$ is uniform of size at least $\\kappa m n/r$ then $\\mathbb E\\left[|\\chi(X,W)|\\right] \\leq k \\cdot (2/3)^m$.",
+      "paragraph": false,
+      "section": "4 · Proof of Lemma 4"
+    },
+    {
+      "id": "26",
+      "page": 3,
+      "op": "Apply",
+      "text": "By the choice of $r(k,\\gamma,\\epsilon)$, setting $m = \\lfloor r\\gamma/\\kappa \\rfloor$, we get that when $W$ is a set of size at least $\\gamma n$, $\\mathbb E\\left[|\\chi(X,W)|\\right] \\leq k \\cdot (2/3)^{\\lfloor\\alpha \\log (k/\\epsilon) /\\kappa\\rfloor} < \\epsilon$ for $\\alpha>1$ chosen large enough.",
+      "cnl": "By the choice of $r(k,\\gamma,\\epsilon)$, take $m = \\lfloor r\\gamma/\\kappa \\rfloor$ to deduce that if $W$ has size at least $\\gamma n$ then $\\mathbb E\\left[|\\chi(X,W)|\\right] \\leq k \\cdot (2/3)^{\\lfloor\\alpha \\log (k/\\epsilon) /\\kappa\\rfloor} < \\epsilon$ for sufficiently large $\\alpha>1$.",
+      "paragraph": false,
+      "section": "4 · Proof of Lemma 4"
+    },
+    {
+      "id": "27",
+      "page": 3,
+      "op": "Induct",
+      "text": "We prove that $\\mathbb E\\left[|\\chi(X,W)|\\right] \\leq k \\cdot (2/3)^m$ by induction on $m$.",
+      "cnl": "Prove $\\mathbb E\\left[|\\chi(X,W)|\\right] \\leq k \\cdot (2/3)^m$ by induction on $m$.",
+      "paragraph": true
+    },
+    {
+      "id": "28",
+      "page": 3,
+      "op": "Case",
+      "text": "When $m = 0$, the bound holds trivially.",
+      "cnl": "If $m = 0$, the bound is immediate.",
+      "paragraph": false
+    },
+    {
+      "id": "29",
+      "page": 3,
+      "op": "Choose",
+      "text": "When $m>0$, sample $W = U \\cup V$, where $U,V$ are uniformly random disjoint sets, $|U|= u=\\lceil \\kappa (m-1) n/r \\rceil$, and $|V| = v\\geq \\kappa n/r -1 \\geq \\kappa n/(2r)$.",
+      "cnl": "If $m>0$, sample $W = U \\cup V$ using uniform disjoint sets $U,V$ with $|U|= u=\\lceil \\kappa (m-1) n/r \\rceil$ and $|V| = v\\geq \\kappa n/r -1 \\geq \\kappa n/(2r)$.",
+      "paragraph": false
+    },
+    {
+      "id": "30",
+      "page": 3,
+      "op": "Derive",
+      "text": "Note that we always have $\\kappa/2 \\leq (rv/n)$.",
+      "cnl": "We always have the bound $\\kappa/2 \\leq (rv/n)$.",
+      "paragraph": false
+    },
+    {
+      "id": "31",
+      "page": 3,
+      "op": "Derive",
+      "text": "Moreover, for $\\alpha$ large enough, the sequence being $r$-spread implies that we must have $n/k >6$.",
+      "cnl": "For sufficiently large $\\alpha$ the $r$-spread property implies $n/k >6$.",
+      "paragraph": false
+    },
+    {
+      "id": "32",
+      "page": 3,
+      "op": "Contradict",
+      "text": "Indeed, otherwise there would be at least $r^k \\cdot (k/n) \\geq r^k/6 > r^{k-1}$ sets that share some common element.",
+      "cnl": "Otherwise at least $r^k \\cdot (k/n) \\geq r^k/6 > r^{k-1}$ sets would have a common element.",
+      "paragraph": false
+    },
+    {
+      "id": "33",
+      "page": 3,
+      "op": "Derive",
+      "text": "In particular, we must have $n-u-k \\geq n/3$, a bound that we use later.",
+      "cnl": "In particular $n-u-k \\geq n/3$, which we use below.",
+      "paragraph": false
+    },
+    {
+      "id": "F01",
+      "op": "Explain",
+      "page": 4,
+      "paragraph": true,
+      "figure": "figures/R09-first-case.png",
+      "alt": "A lies in the shared part of the two remainders outside V, whose size is at least the new remainder size.",
+      "text": "Figure 1: In the first case, given $A$ and $V \\cup \\chi(X,U)$, the number of candidates for $\\chi(X,U)$ is at most $\\phi(X,V)$.",
+      "cnl": "Figure 1: In case one, given $A$ and $V \\cup \\chi(X,U)$, there are at most as many candidates for $\\chi(X,U)$ as the bound $\\phi(X,V)$."
+    },
+    {
+      "id": "34",
+      "page": 4,
+      "op": "Reduce",
+      "text": "It is enough to prove that for all fixed choices of $U$, $$\\mathop{\\mathbb E}\\limits_{V,X}\\left[|\\chi(X,W)|\\right] \\leq (2/3) \\cdot \\mathop{\\mathbb E}\\limits_{X}\\left[|\\chi(X,U)|\\right].$$",
+      "cnl": "It suffices to show for every fixed $U$ that $$\\mathop{\\mathbb E}\\limits_{V,X}\\left[|\\chi(X,W)|\\right] \\leq (2/3) \\cdot \\mathop{\\mathbb E}\\limits_{X}\\left[|\\chi(X,U)|\\right].$$",
+      "paragraph": true
+    },
+    {
+      "id": "35",
+      "page": 4,
+      "op": "Fix",
+      "text": "So, fix $U$.",
+      "cnl": "Fix the set $U$.",
+      "paragraph": false
+    },
+    {
+      "id": "36",
+      "page": 4,
+      "op": "Case",
+      "text": "If $\\chi(x,U)$ is empty for any $x$, then we have $\\mathop{\\mathbb E}\\limits_{V,X}\\left[|\\chi(X,W)|\\right] =\\mathop{\\mathbb E}\\limits_{X}\\left[|\\chi(X,U )|\\right]=0$, so there is nothing to prove.",
+      "cnl": "If $\\chi(x,U)$ is empty for some $x$ then $\\mathop{\\mathbb E}\\limits_{V,X}\\left[|\\chi(X,W)|\\right] =\\mathop{\\mathbb E}\\limits_{X}\\left[|\\chi(X,U )|\\right]=0$ and the claim follows.",
+      "paragraph": false
+    },
+    {
+      "id": "37",
+      "page": 4,
+      "op": "Derive",
+      "text": "Otherwise, we must have $\\mathop{\\mathbb E}\\limits_{X}\\left[|\\chi(X,U)|\\right] \\geq 1$, since $ |\\chi(x,U)| \\geq 1$ for all $x$.",
+      "cnl": "In the other case $\\mathop{\\mathbb E}\\limits_{X}\\left[|\\chi(X,U)|\\right] \\geq 1$, since $ |\\chi(x,U)| \\geq 1$ for every $x$.",
+      "paragraph": false
+    },
+    {
+      "id": "38",
+      "page": 4,
+      "op": "Count",
+      "text": "The number of possible pairs $(V,X)$ is at least $r^k \\cdot \\binom{n-u}{v}$.",
+      "cnl": "There are at least as many pairs $(V,X)$ as the quantity $r^k \\cdot \\binom{n-u}{v}$.",
+      "paragraph": true
+    },
+    {
+      "id": "39",
+      "page": 4,
+      "op": "Apply",
+      "text": "Our bound will follow from using Lemma 5.",
+      "cnl": "We will obtain the estimate from Lemma 5.",
+      "paragraph": false
+    },
+    {
+      "id": "40",
+      "page": 4,
+      "op": "Construct",
+      "text": "We give a prefix-free encoding of $(V,X)$ below.",
+      "cnl": "Construct a prefix-free code for $(V,X)$ as follows.",
+      "paragraph": false
+    },
+    {
+      "id": "41",
+      "page": 4,
+      "op": "Bound",
+      "text": "In each step, we bound the length of the encoding in terms of $|\\chi(X,U)|$, $|\\chi(X,W)|$ and $\\log \\Big(r^k \\cdot \\binom{n-u}{v} \\Big)$.",
+      "cnl": "At each step bound the length in terms of $|\\chi(X,U)|$, $|\\chi(X,W)|$ and $\\log \\Big(r^k \\cdot \\binom{n-u}{v} \\Big)$.",
+      "paragraph": false
+    },
+    {
+      "id": "42",
+      "page": 4,
+      "op": "Claim",
+      "text": "In fact, we shall give a prefix-free encoding of $(V,X)$ where every pair will be encoded using $$\\log \\Big(r^k \\cdot \\binom{n-u}{v} \\Big) + a \\cdot |\\chi(X,U)| - b \\cdot |\\chi(X,W)|$$ bits, for some $a,b>0$, with $a/b \\leq 2/3$.",
+      "cnl": "We will construct a prefix-free encoding of $(V,X)$ using $$\\log \\Big(r^k \\cdot \\binom{n-u}{v} \\Big) + a \\cdot |\\chi(X,U)| - b \\cdot |\\chi(X,W)|$$ bits per pair for some $a,b>0$ satisfying $a/b \\leq 2/3$.",
+      "paragraph": false
+    },
+    {
+      "id": "43",
+      "page": 4,
+      "op": "Apply",
+      "text": "Applying Lemma 5, we conclude that the expected length of the encoding must satisfy: $$\\log \\Big(r^k \\cdot \\binom{n-u}{v} \\Big) + a \\cdot \\mathop{\\mathbb E}\\limits_{X}\\left[|\\chi(X,U)|\\right] - b \\cdot \\mathop{\\mathbb E}\\limits_{X,V}\\left[|\\chi(X,W)|\\right] \\geq \\log \\Big(r^k \\cdot \\binom{n-u}{v} \\Big),$$ and so $$\\mathop{\\mathbb E}\\limits_{X,V}\\left[|\\chi(X,W)|\\right] \\leq (2/3) \\cdot \\mathop{\\mathbb E}\\limits_{X}\\left[|\\chi(X,U)|\\right].$$",
+      "cnl": "By Lemma 5 the mean code length satisfies $$\\log \\Big(r^k \\cdot \\binom{n-u}{v} \\Big) + a \\cdot \\mathop{\\mathbb E}\\limits_{X}\\left[|\\chi(X,U)|\\right] - b \\cdot \\mathop{\\mathbb E}\\limits_{X,V}\\left[|\\chi(X,W)|\\right] \\geq \\log \\Big(r^k \\cdot \\binom{n-u}{v} \\Big),$$ and therefore $$\\mathop{\\mathbb E}\\limits_{X,V}\\left[|\\chi(X,W)|\\right] \\leq (2/3) \\cdot \\mathop{\\mathbb E}\\limits_{X}\\left[|\\chi(X,U)|\\right].$$",
+      "paragraph": false
+    },
+    {
+      "id": "44",
+      "page": 4,
+      "op": "Define",
+      "text": "To describe the encoding, for each $A \\subseteq \\chi(X,U)$, with $|A| = |\\chi(X,W)|$, define $$\\tau(A,X,V) = \\{y \\in [\\ell]: A \\subseteq \\chi(y,U)\\subseteq V \\cup \\chi(X,U), |\\chi(y,U)| = |\\chi(X,U)| \\},$$ and for $\\rho$ a large constant to be set later, define $$\\phi(X,V)=r^{k} \\cdot (\\rho v/n)^{|\\chi(X,U)|} \\cdot (vr/n)^{- |\\chi(X,W)|}.$$",
+      "cnl": "For each $A \\subseteq \\chi(X,U)$ satisfying $|A| = |\\chi(X,W)|$, define $$\\tau(A,X,V) = \\{y \\in [\\ell]: A \\subseteq \\chi(y,U)\\subseteq V \\cup \\chi(X,U), |\\chi(y,U)| = |\\chi(X,U)| \\},$$ and for a sufficiently large constant $\\rho$ to be chosen later define $$\\phi(X,V)=r^{k} \\cdot (\\rho v/n)^{|\\chi(X,U)|} \\cdot (vr/n)^{- |\\chi(X,W)|}.$$",
+      "paragraph": true
+    },
+    {
+      "id": "45",
+      "page": 4,
+      "op": "Case",
+      "text": "The first case is that for all $A$ as above, $|\\tau(A,X,V)| \\leq \\phi(X,V)$.",
+      "cnl": "First suppose that for every such $A$ we have $|\\tau(A,X,V)| \\leq \\phi(X,V)$.",
+      "paragraph": true,
+      "section": "1."
+    },
+    {
+      "id": "46",
+      "page": 4,
+      "op": "Encode",
+      "text": "Then the first bit of the encoding is set to $0$, and we proceed to encode $(V,X)$ like this:",
+      "cnl": "Set the initial bit to $0$ and encode $(V,X)$ as follows.",
+      "paragraph": false,
+      "section": "1."
+    },
+    {
+      "id": "47",
+      "page": 4,
+      "op": "Encode",
+      "text": "Encode $|\\chi(X,U)|$.",
+      "cnl": "First encode $|\\chi(X,U)|$.",
+      "paragraph": true,
+      "section": "(a)"
+    },
+    {
+      "id": "48",
+      "page": 4,
+      "op": "Encode",
+      "text": "It suffices to use a trivial encoding of this integer: we encode it with the string $0^{|\\chi(X,U)|}1$, which has length $|\\chi(X,U)|+1$.",
+      "cnl": "For this integer use the string $0^{|\\chi(X,U)|}1$ of length $|\\chi(X,U)|+1$.",
+      "paragraph": false,
+      "section": "(a)"
+    },
+    {
+      "id": "49",
+      "page": 5,
+      "op": "Encode",
+      "text": "Encode $W \\cup \\chi(X,U)$.",
+      "cnl": "Next encode $W \\cup \\chi(X,U)$.",
+      "paragraph": true,
+      "section": "(b)"
+    },
+    {
+      "id": "50",
+      "page": 5,
+      "op": "Count",
+      "text": "Since $U$ has been fixed, there are $$\\binom{n-u}{v}+ \\cdots + \\binom{n-u}{v + |\\chi(X,U)|} \\leq \\binom{n-u+|\\chi(X,U)|}{v+|\\chi(X,U)|} \\leq \\binom{n-u}{v} \\cdot (n/v)^{|\\chi(X,U)|}$$ choices for this set.",
+      "cnl": "Since $U$ is fixed, the number of possibilities for this set is bounded by $$\\binom{n-u}{v}+ \\cdots + \\binom{n-u}{v + |\\chi(X,U)|} \\leq \\binom{n-u+|\\chi(X,U)|}{v+|\\chi(X,U)|} \\leq \\binom{n-u}{v} \\cdot (n/v)^{|\\chi(X,U)|}$$.",
+      "paragraph": false,
+      "section": "(b)"
+    },
+    {
+      "id": "51",
+      "page": 5,
+      "op": "Bound",
+      "text": "So, the encoding has length at most $$\\log \\Big( \\binom{n-u}{v} \\cdot (n/v)^{ |\\chi(X,U)|}\\Big) +1.$$",
+      "cnl": "Hence the code length is at most $$\\log \\Big( \\binom{n-u}{v} \\cdot (n/v)^{ |\\chi(X,U)|}\\Big) +1.$$",
+      "paragraph": false,
+      "section": "(b)"
+    },
+    {
+      "id": "52",
+      "page": 5,
+      "op": "Choose",
+      "text": "Let $j$ be such that $\\chi(j, U) \\subseteq W \\cup \\chi(X, U)$, and $|\\chi(j, U)|$ is minimized.",
+      "cnl": "Choose $j$ satisfying $\\chi(j, U) \\subseteq W \\cup \\chi(X, U)$ with $|\\chi(j, U)|$ as small as possible.",
+      "paragraph": true,
+      "section": "(c)"
+    },
+    {
+      "id": "53",
+      "page": 5,
+      "op": "Choose",
+      "text": "If there are multiple choices for $j$ that achieve the minimum, let $j$ be the smallest one.",
+      "cnl": "If several choices of $j$ give the minimum, take the least $j$.",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "54",
+      "page": 5,
+      "op": "Derive",
+      "text": "$X$ is a potential candidate for $j$, so we must have $|\\chi(j, U)| \\leq |\\chi(X,U)|$.",
+      "cnl": "Since $X$ is a candidate for $j$, we have $|\\chi(j, U)| \\leq |\\chi(X,U)|$.",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "55",
+      "page": 5,
+      "op": "Encode",
+      "text": "Encode $\\chi(X, U) \\cap \\chi(j, U)$.",
+      "cnl": "Next encode $\\chi(X, U) \\cap \\chi(j, U)$.",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "56",
+      "page": 5,
+      "op": "Bound",
+      "text": "Since $j$ is determined, this takes at most $|\\chi(X, U)|$ bits.",
+      "cnl": "Since $j$ is known, at most $|\\chi(X, U)|$ bits are needed.",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "57",
+      "page": 5,
+      "op": "Observe",
+      "text": "We have already encoded $\\chi(j, U) \\cap \\chi(X, U) \\subseteq S_X$.",
+      "cnl": "We have encoded the set $\\chi(j, U) \\cap \\chi(X, U) \\subseteq S_X$.",
+      "paragraph": true,
+      "section": "(d)"
+    },
+    {
+      "id": "58",
+      "page": 5,
+      "op": "Claim",
+      "text": "We claim that this set must have size at least $|\\chi(X,W)|$.",
+      "cnl": "We claim its size is at least $|\\chi(X,W)|$.",
+      "paragraph": false,
+      "section": "(d)"
+    },
+    {
+      "id": "59",
+      "page": 5,
+      "op": "Choose",
+      "text": "Indeed, $\\chi(j,U) = S_h \\setminus U$ for some set $S_h$ of the $r$-spread sequence.",
+      "cnl": "Indeed $\\chi(j,U) = S_h \\setminus U$ for some member $S_h$ of the $r$-spread sequence.",
+      "paragraph": false,
+      "section": "(d)"
+    },
+    {
+      "id": "60",
+      "page": 5,
+      "op": "Derive",
+      "text": "We have $$S_h \\setminus U = \\chi(j,U) \\subseteq \\chi(X,U) \\cup W,$$ so $$S_h \\subseteq \\chi(X,U) \\cup W \\subseteq S_X \\cup W.$$",
+      "cnl": "We have $$S_h \\setminus U = \\chi(j,U) \\subseteq \\chi(X,U) \\cup W,$$ and therefore $$S_h \\subseteq \\chi(X,U) \\cup W \\subseteq S_X \\cup W.$$",
+      "paragraph": false,
+      "section": "(d)"
+    },
+    {
+      "id": "61",
+      "page": 5,
+      "op": "Apply",
+      "text": "By the definition of $\\chi(X,W)$, this implies that $$|\\chi(X,W)| \\leq |S_h \\setminus W| = |S_h \\setminus W \\cap \\chi(X,U) \\setminus W| \\leq |\\chi(j,U) \\cap \\chi (X,U)|,$$ as claimed.",
+      "cnl": "The definition of $\\chi(X,W)$ now gives $$|\\chi(X,W)| \\leq |S_h \\setminus W| = |S_h \\setminus W \\cap \\chi(X,U) \\setminus W| \\leq |\\chi(j,U) \\cap \\chi (X,U)|,$$ as required.",
+      "paragraph": false,
+      "section": "(d)"
+    },
+    {
+      "id": "62",
+      "page": 5,
+      "op": "Choose",
+      "text": "Let $A$ be the lexicographically first subset of $\\chi(j,U) \\cap \\chi(X,U)$ of size $|\\chi(X,W)|$.",
+      "cnl": "Choose $A$ to be the first subset in lexicographic order of $\\chi(j,U) \\cap \\chi(X,U)$ with size $|\\chi(X,W)|$.",
+      "paragraph": false,
+      "section": "(d)"
+    },
+    {
+      "id": "63",
+      "page": 5,
+      "op": "Encode",
+      "text": "Now, since $|\\tau(A,X,V)| \\leq \\phi(X,V)$ for all $A$ of size $|\\chi(X,W)|$, we can encode $X$ using a binary string of length at most $$\\log(\\phi(X,V))+1 = \\log \\Big(r^k \\cdot (\\rho v/n)^{|\\chi(X,U)|} \\cdot (vr/n)^{-|\\chi(X,W)|}\\Big)+ 1 .$$",
+      "cnl": "Since $|\\tau(A,X,V)| \\leq \\phi(X,V)$ for every $A$ of size $|\\chi(X,W)|$, encode $X$ with a binary string of length at most $$\\log(\\phi(X,V))+1 = \\log \\Big(r^k \\cdot (\\rho v/n)^{|\\chi(X,U)|} \\cdot (vr/n)^{-|\\chi(X,W)|}\\Big)+ 1 .$$",
+      "paragraph": false,
+      "section": "(d)"
+    },
+    {
+      "id": "64",
+      "page": 5,
+      "op": "Derive",
+      "text": "Because $X$ has been encoded, $\\chi(X,U)$ is also determined.",
+      "cnl": "Once $X$ is encoded, we know $\\chi(X,U)$.",
+      "paragraph": true,
+      "section": "(e)"
+    },
+    {
+      "id": "65",
+      "page": 5,
+      "op": "Encode",
+      "text": "Encode $W \\cap \\chi(X,U)$.",
+      "cnl": "Finally encode $W \\cap \\chi(X,U)$.",
+      "paragraph": false,
+      "section": "(e)"
+    },
+    {
+      "id": "66",
+      "page": 5,
+      "op": "Derive",
+      "text": "Together with $W \\cup \\chi(X,U)$, this determines $W$, and so $V$.",
+      "cnl": "This and $W \\cup \\chi(X,U)$ determine $W$ and hence $V$.",
+      "paragraph": false,
+      "section": "(e)"
+    },
+    {
+      "id": "67",
+      "page": 5,
+      "op": "Count",
+      "text": "This last step takes $|\\chi(X,U)|$ bits.",
+      "cnl": "The last field requires $|\\chi(X,U)|$ bits.",
+      "paragraph": false,
+      "section": "(e)"
+    },
+    {
+      "id": "68",
+      "page": 5,
+      "op": "Bound",
+      "text": "Combining all of the above steps, and using the fact that $|\\chi(X,U)| \\geq 1$, and $vr/n \\geq \\kappa/2$, the total length of the encoding in this case is at most $$\\begin{aligned} &\\log \\Big(r^k \\cdot \\binom{n-u}{v} \\Big) +(c + \\log(\\rho))\\cdot |\\chi(X,U)| - \\log(\\kappa/2) \\cdot |\\chi(X,W)|, \\end{aligned}$$ where here $c$ is some constant.",
+      "cnl": "Sum these lengths using $|\\chi(X,U)| \\geq 1$ and $vr/n \\geq \\kappa/2$ to get the upper bound $$\\begin{aligned} &\\log \\Big(r^k \\cdot \\binom{n-u}{v} \\Big) +(c + \\log(\\rho))\\cdot |\\chi(X,U)| - \\log(\\kappa/2) \\cdot |\\chi(X,W)|, \\end{aligned}$$ for some constant $c$.",
+      "paragraph": true
+    },
+    {
+      "id": "69",
+      "page": 5,
+      "op": "Case",
+      "text": "In the second case, there is a set $A \\subseteq \\chi(X,U)$ of size $|\\chi(X,W)|$ such that $|\\tau(A,X,V)|> \\phi(X,V)$.",
+      "cnl": "In the second case choose $A \\subseteq \\chi(X,U)$ of size $|\\chi(X,W)|$ such that $|\\tau(A,X,V)|> \\phi(X,V)$.",
+      "paragraph": true,
+      "section": "2."
+    },
+    {
+      "id": "70",
+      "page": 5,
+      "op": "Encode",
+      "text": "Then the first bit of the encoding is set to $1$, and we proceed like this:",
+      "cnl": "Set the initial bit to $1$ and proceed as follows.",
+      "paragraph": false,
+      "section": "2."
+    },
+    {
+      "id": "71",
+      "page": 5,
+      "op": "Encode",
+      "text": "Encode $X$.",
+      "cnl": "First encode $X$.",
+      "paragraph": true,
+      "section": "(a)"
+    },
+    {
+      "id": "72",
+      "page": 5,
+      "op": "Bound",
+      "text": "This takes at most $\\log r^k + 1$ bits, since $\\ell = \\lceil r^k \\rceil$.",
+      "cnl": "This costs at most $\\log r^k + 1$ bits because $\\ell = \\lceil r^k \\rceil$.",
+      "paragraph": false,
+      "section": "(a)"
+    },
+    {
+      "id": "73",
+      "page": 5,
+      "op": "Derive",
+      "text": "Now $\\chi(X,U)$ is determined.",
+      "cnl": "We now know $\\chi(X,U)$.",
+      "paragraph": true,
+      "section": "(b)"
+    },
+    {
+      "id": "74",
+      "page": 5,
+      "op": "Encode",
+      "text": "Encode the set $A$ promised above.",
+      "cnl": "Encode the witness $A$ chosen above.",
+      "paragraph": false,
+      "section": "(b)"
+    },
+    {
+      "id": "75",
+      "page": 5,
+      "op": "Bound",
+      "text": "This takes at most $|\\chi(X,U)|$ bits.",
+      "cnl": "This requires at most $|\\chi(X,U)|$ bits.",
+      "paragraph": false,
+      "section": "(b)"
+    },
+    {
+      "id": "F02",
+      "op": "Explain",
+      "page": 6,
+      "paragraph": true,
+      "figure": "figures/R09-second-case.png",
+      "alt": "The remainder sets meet in a common central region A. Their long arms outside the old remainder must fit in V.",
+      "text": "Figure 2: In the second case, given $A$ and $X$, the number of candidates for $V$ is small because $V$ must include an unusually large number of sets of the form $\\chi(y,U)\\setminus \\chi(X,U)$.",
+      "cnl": "Figure 2: In case two, given $A$ and $X$, few choices of $V$ remain because $V$ must contain unusually many sets of the form $\\chi(y,U)\\setminus \\chi(X,U)$."
+    },
+    {
+      "id": "76",
+      "page": 6,
+      "op": "Derive",
+      "text": "Now $\\phi(X,V)$ is determined, since $A$ is of size $|\\chi(X,W)|$.",
+      "cnl": "This determines $\\phi(X,V)$ because $A$ has size $|\\chi(X,W)|$.",
+      "paragraph": true,
+      "section": "(c)"
+    },
+    {
+      "id": "77",
+      "page": 6,
+      "op": "Claim",
+      "text": "We claim that the previous steps have reduced the number of candidates for $V$ to at most $\\binom{n-u}{v} \\cdot (6/\\rho)^{|\\chi(X,U)|}$.",
+      "cnl": "We claim that at most the following number of choices for $V$ remain, namely $\\binom{n-u}{v} \\cdot (6/\\rho)^{|\\chi(X,U)|}$.",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "78",
+      "page": 6,
+      "op": "Explain",
+      "text": "Indeed, consider the following random experiment.",
+      "cnl": "Consider the following experiment.",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "79",
+      "page": 6,
+      "op": "Choose",
+      "text": "Choose a set $B$ uniformly at random from the collection of sets satisfying $A \\subseteq B \\subseteq \\chi(X,U)$, and then sample $V \\subseteq [n] \\setminus U$ uniformly at random.",
+      "cnl": "Draw $B$ uniformly from the sets satisfying $A \\subseteq B \\subseteq \\chi(X,U)$ and then choose $V \\subseteq [n] \\setminus U$ uniformly.",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "80",
+      "page": 6,
+      "op": "Fix",
+      "text": "Consider the collection of $y \\in \\tau(A,X,V)$ for which $B = \\chi(y,U) \\cap \\chi(X,U)$.",
+      "cnl": "Consider all $y \\in \\tau(A,X,V)$ satisfying $B = \\chi(y,U) \\cap \\chi(X,U)$.",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "81",
+      "page": 6,
+      "op": "Define",
+      "text": "Define $$N(A,B,X,V) = |\\{y \\in [\\ell]: B=\\chi(y,U) \\cap \\chi(X,U), y \\in \\tau(A,X,V)\\}|.$$",
+      "cnl": "Define the count $$N(A,B,X,V) = |\\{y \\in [\\ell]: B=\\chi(y,U) \\cap \\chi(X,U), y \\in \\tau(A,X,V)\\}|.$$",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "82",
+      "page": 6,
+      "op": "Bound",
+      "text": "We have that for the fixed value of $A,X$ specified previously, $$\\begin{aligned} &\\mathop{\\mathbb E}\\limits_{B,V}\\left[N(A,B,X,V)\\right] \\leq \\mathop{\\mathbb E}\\limits_{B}\\left[r^{k-|B|} \\cdot \\Big(\\frac{v}{n-u-k}\\Big)^{|\\chi(X,U)| -|B|}\\right]. \\end{aligned}$$",
+      "cnl": "For the fixed pair $A,X$ we have $$\\begin{aligned} &\\mathop{\\mathbb E}\\limits_{B,V}\\left[N(A,B,X,V)\\right] \\leq \\mathop{\\mathbb E}\\limits_{B}\\left[r^{k-|B|} \\cdot \\Big(\\frac{v}{n-u-k}\\Big)^{|\\chi(X,U)| -|B|}\\right]. \\end{aligned}$$",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "83",
+      "page": 6,
+      "op": "Apply",
+      "text": "This is because the sequence of sets is $r$-spread, so there are at most $r^{k-|B|}$ sets of the form $\\chi(y,U)$ and of size $|\\chi(X,U)|$ that intersect $\\chi(X,U)$ in $B$.",
+      "cnl": "Because the sequence is $r$-spread, at most $r^{k-|B|}$ sets of the form $\\chi(y,U)$ of size $|\\chi(X,U)|$ intersect $\\chi(X,U)$ in $B$.",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "84",
+      "page": 6,
+      "op": "Bound",
+      "text": "For each such set, $V$ includes $\\chi(y,U) \\setminus \\chi(X,U) = \\chi(y,U) \\setminus B$ with probability at most $(v/(n-u-k))^{|\\chi(X,U)| -|B|}$.",
+      "cnl": "For each such set the probability that $V$ contains $\\chi(y,U) \\setminus \\chi(X,U) = \\chi(y,U) \\setminus B$ is at most $(v/(n-u-k))^{|\\chi(X,U)| -|B|}$.",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "85",
+      "page": 6,
+      "op": "Derive",
+      "text": "By the choice of $u$, we have $n-u-k \\geq n/3$.",
+      "cnl": "The choice of $u$ gives $n-u-k \\geq n/3$.",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "86",
+      "page": 6,
+      "op": "Bound",
+      "text": "So, we continue to bound: $$\\begin{aligned} &\\leq \\mathop{\\mathbb E}\\limits_{B}\\left[r^{k-|B|} \\cdot \\Big(\\frac{3v}{n}\\Big)^{|\\chi(X,U)| -|B|}\\right] \\leq r^{k} \\cdot (3v/n)^{|\\chi(X,U)|} \\cdot (vr/n)^{-|\\chi(X,W)|}. \\end{aligned}$$",
+      "cnl": "Continue the estimate to obtain $$\\begin{aligned} &\\leq \\mathop{\\mathbb E}\\limits_{B}\\left[r^{k-|B|} \\cdot \\Big(\\frac{3v}{n}\\Big)^{|\\chi(X,U)| -|B|}\\right] \\leq r^{k} \\cdot (3v/n)^{|\\chi(X,U)|} \\cdot (vr/n)^{-|\\chi(X,W)|}. \\end{aligned}$$",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "87",
+      "page": 6,
+      "op": "Explain",
+      "text": "The last inequality holds because $|B| \\geq |\\chi(X,W)|$.",
+      "cnl": "The last inequality follows from $|B| \\geq |\\chi(X,W)|$.",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "88",
+      "page": 6,
+      "op": "Bound",
+      "text": "On the other hand, we have $$\\Pr_V[|\\tau(A,X,V)| > \\phi(X,V)] \\cdot 2^{-|\\chi(X,U)|} \\cdot \\phi(X,V) \\leq \\mathop{\\mathbb E}\\limits_{B,V}\\left[N(A,B,X,V)\\right],$$ since $B$ takes each value with probability at least $2^{-|\\chi(X,U)|}$.",
+      "cnl": "We also have $$\\Pr_V[|\\tau(A,X,V)| > \\phi(X,V)] \\cdot 2^{-|\\chi(X,U)|} \\cdot \\phi(X,V) \\leq \\mathop{\\mathbb E}\\limits_{B,V}\\left[N(A,B,X,V)\\right],$$ because $B$ takes each value with probability at least $2^{-|\\chi(X,U)|}$.",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "89",
+      "page": 6,
+      "op": "Rewrite",
+      "text": "By the definition of $\\phi(X,V)$, this last inequality can be rewritten as $$\\Pr_V[|\\tau(A,X,V)|>\\phi(X,V)] \\leq (6/\\rho)^{|\\chi(X,U)|}.$$",
+      "cnl": "Substitute the definition of $\\phi(X,V)$ to write the last inequality as $$\\Pr_V[|\\tau(A,X,V)|>\\phi(X,V)] \\leq (6/\\rho)^{|\\chi(X,U)|}.$$",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "90",
+      "page": 6,
+      "op": "Encode",
+      "text": "So, we can encode $V$ at a cost of $$\\log \\binom{n-u}{v} + \\log(6/\\rho) \\cdot |\\chi(X,U)|+1.$$",
+      "cnl": "Thus encode $V$ at cost $$\\log \\binom{n-u}{v} + \\log(6/\\rho) \\cdot |\\chi(X,U)|+1.$$",
+      "paragraph": false,
+      "section": "(c)"
+    },
+    {
+      "id": "91",
+      "page": 7,
+      "op": "Bound",
+      "text": "Thus, for some constant $c'$, the cost of carrying out the encoding in the second case is at most: $$\\begin{aligned} &\\log \\Big(r^k \\binom{n-u}{v} \\Big) + (\\log (1/\\rho) + c')\\cdot |\\chi(X,U)| \\\\ &\\leq \\log \\Big(r^k \\binom{n-u}{v} \\Big) + (\\log(\\rho)+c) \\cdot |\\chi(X,U)| - (2\\log(\\rho) + c - c') \\cdot |\\chi(X,W)|, \\end{aligned}$$ where the last inequality was obtained by adding $(2\\log \\rho +c - c') \\cdot (|\\chi(X,U)| - |\\chi(X,W)|)$, which is non-negative for $\\rho$ chosen large enough.",
+      "cnl": "For some constant $c'$ the cost in this case is at most $$\\begin{aligned} &\\log \\Big(r^k \\binom{n-u}{v} \\Big) + (\\log (1/\\rho) + c')\\cdot |\\chi(X,U)| \\\\ &\\leq \\log \\Big(r^k \\binom{n-u}{v} \\Big) + (\\log(\\rho)+c) \\cdot |\\chi(X,U)| - (2\\log(\\rho) + c - c') \\cdot |\\chi(X,W)|, \\end{aligned}$$ where the last inequality adds $(2\\log \\rho +c - c') \\cdot (|\\chi(X,U)| - |\\chi(X,W)|)$, a nonnegative amount for sufficiently large $\\rho$.",
+      "paragraph": true
+    },
+    {
+      "id": "92",
+      "page": 7,
+      "op": "Conclude",
+      "text": "Set $\\rho$ to be large enough so that $(\\log(\\rho)+c)/(2 \\log \\rho + c-c') \\leq 2/3$, and $\\kappa$ to be large enough so that $\\log(\\kappa/2) \\geq (2 \\log (\\rho) + c - c')$ to complete the proof.",
+      "cnl": "Choose $\\rho$ large enough for $(\\log(\\rho)+c)/(2 \\log \\rho + c-c') \\leq 2/3$ and then $\\kappa$ large enough for $\\log(\\kappa/2) \\geq (2 \\log (\\rho) + c - c')$, completing the proof.",
+      "paragraph": true
     }
   ],
   "insertions": [
     {
       "id": "X01",
-      "after": "04",
-      "op": "Check",
-      "text": "The choice $y=x$ is admissible, so the minimum is over a nonempty finite collection.",
-      "cnl": "Since $y=x$ is an admissible index, the finite collection has a minimum."
+      "after": "02",
+      "page": 2,
+      "op": "Explain",
+      "text": "The candidate $y=x$ always satisfies the containment requirement.",
+      "cnl": "The choice $y=x$ is always admissible.",
+      "paragraph": false
     },
     {
       "id": "X02",
-      "after": "05",
+      "after": "04",
+      "page": 2,
       "op": "Derive",
-      "text": "A minimizing set for $W$ stays admissible when the sample grows, and fewer of its points may remain outside.",
-      "cnl": "When $W$ is enlarged, the old minimizing set remains admissible and its number of uncovered points cannot increase."
+      "text": "A previously feasible set stays feasible as $W$ grows, and the number of uncovered points cannot increase.",
+      "cnl": "Enlarging $W$ keeps the earlier set eligible without increasing its uncovered size.",
+      "paragraph": false
     },
     {
       "id": "X03",
-      "after": "11",
+      "after": "21",
+      "page": 3,
       "op": "Explain",
-      "text": "Every fixed set of size $u+v$ has the same number $\\binom{u+v}{u}$ of decompositions into the two successive samples.",
-      "cnl": "For each set of size $u+v$, there are exactly $\\binom{u+v}{u}$ choices for the first sample and hence for the decomposition."
+      "text": "The TeX here prints the lower index $i=t$, while the preceding display sums over all codewords beginning at $i=1$.",
+      "cnl": "The lower limit is printed as $i=t$ here and as $i=1$ in the preceding sum over all codewords.",
+      "paragraph": false
     },
     {
       "id": "X04",
-      "after": "12",
-      "op": "Count",
-      "text": "Each index contributes exactly $k$ incidences to the sum over the $n$ singleton sets.",
-      "cnl": "In the sum over singletons, count $k$ incidences per index across the $n$ singletons."
+      "after": "23",
+      "page": 3,
+      "op": "Explain",
+      "text": "One justification is to average over uniform subsequences of the prescribed length and then choose one whose expected remainder is at least the original average.",
+      "cnl": "Average over uniform subsequences of the stipulated length and choose one reaching at least the original expectation.",
+      "paragraph": false
     },
     {
       "id": "X05",
-      "after": "13",
-      "op": "Derive",
-      "text": "Rounding the first sample size up loses at most one point, giving $v\\ge\\kappa n/r-1\\ge\\kappa n/(2r)$.",
-      "cnl": "The ceiling increases the first sample size by at most one, so $v\\ge\\kappa n/r-1\\ge\\kappa n/(2r)$."
+      "after": "26",
+      "page": 3,
+      "op": "Explain",
+      "text": "The large constant denoted by $\\alpha$ in this argument corresponds to the constant $\\beta$ in Lemma 4.",
+      "cnl": "Read the large parameter $\\alpha$ here as the parameter $\\beta$ of Lemma 4.",
+      "paragraph": false
     },
     {
       "id": "X06",
-      "after": "15",
+      "after": "32",
+      "page": 3,
       "op": "Derive",
-      "text": "A member contained in $U$ is admissible for every starting index and has no points outside either sample.",
-      "cnl": "If a member lies in $U$, it is eligible at every index and leaves zero points outside either sample."
+      "text": "Counting incidences of indices and elements gives at least $r^k k/n$ occurrences for some element.",
+      "cnl": "By averaging the incidences, some element occurs at least $r^k k/n$ times.",
+      "paragraph": false
     },
     {
       "id": "X07",
-      "after": "18",
-      "op": "Explain",
-      "text": "For code lengths $b_i$ on $J$ equiprobable inputs, convexity gives $2^{-\\sum_i b_i/J}\\le J^{-1}\\sum_i2^{-b_i}\\le1/J$.",
-      "cnl": "Given lengths $b_i$ for $J$ equally likely inputs, use convexity and Kraft’s inequality to obtain $2^{-\\sum_i b_i/J}\\le J^{-1}\\sum_i2^{-b_i}\\le1/J$."
+      "after": "34",
+      "page": 4,
+      "op": "Apply",
+      "text": "Taking expectations over $U$ then gives the induction step by the bound at $m-1$.",
+      "cnl": "Average over $U$ and apply the estimate at $m-1$.",
+      "paragraph": false
     },
     {
       "id": "X08",
-      "after": "25",
+      "after": "43",
+      "page": 4,
       "op": "Derive",
-      "text": "The ratio of the two binomial coefficients is $\\prod_{i=1}^{s}(N+i)/(v+i)$, with each factor at most $2n/v$.",
-      "cnl": "Divide the two binomial coefficients to get $\\prod_{i=1}^{s}(N+i)/(v+i)$, whose factors are bounded by $2n/v$."
+      "text": "Subtract the common logarithm and divide by $b>0$ to obtain the factor $a/b$.",
+      "cnl": "Cancel the common logarithm and divide by $b>0$ to get $a/b$.",
+      "paragraph": false
     },
     {
       "id": "X09",
-      "after": "27",
-      "op": "Derive",
-      "text": "Since $D_j\\subseteq V\\cup D_X$, every point of $D_j$ outside $V$ belongs to $D_X$.",
-      "cnl": "From $D_j\\subseteq V\\cup D_X$ infer that all elements of $D_j$ not in $V$ lie in $D_X$."
+      "after": "50",
+      "page": 5,
+      "op": "Explain",
+      "text": "To count sets of different sizes, pad each with an initial segment of the same ordered list of dummy points until the sizes agree.",
+      "cnl": "Pad each set with an initial segment of a fixed dummy list to obtain an injection into sets of equal size.",
+      "paragraph": false
     },
     {
       "id": "X10",
-      "after": "30",
+      "after": "62",
+      "page": 5,
       "op": "Explain",
-      "text": "The exact reconstruction is $V=(T\\setminus D_X)\\cup(V\\cap D_X)$.",
-      "cnl": "Recover the second sample by the identity $V=(T\\setminus D_X)\\cup(V\\cap D_X)$."
+      "text": "To identify this subset, send $|\\chi(X,W)|$ in unary at a cost of at most $|\\chi(X,U)|+1\\le 2|\\chi(X,U)|$ bits, absorbed by increasing the constant $c$ in the first case.",
+      "cnl": "Encode the subset size $|\\chi(X,W)|$ in unary using at most $|\\chi(X,U)|+1\\le 2|\\chi(X,U)|$ bits and increase the constant $c$ in the first case to cover this cost.",
+      "paragraph": false
     },
     {
       "id": "X11",
-      "after": "31",
-      "op": "Compute",
-      "text": "The two rank estimates share the factor $(2n/v)^s(\\rho v/n)^s=(2\\rho)^s=2^{49s}$, accounting for $49s$ extra bits.",
-      "cnl": "Combine the factors in the rank estimates as $(2n/v)^s(\\rho v/n)^s=(2\\rho)^s=2^{49s}$, adding $49s$ bits."
+      "after": "66",
+      "page": 5,
+      "op": "Derive",
+      "text": "The identity $W=((W\\cup D)\\setminus D)\\cup(W\\cap D)$ applies with $D=\\chi(X,U)$.",
+      "cnl": "Recover the set by $W=((W\\cup D)\\setminus D)\\cup(W\\cap D)$ with $D=\\chi(X,U)$.",
+      "paragraph": false
     },
     {
       "id": "X12",
-      "after": "35",
+      "after": "84",
+      "page": 6,
       "op": "Explain",
-      "text": "The empty intersection needs no spread assumption because it occurs for at most $\\ell$ indices in total.",
-      "cnl": "For the empty intersection use the total of $\\ell$ indices directly."
+      "text": "Sampling without replacement makes the conditional chance of covering each successive required point no larger than the first inclusion probability.",
+      "cnl": "Under sampling without replacement the successive inclusion probabilities are bounded above by the first one.",
+      "paragraph": false
     },
     {
       "id": "X13",
-      "after": "36",
+      "after": "88",
+      "page": 6,
       "op": "Derive",
-      "text": "When the required points are exposed one at a time, each successive conditional inclusion probability is at most $v/N$ under sampling without replacement.",
-      "cnl": "Under sampling without replacement, each required point conditional on the previous inclusions has probability at most $v/N$ of inclusion."
-    },
-    {
-      "id": "X14",
-      "after": "37",
-      "op": "Bound",
-      "text": "For fixed $B$ the contribution is at most $\\ell(2v/n)^s(2q)^{-|B|}\\le\\ell(2v/n)^s q^{-t}$ since $|B|\\ge t$.",
-      "cnl": "For each $B$ bound the contribution by $\\ell(2v/n)^s(2q)^{-|B|}\\le\\ell(2v/n)^s q^{-t}$ using $|B|\\ge t$."
-    },
-    {
-      "id": "X15",
-      "after": "41",
-      "op": "Derive",
-      "text": "Subtract the entropy lower bound from the upper bound on the mean length to get $0\\le60\\mathbb E[s\\mid U]-92\\mathbb E[t\\mid U]$.",
-      "cnl": "Comparing the mean code length with the entropy and cancelling their common term gives $0\\le60\\mathbb E[s\\mid U]-92\\mathbb E[t\\mid U]$."
-    },
-    {
-      "id": "X16",
-      "after": "43",
-      "op": "Check",
-      "text": "Writing $b=\\log_2(k/\\varepsilon)>1$, the floor satisfies $\\lfloor4b\\rfloor\\ge4b-1\\ge3b$.",
-      "cnl": "For $b=\\log_2(k/\\varepsilon)>1$ we have $\\lfloor4b\\rfloor\\ge4b-1\\ge3b$."
-    },
-    {
-      "id": "X17",
-      "after": "45",
-      "op": "Apply",
-      "text": "Markov’s inequality at threshold one bounds the failure probability by $\\mathbb E|\\chi(X,W)|$.",
-      "cnl": "Apply Markov’s inequality with threshold one to bound the probability of failure by $\\mathbb E|\\chi(X,W)|$."
-    },
-    {
-      "id": "X18",
-      "after": "25",
-      "op": "Explain",
-      "text": "The decoder already knows $U$ because the code is constructed conditionally on that sample.",
-      "cnl": "Treat $U$ as known to the decoder since the encoding is conditional on the first sample."
+      "text": "Averaging over the possible intersections $B$ counts every index in the large family with weight at least $2^{-|\\chi(X,U)|}$.",
+      "cnl": "In the average over $B$ each eligible index has weight at least $2^{-|\\chi(X,U)|}$.",
+      "paragraph": false
     }
-  ]
+  ],
+  "figures": [
+    {
+      "page": 4,
+      "number": 1,
+      "caption": "In the first case, given $A$ and $V \\cup \\chi(X,U)$, the number of candidates for $\\chi(X,U)$ is at most $\\phi(X,V)$.",
+      "source": "https://arxiv.org/pdf/1909.04774v2#page=4"
+    },
+    {
+      "page": 6,
+      "number": 2,
+      "caption": "In the second case, given $A$ and $X$, the number of candidates for $V$ is small because $V$ must include an unusually large number of sets of the form $\\chi(y,U)\\setminus \\chi(X,U)$.",
+      "source": "https://arxiv.org/pdf/1909.04774v2#page=6"
+    }
+  ],
+  "theorem": "There is a universal constant $\\beta>1$ such that the following holds. Let $0 <\\gamma,\\epsilon<1/2$. If $r= r(k,\\gamma,\\epsilon) = \\beta \\cdot (1/\\gamma) \\cdot \\log(k/\\epsilon)$, and $S_1,\\ldots, S_\\ell \\subseteq [n]$ is an $r$-spread sequence of at least $r^k$ sets of size $k$, $X \\in [\\ell]$ is uniformly random, and $W \\subseteq [n]$ is a uniformly random set of size at least $\\gamma n$ independent of $X$, then $\\mathbb E\\left[|\\chi(X,W)|\\right] < \\epsilon.$ In particular, $\\Pr_W[\\exists y, S_y \\subseteq W] > 1- \\epsilon$.",
+  "preludeSteps": [
+    {
+      "id": "01",
+      "page": 2,
+      "op": "Define",
+      "text": "Given $S_1,\\ldots, S_\\ell \\subseteq [n]$, for $x \\in [\\ell]$ and $W \\subseteq [n]$, let $\\chi(x,W)$ be equal to $S_y \\setminus W$, where $y \\in [\\ell]$ is chosen to minimize $|S_y \\setminus W|$ among all choices with $S_y \\subseteq S_x \\cup W$.",
+      "cnl": "Given $S_1,\\ldots, S_\\ell \\subseteq [n]$ and choices $x \\in [\\ell]$ and $W \\subseteq [n]$, define $\\chi(x,W)$ to equal $S_y \\setminus W$ by choosing $y \\in [\\ell]$ to minimize $|S_y \\setminus W|$ subject to $S_y \\subseteq S_x \\cup W$.",
+      "paragraph": true,
+      "section": "Definition 3"
+    },
+    {
+      "id": "02",
+      "page": 2,
+      "op": "Choose",
+      "text": "If there are multiple choices for $y$ that minimize $|S_y \\setminus W|$, let $y$ be the smallest one.",
+      "cnl": "If several indices $y$ attain the minimum of $|S_y \\setminus W|$, choose the smallest $y$.",
+      "paragraph": false,
+      "section": "Definition 3"
+    },
+    {
+      "id": "03",
+      "page": 2,
+      "op": "Explain",
+      "text": "Observe that the definition makes sense even if $S_1, \\ldots, S_\\ell$ are not all distinct.",
+      "cnl": "The definition allows repetitions among $S_1, \\ldots, S_\\ell$.",
+      "paragraph": true
+    },
+    {
+      "id": "04",
+      "page": 2,
+      "op": "Derive",
+      "text": "When $U \\subseteq W$, we have $|\\chi(x,U)| \\geq |\\chi(x,W)|$.",
+      "cnl": "If $U \\subseteq W$ then $|\\chi(x,U)| \\geq |\\chi(x,W)|$.",
+      "paragraph": false
+    },
+    {
+      "id": "05",
+      "page": 2,
+      "op": "Derive",
+      "text": "We always have $\\chi(x,W) \\subseteq S_x$.",
+      "cnl": "For every choice we have $\\chi(x,W) \\subseteq S_x$.",
+      "paragraph": false
+    },
+    {
+      "id": "06",
+      "page": 2,
+      "op": "Derive",
+      "text": "Moreover, $\\chi(x,W) = \\emptyset$ if and only if there is an index $y$ for which $S_y \\subseteq W$.",
+      "cnl": "Also, $\\chi(x,W) = \\emptyset$ holds exactly when some index $y$ satisfies $S_y \\subseteq W$.",
+      "paragraph": false
+    },
+    {
+      "id": "07",
+      "page": 2,
+      "op": "Explain",
+      "text": "Our main technical lemma shows that if a long sequence of sets is $r$-spread, then $|\\chi(X,W)|$ is likely to be small for a random $X$ and a random small set $W$:",
+      "cnl": "The main technical lemma asserts that for a long $r$-spread sequence, $|\\chi(X,W)|$ is probably small for a random $X$ and a small random $W$.",
+      "paragraph": false
+    }
+  ],
+  "flow": true,
+  "showHeading": true
 }

@@ -132,8 +132,8 @@
       "id": "14",
       "sentence": "14",
       "op": "Define",
-      "text": "$\\mathrm{Branching}::=\\mathrm{BBTr}-\\mathrm{Leaves}$ and stipulating that that there are total functions $$\\begin{aligned}\\mathrm{left} &: \\mathrm{Branching}\\to \\mathrm{BBTr},\\\\right &: \\mathrm{Branching}\\to \\mathrm{BBTr}.\\end{aligned}$$",
-      "cnl": "$\\mathrm{Branching}::=\\mathrm{BBTr}-\\mathrm{Leaves}$ and requiring total functions $$\\begin{aligned}\\mathrm{left} &: \\mathrm{Branching}\\to \\mathrm{BBTr},\\\\right &: \\mathrm{Branching}\\to \\mathrm{BBTr}.\\end{aligned}$$",
+      "text": "$\\mathrm{Branching}::=\\mathrm{BBTr}-\\mathrm{Leaves}$ and stipulating that that there are total functions $$\\begin{aligned}\\mathrm{left} &: \\mathrm{Branching}\\to \\mathrm{BBTr},\\\\\\mathrm{right} &: \\mathrm{Branching}\\to \\mathrm{BBTr}.\\end{aligned}$$",
+      "cnl": "$\\mathrm{Branching}::=\\mathrm{BBTr}-\\mathrm{Leaves}$ and requiring total functions $$\\begin{aligned}\\mathrm{left} &: \\mathrm{Branching}\\to \\mathrm{BBTr},\\\\\\mathrm{right} &: \\mathrm{Branching}\\to \\mathrm{BBTr}.\\end{aligned}$$",
       "page": 241,
       "pdfPage": 249,
       "paragraph": false

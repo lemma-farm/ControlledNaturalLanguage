@@ -1,0 +1,58 @@
+{
+  "trace": [
+    {
+      "position": 1,
+      "kind": "Fix",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "parameter"
+      ]
+    },
+    {
+      "position": 2,
+      "kind": "Fix",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "parameter"
+      ]
+    },
+    {
+      "position": 3,
+      "kind": "Assume",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "hypothesis"
+      ]
+    },
+    {
+      "position": 4,
+      "kind": "Assert",
+      "section": "statement",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "theorem target"
+      ]
+    },
+    {
+      "position": 5,
+      "kind": "Assert",
+      "section": "body",
+      "holes": [],
+      "advisory": [],
+      "actions": [
+        "obligation cnl2"
+      ]
+    }
+  ],
+  "model": {
+    "domain": "total real functions, continuity restricted to declared intervals",
+    "openIntervalConventions": []
+  }
+}

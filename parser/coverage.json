@@ -1,5 +1,5 @@
 {
-  "grammar": "0.1.0",
+  "grammar": "0.2.0",
   "documents": [
     {
       "id": "U01",
@@ -243,18 +243,18 @@
     },
     {
       "id": "U16",
-      "authorText": false,
+      "authorText": true,
       "cnl": {
-        "attempted": 32,
-        "parsed": 3,
+        "attempted": 141,
+        "parsed": 1,
         "contextual": 0,
-        "unsupported": 29
+        "unsupported": 140
       },
       "expandedCnl": {
-        "attempted": 46,
-        "parsed": 5,
+        "attempted": 162,
+        "parsed": 1,
         "contextual": 0,
-        "unsupported": 41
+        "unsupported": 161
       }
     },
     {
@@ -675,18 +675,18 @@
     },
     {
       "id": "R09",
-      "authorText": false,
+      "authorText": true,
       "cnl": {
-        "attempted": 47,
-        "parsed": 3,
+        "attempted": 98,
+        "parsed": 2,
         "contextual": 0,
-        "unsupported": 44
+        "unsupported": 96
       },
       "expandedCnl": {
-        "attempted": 65,
-        "parsed": 3,
+        "attempted": 111,
+        "parsed": 2,
         "contextual": 0,
-        "unsupported": 62
+        "unsupported": 109
       }
     },
     {
@@ -804,16 +804,16 @@
   ],
   "totals": {
     "cnl": {
-      "attempted": 2099,
-      "parsed": 326,
+      "attempted": 2259,
+      "parsed": 323,
       "contextual": 9,
-      "unsupported": 1764
+      "unsupported": 1927
     },
     "expandedCnl": {
-      "attempted": 2807,
-      "parsed": 362,
+      "attempted": 2969,
+      "parsed": 357,
       "contextual": 34,
-      "unsupported": 2411
+      "unsupported": 2578
     }
   }
 }
