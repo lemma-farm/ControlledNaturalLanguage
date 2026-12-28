@@ -401,7 +401,7 @@ U03.X07   Use the witness with its interval membership.</code></pre>
 </article>
 </main>
 <script>
-fetch('parser/coverage.json?v=6').then(r=>r.json()).then(report=>{
+fetch('parser/coverage.json?v=7').then(r=>r.json()).then(report=>{
  const target=document.getElementById('coverage');
  const authors=report.documents.filter(d=>d.authorText);
  document.getElementById('source-breakdown').textContent=authors.length+' public author transcriptions · '+(report.documents.length-authors.length)+' editorial fallbacks. '+authors.filter(d=>!d.cnl.unsupported&&!d.expandedCnl.unsupported).length+' author transcriptions have complete syntax coverage in both readings. Dotted underlines mark unsupported drafts.';

@@ -1,0 +1,412 @@
+{
+  "browser": "08113e9f22f3848223f62767e70ac09d53131c1a",
+  "humanProof": "31ceb9130dc3441480ef6f23a3b94c4c6c9f065b",
+  "currentMathlib": "b7808c32e98265187e4a9da8ff7380cebbf94efc",
+  "pinnedMathlib": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+  "currentLean": "Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)",
+  "pinnedLean": "Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)",
+  "cases": {
+    "CurrentSmoke": {
+      "exitCode": 0,
+      "status": "checked theorem",
+      "openGoals": [],
+      "errors": [],
+      "axioms": "[propext, Classical.choice, Quot.sound]"
+    },
+    "SignControl": {
+      "exitCode": 0,
+      "status": "checked theorem",
+      "openGoals": [],
+      "errors": [],
+      "axioms": "[propext, Classical.choice, Quot.sound]"
+    },
+    "U03Deferred": {
+      "exitCode": 1,
+      "status": "elaborated with unsolved goals",
+      "openGoals": [
+        {
+          "name": "intervalOrder",
+          "scope": "outer",
+          "source": null,
+          "context": [
+            "a b : ℝ",
+            "f : ℝ → ℝ",
+            "y : ℝ",
+            "hf : ContinuousOn f (Set.Icc a b)",
+            "hcases : f a < y ∧ y < f b ∨ f a > y ∧ y > f b"
+          ],
+          "target": "a ≤ b"
+        },
+        {
+          "name": "leftSign",
+          "scope": "forward",
+          "source": "03",
+          "context": [
+            "a b : ℝ",
+            "f : ℝ → ℝ",
+            "y : ℝ",
+            "hf : ContinuousOn f (Set.Icc a b)",
+            "intervalOrder : a ≤ b",
+            "hforward : f a < y ∧ y < f b",
+            "g : ℝ → ℝ := fun x => f x - y"
+          ],
+          "target": "g a < 0"
+        },
+        {
+          "name": "rightSign",
+          "scope": "forward",
+          "source": "04",
+          "context": [
+            "a b : ℝ",
+            "f : ℝ → ℝ",
+            "y : ℝ",
+            "hf : ContinuousOn f (Set.Icc a b)",
+            "intervalOrder : a ≤ b",
+            "hforward : f a < y ∧ y < f b",
+            "g : ℝ → ℝ := fun x => f x - y",
+            "leftSign : g a < 0"
+          ],
+          "target": "g b > 0"
+        },
+        {
+          "name": "continuousAux",
+          "scope": "forward",
+          "source": "X03",
+          "context": [
+            "a b : ℝ",
+            "f : ℝ → ℝ",
+            "y : ℝ",
+            "hf : ContinuousOn f (Set.Icc a b)",
+            "intervalOrder : a ≤ b",
+            "hforward : f a < y ∧ y < f b",
+            "g : ℝ → ℝ := fun x => f x - y",
+            "leftSign : g a < 0",
+            "rightSign : g b > 0"
+          ],
+          "target": "ContinuousOn g (Set.Icc a b)"
+        },
+        {
+          "name": "existence",
+          "scope": "forward",
+          "source": "X05",
+          "context": [
+            "a b : ℝ",
+            "f : ℝ → ℝ",
+            "y : ℝ",
+            "hf : ContinuousOn f (Set.Icc a b)",
+            "intervalOrder : a ≤ b",
+            "hforward : f a < y ∧ y < f b",
+            "g : ℝ → ℝ := fun x => f x - y",
+            "leftSign : g a < 0",
+            "rightSign : g b > 0",
+            "continuousAux : ContinuousOn g (Set.Icc a b)"
+          ],
+          "target": "∃ c ∈ Set.Ioo a b, g c = 0"
+        },
+        {
+          "name": "conditionalValue",
+          "scope": "forward",
+          "source": "06",
+          "context": [
+            "a b : ℝ",
+            "f : ℝ → ℝ",
+            "y : ℝ",
+            "hf : ContinuousOn f (Set.Icc a b)",
+            "intervalOrder : a ≤ b",
+            "hforward : f a < y ∧ y < f b",
+            "g : ℝ → ℝ := fun x => f x - y",
+            "leftSign : g a < 0",
+            "rightSign : g b > 0",
+            "continuousAux : ContinuousOn g (Set.Icc a b)",
+            "c : ℝ",
+            "inOpen : c ∈ Set.Ioo a b",
+            "atZero : g c = 0"
+          ],
+          "target": "g c = 0 → f c = y"
+        },
+        {
+          "name": "conclusion",
+          "scope": "forward",
+          "source": "T07",
+          "context": [
+            "a b : ℝ",
+            "f : ℝ → ℝ",
+            "y : ℝ",
+            "hf : ContinuousOn f (Set.Icc a b)",
+            "intervalOrder : a ≤ b",
+            "hforward : f a < y ∧ y < f b",
+            "g : ℝ → ℝ := fun x => f x - y",
+            "leftSign : g a < 0",
+            "rightSign : g b > 0",
+            "continuousAux : ContinuousOn g (Set.Icc a b)",
+            "c : ℝ",
+            "inOpen : c ∈ Set.Ioo a b",
+            "atZero : g c = 0",
+            "conditionalValue : g c = 0 → f c = y"
+          ],
+          "target": "∃ c ∈ Set.Ioo a b, f c = y"
+        },
+        {
+          "name": "leftSign",
+          "scope": "reverse",
+          "source": "09",
+          "context": [
+            "a b : ℝ",
+            "f : ℝ → ℝ",
+            "y : ℝ",
+            "hf : ContinuousOn f (Set.Icc a b)",
+            "intervalOrder : a ≤ b",
+            "hreverse : f a > y ∧ y > f b",
+            "g : ℝ → ℝ := fun x => y - f x"
+          ],
+          "target": "g a < 0"
+        },
+        {
+          "name": "rightSign",
+          "scope": "reverse",
+          "source": "10",
+          "context": [
+            "a b : ℝ",
+            "f : ℝ → ℝ",
+            "y : ℝ",
+            "hf : ContinuousOn f (Set.Icc a b)",
+            "intervalOrder : a ≤ b",
+            "hreverse : f a > y ∧ y > f b",
+            "g : ℝ → ℝ := fun x => y - f x",
+            "leftSign : g a < 0"
+          ],
+          "target": "g b > 0"
+        },
+        {
+          "name": "continuousAux",
+          "scope": "reverse",
+          "source": "X09",
+          "context": [
+            "a b : ℝ",
+            "f : ℝ → ℝ",
+            "y : ℝ",
+            "hf : ContinuousOn f (Set.Icc a b)",
+            "intervalOrder : a ≤ b",
+            "hreverse : f a > y ∧ y > f b",
+            "g : ℝ → ℝ := fun x => y - f x",
+            "leftSign : g a < 0",
+            "rightSign : g b > 0"
+          ],
+          "target": "ContinuousOn g (Set.Icc a b)"
+        },
+        {
+          "name": "existence",
+          "scope": "reverse",
+          "source": "X11",
+          "context": [
+            "a b : ℝ",
+            "f : ℝ → ℝ",
+            "y : ℝ",
+            "hf : ContinuousOn f (Set.Icc a b)",
+            "intervalOrder : a ≤ b",
+            "hreverse : f a > y ∧ y > f b",
+            "g : ℝ → ℝ := fun x => y - f x",
+            "leftSign : g a < 0",
+            "rightSign : g b > 0",
+            "continuousAux : ContinuousOn g (Set.Icc a b)"
+          ],
+          "target": "∃ c ∈ Set.Ioo a b, g c = 0"
+        },
+        {
+          "name": "conditionalValue",
+          "scope": "reverse",
+          "source": "12",
+          "context": [
+            "a b : ℝ",
+            "f : ℝ → ℝ",
+            "y : ℝ",
+            "hf : ContinuousOn f (Set.Icc a b)",
+            "intervalOrder : a ≤ b",
+            "hreverse : f a > y ∧ y > f b",
+            "g : ℝ → ℝ := fun x => y - f x",
+            "leftSign : g a < 0",
+            "rightSign : g b > 0",
+            "continuousAux : ContinuousOn g (Set.Icc a b)",
+            "c : ℝ",
+            "inOpen : c ∈ Set.Ioo a b",
+            "atZero : g c = 0"
+          ],
+          "target": "g c = 0 → f c = y"
+        },
+        {
+          "name": "conclusion",
+          "scope": "reverse",
+          "source": "T07",
+          "context": [
+            "a b : ℝ",
+            "f : ℝ → ℝ",
+            "y : ℝ",
+            "hf : ContinuousOn f (Set.Icc a b)",
+            "intervalOrder : a ≤ b",
+            "hreverse : f a > y ∧ y > f b",
+            "g : ℝ → ℝ := fun x => y - f x",
+            "leftSign : g a < 0",
+            "rightSign : g b > 0",
+            "continuousAux : ContinuousOn g (Set.Icc a b)",
+            "c : ℝ",
+            "inOpen : c ∈ Set.Ioo a b",
+            "atZero : g c = 0",
+            "conditionalValue : g c = 0 → f c = y"
+          ],
+          "target": "∃ c ∈ Set.Ioo a b, f c = y"
+        }
+      ],
+      "errors": [
+        "unsolved goals"
+      ],
+      "axioms": null
+    },
+    "U03Auto": {
+      "exitCode": 1,
+      "status": "elaborated with unsolved goals",
+      "openGoals": [
+        {
+          "name": "intervalOrder",
+          "scope": "outer",
+          "source": null,
+          "context": [
+            "a b : ℝ",
+            "f : ℝ → ℝ",
+            "y : ℝ",
+            "hf : ContinuousOn f (Set.Icc a b)",
+            "hcases : f a < y ∧ y < f b ∨ f a > y ∧ y > f b"
+          ],
+          "target": "a ≤ b"
+        },
+        {
+          "name": "existence",
+          "scope": "forward",
+          "source": "X05",
+          "context": [
+            "a b : ℝ",
+            "f : ℝ → ℝ",
+            "y : ℝ",
+            "hf : ContinuousOn f (Set.Icc a b)",
+            "intervalOrder : a ≤ b",
+            "hforward : f a < y ∧ y < f b",
+            "g : ℝ → ℝ := fun x => f x - y",
+            "leftSign : g a < 0",
+            "rightSign : g b > 0",
+            "continuousAux : ContinuousOn g (Set.Icc a b)"
+          ],
+          "target": "∃ c ∈ Set.Ioo a b, g c = 0"
+        },
+        {
+          "name": "existence",
+          "scope": "reverse",
+          "source": "X11",
+          "context": [
+            "a b : ℝ",
+            "f : ℝ → ℝ",
+            "y : ℝ",
+            "hf : ContinuousOn f (Set.Icc a b)",
+            "intervalOrder : a ≤ b",
+            "hreverse : f a > y ∧ y > f b",
+            "g : ℝ → ℝ := fun x => y - f x",
+            "leftSign : g a < 0",
+            "rightSign : g b > 0",
+            "continuousAux : ContinuousOn g (Set.Icc a b)"
+          ],
+          "target": "∃ c ∈ Set.Ioo a b, g c = 0"
+        }
+      ],
+      "errors": [
+        "unsolved goals"
+      ],
+      "axioms": null
+    }
+  },
+  "parse": {
+    "parsed": 21,
+    "contextual": 12,
+    "unsupported": 0
+  },
+  "parsedWithHoles": [
+    {
+      "id": "05",
+      "roles": [
+        "witnessProperty"
+      ]
+    },
+    {
+      "id": "X02",
+      "roles": [
+        "domain"
+      ]
+    },
+    {
+      "id": "X03",
+      "roles": [
+        "minuend",
+        "subtrahend"
+      ]
+    },
+    {
+      "id": "X05",
+      "roles": [
+        "domain",
+        "signs"
+      ]
+    },
+    {
+      "id": "X06",
+      "roles": [
+        "point"
+      ]
+    },
+    {
+      "id": "X07",
+      "roles": [
+        "domain"
+      ]
+    },
+    {
+      "id": "11",
+      "roles": [
+        "argument",
+        "witnessProperty"
+      ]
+    },
+    {
+      "id": "X08",
+      "roles": [
+        "domain"
+      ]
+    },
+    {
+      "id": "X09",
+      "roles": [
+        "minuend"
+      ]
+    },
+    {
+      "id": "X10",
+      "roles": [
+        "casePremises"
+      ]
+    },
+    {
+      "id": "X11",
+      "roles": [
+        "continuity",
+        "signs"
+      ]
+    },
+    {
+      "id": "X13",
+      "roles": [
+        "point"
+      ]
+    }
+  ],
+  "hintPolicy": "Source citations are metadata only. The isolated sign control additionally tries a checked local hint.",
+  "model": "Interval modeled by a total function continuous on Icc. Order is an open obligation, not a source hypothesis.",
+  "unsupportedByAdapter": [
+    "Prose explanation and auxiliary natural-language inferences are not translated wholesale. Only the explicit result of each selected continuity and witness clause is emitted."
+  ]
+}

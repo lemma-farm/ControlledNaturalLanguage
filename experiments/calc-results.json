@@ -1,0 +1,28 @@
+{
+  "CalcMixed": {
+    "status": "elaborated with unsolved goals",
+    "exit": 1,
+    "openGoals": [
+      "a = b",
+      "b ≤ c",
+      "c < d",
+      "u = v"
+    ],
+    "conditionalFact": "a < d",
+    "checkedProof": false
+  },
+  "CalcU08": {
+    "status": "elaborated with unsolved goals",
+    "exit": 1,
+    "openGoals": [
+      "t0 = t1",
+      "t1 = t2",
+      "t2 = t3",
+      "t3 = t4",
+      "t4 = t5",
+      "u = v"
+    ],
+    "conditionalFact": "t0 = t5",
+    "checkedProof": false
+  }
+}

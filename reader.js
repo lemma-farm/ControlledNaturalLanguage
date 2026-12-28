@@ -16,7 +16,7 @@ for(const [i,name] of ['left','right'].entries()){
 }
 const escapeHTML = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const json = async path => {
-  const response = await fetch(path+'?v=6');
+  const response = await fetch(path+'?v=7');
   if (!response.ok) throw new Error(path+' · '+response.status);
   return response.json();
 };
@@ -70,6 +70,13 @@ function meta(){
   if(localRecord){
     const a=document.createElement('a');a.textContent='Local review notes';a.href='.local/notes/'+x.id+'.md';a.target='_blank';
     $('meta').querySelector('.source').append(a);
+  }
+  if(x.id==='U03'||x.id==='U08'){
+    const base='https://github.com/lemma-farm/ControlledNaturalLanguage/blob/main/experiments/';
+    const links=x.id==='U03'?[['SignControl.lean','Sign · checked'],['U03Auto.lean','Bolzano · 3 open goals'],['U03Deferred.lean','13 deferred']]:[['CalcU08.lean','Picard calculation · structure only']];
+    const el=document.createElement('div');el.className='lean-links';
+    el.innerHTML='<b>Lean</b>'+[...links,['README.md','Reproduce checks']].map(([f,label])=>ext(base+f,label)).join('');
+    $('meta').append(el);
   }
   $('about').onclick=()=>$('info').showModal();
   $('details').innerHTML='<h2>'+x.id+' · '+escapeHTML(x.title)+'</h2><p>'+escapeHTML(x.author+' · '+x.source)+'</p><p>'+escapeHTML(pageLabel(x)+' · '+x.section)+'</p><p>'+ext(x.url,'Original PDF')+(proof.tex?'　'+ext(proof.tex,'Author’s TeX'):'')+'</p><h3>Statement</h3><p>'+typeset(x.statement)+'</p><h3>What to tag</h3><p>'+escapeHTML(x.tag)+'</p><h3>'+kinds[proof.kind]+'</h3><p>'+escapeHTML(proof.credit).replace(/https:\/\/creativecommons.org\/licenses\/[\w./-]+/g,url=>ext(url,'License'))+'</p><h3>Imported results and prerequisites</h3><ul>'+proof.imports.map(t=>'<li>'+typeset(t)+'</li>').join('')+'</ul><p class="fine">Lengths count inclusive printed pages, including supporting results. Controlled English is manually aligned. Expanded views add editorial reasoning in green. The formal grammar covers a subset of the corpus. No Lean translation has been checked.</p>';

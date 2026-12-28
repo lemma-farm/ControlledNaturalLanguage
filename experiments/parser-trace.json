@@ -1,0 +1,6486 @@
+[
+  {
+    "id": "T01",
+    "cnl": "Let $f\\colon [a,b]\\to\\mathbb R$",
+    "status": "parsed",
+    "tree": {
+      "kind": "Fix",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Declaration",
+          "type": "Prop",
+          "start": 5,
+          "end": 30,
+          "name": "f",
+          "bindingType": "Real → Real",
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Real → Real",
+              "start": 5,
+              "end": 6,
+              "name": "f"
+            },
+            {
+              "kind": "Interval",
+              "type": "Set Real",
+              "start": 13,
+              "end": 18,
+              "leftClosed": true,
+              "rightClosed": true,
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Unknown",
+                  "start": 14,
+                  "end": 15,
+                  "name": "a"
+                },
+                {
+                  "kind": "Variable",
+                  "type": "Unknown",
+                  "start": 16,
+                  "end": 17,
+                  "name": "b"
+                }
+              ]
+            },
+            {
+              "kind": "Set",
+              "type": "Set Real",
+              "start": 21,
+              "end": 30,
+              "name": "ℝ"
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 31,
+      "name": "f",
+      "bindingType": "Real → Real",
+      "hints": [],
+      "holes": []
+    }
+  },
+  {
+    "id": "T02",
+    "cnl": "be a continuous function.",
+    "status": "parsed",
+    "tree": {
+      "kind": "Assume",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Continuous",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Real → Real",
+              "start": 5,
+              "end": 6,
+              "name": "f"
+            }
+          ],
+          "start": 0,
+          "end": 24
+        }
+      ],
+      "start": 0,
+      "end": 25,
+      "hints": [],
+      "holes": []
+    }
+  },
+  {
+    "id": "T03",
+    "cnl": "Suppose $y\\in\\mathbb R$",
+    "status": "parsed",
+    "tree": {
+      "kind": "Fix",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 9,
+          "end": 22,
+          "op": "∈",
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 9,
+              "end": 10,
+              "name": "y"
+            },
+            {
+              "kind": "Set",
+              "type": "Set Real",
+              "start": 13,
+              "end": 22,
+              "name": "ℝ"
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 23,
+      "name": "y",
+      "bindingType": "Real",
+      "hints": [],
+      "holes": []
+    }
+  },
+  {
+    "id": "T04",
+    "cnl": "satisfies either $f(a)<y<f(b)$",
+    "status": "parsed",
+    "tree": {
+      "kind": "AlternativeStart",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Chain",
+          "type": "Prop",
+          "start": 18,
+          "end": 29,
+          "ops": [
+            "<",
+            "<"
+          ],
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 18,
+              "end": 22,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 18,
+                "end": 19,
+                "name": "f"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 20,
+                  "end": 21,
+                  "name": "a"
+                }
+              ]
+            },
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 23,
+              "end": 24,
+              "name": "y"
+            },
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 25,
+              "end": 29,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 25,
+                "end": 26,
+                "name": "f"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 27,
+                  "end": 28,
+                  "name": "b"
+                }
+              ]
+            }
+          ],
+          "origin": 4
+        }
+      ],
+      "start": 0,
+      "end": 30,
+      "hints": [],
+      "holes": []
+    }
+  },
+  {
+    "id": "T05",
+    "cnl": "or $f(a)>y>f(b)$.",
+    "status": "parsed",
+    "tree": {
+      "kind": "Assume",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Or",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "Chain",
+              "type": "Prop",
+              "start": 18,
+              "end": 29,
+              "ops": [
+                "<",
+                "<"
+              ],
+              "args": [
+                {
+                  "kind": "Call",
+                  "type": "Real",
+                  "start": 18,
+                  "end": 22,
+                  "callee": {
+                    "kind": "Variable",
+                    "type": "Real → Real",
+                    "start": 18,
+                    "end": 19,
+                    "name": "f"
+                  },
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 20,
+                      "end": 21,
+                      "name": "a"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 23,
+                  "end": 24,
+                  "name": "y"
+                },
+                {
+                  "kind": "Call",
+                  "type": "Real",
+                  "start": 25,
+                  "end": 29,
+                  "callee": {
+                    "kind": "Variable",
+                    "type": "Real → Real",
+                    "start": 25,
+                    "end": 26,
+                    "name": "f"
+                  },
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 27,
+                      "end": 28,
+                      "name": "b"
+                    }
+                  ]
+                }
+              ],
+              "origin": 4
+            },
+            {
+              "kind": "Chain",
+              "type": "Prop",
+              "start": 4,
+              "end": 15,
+              "ops": [
+                ">",
+                ">"
+              ],
+              "args": [
+                {
+                  "kind": "Call",
+                  "type": "Real",
+                  "start": 4,
+                  "end": 8,
+                  "callee": {
+                    "kind": "Variable",
+                    "type": "Real → Real",
+                    "start": 4,
+                    "end": 5,
+                    "name": "f"
+                  },
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 6,
+                      "end": 7,
+                      "name": "a"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 9,
+                  "end": 10,
+                  "name": "y"
+                },
+                {
+                  "kind": "Call",
+                  "type": "Real",
+                  "start": 11,
+                  "end": 15,
+                  "callee": {
+                    "kind": "Variable",
+                    "type": "Real → Real",
+                    "start": 11,
+                    "end": 12,
+                    "name": "f"
+                  },
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 13,
+                      "end": 14,
+                      "name": "b"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "start": 0,
+          "end": 16
+        }
+      ],
+      "start": 0,
+      "end": 17,
+      "hints": [],
+      "holes": []
+    }
+  },
+  {
+    "id": "T06",
+    "cnl": "Then there exists a $c\\in(a,b)$",
+    "status": "parsed",
+    "tree": {
+      "kind": "ExistentialBinder",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 21,
+          "end": 30,
+          "op": "∈",
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 21,
+              "end": 22,
+              "name": "c"
+            },
+            {
+              "kind": "Interval",
+              "type": "Set Real",
+              "start": 25,
+              "end": 30,
+              "leftClosed": false,
+              "rightClosed": false,
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 26,
+                  "end": 27,
+                  "name": "a"
+                },
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 28,
+                  "end": 29,
+                  "name": "b"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 31,
+      "name": "c",
+      "bindingType": "Real",
+      "hints": [],
+      "holes": []
+    }
+  },
+  {
+    "id": "T07",
+    "cnl": "such that $f(c)=y$.",
+    "status": "parsed",
+    "tree": {
+      "kind": "Exists",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 21,
+          "end": 30,
+          "op": "∈",
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 21,
+              "end": 22,
+              "name": "c"
+            },
+            {
+              "kind": "Interval",
+              "type": "Set Real",
+              "start": 25,
+              "end": 30,
+              "leftClosed": false,
+              "rightClosed": false,
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 26,
+                  "end": 27,
+                  "name": "a"
+                },
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 28,
+                  "end": 29,
+                  "name": "b"
+                }
+              ]
+            }
+          ],
+          "origin": 6
+        },
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 11,
+          "end": 17,
+          "op": "=",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 11,
+              "end": 15,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 11,
+                "end": 12,
+                "name": "f"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 13,
+                  "end": 14,
+                  "name": "c"
+                }
+              ]
+            },
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 16,
+              "end": 17,
+              "name": "y"
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 19,
+      "name": "c",
+      "hints": [],
+      "holes": []
+    }
+  },
+  {
+    "id": "E01",
+    "cnl": "This theorem says that a continuous function on a closed interval takes all the values between its endpoint values.",
+    "status": "parsed",
+    "tree": {
+      "kind": "Explain",
+      "type": "Commentary",
+      "args": [
+        {
+          "kind": "AttainsBetween",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "GenericFunction",
+              "type": "Real → Real",
+              "args": [
+                {
+                  "kind": "GenericInterval",
+                  "type": "Set Real",
+                  "args": [],
+                  "start": 48,
+                  "end": 65,
+                  "property": "closed"
+                }
+              ],
+              "start": 23,
+              "end": 65,
+              "quantifier": "a",
+              "properties": [
+                "continuous"
+              ]
+            },
+            {
+              "kind": "EndpointValues",
+              "type": "Pair Real Real",
+              "args": [],
+              "start": 95,
+              "end": 114,
+              "owner": "subject"
+            }
+          ],
+          "start": 23,
+          "end": 114,
+          "quantifier": "all"
+        }
+      ],
+      "start": 0,
+      "end": 115,
+      "hints": [],
+      "holes": []
+    }
+  },
+  {
+    "id": "01",
+    "cnl": "If $f(a) < y < f(b)$,",
+    "status": "parsed",
+    "tree": {
+      "kind": "Case",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Chain",
+          "type": "Prop",
+          "start": 4,
+          "end": 19,
+          "ops": [
+            "<",
+            "<"
+          ],
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 4,
+              "end": 8,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 4,
+                "end": 5,
+                "name": "f"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 6,
+                  "end": 7,
+                  "name": "a"
+                }
+              ]
+            },
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 11,
+              "end": 12,
+              "name": "y"
+            },
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 15,
+              "end": 19,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 15,
+                "end": 16,
+                "name": "f"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 17,
+                  "end": 18,
+                  "name": "b"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 21,
+      "branch": 1,
+      "hints": [],
+      "holes": []
+    }
+  },
+  {
+    "id": "02",
+    "cnl": "then define $g(x) \\coloneqq f(x)-y$.",
+    "status": "parsed",
+    "tree": {
+      "kind": "Define",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Definition",
+          "type": "Prop",
+          "start": 13,
+          "end": 34,
+          "name": "g",
+          "bindingType": "Real → Real",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 13,
+              "end": 17,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 13,
+                "end": 14,
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 15,
+                  "end": 16,
+                  "name": "x"
+                }
+              ]
+            },
+            {
+              "kind": "Binary",
+              "type": "Real",
+              "start": 28,
+              "end": 34,
+              "op": "-",
+              "args": [
+                {
+                  "kind": "Call",
+                  "type": "Real",
+                  "start": 28,
+                  "end": 32,
+                  "callee": {
+                    "kind": "Variable",
+                    "type": "Real → Real",
+                    "start": 28,
+                    "end": 29,
+                    "name": "f"
+                  },
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 30,
+                      "end": 31,
+                      "name": "x"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 33,
+                  "end": 34,
+                  "name": "y"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 36,
+      "name": "g",
+      "bindingType": "Real → Real",
+      "guard": {
+        "kind": "Chain",
+        "type": "Prop",
+        "start": 4,
+        "end": 19,
+        "ops": [
+          "<",
+          "<"
+        ],
+        "args": [
+          {
+            "kind": "Call",
+            "type": "Real",
+            "start": 4,
+            "end": 8,
+            "callee": {
+              "kind": "Variable",
+              "type": "Real → Real",
+              "start": 4,
+              "end": 5,
+              "name": "f"
+            },
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 6,
+                "end": 7,
+                "name": "a"
+              }
+            ]
+          },
+          {
+            "kind": "Variable",
+            "type": "Real",
+            "start": 11,
+            "end": 12,
+            "name": "y"
+          },
+          {
+            "kind": "Call",
+            "type": "Real",
+            "start": 15,
+            "end": 19,
+            "callee": {
+              "kind": "Variable",
+              "type": "Real → Real",
+              "start": 15,
+              "end": 16,
+              "name": "f"
+            },
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 17,
+                "end": 18,
+                "name": "b"
+              }
+            ]
+          }
+        ],
+        "origin": 9
+      },
+      "hints": [],
+      "holes": []
+    }
+  },
+  {
+    "id": "03",
+    "cnl": "Then $g(a)<0$",
+    "status": "parsed",
+    "tree": {
+      "kind": "Assert",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 6,
+          "end": 12,
+          "op": "<",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 6,
+              "end": 10,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 6,
+                "end": 7,
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 8,
+                  "end": 9,
+                  "name": "a"
+                }
+              ]
+            },
+            {
+              "kind": "Number",
+              "type": "Nat",
+              "start": 11,
+              "end": 12,
+              "value": "0"
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 13,
+      "hints": [],
+      "holes": [],
+      "calc": {
+        "kind": "Have",
+        "type": "Prop",
+        "origin": "Calc",
+        "id": "calc.11",
+        "edges": [
+          {
+            "op": "<",
+            "left": {
+              "kind": "Call",
+              "type": "Real",
+              "start": 6,
+              "end": 10,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 6,
+                "end": 7,
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 8,
+                  "end": 9,
+                  "name": "a"
+                }
+              ]
+            },
+            "right": {
+              "kind": "Number",
+              "type": "Nat",
+              "start": 11,
+              "end": 12,
+              "value": "0"
+            },
+            "span": {
+              "atom": 11,
+              "start": 6,
+              "end": 12
+            },
+            "operatorSpan": {
+              "atom": 11,
+              "start": 10,
+              "end": 11
+            },
+            "hints": [],
+            "leftSpan": {
+              "atom": 11,
+              "start": 6,
+              "end": 10
+            },
+            "rightSpan": {
+              "atom": 11,
+              "start": 11,
+              "end": 12
+            },
+            "obligation": {
+              "kind": "ProofObligation",
+              "status": "open",
+              "goal": {
+                "kind": "Relation",
+                "type": "Prop",
+                "op": "<",
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "name": "g"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Number",
+                    "type": "Nat",
+                    "value": "0"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "conclusion": {
+          "kind": "Relation",
+          "type": "Prop",
+          "op": "<",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "name": "a"
+                }
+              ]
+            },
+            {
+              "kind": "Number",
+              "type": "Nat",
+              "value": "0"
+            }
+          ]
+        },
+        "requirements": [],
+        "status": "open",
+        "comparisonType": "Real"
+      }
+    }
+  },
+  {
+    "id": "04",
+    "cnl": "and $g(b)>0$,",
+    "status": "parsed",
+    "tree": {
+      "kind": "Conjoin",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 5,
+          "end": 11,
+          "op": ">",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 5,
+              "end": 9,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 5,
+                "end": 6,
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 7,
+                  "end": 8,
+                  "name": "b"
+                }
+              ]
+            },
+            {
+              "kind": "Number",
+              "type": "Nat",
+              "start": 10,
+              "end": 11,
+              "value": "0"
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 13,
+      "hints": [],
+      "holes": [],
+      "calc": {
+        "kind": "Have",
+        "type": "Prop",
+        "origin": "Calc",
+        "id": "calc.12",
+        "edges": [
+          {
+            "op": ">",
+            "left": {
+              "kind": "Call",
+              "type": "Real",
+              "start": 5,
+              "end": 9,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 5,
+                "end": 6,
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 7,
+                  "end": 8,
+                  "name": "b"
+                }
+              ]
+            },
+            "right": {
+              "kind": "Number",
+              "type": "Nat",
+              "start": 10,
+              "end": 11,
+              "value": "0"
+            },
+            "span": {
+              "atom": 12,
+              "start": 5,
+              "end": 11
+            },
+            "operatorSpan": {
+              "atom": 12,
+              "start": 9,
+              "end": 10
+            },
+            "hints": [],
+            "leftSpan": {
+              "atom": 12,
+              "start": 5,
+              "end": 9
+            },
+            "rightSpan": {
+              "atom": 12,
+              "start": 10,
+              "end": 11
+            },
+            "obligation": {
+              "kind": "ProofObligation",
+              "status": "open",
+              "goal": {
+                "kind": "Relation",
+                "type": "Prop",
+                "op": ">",
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "name": "g"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "name": "b"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Number",
+                    "type": "Nat",
+                    "value": "0"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "conclusion": {
+          "kind": "Relation",
+          "type": "Prop",
+          "op": ">",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "name": "b"
+                }
+              ]
+            },
+            {
+              "kind": "Number",
+              "type": "Nat",
+              "value": "0"
+            }
+          ]
+        },
+        "requirements": [],
+        "status": "open",
+        "comparisonType": "Real"
+      }
+    }
+  },
+  {
+    "id": "05",
+    "cnl": "and we apply Lemma 3.3.7 to $g$ to find $c$.",
+    "status": "contextual",
+    "tree": {
+      "kind": "Choose",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Variable",
+          "type": "Real → Real",
+          "start": 29,
+          "end": 30,
+          "name": "g"
+        },
+        {
+          "kind": "Variable",
+          "type": "Real",
+          "start": 41,
+          "end": 42,
+          "name": "c"
+        },
+        {
+          "kind": "Hole",
+          "id": "h13.1",
+          "role": "witnessProperty",
+          "type": "Prop",
+          "start": 43,
+          "end": 43,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 9,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 4,
+                "end": 19,
+                "ops": [
+                  "<",
+                  "<"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 4,
+                    "end": 8,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 4,
+                      "end": 5,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 6,
+                        "end": 7,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 11,
+                    "end": 12,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": []
+        }
+      ],
+      "start": 0,
+      "end": 44,
+      "name": "c",
+      "bindingType": "Real",
+      "roles": [
+        "argument",
+        "witness",
+        "property"
+      ],
+      "obligation": "Exists",
+      "provisional": true,
+      "hints": [
+        {
+          "kind": "Hint",
+          "role": "advisory",
+          "placement": "citation",
+          "start": 13,
+          "end": 24,
+          "wording": "Lemma 3.3.7",
+          "atom": 13,
+          "payload": {
+            "raw": "Lemma 3.3.7",
+            "origin": {
+              "atom": 13,
+              "start": 13,
+              "end": 24
+            },
+            "scope": [
+              9
+            ],
+            "kind": "DeclarationRef",
+            "resolution": "unresolved",
+            "label": "Lemma 3.3.7"
+          }
+        }
+      ],
+      "holes": [
+        {
+          "kind": "Hole",
+          "id": "h13.1",
+          "role": "witnessProperty",
+          "type": "Prop",
+          "start": 43,
+          "end": 43,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 9,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 4,
+                "end": 19,
+                "ops": [
+                  "<",
+                  "<"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 4,
+                    "end": 8,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 4,
+                      "end": 5,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 6,
+                        "end": 7,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 11,
+                    "end": 12,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "X01",
+    "cnl": "For this application, $f$ is continuous on $[a,b]$ by hypothesis.",
+    "status": "parsed",
+    "tree": {
+      "kind": "Assert",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "ContinuousOn",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Real → Real",
+              "start": 23,
+              "end": 24,
+              "name": "f"
+            },
+            {
+              "kind": "Interval",
+              "type": "Set Real",
+              "start": 44,
+              "end": 49,
+              "leftClosed": true,
+              "rightClosed": true,
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 45,
+                  "end": 46,
+                  "name": "a"
+                },
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 47,
+                  "end": 48,
+                  "name": "b"
+                }
+              ]
+            }
+          ],
+          "start": 22,
+          "end": 64,
+          "constant": false
+        }
+      ],
+      "start": 0,
+      "end": 65,
+      "hints": [
+        {
+          "kind": "Hint",
+          "role": "advisory",
+          "placement": "suffix",
+          "start": 51,
+          "end": 64,
+          "wording": "by hypothesis",
+          "atom": 14,
+          "payload": {
+            "raw": "by hypothesis",
+            "origin": {
+              "atom": 14,
+              "start": 51,
+              "end": 64
+            },
+            "scope": [
+              9
+            ],
+            "kind": "Unresolved",
+            "resolution": "unresolved"
+          }
+        }
+      ],
+      "holes": []
+    }
+  },
+  {
+    "id": "X02",
+    "cnl": "The constant function $x\\mapsto y$ is also continuous on this interval.",
+    "status": "contextual",
+    "tree": {
+      "kind": "Assert",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "ConstantFunctionClaim",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "ContinuousOn",
+              "type": "Prop",
+              "args": [
+                {
+                  "kind": "Lambda",
+                  "type": "Real → Real",
+                  "start": 23,
+                  "end": 33,
+                  "name": "x",
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 23,
+                      "end": 24,
+                      "name": "x"
+                    },
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 32,
+                      "end": 33,
+                      "name": "y"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Hole",
+                  "id": "h15.1",
+                  "role": "domain",
+                  "type": "Set Real",
+                  "start": 57,
+                  "end": 70,
+                  "visible": {
+                    "f": "Real → Real",
+                    "a": "Real",
+                    "b": "Real",
+                    "y": "Real",
+                    "g": "Real → Real",
+                    "c": "Real"
+                  },
+                  "scope": [
+                    {
+                      "kind": "Case",
+                      "index": 9,
+                      "guard": {
+                        "kind": "Chain",
+                        "type": "Prop",
+                        "start": 4,
+                        "end": 19,
+                        "ops": [
+                          "<",
+                          "<"
+                        ],
+                        "args": [
+                          {
+                            "kind": "Call",
+                            "type": "Real",
+                            "start": 4,
+                            "end": 8,
+                            "callee": {
+                              "kind": "Variable",
+                              "type": "Real → Real",
+                              "start": 4,
+                              "end": 5,
+                              "name": "f"
+                            },
+                            "args": [
+                              {
+                                "kind": "Variable",
+                                "type": "Real",
+                                "start": 6,
+                                "end": 7,
+                                "name": "a"
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 11,
+                            "end": 12,
+                            "name": "y"
+                          },
+                          {
+                            "kind": "Call",
+                            "type": "Real",
+                            "start": 15,
+                            "end": 19,
+                            "callee": {
+                              "kind": "Variable",
+                              "type": "Real → Real",
+                              "start": 15,
+                              "end": 16,
+                              "name": "f"
+                            },
+                            "args": [
+                              {
+                                "kind": "Variable",
+                                "type": "Real",
+                                "start": 17,
+                                "end": 18,
+                                "name": "b"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "candidates": []
+                }
+              ],
+              "start": 22,
+              "end": 70,
+              "constant": false
+            }
+          ],
+          "start": 0,
+          "end": 70
+        }
+      ],
+      "start": 0,
+      "end": 71,
+      "hints": [],
+      "holes": [
+        {
+          "kind": "Hole",
+          "id": "h15.1",
+          "role": "domain",
+          "type": "Set Real",
+          "start": 57,
+          "end": 70,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 9,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 4,
+                "end": 19,
+                "ops": [
+                  "<",
+                  "<"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 4,
+                    "end": 8,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 4,
+                      "end": 5,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 6,
+                        "end": 7,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 11,
+                    "end": 12,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "X03",
+    "cnl": "The difference of the first function and the second is continuous, so $g$ is continuous on $[a,b]$.",
+    "status": "contextual",
+    "tree": {
+      "kind": "Infer",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "ContinuousDifference",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "Hole",
+              "id": "h16.1",
+              "role": "minuend",
+              "type": "Real → Real",
+              "start": 18,
+              "end": 36,
+              "visible": {
+                "f": "Real → Real",
+                "a": "Real",
+                "b": "Real",
+                "y": "Real",
+                "g": "Real → Real",
+                "c": "Real"
+              },
+              "scope": [
+                {
+                  "kind": "Case",
+                  "index": 9,
+                  "guard": {
+                    "kind": "Chain",
+                    "type": "Prop",
+                    "start": 4,
+                    "end": 19,
+                    "ops": [
+                      "<",
+                      "<"
+                    ],
+                    "args": [
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "start": 4,
+                        "end": 8,
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real → Real",
+                          "start": 4,
+                          "end": 5,
+                          "name": "f"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 6,
+                            "end": 7,
+                            "name": "a"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 11,
+                        "end": 12,
+                        "name": "y"
+                      },
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "start": 15,
+                        "end": 19,
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real → Real",
+                          "start": 15,
+                          "end": 16,
+                          "name": "f"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 17,
+                            "end": 18,
+                            "name": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "candidates": [
+                "f",
+                "g"
+              ]
+            },
+            {
+              "kind": "Hole",
+              "id": "h16.2",
+              "role": "subtrahend",
+              "type": "Real → Real",
+              "start": 41,
+              "end": 51,
+              "visible": {
+                "f": "Real → Real",
+                "a": "Real",
+                "b": "Real",
+                "y": "Real",
+                "g": "Real → Real",
+                "c": "Real"
+              },
+              "scope": [
+                {
+                  "kind": "Case",
+                  "index": 9,
+                  "guard": {
+                    "kind": "Chain",
+                    "type": "Prop",
+                    "start": 4,
+                    "end": 19,
+                    "ops": [
+                      "<",
+                      "<"
+                    ],
+                    "args": [
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "start": 4,
+                        "end": 8,
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real → Real",
+                          "start": 4,
+                          "end": 5,
+                          "name": "f"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 6,
+                            "end": 7,
+                            "name": "a"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 11,
+                        "end": 12,
+                        "name": "y"
+                      },
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "start": 15,
+                        "end": 19,
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real → Real",
+                          "start": 15,
+                          "end": 16,
+                          "name": "f"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 17,
+                            "end": 18,
+                            "name": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "candidates": [
+                "f",
+                "g"
+              ]
+            }
+          ],
+          "start": 0,
+          "end": 65
+        },
+        {
+          "kind": "ContinuousOn",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Real → Real",
+              "start": 71,
+              "end": 72,
+              "name": "g"
+            },
+            {
+              "kind": "Interval",
+              "type": "Set Real",
+              "start": 92,
+              "end": 97,
+              "leftClosed": true,
+              "rightClosed": true,
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 93,
+                  "end": 94,
+                  "name": "a"
+                },
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 95,
+                  "end": 96,
+                  "name": "b"
+                }
+              ]
+            }
+          ],
+          "start": 70,
+          "end": 98,
+          "constant": false
+        }
+      ],
+      "start": 0,
+      "end": 99,
+      "roles": [
+        "premise",
+        "claim"
+      ],
+      "hints": [],
+      "holes": [
+        {
+          "kind": "Hole",
+          "id": "h16.1",
+          "role": "minuend",
+          "type": "Real → Real",
+          "start": 18,
+          "end": 36,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 9,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 4,
+                "end": 19,
+                "ops": [
+                  "<",
+                  "<"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 4,
+                    "end": 8,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 4,
+                      "end": 5,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 6,
+                        "end": 7,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 11,
+                    "end": 12,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": [
+            "f",
+            "g"
+          ]
+        },
+        {
+          "kind": "Hole",
+          "id": "h16.2",
+          "role": "subtrahend",
+          "type": "Real → Real",
+          "start": 41,
+          "end": 51,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 9,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 4,
+                "end": 19,
+                "ops": [
+                  "<",
+                  "<"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 4,
+                    "end": 8,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 4,
+                      "end": 5,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 6,
+                        "end": 7,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 11,
+                    "end": 12,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": [
+            "f",
+            "g"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "X04",
+    "cnl": "By the inequalities in this case, $g(a)=f(a)-y<0$ and $g(b)=f(b)-y>0$.",
+    "status": "parsed",
+    "tree": {
+      "kind": "Assert",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "And",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "Chain",
+              "type": "Prop",
+              "start": 35,
+              "end": 48,
+              "ops": [
+                "=",
+                "<"
+              ],
+              "args": [
+                {
+                  "kind": "Call",
+                  "type": "Real",
+                  "start": 35,
+                  "end": 39,
+                  "callee": {
+                    "kind": "Variable",
+                    "type": "Real → Real",
+                    "start": 35,
+                    "end": 36,
+                    "name": "g"
+                  },
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 37,
+                      "end": 38,
+                      "name": "a"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Binary",
+                  "type": "Real",
+                  "start": 40,
+                  "end": 46,
+                  "op": "-",
+                  "args": [
+                    {
+                      "kind": "Call",
+                      "type": "Real",
+                      "start": 40,
+                      "end": 44,
+                      "callee": {
+                        "kind": "Variable",
+                        "type": "Real → Real",
+                        "start": 40,
+                        "end": 41,
+                        "name": "f"
+                      },
+                      "args": [
+                        {
+                          "kind": "Variable",
+                          "type": "Real",
+                          "start": 42,
+                          "end": 43,
+                          "name": "a"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 45,
+                      "end": 46,
+                      "name": "y"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Number",
+                  "type": "Nat",
+                  "start": 47,
+                  "end": 48,
+                  "value": "0"
+                }
+              ]
+            },
+            {
+              "kind": "Chain",
+              "type": "Prop",
+              "start": 55,
+              "end": 68,
+              "ops": [
+                "=",
+                ">"
+              ],
+              "args": [
+                {
+                  "kind": "Call",
+                  "type": "Real",
+                  "start": 55,
+                  "end": 59,
+                  "callee": {
+                    "kind": "Variable",
+                    "type": "Real → Real",
+                    "start": 55,
+                    "end": 56,
+                    "name": "g"
+                  },
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 57,
+                      "end": 58,
+                      "name": "b"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Binary",
+                  "type": "Real",
+                  "start": 60,
+                  "end": 66,
+                  "op": "-",
+                  "args": [
+                    {
+                      "kind": "Call",
+                      "type": "Real",
+                      "start": 60,
+                      "end": 64,
+                      "callee": {
+                        "kind": "Variable",
+                        "type": "Real → Real",
+                        "start": 60,
+                        "end": 61,
+                        "name": "f"
+                      },
+                      "args": [
+                        {
+                          "kind": "Variable",
+                          "type": "Real",
+                          "start": 62,
+                          "end": 63,
+                          "name": "b"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 65,
+                      "end": 66,
+                      "name": "y"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Number",
+                  "type": "Nat",
+                  "start": 67,
+                  "end": 68,
+                  "value": "0"
+                }
+              ]
+            }
+          ],
+          "start": 34,
+          "end": 69
+        }
+      ],
+      "start": 0,
+      "end": 70,
+      "hints": [
+        {
+          "kind": "Hint",
+          "role": "advisory",
+          "placement": "prefix",
+          "start": 0,
+          "end": 32,
+          "wording": "By the inequalities in this case",
+          "atom": 17,
+          "payload": {
+            "raw": "By the inequalities in this case",
+            "origin": {
+              "atom": 17,
+              "start": 0,
+              "end": 32
+            },
+            "scope": [
+              9
+            ],
+            "kind": "Unresolved",
+            "resolution": "unresolved"
+          }
+        }
+      ],
+      "holes": []
+    }
+  },
+  {
+    "id": "X05",
+    "cnl": "Since $g$ is continuous and has the stated endpoint signs, Lemma 3.3.7 gives $c\\in(a,b)$ such that $g(c)=0$.",
+    "status": "contextual",
+    "tree": {
+      "kind": "Choose",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 78,
+          "end": 87,
+          "op": "∈",
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 78,
+              "end": 79,
+              "name": "c"
+            },
+            {
+              "kind": "Interval",
+              "type": "Set Real",
+              "start": 82,
+              "end": 87,
+              "leftClosed": false,
+              "rightClosed": false,
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 83,
+                  "end": 84,
+                  "name": "a"
+                },
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 85,
+                  "end": 86,
+                  "name": "b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 100,
+          "end": 106,
+          "op": "=",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 100,
+              "end": 104,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 100,
+                "end": 101,
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 102,
+                  "end": 103,
+                  "name": "c"
+                }
+              ]
+            },
+            {
+              "kind": "Number",
+              "type": "Nat",
+              "start": 105,
+              "end": 106,
+              "value": "0"
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 108,
+      "name": "c",
+      "bindingType": "Real",
+      "obligation": "Exists",
+      "premises": [
+        {
+          "kind": "ContinuousOn",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Real → Real",
+              "start": 7,
+              "end": 8,
+              "name": "g"
+            },
+            {
+              "kind": "Hole",
+              "id": "h18.1",
+              "role": "domain",
+              "type": "Set Real",
+              "start": 23,
+              "end": 23,
+              "visible": {
+                "f": "Real → Real",
+                "a": "Real",
+                "b": "Real",
+                "y": "Real",
+                "g": "Real → Real",
+                "c": "Real"
+              },
+              "scope": [
+                {
+                  "kind": "Case",
+                  "index": 9,
+                  "guard": {
+                    "kind": "Chain",
+                    "type": "Prop",
+                    "start": 4,
+                    "end": 19,
+                    "ops": [
+                      "<",
+                      "<"
+                    ],
+                    "args": [
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "start": 4,
+                        "end": 8,
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real → Real",
+                          "start": 4,
+                          "end": 5,
+                          "name": "f"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 6,
+                            "end": 7,
+                            "name": "a"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 11,
+                        "end": 12,
+                        "name": "y"
+                      },
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "start": 15,
+                        "end": 19,
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real → Real",
+                          "start": 15,
+                          "end": 16,
+                          "name": "f"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 17,
+                            "end": 18,
+                            "name": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "candidates": []
+            }
+          ],
+          "start": 6,
+          "end": 23,
+          "constant": false
+        },
+        {
+          "kind": "EndpointSigns",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Real → Real",
+              "start": 7,
+              "end": 8,
+              "name": "g"
+            },
+            {
+              "kind": "Hole",
+              "id": "h18.2",
+              "role": "signs",
+              "type": "Prop",
+              "start": 28,
+              "end": 57,
+              "visible": {
+                "f": "Real → Real",
+                "a": "Real",
+                "b": "Real",
+                "y": "Real",
+                "g": "Real → Real",
+                "c": "Real"
+              },
+              "scope": [
+                {
+                  "kind": "Case",
+                  "index": 9,
+                  "guard": {
+                    "kind": "Chain",
+                    "type": "Prop",
+                    "start": 4,
+                    "end": 19,
+                    "ops": [
+                      "<",
+                      "<"
+                    ],
+                    "args": [
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "start": 4,
+                        "end": 8,
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real → Real",
+                          "start": 4,
+                          "end": 5,
+                          "name": "f"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 6,
+                            "end": 7,
+                            "name": "a"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 11,
+                        "end": 12,
+                        "name": "y"
+                      },
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "start": 15,
+                        "end": 19,
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real → Real",
+                          "start": 15,
+                          "end": 16,
+                          "name": "f"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 17,
+                            "end": 18,
+                            "name": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "candidates": []
+            }
+          ],
+          "start": 28,
+          "end": 57
+        }
+      ],
+      "hints": [
+        {
+          "kind": "Hint",
+          "role": "advisory",
+          "placement": "citation",
+          "start": 59,
+          "end": 70,
+          "wording": "Lemma 3.3.7",
+          "atom": 18,
+          "payload": {
+            "raw": "Lemma 3.3.7",
+            "origin": {
+              "atom": 18,
+              "start": 59,
+              "end": 70
+            },
+            "scope": [
+              9
+            ],
+            "kind": "DeclarationRef",
+            "resolution": "unresolved",
+            "label": "Lemma 3.3.7"
+          }
+        }
+      ],
+      "holes": [
+        {
+          "kind": "Hole",
+          "id": "h18.1",
+          "role": "domain",
+          "type": "Set Real",
+          "start": 23,
+          "end": 23,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 9,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 4,
+                "end": 19,
+                "ops": [
+                  "<",
+                  "<"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 4,
+                    "end": 8,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 4,
+                      "end": 5,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 6,
+                        "end": 7,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 11,
+                    "end": 12,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": []
+        },
+        {
+          "kind": "Hole",
+          "id": "h18.2",
+          "role": "signs",
+          "type": "Prop",
+          "start": 28,
+          "end": 57,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 9,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 4,
+                "end": 19,
+                "ops": [
+                  "<",
+                  "<"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 4,
+                    "end": 8,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 4,
+                      "end": 5,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 6,
+                        "end": 7,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 11,
+                    "end": 12,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "06",
+    "cnl": "If $g(c) = 0$, then $f(c) = y$.",
+    "status": "parsed",
+    "tree": {
+      "kind": "Implies",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 4,
+          "end": 12,
+          "op": "=",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 4,
+              "end": 8,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 4,
+                "end": 5,
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 6,
+                  "end": 7,
+                  "name": "c"
+                }
+              ]
+            },
+            {
+              "kind": "Number",
+              "type": "Nat",
+              "start": 11,
+              "end": 12,
+              "value": "0"
+            }
+          ]
+        },
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 21,
+          "end": 29,
+          "op": "=",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 21,
+              "end": 25,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 21,
+                "end": 22,
+                "name": "f"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 23,
+                  "end": 24,
+                  "name": "c"
+                }
+              ]
+            },
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 28,
+              "end": 29,
+              "name": "y"
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 31,
+      "hints": [],
+      "holes": []
+    }
+  },
+  {
+    "id": "X06",
+    "cnl": "At this point $0=g(c)=f(c)-y$, so adding $y$ yields $y=f(c)$.",
+    "status": "contextual",
+    "tree": {
+      "kind": "Transform",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Hole",
+          "id": "h20.1",
+          "role": "point",
+          "type": "Real",
+          "start": 3,
+          "end": 13,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 9,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 4,
+                "end": 19,
+                "ops": [
+                  "<",
+                  "<"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 4,
+                    "end": 8,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 4,
+                      "end": 5,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 6,
+                        "end": 7,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 11,
+                    "end": 12,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": [
+            "a",
+            "b",
+            "y",
+            "c"
+          ]
+        },
+        {
+          "kind": "Chain",
+          "type": "Prop",
+          "start": 15,
+          "end": 28,
+          "ops": [
+            "=",
+            "="
+          ],
+          "args": [
+            {
+              "kind": "Number",
+              "type": "Nat",
+              "start": 15,
+              "end": 16,
+              "value": "0"
+            },
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 17,
+              "end": 21,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 17,
+                "end": 18,
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 19,
+                  "end": 20,
+                  "name": "c"
+                }
+              ]
+            },
+            {
+              "kind": "Binary",
+              "type": "Real",
+              "start": 22,
+              "end": 28,
+              "op": "-",
+              "args": [
+                {
+                  "kind": "Call",
+                  "type": "Real",
+                  "start": 22,
+                  "end": 26,
+                  "callee": {
+                    "kind": "Variable",
+                    "type": "Real → Real",
+                    "start": 22,
+                    "end": 23,
+                    "name": "f"
+                  },
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 24,
+                      "end": 25,
+                      "name": "c"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 27,
+                  "end": 28,
+                  "name": "y"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Variable",
+          "type": "Real",
+          "start": 42,
+          "end": 43,
+          "name": "y"
+        },
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 53,
+          "end": 59,
+          "op": "=",
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 53,
+              "end": 54,
+              "name": "y"
+            },
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 55,
+              "end": 59,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 55,
+                "end": 56,
+                "name": "f"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 57,
+                  "end": 58,
+                  "name": "c"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 61,
+      "operation": "adding",
+      "roles": [
+        "point",
+        "premise",
+        "operand",
+        "result"
+      ],
+      "hints": [],
+      "holes": [
+        {
+          "kind": "Hole",
+          "id": "h20.1",
+          "role": "point",
+          "type": "Real",
+          "start": 3,
+          "end": 13,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 9,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 4,
+                "end": 19,
+                "ops": [
+                  "<",
+                  "<"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 4,
+                    "end": 8,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 4,
+                      "end": 5,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 6,
+                        "end": 7,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 11,
+                    "end": 12,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": [
+            "a",
+            "b",
+            "y",
+            "c"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "X07",
+    "cnl": "By symmetry $f(c)=y$, and this $c$ belongs to the required open interval.",
+    "status": "contextual",
+    "tree": {
+      "kind": "And",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 13,
+          "end": 19,
+          "op": "=",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 13,
+              "end": 17,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 13,
+                "end": 14,
+                "name": "f"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 15,
+                  "end": 16,
+                  "name": "c"
+                }
+              ]
+            },
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 18,
+              "end": 19,
+              "name": "y"
+            }
+          ]
+        },
+        {
+          "kind": "Member",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 32,
+              "end": 33,
+              "name": "c"
+            },
+            {
+              "kind": "Hole",
+              "id": "h21.1",
+              "role": "domain",
+              "type": "Set Real",
+              "start": 46,
+              "end": 72,
+              "visible": {
+                "f": "Real → Real",
+                "a": "Real",
+                "b": "Real",
+                "y": "Real",
+                "g": "Real → Real",
+                "c": "Real"
+              },
+              "scope": [
+                {
+                  "kind": "Case",
+                  "index": 9,
+                  "guard": {
+                    "kind": "Chain",
+                    "type": "Prop",
+                    "start": 4,
+                    "end": 19,
+                    "ops": [
+                      "<",
+                      "<"
+                    ],
+                    "args": [
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "start": 4,
+                        "end": 8,
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real → Real",
+                          "start": 4,
+                          "end": 5,
+                          "name": "f"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 6,
+                            "end": 7,
+                            "name": "a"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 11,
+                        "end": 12,
+                        "name": "y"
+                      },
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "start": 15,
+                        "end": 19,
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real → Real",
+                          "start": 15,
+                          "end": 16,
+                          "name": "f"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 17,
+                            "end": 18,
+                            "name": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "candidates": []
+            }
+          ],
+          "start": 26,
+          "end": 72
+        }
+      ],
+      "start": 0,
+      "end": 73,
+      "hints": [
+        {
+          "kind": "Hint",
+          "role": "advisory",
+          "placement": "prefix",
+          "start": 0,
+          "end": 11,
+          "wording": "By symmetry",
+          "atom": 21,
+          "payload": {
+            "raw": "By symmetry",
+            "origin": {
+              "atom": 21,
+              "start": 0,
+              "end": 11
+            },
+            "scope": [
+              9
+            ],
+            "kind": "Unresolved",
+            "resolution": "unresolved"
+          }
+        }
+      ],
+      "holes": [
+        {
+          "kind": "Hole",
+          "id": "h21.1",
+          "role": "domain",
+          "type": "Set Real",
+          "start": 46,
+          "end": 72,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 9,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 4,
+                "end": 19,
+                "ops": [
+                  "<",
+                  "<"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 4,
+                    "end": 8,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 4,
+                      "end": 5,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 6,
+                        "end": 7,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 11,
+                    "end": 12,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "07",
+    "cnl": "Similarly, if $f(a)>y>f(b)$,",
+    "status": "parsed",
+    "tree": {
+      "kind": "Case",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Chain",
+          "type": "Prop",
+          "start": 15,
+          "end": 26,
+          "ops": [
+            ">",
+            ">"
+          ],
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 15,
+              "end": 19,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 15,
+                "end": 16,
+                "name": "f"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 17,
+                  "end": 18,
+                  "name": "a"
+                }
+              ]
+            },
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 20,
+              "end": 21,
+              "name": "y"
+            },
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 22,
+              "end": 26,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 22,
+                "end": 23,
+                "name": "f"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 24,
+                  "end": 25,
+                  "name": "b"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 28,
+      "branch": 2,
+      "hints": [],
+      "holes": []
+    }
+  },
+  {
+    "id": "08",
+    "cnl": "then define $g(x) \\coloneqq y-f(x)$.",
+    "status": "parsed",
+    "tree": {
+      "kind": "Define",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Definition",
+          "type": "Prop",
+          "start": 13,
+          "end": 34,
+          "name": "g",
+          "bindingType": "Real → Real",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 13,
+              "end": 17,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 13,
+                "end": 14,
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 15,
+                  "end": 16,
+                  "name": "x"
+                }
+              ]
+            },
+            {
+              "kind": "Binary",
+              "type": "Real",
+              "start": 28,
+              "end": 34,
+              "op": "-",
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 28,
+                  "end": 29,
+                  "name": "y"
+                },
+                {
+                  "kind": "Call",
+                  "type": "Real",
+                  "start": 30,
+                  "end": 34,
+                  "callee": {
+                    "kind": "Variable",
+                    "type": "Real → Real",
+                    "start": 30,
+                    "end": 31,
+                    "name": "f"
+                  },
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 32,
+                      "end": 33,
+                      "name": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 36,
+      "name": "g",
+      "bindingType": "Real → Real",
+      "guard": {
+        "kind": "Chain",
+        "type": "Prop",
+        "start": 15,
+        "end": 26,
+        "ops": [
+          ">",
+          ">"
+        ],
+        "args": [
+          {
+            "kind": "Call",
+            "type": "Real",
+            "start": 15,
+            "end": 19,
+            "callee": {
+              "kind": "Variable",
+              "type": "Real → Real",
+              "start": 15,
+              "end": 16,
+              "name": "f"
+            },
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 17,
+                "end": 18,
+                "name": "a"
+              }
+            ]
+          },
+          {
+            "kind": "Variable",
+            "type": "Real",
+            "start": 20,
+            "end": 21,
+            "name": "y"
+          },
+          {
+            "kind": "Call",
+            "type": "Real",
+            "start": 22,
+            "end": 26,
+            "callee": {
+              "kind": "Variable",
+              "type": "Real → Real",
+              "start": 22,
+              "end": 23,
+              "name": "f"
+            },
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 24,
+                "end": 25,
+                "name": "b"
+              }
+            ]
+          }
+        ],
+        "origin": 22
+      },
+      "hints": [],
+      "holes": []
+    }
+  },
+  {
+    "id": "09",
+    "cnl": "Again, $g(a)<0$",
+    "status": "parsed",
+    "tree": {
+      "kind": "Assert",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 8,
+          "end": 14,
+          "op": "<",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 8,
+              "end": 12,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 8,
+                "end": 9,
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 10,
+                  "end": 11,
+                  "name": "a"
+                }
+              ]
+            },
+            {
+              "kind": "Number",
+              "type": "Nat",
+              "start": 13,
+              "end": 14,
+              "value": "0"
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 15,
+      "hints": [],
+      "holes": [],
+      "calc": {
+        "kind": "Have",
+        "type": "Prop",
+        "origin": "Calc",
+        "id": "calc.24",
+        "edges": [
+          {
+            "op": "<",
+            "left": {
+              "kind": "Call",
+              "type": "Real",
+              "start": 8,
+              "end": 12,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 8,
+                "end": 9,
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 10,
+                  "end": 11,
+                  "name": "a"
+                }
+              ]
+            },
+            "right": {
+              "kind": "Number",
+              "type": "Nat",
+              "start": 13,
+              "end": 14,
+              "value": "0"
+            },
+            "span": {
+              "atom": 24,
+              "start": 8,
+              "end": 14
+            },
+            "operatorSpan": {
+              "atom": 24,
+              "start": 12,
+              "end": 13
+            },
+            "hints": [],
+            "leftSpan": {
+              "atom": 24,
+              "start": 8,
+              "end": 12
+            },
+            "rightSpan": {
+              "atom": 24,
+              "start": 13,
+              "end": 14
+            },
+            "obligation": {
+              "kind": "ProofObligation",
+              "status": "open",
+              "goal": {
+                "kind": "Relation",
+                "type": "Prop",
+                "op": "<",
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "name": "g"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Number",
+                    "type": "Nat",
+                    "value": "0"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "conclusion": {
+          "kind": "Relation",
+          "type": "Prop",
+          "op": "<",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "name": "a"
+                }
+              ]
+            },
+            {
+              "kind": "Number",
+              "type": "Nat",
+              "value": "0"
+            }
+          ]
+        },
+        "requirements": [],
+        "status": "open",
+        "comparisonType": "Real"
+      }
+    }
+  },
+  {
+    "id": "10",
+    "cnl": "and $g(b)>0$,",
+    "status": "parsed",
+    "tree": {
+      "kind": "Conjoin",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 5,
+          "end": 11,
+          "op": ">",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 5,
+              "end": 9,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 5,
+                "end": 6,
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 7,
+                  "end": 8,
+                  "name": "b"
+                }
+              ]
+            },
+            {
+              "kind": "Number",
+              "type": "Nat",
+              "start": 10,
+              "end": 11,
+              "value": "0"
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 13,
+      "hints": [],
+      "holes": [],
+      "calc": {
+        "kind": "Have",
+        "type": "Prop",
+        "origin": "Calc",
+        "id": "calc.25",
+        "edges": [
+          {
+            "op": ">",
+            "left": {
+              "kind": "Call",
+              "type": "Real",
+              "start": 5,
+              "end": 9,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 5,
+                "end": 6,
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 7,
+                  "end": 8,
+                  "name": "b"
+                }
+              ]
+            },
+            "right": {
+              "kind": "Number",
+              "type": "Nat",
+              "start": 10,
+              "end": 11,
+              "value": "0"
+            },
+            "span": {
+              "atom": 25,
+              "start": 5,
+              "end": 11
+            },
+            "operatorSpan": {
+              "atom": 25,
+              "start": 9,
+              "end": 10
+            },
+            "hints": [],
+            "leftSpan": {
+              "atom": 25,
+              "start": 5,
+              "end": 9
+            },
+            "rightSpan": {
+              "atom": 25,
+              "start": 10,
+              "end": 11
+            },
+            "obligation": {
+              "kind": "ProofObligation",
+              "status": "open",
+              "goal": {
+                "kind": "Relation",
+                "type": "Prop",
+                "op": ">",
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "name": "g"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "name": "b"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Number",
+                    "type": "Nat",
+                    "value": "0"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "conclusion": {
+          "kind": "Relation",
+          "type": "Prop",
+          "op": ">",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "name": "b"
+                }
+              ]
+            },
+            {
+              "kind": "Number",
+              "type": "Nat",
+              "value": "0"
+            }
+          ]
+        },
+        "requirements": [],
+        "status": "open",
+        "comparisonType": "Real"
+      }
+    }
+  },
+  {
+    "id": "11",
+    "cnl": "and we apply Lemma 3.3.7 to find $c$.",
+    "status": "contextual",
+    "tree": {
+      "kind": "Choose",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Hole",
+          "id": "h26.1",
+          "role": "argument",
+          "type": "Real → Real",
+          "start": 25,
+          "end": 25,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 22,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 15,
+                "end": 26,
+                "ops": [
+                  ">",
+                  ">"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 20,
+                    "end": 21,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 22,
+                    "end": 26,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 22,
+                      "end": 23,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 24,
+                        "end": 25,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": [
+            "f",
+            "g"
+          ]
+        },
+        {
+          "kind": "Variable",
+          "type": "Real",
+          "start": 34,
+          "end": 35,
+          "name": "c"
+        },
+        {
+          "kind": "Hole",
+          "id": "h26.2",
+          "role": "witnessProperty",
+          "type": "Prop",
+          "start": 36,
+          "end": 36,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 22,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 15,
+                "end": 26,
+                "ops": [
+                  ">",
+                  ">"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 20,
+                    "end": 21,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 22,
+                    "end": 26,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 22,
+                      "end": 23,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 24,
+                        "end": 25,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": []
+        }
+      ],
+      "start": 0,
+      "end": 37,
+      "name": "c",
+      "bindingType": "Real",
+      "roles": [
+        "argument",
+        "witness",
+        "property"
+      ],
+      "obligation": "Exists",
+      "provisional": true,
+      "hints": [
+        {
+          "kind": "Hint",
+          "role": "advisory",
+          "placement": "citation",
+          "start": 13,
+          "end": 24,
+          "wording": "Lemma 3.3.7",
+          "atom": 26,
+          "payload": {
+            "raw": "Lemma 3.3.7",
+            "origin": {
+              "atom": 26,
+              "start": 13,
+              "end": 24
+            },
+            "scope": [
+              22
+            ],
+            "kind": "DeclarationRef",
+            "resolution": "unresolved",
+            "label": "Lemma 3.3.7"
+          }
+        }
+      ],
+      "holes": [
+        {
+          "kind": "Hole",
+          "id": "h26.1",
+          "role": "argument",
+          "type": "Real → Real",
+          "start": 25,
+          "end": 25,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 22,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 15,
+                "end": 26,
+                "ops": [
+                  ">",
+                  ">"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 20,
+                    "end": 21,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 22,
+                    "end": 26,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 22,
+                      "end": 23,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 24,
+                        "end": 25,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": [
+            "f",
+            "g"
+          ]
+        },
+        {
+          "kind": "Hole",
+          "id": "h26.2",
+          "role": "witnessProperty",
+          "type": "Prop",
+          "start": 36,
+          "end": 36,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 22,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 15,
+                "end": 26,
+                "ops": [
+                  ">",
+                  ">"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 20,
+                    "end": 21,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 22,
+                    "end": 26,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 22,
+                      "end": 23,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 24,
+                        "end": 25,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "X08",
+    "cnl": "Here $x\\mapsto y$ is a continuous constant function on $[a,b]$, and $f$ is continuous there by hypothesis.",
+    "status": "contextual",
+    "tree": {
+      "kind": "And",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "ContinuousOn",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "Lambda",
+              "type": "Real → Real",
+              "start": 6,
+              "end": 16,
+              "name": "x",
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 6,
+                  "end": 7,
+                  "name": "x"
+                },
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 15,
+                  "end": 16,
+                  "name": "y"
+                }
+              ]
+            },
+            {
+              "kind": "Interval",
+              "type": "Set Real",
+              "start": 56,
+              "end": 61,
+              "leftClosed": true,
+              "rightClosed": true,
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 57,
+                  "end": 58,
+                  "name": "a"
+                },
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 59,
+                  "end": 60,
+                  "name": "b"
+                }
+              ]
+            }
+          ],
+          "start": 5,
+          "end": 62,
+          "constant": true
+        },
+        {
+          "kind": "ContinuousOn",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Real → Real",
+              "start": 69,
+              "end": 70,
+              "name": "f"
+            },
+            {
+              "kind": "Hole",
+              "id": "h27.1",
+              "role": "domain",
+              "type": "Set Real",
+              "start": 86,
+              "end": 91,
+              "visible": {
+                "f": "Real → Real",
+                "a": "Real",
+                "b": "Real",
+                "y": "Real",
+                "g": "Real → Real",
+                "c": "Real"
+              },
+              "scope": [
+                {
+                  "kind": "Case",
+                  "index": 22,
+                  "guard": {
+                    "kind": "Chain",
+                    "type": "Prop",
+                    "start": 15,
+                    "end": 26,
+                    "ops": [
+                      ">",
+                      ">"
+                    ],
+                    "args": [
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "start": 15,
+                        "end": 19,
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real → Real",
+                          "start": 15,
+                          "end": 16,
+                          "name": "f"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 17,
+                            "end": 18,
+                            "name": "a"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 20,
+                        "end": 21,
+                        "name": "y"
+                      },
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "start": 22,
+                        "end": 26,
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real → Real",
+                          "start": 22,
+                          "end": 23,
+                          "name": "f"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 24,
+                            "end": 25,
+                            "name": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "candidates": []
+            }
+          ],
+          "start": 68,
+          "end": 105,
+          "constant": false
+        }
+      ],
+      "start": 0,
+      "end": 106,
+      "hints": [
+        {
+          "kind": "Hint",
+          "role": "advisory",
+          "placement": "suffix",
+          "start": 92,
+          "end": 105,
+          "wording": "by hypothesis",
+          "atom": 27,
+          "payload": {
+            "raw": "by hypothesis",
+            "origin": {
+              "atom": 27,
+              "start": 92,
+              "end": 105
+            },
+            "scope": [
+              22
+            ],
+            "kind": "Unresolved",
+            "resolution": "unresolved"
+          }
+        }
+      ],
+      "holes": [
+        {
+          "kind": "Hole",
+          "id": "h27.1",
+          "role": "domain",
+          "type": "Set Real",
+          "start": 86,
+          "end": 91,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 22,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 15,
+                "end": 26,
+                "ops": [
+                  ">",
+                  ">"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 20,
+                    "end": 21,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 22,
+                    "end": 26,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 22,
+                      "end": 23,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 24,
+                        "end": 25,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "X09",
+    "cnl": "Subtracting $f$ from the constant function again gives a continuous function $g$ on $[a,b]$.",
+    "status": "contextual",
+    "tree": {
+      "kind": "ContinuousDifference",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Hole",
+          "id": "h28.1",
+          "role": "minuend",
+          "type": "Real → Real",
+          "start": 21,
+          "end": 42,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 22,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 15,
+                "end": 26,
+                "ops": [
+                  ">",
+                  ">"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 20,
+                    "end": 21,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 22,
+                    "end": 26,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 22,
+                      "end": 23,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 24,
+                        "end": 25,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": [
+            "f",
+            "g"
+          ]
+        },
+        {
+          "kind": "Variable",
+          "type": "Real → Real",
+          "start": 13,
+          "end": 14,
+          "name": "f"
+        },
+        {
+          "kind": "Variable",
+          "type": "Real → Real",
+          "start": 78,
+          "end": 79,
+          "name": "g"
+        },
+        {
+          "kind": "Interval",
+          "type": "Set Real",
+          "start": 85,
+          "end": 90,
+          "leftClosed": true,
+          "rightClosed": true,
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 86,
+              "end": 87,
+              "name": "a"
+            },
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 88,
+              "end": 89,
+              "name": "b"
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 92,
+      "roles": [
+        "minuend",
+        "subtrahend",
+        "result",
+        "domain"
+      ],
+      "hints": [],
+      "holes": [
+        {
+          "kind": "Hole",
+          "id": "h28.1",
+          "role": "minuend",
+          "type": "Real → Real",
+          "start": 21,
+          "end": 42,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 22,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 15,
+                "end": 26,
+                "ops": [
+                  ">",
+                  ">"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 20,
+                    "end": 21,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 22,
+                    "end": 26,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 22,
+                      "end": 23,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 24,
+                        "end": 25,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": [
+            "f",
+            "g"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "X10",
+    "cnl": "With the subtraction reversed, the inequalities in this case give $g(a)=y-f(a)<0$ and $g(b)=y-f(b)>0$.",
+    "status": "contextual",
+    "tree": {
+      "kind": "Infer",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Hole",
+          "id": "h29.1",
+          "role": "casePremises",
+          "type": "Prop",
+          "start": 31,
+          "end": 60,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 22,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 15,
+                "end": 26,
+                "ops": [
+                  ">",
+                  ">"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 20,
+                    "end": 21,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 22,
+                    "end": 26,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 22,
+                      "end": 23,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 24,
+                        "end": 25,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": []
+        },
+        {
+          "kind": "And",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "Chain",
+              "type": "Prop",
+              "start": 67,
+              "end": 80,
+              "ops": [
+                "=",
+                "<"
+              ],
+              "args": [
+                {
+                  "kind": "Call",
+                  "type": "Real",
+                  "start": 67,
+                  "end": 71,
+                  "callee": {
+                    "kind": "Variable",
+                    "type": "Real → Real",
+                    "start": 67,
+                    "end": 68,
+                    "name": "g"
+                  },
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 69,
+                      "end": 70,
+                      "name": "a"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Binary",
+                  "type": "Real",
+                  "start": 72,
+                  "end": 78,
+                  "op": "-",
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 72,
+                      "end": 73,
+                      "name": "y"
+                    },
+                    {
+                      "kind": "Call",
+                      "type": "Real",
+                      "start": 74,
+                      "end": 78,
+                      "callee": {
+                        "kind": "Variable",
+                        "type": "Real → Real",
+                        "start": 74,
+                        "end": 75,
+                        "name": "f"
+                      },
+                      "args": [
+                        {
+                          "kind": "Variable",
+                          "type": "Real",
+                          "start": 76,
+                          "end": 77,
+                          "name": "a"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Number",
+                  "type": "Nat",
+                  "start": 79,
+                  "end": 80,
+                  "value": "0"
+                }
+              ]
+            },
+            {
+              "kind": "Chain",
+              "type": "Prop",
+              "start": 87,
+              "end": 100,
+              "ops": [
+                "=",
+                ">"
+              ],
+              "args": [
+                {
+                  "kind": "Call",
+                  "type": "Real",
+                  "start": 87,
+                  "end": 91,
+                  "callee": {
+                    "kind": "Variable",
+                    "type": "Real → Real",
+                    "start": 87,
+                    "end": 88,
+                    "name": "g"
+                  },
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 89,
+                      "end": 90,
+                      "name": "b"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Binary",
+                  "type": "Real",
+                  "start": 92,
+                  "end": 98,
+                  "op": "-",
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 92,
+                      "end": 93,
+                      "name": "y"
+                    },
+                    {
+                      "kind": "Call",
+                      "type": "Real",
+                      "start": 94,
+                      "end": 98,
+                      "callee": {
+                        "kind": "Variable",
+                        "type": "Real → Real",
+                        "start": 94,
+                        "end": 95,
+                        "name": "f"
+                      },
+                      "args": [
+                        {
+                          "kind": "Variable",
+                          "type": "Real",
+                          "start": 96,
+                          "end": 97,
+                          "name": "b"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "Number",
+                  "type": "Nat",
+                  "start": 99,
+                  "end": 100,
+                  "value": "0"
+                }
+              ]
+            }
+          ],
+          "start": 66,
+          "end": 101
+        }
+      ],
+      "start": 0,
+      "end": 102,
+      "transformation": "ReverseDifference",
+      "hints": [],
+      "holes": [
+        {
+          "kind": "Hole",
+          "id": "h29.1",
+          "role": "casePremises",
+          "type": "Prop",
+          "start": 31,
+          "end": 60,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 22,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 15,
+                "end": 26,
+                "ops": [
+                  ">",
+                  ">"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 20,
+                    "end": 21,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 22,
+                    "end": 26,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 22,
+                      "end": 23,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 24,
+                        "end": 25,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "X11",
+    "cnl": "Continuity and these endpoint signs satisfy the hypotheses of Lemma 3.3.7, so we obtain $c\\in(a,b)$ with $g(c)=0$.",
+    "status": "contextual",
+    "tree": {
+      "kind": "Choose",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 89,
+          "end": 98,
+          "op": "∈",
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 89,
+              "end": 90,
+              "name": "c"
+            },
+            {
+              "kind": "Interval",
+              "type": "Set Real",
+              "start": 93,
+              "end": 98,
+              "leftClosed": false,
+              "rightClosed": false,
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 94,
+                  "end": 95,
+                  "name": "a"
+                },
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 96,
+                  "end": 97,
+                  "name": "b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 106,
+          "end": 112,
+          "op": "=",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 106,
+              "end": 110,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 106,
+                "end": 107,
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 108,
+                  "end": 109,
+                  "name": "c"
+                }
+              ]
+            },
+            {
+              "kind": "Number",
+              "type": "Nat",
+              "start": 111,
+              "end": 112,
+              "value": "0"
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 114,
+      "name": "c",
+      "bindingType": "Real",
+      "obligation": "Exists",
+      "premises": [
+        {
+          "kind": "Prerequisites",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "Hole",
+              "id": "h30.1",
+              "role": "continuity",
+              "type": "Prop",
+              "start": 0,
+              "end": 10,
+              "visible": {
+                "f": "Real → Real",
+                "a": "Real",
+                "b": "Real",
+                "y": "Real",
+                "g": "Real → Real",
+                "c": "Real"
+              },
+              "scope": [
+                {
+                  "kind": "Case",
+                  "index": 22,
+                  "guard": {
+                    "kind": "Chain",
+                    "type": "Prop",
+                    "start": 15,
+                    "end": 26,
+                    "ops": [
+                      ">",
+                      ">"
+                    ],
+                    "args": [
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "start": 15,
+                        "end": 19,
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real → Real",
+                          "start": 15,
+                          "end": 16,
+                          "name": "f"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 17,
+                            "end": 18,
+                            "name": "a"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 20,
+                        "end": 21,
+                        "name": "y"
+                      },
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "start": 22,
+                        "end": 26,
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real → Real",
+                          "start": 22,
+                          "end": 23,
+                          "name": "f"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 24,
+                            "end": 25,
+                            "name": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "candidates": []
+            },
+            {
+              "kind": "Hole",
+              "id": "h30.2",
+              "role": "signs",
+              "type": "Prop",
+              "start": 15,
+              "end": 35,
+              "visible": {
+                "f": "Real → Real",
+                "a": "Real",
+                "b": "Real",
+                "y": "Real",
+                "g": "Real → Real",
+                "c": "Real"
+              },
+              "scope": [
+                {
+                  "kind": "Case",
+                  "index": 22,
+                  "guard": {
+                    "kind": "Chain",
+                    "type": "Prop",
+                    "start": 15,
+                    "end": 26,
+                    "ops": [
+                      ">",
+                      ">"
+                    ],
+                    "args": [
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "start": 15,
+                        "end": 19,
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real → Real",
+                          "start": 15,
+                          "end": 16,
+                          "name": "f"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 17,
+                            "end": 18,
+                            "name": "a"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 20,
+                        "end": 21,
+                        "name": "y"
+                      },
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "start": 22,
+                        "end": 26,
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real → Real",
+                          "start": 22,
+                          "end": 23,
+                          "name": "f"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 24,
+                            "end": 25,
+                            "name": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "candidates": []
+            }
+          ],
+          "start": 0,
+          "end": 61
+        }
+      ],
+      "hints": [
+        {
+          "kind": "Hint",
+          "role": "advisory",
+          "placement": "citation",
+          "start": 62,
+          "end": 73,
+          "wording": "Lemma 3.3.7",
+          "atom": 30,
+          "payload": {
+            "raw": "Lemma 3.3.7",
+            "origin": {
+              "atom": 30,
+              "start": 62,
+              "end": 73
+            },
+            "scope": [
+              22
+            ],
+            "kind": "DeclarationRef",
+            "resolution": "unresolved",
+            "label": "Lemma 3.3.7"
+          }
+        }
+      ],
+      "holes": [
+        {
+          "kind": "Hole",
+          "id": "h30.1",
+          "role": "continuity",
+          "type": "Prop",
+          "start": 0,
+          "end": 10,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 22,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 15,
+                "end": 26,
+                "ops": [
+                  ">",
+                  ">"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 20,
+                    "end": 21,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 22,
+                    "end": 26,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 22,
+                      "end": 23,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 24,
+                        "end": 25,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": []
+        },
+        {
+          "kind": "Hole",
+          "id": "h30.2",
+          "role": "signs",
+          "type": "Prop",
+          "start": 15,
+          "end": 35,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 22,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 15,
+                "end": 26,
+                "ops": [
+                  ">",
+                  ">"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 20,
+                    "end": 21,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 22,
+                    "end": 26,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 22,
+                      "end": 23,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 24,
+                        "end": 25,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "12",
+    "cnl": "As before, if $g(c) = 0$, then $f(c) = y$.",
+    "status": "parsed",
+    "tree": {
+      "kind": "Implies",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 15,
+          "end": 23,
+          "op": "=",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 15,
+              "end": 19,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 15,
+                "end": 16,
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 17,
+                  "end": 18,
+                  "name": "c"
+                }
+              ]
+            },
+            {
+              "kind": "Number",
+              "type": "Nat",
+              "start": 22,
+              "end": 23,
+              "value": "0"
+            }
+          ]
+        },
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 32,
+          "end": 40,
+          "op": "=",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 32,
+              "end": 36,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 32,
+                "end": 33,
+                "name": "f"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 34,
+                  "end": 35,
+                  "name": "c"
+                }
+              ]
+            },
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 39,
+              "end": 40,
+              "name": "y"
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 42,
+      "hints": [],
+      "holes": []
+    }
+  },
+  {
+    "id": "X12",
+    "cnl": "For the chosen $c$, $0=g(c)=y-f(c)$, and adding $f(c)$ to both sides yields $f(c)=y$.",
+    "status": "parsed",
+    "tree": {
+      "kind": "Transform",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "Variable",
+          "type": "Real",
+          "start": 16,
+          "end": 17,
+          "name": "c"
+        },
+        {
+          "kind": "Chain",
+          "type": "Prop",
+          "start": 21,
+          "end": 34,
+          "ops": [
+            "=",
+            "="
+          ],
+          "args": [
+            {
+              "kind": "Number",
+              "type": "Nat",
+              "start": 21,
+              "end": 22,
+              "value": "0"
+            },
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 23,
+              "end": 27,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 23,
+                "end": 24,
+                "name": "g"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 25,
+                  "end": 26,
+                  "name": "c"
+                }
+              ]
+            },
+            {
+              "kind": "Binary",
+              "type": "Real",
+              "start": 28,
+              "end": 34,
+              "op": "-",
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 28,
+                  "end": 29,
+                  "name": "y"
+                },
+                {
+                  "kind": "Call",
+                  "type": "Real",
+                  "start": 30,
+                  "end": 34,
+                  "callee": {
+                    "kind": "Variable",
+                    "type": "Real → Real",
+                    "start": 30,
+                    "end": 31,
+                    "name": "f"
+                  },
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 32,
+                      "end": 33,
+                      "name": "c"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Call",
+          "type": "Real",
+          "start": 49,
+          "end": 53,
+          "callee": {
+            "kind": "Variable",
+            "type": "Real → Real",
+            "start": 49,
+            "end": 50,
+            "name": "f"
+          },
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 51,
+              "end": 52,
+              "name": "c"
+            }
+          ]
+        },
+        {
+          "kind": "Relation",
+          "type": "Prop",
+          "start": 77,
+          "end": 83,
+          "op": "=",
+          "args": [
+            {
+              "kind": "Call",
+              "type": "Real",
+              "start": 77,
+              "end": 81,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real → Real",
+                "start": 77,
+                "end": 78,
+                "name": "f"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 79,
+                  "end": 80,
+                  "name": "c"
+                }
+              ]
+            },
+            {
+              "kind": "Variable",
+              "type": "Real",
+              "start": 82,
+              "end": 83,
+              "name": "y"
+            }
+          ]
+        }
+      ],
+      "start": 0,
+      "end": 85,
+      "operation": "adding",
+      "roles": [
+        "point",
+        "premise",
+        "operand",
+        "result"
+      ],
+      "hints": [],
+      "holes": []
+    }
+  },
+  {
+    "id": "X13",
+    "cnl": "In each case this point lies in $(a,b)$, and these cases cover both alternatives in the hypothesis.",
+    "status": "contextual",
+    "tree": {
+      "kind": "And",
+      "type": "Prop",
+      "args": [
+        {
+          "kind": "EachCase",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "Member",
+              "type": "Prop",
+              "args": [
+                {
+                  "kind": "Hole",
+                  "id": "h33.1",
+                  "role": "point",
+                  "type": "Real",
+                  "start": 13,
+                  "end": 23,
+                  "visible": {
+                    "f": "Real → Real",
+                    "a": "Real",
+                    "b": "Real",
+                    "y": "Real",
+                    "g": "Real → Real",
+                    "c": "Real"
+                  },
+                  "scope": [
+                    {
+                      "kind": "Case",
+                      "index": 22,
+                      "guard": {
+                        "kind": "Chain",
+                        "type": "Prop",
+                        "start": 15,
+                        "end": 26,
+                        "ops": [
+                          ">",
+                          ">"
+                        ],
+                        "args": [
+                          {
+                            "kind": "Call",
+                            "type": "Real",
+                            "start": 15,
+                            "end": 19,
+                            "callee": {
+                              "kind": "Variable",
+                              "type": "Real → Real",
+                              "start": 15,
+                              "end": 16,
+                              "name": "f"
+                            },
+                            "args": [
+                              {
+                                "kind": "Variable",
+                                "type": "Real",
+                                "start": 17,
+                                "end": 18,
+                                "name": "a"
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "start": 20,
+                            "end": 21,
+                            "name": "y"
+                          },
+                          {
+                            "kind": "Call",
+                            "type": "Real",
+                            "start": 22,
+                            "end": 26,
+                            "callee": {
+                              "kind": "Variable",
+                              "type": "Real → Real",
+                              "start": 22,
+                              "end": 23,
+                              "name": "f"
+                            },
+                            "args": [
+                              {
+                                "kind": "Variable",
+                                "type": "Real",
+                                "start": 24,
+                                "end": 25,
+                                "name": "b"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "candidates": [
+                    "a",
+                    "b",
+                    "y",
+                    "c"
+                  ]
+                },
+                {
+                  "kind": "Interval",
+                  "type": "Set Real",
+                  "start": 33,
+                  "end": 38,
+                  "leftClosed": false,
+                  "rightClosed": false,
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 34,
+                      "end": 35,
+                      "name": "a"
+                    },
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 36,
+                      "end": 37,
+                      "name": "b"
+                    }
+                  ]
+                }
+              ],
+              "start": 13,
+              "end": 39
+            }
+          ],
+          "start": 0,
+          "end": 39,
+          "quantifier": "each"
+        },
+        {
+          "kind": "Exhaustive",
+          "type": "Prop",
+          "args": [
+            {
+              "kind": "Or",
+              "type": "Prop",
+              "args": [
+                {
+                  "kind": "Chain",
+                  "type": "Prop",
+                  "start": 18,
+                  "end": 29,
+                  "ops": [
+                    "<",
+                    "<"
+                  ],
+                  "args": [
+                    {
+                      "kind": "Call",
+                      "type": "Real",
+                      "start": 18,
+                      "end": 22,
+                      "callee": {
+                        "kind": "Variable",
+                        "type": "Real → Real",
+                        "start": 18,
+                        "end": 19,
+                        "name": "f"
+                      },
+                      "args": [
+                        {
+                          "kind": "Variable",
+                          "type": "Real",
+                          "start": 20,
+                          "end": 21,
+                          "name": "a"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 23,
+                      "end": 24,
+                      "name": "y"
+                    },
+                    {
+                      "kind": "Call",
+                      "type": "Real",
+                      "start": 25,
+                      "end": 29,
+                      "callee": {
+                        "kind": "Variable",
+                        "type": "Real → Real",
+                        "start": 25,
+                        "end": 26,
+                        "name": "f"
+                      },
+                      "args": [
+                        {
+                          "kind": "Variable",
+                          "type": "Real",
+                          "start": 27,
+                          "end": 28,
+                          "name": "b"
+                        }
+                      ]
+                    }
+                  ],
+                  "origin": 4
+                },
+                {
+                  "kind": "Chain",
+                  "type": "Prop",
+                  "start": 4,
+                  "end": 15,
+                  "ops": [
+                    ">",
+                    ">"
+                  ],
+                  "args": [
+                    {
+                      "kind": "Call",
+                      "type": "Real",
+                      "start": 4,
+                      "end": 8,
+                      "callee": {
+                        "kind": "Variable",
+                        "type": "Real → Real",
+                        "start": 4,
+                        "end": 5,
+                        "name": "f"
+                      },
+                      "args": [
+                        {
+                          "kind": "Variable",
+                          "type": "Real",
+                          "start": 6,
+                          "end": 7,
+                          "name": "a"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "start": 9,
+                      "end": 10,
+                      "name": "y"
+                    },
+                    {
+                      "kind": "Call",
+                      "type": "Real",
+                      "start": 11,
+                      "end": 15,
+                      "callee": {
+                        "kind": "Variable",
+                        "type": "Real → Real",
+                        "start": 11,
+                        "end": 12,
+                        "name": "f"
+                      },
+                      "args": [
+                        {
+                          "kind": "Variable",
+                          "type": "Real",
+                          "start": 13,
+                          "end": 14,
+                          "name": "b"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "start": 0,
+              "end": 16
+            }
+          ],
+          "start": 45,
+          "end": 98,
+          "quantifier": "both"
+        }
+      ],
+      "start": 0,
+      "end": 99,
+      "hints": [],
+      "holes": [
+        {
+          "kind": "Hole",
+          "id": "h33.1",
+          "role": "point",
+          "type": "Real",
+          "start": 13,
+          "end": 23,
+          "visible": {
+            "f": "Real → Real",
+            "a": "Real",
+            "b": "Real",
+            "y": "Real",
+            "g": "Real → Real",
+            "c": "Real"
+          },
+          "scope": [
+            {
+              "kind": "Case",
+              "index": 22,
+              "guard": {
+                "kind": "Chain",
+                "type": "Prop",
+                "start": 15,
+                "end": 26,
+                "ops": [
+                  ">",
+                  ">"
+                ],
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 15,
+                    "end": 19,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 15,
+                      "end": 16,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 17,
+                        "end": 18,
+                        "name": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 20,
+                    "end": 21,
+                    "name": "y"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "start": 22,
+                    "end": 26,
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real → Real",
+                      "start": 22,
+                      "end": 23,
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 24,
+                        "end": 25,
+                        "name": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "candidates": [
+            "a",
+            "b",
+            "y",
+            "c"
+          ]
+        }
+      ]
+    }
+  }
+]

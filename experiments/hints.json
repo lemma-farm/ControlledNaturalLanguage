@@ -1,0 +1,18 @@
+[
+  {
+    "source": "05",
+    "branch": "01",
+    "advisoryOnly": [
+      "Lemma 3.3.7"
+    ],
+    "witnessPropertyFrom": "X05"
+  },
+  {
+    "source": "11",
+    "branch": "07",
+    "advisoryOnly": [
+      "Lemma 3.3.7"
+    ],
+    "witnessPropertyFrom": "X11"
+  }
+]

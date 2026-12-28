@@ -1,0 +1,924 @@
+{
+  "CalcMixed": {
+    "source": "$$a=b\\le c<d$$",
+    "bindings": {},
+    "endpoints": [
+      "a = b",
+      "b ≤ c",
+      "c < d"
+    ],
+    "result": "a < d",
+    "goal": "u = v",
+    "lean": "import HumanProof\nopen scoped HumanProof\nset_option humanProof.auto false\n-- Generated from the mixed real calculation. The external target is intentionally independent.\nexample (a b c d u v : ℝ) : u = v := by\n  declarative\n    calc\n      a = b\n      b ≤ c\n      c < d\n    conclude\n"
+  },
+  "CalcU08": {
+    "statements": [
+      {
+        "id": "54",
+        "source": "Therefore, $$y_0 + \\int_0^{x} F(t,f(t)\\bigr)\\,dt = y_0 + \\int_0^{x} F\\bigl(t,\\lim_{n\\to\\infty} f_n(t)\\bigr)\\,dt \\quad$$",
+        "bare": "Therefore, $$y_0 + \\int_0^{x} F(t,f(t)\\bigr)\\,dt = y_0 + \\int_0^{x} F\\bigl(t,\\lim_{n\\to\\infty} f_n(t)\\bigr)\\,dt \\quad$$"
+      },
+      {
+        "id": "55",
+        "source": "$$= y_0 + \\int_0^{x} \\lim_{n\\to\\infty} F\\bigl(t,f_n(t)\\bigr)\\,dt \\quad \\text{(by continuity of } F\\text{)}$$",
+        "bare": "$$= y_0 + \\int_0^{x} \\lim_{n\\to\\infty} F\\bigl(t,f_n(t)\\bigr)\\,dt \\quad $$"
+      },
+      {
+        "id": "56",
+        "source": "$$= \\lim_{n\\to\\infty} \\left( y_0 + \\int_0^{x} F\\bigl(t,f_n(t)\\bigr)\\,dt \\right) \\quad \\text{(by uniform convergence)}$$",
+        "bare": "$$= \\lim_{n\\to\\infty} \\left( y_0 + \\int_0^{x} F\\bigl(t,f_n(t)\\bigr)\\,dt \\right) \\quad $$"
+      },
+      {
+        "id": "57",
+        "source": "$$= \\lim_{n\\to\\infty} f_{n+1}(x) = f(x) . \\quad$$",
+        "bare": "$$= \\lim_{n\\to\\infty} f_{n+1}(x) = f(x) . \\quad$$"
+      }
+    ],
+    "hints": [
+      {
+        "edge": 2,
+        "payload": {
+          "raw": "\\text{(by continuity of } F\\text{)}",
+          "origin": {
+            "atom": 88,
+            "start": 71,
+            "end": 106
+          },
+          "scope": [],
+          "kind": "Property",
+          "resolution": "local-reference",
+          "property": "ContinuousOn",
+          "subject": {
+            "kind": "LocalRef",
+            "name": "F",
+            "type": "Real × Real → Real",
+            "binder": 4
+          },
+          "domain": {
+            "kind": "Binary",
+            "type": "Set Real × Real",
+            "start": 17,
+            "end": 27,
+            "op": "×",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Set Real",
+                "start": 17,
+                "end": 18,
+                "name": "I"
+              },
+              {
+                "kind": "Variable",
+                "type": "Set Real",
+                "start": 26,
+                "end": 27,
+                "name": "J"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "edge": 3,
+        "payload": {
+          "raw": "\\text{(by uniform convergence)}",
+          "origin": {
+            "atom": 89,
+            "start": 86,
+            "end": 117
+          },
+          "scope": [],
+          "kind": "Method",
+          "resolution": "candidate",
+          "pattern": "UniformConvergence",
+          "slots": {
+            "family": {
+              "kind": "Call",
+              "type": "Real",
+              "start": 56,
+              "end": 77,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real × Real → Real",
+                "start": 56,
+                "end": 57,
+                "name": "F"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 63,
+                  "end": 64,
+                  "name": "t"
+                },
+                {
+                  "kind": "Call",
+                  "type": "Unknown",
+                  "start": 65,
+                  "end": 71,
+                  "callee": {
+                    "kind": "Index",
+                    "type": "Unknown",
+                    "start": 65,
+                    "end": 68,
+                    "name": "f_n",
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Unknown",
+                        "start": 65,
+                        "end": 66,
+                        "name": "f"
+                      },
+                      {
+                        "kind": "Variable",
+                        "type": "Unknown",
+                        "start": 67,
+                        "end": 68,
+                        "name": "n"
+                      }
+                    ]
+                  },
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Unknown",
+                      "start": 69,
+                      "end": 70,
+                      "name": "t"
+                    }
+                  ]
+                }
+              ]
+            },
+            "limit": {
+              "kind": "Call",
+              "type": "Real",
+              "start": 103,
+              "end": 122,
+              "callee": {
+                "kind": "Variable",
+                "type": "Real × Real → Real",
+                "start": 103,
+                "end": 104,
+                "name": "F"
+              },
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Real",
+                  "start": 110,
+                  "end": 111,
+                  "name": "t"
+                },
+                {
+                  "kind": "Call",
+                  "type": "Unknown",
+                  "start": 112,
+                  "end": 116,
+                  "callee": {
+                    "kind": "Variable",
+                    "type": "Unknown",
+                    "start": 112,
+                    "end": 113,
+                    "name": "f"
+                  },
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Unknown",
+                      "start": 114,
+                      "end": 115,
+                      "name": "t"
+                    }
+                  ]
+                }
+              ]
+            },
+            "domain": {
+              "kind": "ConditionalDomain",
+              "type": "Prop",
+              "args": [
+                {
+                  "kind": "Binder",
+                  "type": "Prop",
+                  "args": [
+                    {
+                      "kind": "Relation",
+                      "type": "Prop",
+                      "start": 32,
+                      "end": 43,
+                      "op": "∈",
+                      "args": [
+                        {
+                          "kind": "Variable",
+                          "type": "Real",
+                          "start": 32,
+                          "end": 33,
+                          "name": "t"
+                        },
+                        {
+                          "kind": "Interval",
+                          "type": "Set Real",
+                          "start": 38,
+                          "end": 43,
+                          "leftClosed": true,
+                          "rightClosed": true,
+                          "args": [
+                            {
+                              "kind": "Number",
+                              "type": "Nat",
+                              "start": 39,
+                              "end": 40,
+                              "value": "0"
+                            },
+                            {
+                              "kind": "Variable",
+                              "type": "Unknown",
+                              "start": 41,
+                              "end": 42,
+                              "name": "x"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "start": 0,
+                  "end": 68,
+                  "name": "t",
+                  "sort": "Unspecified"
+                },
+                {
+                  "kind": "Interval",
+                  "type": "Set Real",
+                  "start": 50,
+                  "end": 55,
+                  "leftClosed": true,
+                  "rightClosed": true,
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Unknown",
+                      "start": 51,
+                      "end": 52,
+                      "name": "x"
+                    },
+                    {
+                      "kind": "Number",
+                      "type": "Nat",
+                      "start": 53,
+                      "end": 54,
+                      "value": "0"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Relation",
+                  "type": "Prop",
+                  "start": 61,
+                  "end": 66,
+                  "op": "<",
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Unknown",
+                      "start": 61,
+                      "end": 62,
+                      "name": "x"
+                    },
+                    {
+                      "kind": "Number",
+                      "type": "Nat",
+                      "start": 65,
+                      "end": 66,
+                      "value": "0"
+                    }
+                  ]
+                }
+              ],
+              "start": 0,
+              "end": 68
+            }
+          },
+          "sources": [
+            82,
+            85
+          ]
+        }
+      }
+    ],
+    "erasure": "Each prefix has the same obligations, conclusion and type requirements. Generated Lean is identical.",
+    "abstraction": "Distinct entire endpoints become real variables. This checks chain structure only.",
+    "bindings": {
+      "t0": {
+        "kind": "Binary",
+        "type": "Unknown",
+        "op": "+",
+        "args": [
+          {
+            "kind": "Index",
+            "type": "Unknown",
+            "name": "y_0",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Unknown",
+                "name": "y"
+              },
+              {
+                "kind": "Number",
+                "type": "Nat",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "kind": "Integral",
+            "type": "Real",
+            "lower": {
+              "kind": "Number",
+              "type": "Nat",
+              "value": "0"
+            },
+            "upper": {
+              "kind": "Group",
+              "type": "Unknown",
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Unknown",
+                  "name": "x"
+                }
+              ]
+            },
+            "name": "t",
+            "bindingType": "Real",
+            "args": [
+              {
+                "kind": "Call",
+                "type": "Real",
+                "callee": {
+                  "kind": "Variable",
+                  "type": "Real × Real → Real",
+                  "name": "F"
+                },
+                "args": [
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "name": "t"
+                  },
+                  {
+                    "kind": "Call",
+                    "type": "Unknown",
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Unknown",
+                      "name": "f"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "name": "t"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "Differential",
+                "type": "Real",
+                "args": [
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "t1": {
+        "kind": "Binary",
+        "type": "Unknown",
+        "op": "+",
+        "args": [
+          {
+            "kind": "Index",
+            "type": "Unknown",
+            "name": "y_0",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Unknown",
+                "name": "y"
+              },
+              {
+                "kind": "Number",
+                "type": "Nat",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "kind": "Integral",
+            "type": "Real",
+            "lower": {
+              "kind": "Number",
+              "type": "Nat",
+              "value": "0"
+            },
+            "upper": {
+              "kind": "Group",
+              "type": "Unknown",
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Unknown",
+                  "name": "x"
+                }
+              ]
+            },
+            "name": "t",
+            "bindingType": "Real",
+            "args": [
+              {
+                "kind": "Call",
+                "type": "Real",
+                "callee": {
+                  "kind": "Variable",
+                  "type": "Real × Real → Real",
+                  "name": "F"
+                },
+                "args": [
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "name": "t"
+                  },
+                  {
+                    "kind": "Aggregate",
+                    "type": "Unknown",
+                    "op": "lim",
+                    "name": "n",
+                    "bindingType": "Unknown",
+                    "domainKind": "Approach",
+                    "lower": {
+                      "kind": "Group",
+                      "type": "Unknown",
+                      "args": [
+                        {
+                          "kind": "Arrow",
+                          "type": "Unknown",
+                          "op": "→",
+                          "args": [
+                            {
+                              "kind": "Variable",
+                              "type": "Unknown",
+                              "name": "n"
+                            },
+                            {
+                              "kind": "Infinity",
+                              "type": "Unknown"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "args": [
+                      {
+                        "kind": "Call",
+                        "type": "Unknown",
+                        "callee": {
+                          "kind": "Index",
+                          "type": "Unknown",
+                          "name": "f_n",
+                          "args": [
+                            {
+                              "kind": "Variable",
+                              "type": "Unknown",
+                              "name": "f"
+                            },
+                            {
+                              "kind": "Variable",
+                              "type": "Unknown",
+                              "name": "n"
+                            }
+                          ]
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "name": "t"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "Differential",
+                "type": "Real",
+                "args": [
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "t2": {
+        "kind": "Binary",
+        "type": "Unknown",
+        "op": "+",
+        "args": [
+          {
+            "kind": "Index",
+            "type": "Unknown",
+            "name": "y_0",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Unknown",
+                "name": "y"
+              },
+              {
+                "kind": "Number",
+                "type": "Nat",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "kind": "Integral",
+            "type": "Real",
+            "lower": {
+              "kind": "Number",
+              "type": "Nat",
+              "value": "0"
+            },
+            "upper": {
+              "kind": "Group",
+              "type": "Unknown",
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Unknown",
+                  "name": "x"
+                }
+              ]
+            },
+            "name": "t",
+            "bindingType": "Real",
+            "args": [
+              {
+                "kind": "Aggregate",
+                "type": "Real",
+                "op": "lim",
+                "name": "n",
+                "bindingType": "Unknown",
+                "domainKind": "Approach",
+                "lower": {
+                  "kind": "Group",
+                  "type": "Unknown",
+                  "args": [
+                    {
+                      "kind": "Arrow",
+                      "type": "Unknown",
+                      "op": "→",
+                      "args": [
+                        {
+                          "kind": "Variable",
+                          "type": "Unknown",
+                          "name": "n"
+                        },
+                        {
+                          "kind": "Infinity",
+                          "type": "Unknown"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "args": [
+                  {
+                    "kind": "Call",
+                    "type": "Real",
+                    "callee": {
+                      "kind": "Variable",
+                      "type": "Real × Real → Real",
+                      "name": "F"
+                    },
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "name": "t"
+                      },
+                      {
+                        "kind": "Call",
+                        "type": "Unknown",
+                        "callee": {
+                          "kind": "Index",
+                          "type": "Unknown",
+                          "name": "f_n",
+                          "args": [
+                            {
+                              "kind": "Variable",
+                              "type": "Unknown",
+                              "name": "f"
+                            },
+                            {
+                              "kind": "Variable",
+                              "type": "Unknown",
+                              "name": "n"
+                            }
+                          ]
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "name": "t"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "Differential",
+                "type": "Real",
+                "args": [
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "t3": {
+        "kind": "Aggregate",
+        "type": "Unknown",
+        "op": "lim",
+        "name": "n",
+        "bindingType": "Unknown",
+        "domainKind": "Approach",
+        "lower": {
+          "kind": "Group",
+          "type": "Unknown",
+          "args": [
+            {
+              "kind": "Arrow",
+              "type": "Unknown",
+              "op": "→",
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Unknown",
+                  "name": "n"
+                },
+                {
+                  "kind": "Infinity",
+                  "type": "Unknown"
+                }
+              ]
+            }
+          ]
+        },
+        "args": [
+          {
+            "kind": "Group",
+            "type": "Unknown",
+            "args": [
+              {
+                "kind": "Binary",
+                "type": "Unknown",
+                "op": "+",
+                "args": [
+                  {
+                    "kind": "Index",
+                    "type": "Unknown",
+                    "name": "y_0",
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Unknown",
+                        "name": "y"
+                      },
+                      {
+                        "kind": "Number",
+                        "type": "Nat",
+                        "value": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Integral",
+                    "type": "Real",
+                    "lower": {
+                      "kind": "Number",
+                      "type": "Nat",
+                      "value": "0"
+                    },
+                    "upper": {
+                      "kind": "Group",
+                      "type": "Unknown",
+                      "args": [
+                        {
+                          "kind": "Variable",
+                          "type": "Unknown",
+                          "name": "x"
+                        }
+                      ]
+                    },
+                    "name": "t",
+                    "bindingType": "Real",
+                    "args": [
+                      {
+                        "kind": "Call",
+                        "type": "Real",
+                        "callee": {
+                          "kind": "Variable",
+                          "type": "Real × Real → Real",
+                          "name": "F"
+                        },
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "name": "t"
+                          },
+                          {
+                            "kind": "Call",
+                            "type": "Unknown",
+                            "callee": {
+                              "kind": "Index",
+                              "type": "Unknown",
+                              "name": "f_n",
+                              "args": [
+                                {
+                                  "kind": "Variable",
+                                  "type": "Unknown",
+                                  "name": "f"
+                                },
+                                {
+                                  "kind": "Variable",
+                                  "type": "Unknown",
+                                  "name": "n"
+                                }
+                              ]
+                            },
+                            "args": [
+                              {
+                                "kind": "Variable",
+                                "type": "Real",
+                                "name": "t"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "Differential",
+                        "type": "Real",
+                        "args": [
+                          {
+                            "kind": "Variable",
+                            "type": "Real",
+                            "name": "t"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "t4": {
+        "kind": "Aggregate",
+        "type": "Unknown",
+        "op": "lim",
+        "name": "n",
+        "bindingType": "Unknown",
+        "domainKind": "Approach",
+        "lower": {
+          "kind": "Group",
+          "type": "Unknown",
+          "args": [
+            {
+              "kind": "Arrow",
+              "type": "Unknown",
+              "op": "→",
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Unknown",
+                  "name": "n"
+                },
+                {
+                  "kind": "Infinity",
+                  "type": "Unknown"
+                }
+              ]
+            }
+          ]
+        },
+        "args": [
+          {
+            "kind": "Call",
+            "type": "Unknown",
+            "callee": {
+              "kind": "Index",
+              "type": "Unknown",
+              "name": "f_{n+1}",
+              "args": [
+                {
+                  "kind": "Variable",
+                  "type": "Unknown",
+                  "name": "f"
+                },
+                {
+                  "kind": "Group",
+                  "type": "Unknown",
+                  "args": [
+                    {
+                      "kind": "Binary",
+                      "type": "Unknown",
+                      "op": "+",
+                      "args": [
+                        {
+                          "kind": "Variable",
+                          "type": "Unknown",
+                          "name": "n"
+                        },
+                        {
+                          "kind": "Number",
+                          "type": "Nat",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Unknown",
+                "name": "x"
+              }
+            ]
+          }
+        ]
+      },
+      "t5": {
+        "kind": "Call",
+        "type": "Unknown",
+        "callee": {
+          "kind": "Variable",
+          "type": "Unknown",
+          "name": "f"
+        },
+        "args": [
+          {
+            "kind": "Variable",
+            "type": "Unknown",
+            "name": "x"
+          }
+        ]
+      }
+    },
+    "endpoints": [
+      "t0 = t1",
+      "t1 = t2",
+      "t2 = t3",
+      "t3 = t4",
+      "t4 = t5"
+    ],
+    "result": "t0 = t5",
+    "goal": "u = v",
+    "lean": "import HumanProof\nopen scoped HumanProof\nset_option humanProof.auto false\n-- U08.54–57. Each whole expression is a real parameter. No integral or limit semantics are assumed.\nexample (t0 t1 t2 t3 t4 t5 u v : ℝ) : u = v := by\n  declarative\n    calc\n      t0 = t1\n      t1 = t2\n      t2 = t3\n      t3 = t4\n      t4 = t5\n    conclude\n"
+  }
+}

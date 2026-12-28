@@ -4,6 +4,8 @@
 
 This project studies how mathematical proof writing can be annotated and expressed in controlled English. Try [choosing a zero in the intermediate value theorem](https://lemma-farm.github.io/ControlledNaturalLanguage/#U03.05) or [a uniform limit in Picard’s theorem](https://lemma-farm.github.io/ControlledNaturalLanguage/#U08.46). Both examples preserve Jiří Lebl’s proof wording with retypeset mathematics. [The irrationality of √2](https://lemma-farm.github.io/ControlledNaturalLanguage/#U01) is an independently written third pilot.
 
+[Inspect the tested Lean examples and open goals](experiments/README.md)
+
 ## Source coverage
 
 **9 of 50 public selections have aligned author wording.** These are U03, U06, U07, U08, U10, U14, U15, U18, R11. The other 41 records are editorial fallbacks. The [edition manifest](sources.json) gives the physical PDF pages, SHA-256 digest and reuse note for every selection. The [per-record audit](SOURCES.md) separates local preparation from public coverage. The reader keeps displaced versions under **Archived fallback**.

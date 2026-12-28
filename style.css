@@ -34,3 +34,4 @@ dialog{max-width:min(580px,94vw);padding:28px;border:none;border-radius:12px;bac
 #original img,#original iframe{display:block;width:100%;border:0}#original iframe{height:100%}#edition-note{font:13px/1.35 system-ui}
 #pdf-file{max-width:190px;margin-left:10px}#leave-source{font-size:23px}.picker,.source a{color:var(--pine)}
 #facsimile .line{display:flex;gap:6px;flex-wrap:wrap}
+.lean-links{display:flex;align-items:center;gap:6px 15px;flex-wrap:wrap;font:12px/1.35 system-ui;color:var(--pine);margin-top:7px}.lean-links a{color:var(--pine);text-decoration:underline;text-underline-offset:3px}
