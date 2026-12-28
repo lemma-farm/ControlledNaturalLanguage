@@ -2,8 +2,9 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const {pathToFileURL}=require('node:url');
-const ids=process.argv.slice(2);
-assert(ids.length&&ids.every(id=>require('./split.json').development.includes(id)));
+const stage=process.argv.find(s=>s.startsWith('--stage='))?.split('=')[1]||'development';
+const ids=process.argv.slice(2).filter(s=>!s.startsWith('--'));
+assert(ids.length&&ids.every(id=>require('./split.json')[stage.replace(/-repaired$/,'')].includes(id)));
 (async()=>{
  const b=await chromium.launch();
  try{
@@ -16,7 +17,7 @@ assert(ids.length&&ids.every(id=>require('./split.json').development.includes(id
    await p.waitForSelector('#paper1 .lean-source');
    for(const [mode,key] of [['cnl','base'],['expandedCnl','expanded']]){
     await p.locator('#view0').selectOption(mode);
-    const expected=JSON.parse(fs.readFileSync(path.join(__dirname,'../.local/runs/development',id,key+'.json')));
+    const expected=JSON.parse(fs.readFileSync(path.join(__dirname,'../.local/runs',stage,id,key+'.json')));
     assert.equal(await p.locator('#paper1 code').textContent(),expected.code);
     const counts=await p.evaluate(({id,atoms})=>{
      const paper=document.querySelector('#paper1'),items=[...paper.querySelectorAll('.lean-range')];

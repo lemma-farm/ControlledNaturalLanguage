@@ -1,5 +1,29 @@
 [
-  {"label":"Development","count":17,"summary":"The existing controlled readings produced no complete automatic translations in 34 attempts. Typed annotation and paired Lean checks are underway.","files":[["Original readings","results/development-original.json"]]},
-  {"label":"Validation","count":17,"summary":"Reserved until the initial mapping is frozen.","files":[]},
-  {"label":"Test","count":16,"summary":"Reserved until the validation revision is frozen.","files":[]}
+  {
+    "label": "Development",
+    "count": 17,
+    "summary": "Existing controlled readings produced no complete automatic translations in 34 attempts. With explicitly authored typed inputs, all 17 documents generated two programs and passed source-range and expansion-erasure checks. Paired Lean checks are underway.",
+    "files": [
+      [
+        "Original readings",
+        "results/development-original.json"
+      ],
+      [
+        "Typed inputs and program hashes",
+        "results/development-inputs.json"
+      ]
+    ]
+  },
+  {
+    "label": "Validation",
+    "count": 17,
+    "summary": "Reserved until the initial mapping is frozen.",
+    "files": []
+  },
+  {
+    "label": "Test",
+    "count": 16,
+    "summary": "Reserved until the validation revision is frozen.",
+    "files": []
+  }
 ]

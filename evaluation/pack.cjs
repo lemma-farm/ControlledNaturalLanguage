@@ -31,8 +31,9 @@ function write(ids,stage){
  console.log('Packaged',Object.keys(data).length,'local formal editions.');
 }
 if(require.main===module){
- const ids=process.argv.slice(2);
- assert(ids.length&&ids.every(id=>require('./split.json').development.includes(id)));
- write(ids,'development');
+ const stage=process.argv.find(s=>s.startsWith('--stage='))?.split('=')[1]||'development';
+const ids=process.argv.slice(2).filter(s=>!s.startsWith('--'));
+ assert(ids.length&&ids.every(id=>require('./split.json')[stage.replace(/-repaired$/,'')].includes(id)));
+ write(ids,stage);
 }
 module.exports={pack,write};

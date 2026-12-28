@@ -84,7 +84,13 @@ function load(id){
  assert(doc.kind==='source','Expected actual author source');return doc;
 }
 function build(id,{stage='development',partial=false}={}){
- assert(stage==='development'&&split.development.includes(id),'Development input only');
+ const group=stage.replace(/-repaired$/,'');
+ assert(['development','validation','validation-repaired','test-repaired'].includes(stage)&&split[group].includes(id),'Input outside active fold');
+ if(group!=='development'){
+  assert(fs.existsSync(file('evaluation','freeze-'+group+'.json')),'Missing prior freeze');
+  assert(fs.existsSync(file('evaluation','results',group+'-original.json')),'First measure unmodified CNL');
+ }
+ if(group==='test')assert(fs.existsSync(file('evaluation','results','test-original.json')),'Test result required before repairs');
  const doc=load(id),edition=read(file('.local','formal',id+'.json'));
  const dir=file('.local','runs',stage,id);fs.mkdirSync(dir,{recursive:true});
  for(const expanded of [false,true]){
@@ -98,5 +104,6 @@ function build(id,{stage='development',partial=false}={}){
 module.exports={align,load,build,digest,file};
 if(require.main===module){
  const args=process.argv.slice(2);
- for(const id of args.filter(s=>!s.startsWith('--')))build(id,{partial:args.includes('--partial')});
+ const stage=args.find(s=>s.startsWith('--stage='))?.split('=')[1]||'development';
+ for(const id of args.filter(s=>!s.startsWith('--')))build(id,{stage,partial:args.includes('--partial')});
 }
