@@ -124,7 +124,7 @@ function meta(){
     const a=document.createElement('a');a.textContent='Local review notes';a.href='.local/notes/'+x.id+'.md';a.target='_blank';
     $('meta').querySelector('.source').append(a);
   }
-  if(x.id==='U03'||x.id==='U08'){
+  if(!edition&&(x.id==='U03'||x.id==='U08')){
     const base='https://github.com/lemma-farm/ControlledNaturalLanguage/blob/main/experiments/';
     const links=x.id==='U03'?[['Bolzano.lean','Bolzano · open goals'],['Sign.lean','Sign · checked'],['Deferred.lean','Generated · 24 open'],['translate.cjs','Translator'],['U03Auto.lean','Pilot · 3 open'],['SignControl.lean','Pilot sign'],['U03Deferred.lean','13 deferred']]:[['picard/Picard.lean','Picard · 24 open goals'],['picard/reading.json','Five linked equalities'],['CalcU08.lean','Earlier structure only']];
     const el=document.createElement('div');el.className='lean-links';
@@ -137,7 +137,14 @@ function meta(){
     button.textContent='Open typed CNL and Human Lean';
     button.onclick=()=>{switchView(0,'cnl');switchView(1,'lean');};
     const note=document.createElement('span');note.textContent=' · '+edition.base.stage+' · manually annotated formulas';
-    wrap.append(button,note);$('meta').append(wrap);
+    wrap.append(button,note);
+    const report=document.createElement('a');report.href='evaluation/';report.textContent='Evaluation';wrap.append(report);
+    if(!offline&&globalThis.publishedEditions?.[x.id]){
+      for(const [key,label] of [['base.cnl','CNL'],['expanded.cnl','Expanded CNL'],['base.lean','Lean'],['expanded.lean','Expanded Lean'],['base.goals.json','Goals'],['expanded.goals.json','Expanded goals']]){
+        const a=document.createElement('a');a.textContent=label;a.href='evaluation/editions/'+x.id+'/'+key;a.target='_blank';wrap.append(a);
+      }
+    }
+    $('meta').append(wrap);
   }
   $('about').onclick=()=>$('info').showModal();
   $('details').innerHTML='<h2>'+x.id+' · '+escapeHTML(x.title)+'</h2><p>'+escapeHTML(x.author+' · '+x.source)+'</p><p>'+escapeHTML(pageLabel(x)+' · '+x.section)+'</p><p>'+ext(x.url,'Original PDF')+(proof.tex?'　'+ext(proof.tex,'Author’s TeX'):'')+'</p><h3>Statement</h3><p>'+typeset(x.statement)+'</p><h3>What to tag</h3><p>'+escapeHTML(x.tag)+'</p><h3>'+kinds[proof.kind]+'</h3><p>'+escapeHTML(proof.credit).replace(/https:\/\/creativecommons.org\/licenses\/[\w./-]+/g,url=>ext(url,'License'))+'</p><h3>Imported results and prerequisites</h3><ul>'+proof.imports.map(t=>'<li>'+typeset(t)+'</li>').join('')+'</ul><p class="fine">Lengths count inclusive printed pages, including supporting results. Controlled English is manually aligned. Expanded views add editorial reasoning in green. The grammar covers a subset of the corpus. Dotted underlines identify draft clauses. Only linked Lean examples have separate test results.</p>';
@@ -161,7 +168,7 @@ function pane(i){
   const mode=modes[views[i]], key=mode.field;
   if(isLean(i))ensureLean();
   const stats=mode.field==='cnl'?ParsePanel.stats(views[i]):null;
-  const label=isLean(i)?(leanReading.status==='ready'?leanReading.label:leanReading.status==='loading'?'Checking alignment…':'No aligned code'):stats?stats.drafts?stats.drafts+' drafts / '+stats.total:stats.total+' parsed · '+stats.holes+' with holes':localRecord?'Local author text':kinds[proof.kind];
+  const label=edition&&views.includes('lean')&&key==='cnl'?'Editorial + typed CNL':isLean(i)?(leanReading.status==='ready'?leanReading.label:leanReading.status==='loading'?'Checking alignment…':'No aligned code'):stats?stats.drafts?stats.drafts+' drafts / '+stats.total:stats.total+' parsed · '+stats.holes+' with holes':localRecord?'Local author text':kinds[proof.kind];
   const options=Object.entries(modes).map(([k,m])=>
     '<option value="'+k+'" '+(k===views[i]?'selected':'')+'>'+m.title+(m.field==='cnl'&&ParsePanel.stats(k).drafts?' · draft':'')+'</option>').join('');
   const side=i?'Right':'Left';
@@ -445,6 +452,10 @@ async function route(){
     const privateFile=!!localIndex[x.id]?.aligned&&!x.authorText&&!fallbackMode;
     const directory=privateFile?'.local/proofs/':fallbackMode&&x.archivedFallback?'fallbacks/':'proofs/';
     const data=await Promise.all([json(directory+x.id+'.json'),json('definitions/'+x.id+'.json')]);
+    if(!offline&&!fallbackMode&&data[0].kind==='source'&&!editions[x.id]&&globalThis.publishedEditions?.[x.id]&&
+       (!Object.hasOwn(LeanPane.sources,x.id)||params.has('formal'))){
+      editions[x.id]=await json('evaluation/editions/'+x.id+'/reader.json');
+    }
     if(current!==request)return;
     edition=(!fallbackMode&&data[0].kind==='source')?editions[x.id]:null;
     entry=x;localRecord=privateFile;leanReading=null;proof=Alignment.prepare(data[0]);defs=data[1];hover=selected=-1;

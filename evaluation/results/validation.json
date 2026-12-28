@@ -1,0 +1,138 @@
+{
+  "stage": "validation",
+  "totals": {
+    "documents": 17,
+    "bothCompiled": 4,
+    "readings": 34,
+    "compiled": 8,
+    "goals": 219,
+    "closed": 0
+  },
+  "documents": {
+    "U18": {},
+    "U09": {},
+    "U03": {
+      "base": {
+        "sha256": "97a998aabc3d5a9ef602c83c02013b2621490ff7615df65c41f097c33bd539ee",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 12,
+        "originSpans": 12,
+        "goalDisplaySha256": "81bc48fd09003efba99367ae67ec877472453e9d87c5b483edd87067b33e22e6",
+        "run": "val01",
+        "directory": "0000-base"
+      },
+      "expanded": {
+        "sha256": "1e8340a5e5d108b513ed152df71e035a3fb002b3c742b508e9cbb6ec61b28f3c",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 28,
+        "originSpans": 28,
+        "goalDisplaySha256": "86615beb8bebcb1f828cc6e0002bb2bb345adaabfa0e472ab203aae176f14db0",
+        "run": "val01",
+        "directory": "0001-expanded"
+      }
+    },
+    "U04": {
+      "base": {
+        "sha256": "70c165b7fe2989e2a61d9878c91b8db4891e512dd2c5736fdb2bbf2a9450d6f0",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 44,
+        "originSpans": 44,
+        "goalDisplaySha256": "31508edbcc114e8ea7c40495185cf16278190cc72d4b89a6cfb9fd488f3a401d",
+        "run": "val02",
+        "directory": "0006-base"
+      },
+      "expanded": {
+        "sha256": "a642f7a5da498b20bb1a101331cb714311121b95869d78cc5ff7a1793d69ef08",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 53,
+        "originSpans": 53,
+        "goalDisplaySha256": "a35a20d8c62f6923393927160288a4d3fac4123f122d0445973b9965b6ddf24b",
+        "run": "val02",
+        "directory": "0007-expanded"
+      }
+    },
+    "U13": {},
+    "U15": {},
+    "G07": {},
+    "G04": {
+      "base": {
+        "sha256": "b67319f8c4d3721effc06f94c261a868d320cf7915d6785148455e78b3e14fe8",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 21,
+        "originSpans": 21,
+        "goalDisplaySha256": "8bbb6c0b4c1346e08a6a5bcb23a7471d485355375c10f9f4fa1cc5d5db028a84",
+        "run": "val02",
+        "directory": "0000-base"
+      },
+      "expanded": {
+        "sha256": "4db1a1745102cac69a7813014fa66ae4ad9cb6d470639c11c951a33d2ddd8e94",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 30,
+        "originSpans": 30,
+        "goalDisplaySha256": "90658a591bcf0cfc62bef61d8699fe6ceaba76a71214058ecbcf64156e0583c5",
+        "run": "val02",
+        "directory": "0001-expanded"
+      }
+    },
+    "G10": {},
+    "G12": {},
+    "G14": {},
+    "R15": {},
+    "R01": {
+      "base": {
+        "sha256": "011a9b72e04a210501a375d5b00290d3e27cf8158375cb9e7e6b30235a55cc6c",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 12,
+        "originSpans": 12,
+        "goalDisplaySha256": "43b88f5be3170ee0595b7d1b3b19d0a115d6fc80233783b657cfb69a30175d6a",
+        "run": "val02",
+        "directory": "0002-base"
+      },
+      "expanded": {
+        "sha256": "e0252f78bd525180013afcd18d6b401de2758f619e3838848ba3fec49a78e29e",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 19,
+        "originSpans": 19,
+        "goalDisplaySha256": "672529b5865bd460a83caaa1036ff09ee6a26cd7d46949df96c31491941aa187",
+        "run": "val02",
+        "directory": "0003-expanded"
+      }
+    },
+    "R02": {},
+    "R16": {},
+    "R06": {},
+    "R07": {}
+  }
+}

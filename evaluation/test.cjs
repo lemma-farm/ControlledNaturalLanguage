@@ -27,3 +27,7 @@ for(const b of ['Explain.','Continue b.','Continue z.','Sorry.','Have `by trivia
 assert.throws(()=>align(raw,{atoms:{...ed.atoms,c:'Assume `(a : True)`.'}},true));
 assert.throws(()=>align(raw,{atoms:{a:ed.atoms.a}},false));
 console.log('PASS executable CNL file, binder/operator/numeral and wording changes, address independence, strict failures, editorial erasure.');
+const scoped=run(text.replace('We have `x < z`.','When `h : x = 1`, show `x < z`.\nWe have `h2 : z = 2`.\nConclude.\nEnd proof.'));
+assert.match(scoped,/claim step_3 : \(x = 1\) → \(x < z\) :=\n      intro h\n      have h2 : z = 2/);
+assert.throws(()=>run(text.replace('We have `x < z`.','When `x < 1`, show `x < z`.')));
+assert.throws(()=>run(text.replace('We have `x < z`.','When `h : x < 1`, show `x < z`.')));

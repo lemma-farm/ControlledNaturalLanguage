@@ -1,0 +1,452 @@
+[
+  {
+    "target": "∀ (n : ℕ), gameStart n = ([n], [])",
+    "tag": "obligation.step_1",
+    "range": {
+      "end": {
+        "column": 50,
+        "line": 28
+      },
+      "start": {
+        "column": 4,
+        "line": 28
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ) (s : List ℕ × List (ℕ × ℕ)), playFrom n s ↔ Relation.ReflTransGen splitStep (gameStart n) s",
+    "tag": "obligation.step_2",
+    "range": {
+      "end": {
+        "column": 87,
+        "line": 29
+      },
+      "start": {
+        "column": 4,
+        "line": 29
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (s t : List ℕ × List (ℕ × ℕ)),\n  splitStep s t ↔\n    ∃ a b rest, 0 < a ∧ 0 < b ∧ s.1.Perm ((a + b) :: rest) ∧ t.1.Perm (a :: b :: rest) ∧ t.2 = s.2 ++ [(a, b)]",
+    "tag": "obligation.step_3",
+    "range": {
+      "end": {
+        "column": 155,
+        "line": 30
+      },
+      "start": {
+        "column": 4,
+        "line": 30
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ) (w : List (ℕ × ℕ)), fullPlay n w ↔ playFrom n (List.replicate n 1, w)",
+    "tag": "obligation.step_4",
+    "range": {
+      "end": {
+        "column": 74,
+        "line": 31
+      },
+      "start": {
+        "column": 4,
+        "line": 31
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℕ), moveScore (a, b) = a * b",
+    "tag": "obligation.step_5",
+    "range": {
+      "end": {
+        "column": 50,
+        "line": 32
+      },
+      "start": {
+        "column": 4,
+        "line": 32
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (w : List (ℕ × ℕ)), totalScore w = (List.map moveScore w).sum",
+    "tag": "obligation.step_6",
+    "range": {
+      "end": {
+        "column": 59,
+        "line": 33
+      },
+      "start": {
+        "column": 4,
+        "line": 33
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ) (w : List (ℕ × ℕ)),\n  optimalPlay n w ↔ fullPlay n w ∧ ∀ (v : List (ℕ × ℕ)), fullPlay n v → totalScore v ≤ totalScore w",
+    "tag": "obligation.step_7",
+    "range": {
+      "end": {
+        "column": 105,
+        "line": 34
+      },
+      "start": {
+        "column": 4,
+        "line": 34
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "fullPlay initialHeight demoMoves",
+    "tag": "obligation.step_8",
+    "range": {
+      "end": {
+        "column": 50,
+        "line": 36
+      },
+      "start": {
+        "column": 4,
+        "line": 36
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (P : ℕ → Prop), (∀ (n : ℕ), (∀ k < n, P k) → P n) → ∀ (n : ℕ), P n",
+    "tag": "obligation.step_9",
+    "range": {
+      "end": {
+        "column": 88,
+        "line": 39
+      },
+      "start": {
+        "column": 4,
+        "line": 39
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), 1 ≤ n → ∀ (u v : List (ℕ × ℕ)), fullPlay n u → fullPlay n v → totalScore u = totalScore v",
+    "tag": "obligation.step_10",
+    "range": {
+      "end": {
+        "column": 100,
+        "line": 40
+      },
+      "start": {
+        "column": 4,
+        "line": 40
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(scoreLaw 1 ∧ ∀ (n : ℕ), 1 ≤ n → throughSize n → scoreLaw (n + 1)) → ∀ (n : ℕ), 1 ≤ n → scoreLaw n",
+    "tag": "obligation.step_11",
+    "range": {
+      "end": {
+        "column": 113,
+        "line": 44
+      },
+      "start": {
+        "column": 4,
+        "line": 44
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "List.IsChain splitStep demoTrace ∧\n  List.map moveScore demoMoves = [25, 6, 4, 4, 2, 1, 1, 1, 1] ∧ totalScore demoMoves = 45",
+    "tag": "obligation.step_12",
+    "range": {
+      "end": {
+        "column": 123,
+        "line": 45
+      },
+      "start": {
+        "column": 4,
+        "line": 45
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "demoTrace.head? = some (gameStart 10) ∧ demoTrace.getLast? = some (List.replicate 10 1, demoMoves)",
+    "tag": "obligation.step_13",
+    "range": {
+      "end": {
+        "column": 117,
+        "line": 46
+      },
+      "start": {
+        "column": 4,
+        "line": 46
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (i a b : ℕ),\n  demoMoves[i]? = some (a, b) →\n    ∃ j row nextRow,\n      demoIndices[i]? = some j ∧\n        demoHeights[i]? = some row ∧\n          demoHeights[i + 1]? = some nextRow ∧ row[j]? = some (a + b) ∧ nextRow = row.set j a ++ [b]",
+    "tag": "obligation.step_14",
+    "range": {
+      "end": {
+        "column": 239,
+        "line": 47
+      },
+      "start": {
+        "column": 4,
+        "line": 47
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (P : ℕ → Prop), P 1 → (∀ (n : ℕ), 1 ≤ n → (∀ (k : ℕ), 1 ≤ k → k ≤ n → P k) → P (n + 1)) → ∀ (n : ℕ), 1 ≤ n → P n",
+    "tag": "obligation.step_15",
+    "range": {
+      "end": {
+        "column": 123,
+        "line": 48
+      },
+      "start": {
+        "column": 4,
+        "line": 48
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), P n ↔ ∀ (w : List (ℕ × ℕ)), fullPlay n w → totalScore w = n * (n - 1) / 2",
+    "tag": "obligation.step_16",
+    "range": {
+      "end": {
+        "column": 78,
+        "line": 50
+      },
+      "start": {
+        "column": 4,
+        "line": 50
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(gameStart 1).1 = [1] ∧ (gameStart 1).1.sum = 1",
+    "tag": "obligation.step_17",
+    "range": {
+      "end": {
+        "column": 66,
+        "line": 51
+      },
+      "start": {
+        "column": 4,
+        "line": 51
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(¬∃ t, splitStep (gameStart 1) t) ∧\n  ∀ (w : List (ℕ × ℕ)), fullPlay 1 w → w = [] ∧ totalScore w = 1 * (1 - 1) / 2 ∧ totalScore w = 0",
+    "tag": "obligation.step_18",
+    "range": {
+      "end": {
+        "column": 128,
+        "line": 52
+      },
+      "start": {
+        "column": 4,
+        "line": 52
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "P 1",
+    "tag": "obligation.step_19",
+    "range": {
+      "end": {
+        "column": 22,
+        "line": 53
+      },
+      "start": {
+        "column": 4,
+        "line": 53
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(gameStart (n + 1)).1 = [n + 1]",
+    "tag": "obligation.step_20",
+    "range": {
+      "end": {
+        "column": 48,
+        "line": 57
+      },
+      "start": {
+        "column": 6,
+        "line": 57
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ a b t, w = (a, b) :: t ∧ a + b = n + 1 ∧ 0 < a ∧ 0 < b ∧ a ≤ n ∧ b ≤ n",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 121,
+        "line": 58
+      },
+      "start": {
+        "column": 6,
+        "line": 58
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ u v, fullPlay a u ∧ fullPlay b v ∧ interleaved u v t",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 85,
+        "line": 59
+      },
+      "start": {
+        "column": 6,
+        "line": 59
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "totalScore t = totalScore u + totalScore v",
+    "tag": "obligation.step_21",
+    "range": {
+      "end": {
+        "column": 63,
+        "line": 60
+      },
+      "start": {
+        "column": 6,
+        "line": 60
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "totalScore w = moveScore (a, b) + totalScore u + totalScore v",
+    "tag": "obligation.step_22",
+    "range": {
+      "end": {
+        "column": 81,
+        "line": 61
+      },
+      "start": {
+        "column": 6,
+        "line": 61
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "P a ∧ P b",
+    "tag": "obligation.step_23",
+    "range": {
+      "end": {
+        "column": 30,
+        "line": 62
+      },
+      "start": {
+        "column": 6,
+        "line": 62
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "totalScore w = a * b + a * (a - 1) / 2 + b * (b - 1) / 2",
+    "tag": "obligation.step_24",
+    "range": {
+      "end": {
+        "column": 63,
+        "line": 63
+      },
+      "start": {
+        "column": 6,
+        "line": 63
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "totalScore w = ((a + b) ^ 2 - (a + b)) / 2 ∧ ((a + b) ^ 2 - (a + b)) / 2 = (a + b) * (a + b - 1) / 2",
+    "tag": "obligation.step_25",
+    "range": {
+      "end": {
+        "column": 93,
+        "line": 64
+      },
+      "start": {
+        "column": 6,
+        "line": 64
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "totalScore w = (n + 1) * n / 2",
+    "tag": "obligation.step_26",
+    "range": {
+      "end": {
+        "column": 45,
+        "line": 65
+      },
+      "start": {
+        "column": 6,
+        "line": 65
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "totalScore w = (n + 1) * (n + 1 - 1) / 2",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 66
+      },
+      "start": {
+        "column": 6,
+        "line": 66
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), 1 ≤ n → ∀ (w : List (ℕ × ℕ)), fullPlay n w → totalScore w = n * (n - 1) / 2",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 12,
+        "line": 67
+      },
+      "start": {
+        "column": 4,
+        "line": 67
+      }
+    },
+    "origin": "tactic"
+  }
+]

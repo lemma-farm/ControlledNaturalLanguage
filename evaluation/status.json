@@ -2,28 +2,181 @@
   {
     "label": "Development",
     "count": 17,
-    "summary": "Existing controlled readings produced no complete automatic translations in 34 attempts. With explicitly authored typed inputs, all 17 documents generated two programs and passed source-range and expansion-erasure checks. Paired Lean checks are underway.",
+    "summary": "Before typed annotation, 0 of 34 readings generated code. 0 emitted every operation. 0 of 17 documents met that condition in both readings. With manually supplied typed CNL, 10 of 17 pairs have matching native and companion checks. The 20 checked readings have 1,172 open goals in total. 0 proofs closed.",
     "files": [
       [
         "Original readings",
         "results/development-original.json"
       ],
       [
-        "Typed inputs and program hashes",
+        "Typed input hashes",
         "results/development-inputs.json"
+      ],
+      [
+        "Lean evidence",
+        "results/development.json"
       ]
+    ],
+    "rows": [
+      {
+        "id": "U05",
+        "base": 55,
+        "expanded": 67
+      },
+      {
+        "id": "U10"
+      },
+      {
+        "id": "U06"
+      },
+      {
+        "id": "U07",
+        "base": 30,
+        "expanded": 41,
+        "public": true
+      },
+      {
+        "id": "U17",
+        "base": 112,
+        "expanded": 151
+      },
+      {
+        "id": "U01",
+        "base": 25,
+        "expanded": 34
+      },
+      {
+        "id": "G09"
+      },
+      {
+        "id": "G05",
+        "base": 52,
+        "expanded": 75
+      },
+      {
+        "id": "G02",
+        "base": 13,
+        "expanded": 23
+      },
+      {
+        "id": "G01",
+        "base": 17,
+        "expanded": 24
+      },
+      {
+        "id": "G08"
+      },
+      {
+        "id": "G16"
+      },
+      {
+        "id": "R08",
+        "base": 79,
+        "expanded": 91
+      },
+      {
+        "id": "R13"
+      },
+      {
+        "id": "R12",
+        "base": 99,
+        "expanded": 111
+      },
+      {
+        "id": "R04",
+        "base": 31,
+        "expanded": 42
+      },
+      {
+        "id": "R09"
+      }
     ]
   },
   {
     "label": "Validation",
     "count": 17,
-    "summary": "Reserved until the initial mapping is frozen.",
-    "files": []
+    "summary": "Before typed annotation, 2 of 34 readings generated code. 1 emitted every operation. 0 of 17 documents met that condition in both readings. With manually supplied typed CNL, 4 of 17 pairs have matching native and companion checks. The 8 checked readings have 219 open goals in total. 0 proofs closed.",
+    "files": [
+      [
+        "Original readings",
+        "results/validation-original.json"
+      ],
+      [
+        "Frozen code",
+        "freeze-validation.json"
+      ],
+      [
+        "Lean evidence",
+        "results/validation.json"
+      ]
+    ],
+    "rows": [
+      {
+        "id": "U18"
+      },
+      {
+        "id": "U09"
+      },
+      {
+        "id": "U03",
+        "base": 12,
+        "expanded": 28,
+        "public": true
+      },
+      {
+        "id": "U04",
+        "base": 44,
+        "expanded": 53
+      },
+      {
+        "id": "U13"
+      },
+      {
+        "id": "U15"
+      },
+      {
+        "id": "G07"
+      },
+      {
+        "id": "G04",
+        "base": 21,
+        "expanded": 30
+      },
+      {
+        "id": "G10"
+      },
+      {
+        "id": "G12"
+      },
+      {
+        "id": "G14"
+      },
+      {
+        "id": "R15"
+      },
+      {
+        "id": "R01",
+        "base": 12,
+        "expanded": 19
+      },
+      {
+        "id": "R02"
+      },
+      {
+        "id": "R16"
+      },
+      {
+        "id": "R06"
+      },
+      {
+        "id": "R07"
+      }
+    ]
   },
   {
     "label": "Test",
     "count": 16,
-    "summary": "Reserved until the validation revision is frozen.",
+    "summary": "Reserved until the preceding phase is frozen.",
     "files": []
   }
 ]

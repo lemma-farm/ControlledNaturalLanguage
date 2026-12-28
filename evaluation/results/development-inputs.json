@@ -1,6 +1,6 @@
 {
   "stage": "development",
-  "version": "1.0.0-dev",
+  "version": "1.1.0-validation",
   "documents": {
     "U05": {
       "annotation": "6ac15028e0354c965a75c180b108135246438d23ed59cca45150f120521cdad2",
@@ -256,30 +256,30 @@
       }
     },
     "G09": {
-      "annotation": "f58629ae0450fa9c554721218e392244a471456a227086a0b17bb9a83a9aaaf1",
+      "annotation": "5549d0f9e3b617a98a1ad461457b6287165045404caf68e76b84fd263eae01be",
       "base": {
         "rows": 107,
-        "typed": "68e860bada888e402b35e054e1625946c52023f418fbbb3b6f16aff3e40b0f38",
-        "lean": "2ff5db04c6a15b91dd357e16758b1ede5db69b44bcaff5aa7b751445c05f6d92",
+        "typed": "7f14ec5758affcd990f83df60d7e5dee8e0e08ca501134b6d45aec4d0628f0b9",
+        "lean": "379e8072f5bb9f1433851f5df6601119c0f7adda7e0cceb6d10418f03d5670b7",
         "operations": {
           "Explain": 3,
-          "Have": 97,
+          "Have": 96,
           "Show": 1
         },
-        "shared": 6,
+        "shared": 7,
         "unmapped": 0,
         "modelNotes": 3
       },
       "expanded": {
         "rows": 122,
-        "typed": "c2e6f7c2e2e8a85642e6d318bda569d9bd99c359855e12cad5439ed3d516b229",
-        "lean": "2fed978a92db63578309c11c3b684145c99e171980195c919c5ca5031ca14e39",
+        "typed": "f0bb120dbd6ab4377c663153817e5125a20723f2729b43fce92f283bb3827f9b",
+        "lean": "ef0618c79c78ed09d259b5eeba2ad0abfe02af9f384fbf2e2a2612f73ae8380f",
         "operations": {
           "Explain": 3,
-          "Have": 112,
+          "Have": 111,
           "Show": 1
         },
-        "shared": 6,
+        "shared": 7,
         "unmapped": 0,
         "modelNotes": 3
       }
@@ -406,17 +406,17 @@
       }
     },
     "G08": {
-      "annotation": "b61c5693d76a91fe6a6381d3ab065f7c02cbb3b73b4f4bf14c2b631c39ef65cd",
+      "annotation": "0d5fa4b80a69b62f327f48f4c3bb55e358087d1b9b7e9238513accae77041644",
       "base": {
         "rows": 119,
-        "typed": "8ff23720460942ecff9163b90da2b3a9cf11f04927dfe7d7105226f7539b551c",
-        "lean": "32ad68eb7bb8b3d741ee456693d8c0a199e33470a22a6e1c36e022a801cd7bbb",
+        "typed": "a03be221f4e34085ed312724c42ac818d3906fc0b9c2df65003203fc4d69244e",
+        "lean": "c334e8732b243cb093f79f72617e4e58650289ab6603f6939ee586dbc91d79de",
         "operations": {
           "Show": 1,
           "Explain": 6,
           "Fix": 1,
-          "Assume": 6,
-          "Have": 89,
+          "Assume": 7,
+          "Have": 90,
           "Define": 2,
           "Conclude": 1
         },
@@ -426,14 +426,14 @@
       },
       "expanded": {
         "rows": 146,
-        "typed": "daecd9e309c106d4a7fa972d238754189936de9ec32db4fa69aa925c563b940f",
-        "lean": "ee770bda96bc95f3ccfea0af3a88243f8b8a5be4e556b99b8d3fbb0319e4eea5",
+        "typed": "936c17f896ad7cb98e902538b18191ca54bc65f26ef372033732f979913e63c8",
+        "lean": "5dfbaa5ab617186042dd14142c99d87be77892ff9f28060e12b766f7f4f90ae0",
         "operations": {
           "Show": 1,
           "Explain": 6,
           "Fix": 1,
-          "Assume": 6,
-          "Have": 116,
+          "Assume": 7,
+          "Have": 117,
           "Define": 2,
           "Conclude": 1
         },

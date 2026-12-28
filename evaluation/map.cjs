@@ -2,7 +2,7 @@
 // A syntax-directed translator. This module has no file, address or corpus access.
 // The calling layer owns source collation, edition policies and alignment.
 const assert=require('node:assert/strict');
-const version='1.0.0-dev';
+const version='1.1.0-validation';
 const ident=/^[\p{L}_][\p{L}\p{N}_'.₀-₉]*$/u;
 const terms=/[\u0000-\u001f`]|--|\/-|-\/|#|;|\b(?:sorry|admit|sorryAx|axiom|unsafe|partial|opaque|elab|macro|syntax|set_option|namespace|theorem|import|instance|decreasing_by|implemented_by|run_tac|native_decide|by|example|def)\b/u;
 function check(ok,msg){if(!ok)throw Error(msg)}
@@ -18,7 +18,7 @@ function parse(sentence){
  check(!sentence.includes('§'),'Reserved delimiter');
  const actions={'Fix §.':'Fix','Assume §.':'Assume','Show §.':'Show','Define § as §.':'Define',
     'Have §.':'Have','Choose § such that §.':'Choose','Conclude.':'Conclude','Explain.':'Explain',
-    'Suffices §.':'Suffices','Introduce §.':'Introduce','Prove §.':'Claim','End proof.':'End'};
+    'When §, show §.':'When','Suffices §.':'Suffices','Introduce §.':'Introduce','Prove §.':'Claim','End proof.':'End'};
  const kind=actions[shape];
  check(typeof kind==='string','Unknown production '+shape);
  check(params.length===shape.split('§').length-1,'Wrong arity');
@@ -28,6 +28,7 @@ function parse(sentence){
   if(kind==='Assume')check(/^\([\p{L}_][\p{L}\p{N}_']*\s*:\s*.+\)$/u.test(x),'Expected one named hypothesis');
  }
  if(kind==='Define')check(/^[\p{L}_][\p{L}\p{N}_']*(?:\s|:|\()/.test(x)||ident.test(x)||/^[\p{L}_]/u.test(x),'Expected a definition signature');
+ if(kind==='When')check(/^[\p{L}_][\p{L}\p{N}_']*\s*:\s*.+$/u.test(x),'Expected one scoped hypothesis');
  if(kind==='Choose')check(/^(?:⟨[\p{L}\p{N}_', ⟨⟩]+⟩|[\p{L}_][\p{L}\p{N}_']*)$/u.test(x),'Invalid witness pattern');
  if(kind==='Introduce')check(x.split(/\s+/).every(t=>ident.test(t)),'Expected binder names');
  return {kind,params,values,start:0,end:sentence.length};
@@ -81,6 +82,11 @@ function compile(input){
   const named=typeof x==='string'&&/^([\p{L}_][\p{L}\p{N}_']*)\s*:(?!=)/u.test(x);
   let command;
   switch(a.kind){
+   case 'When':{
+    const j=x.indexOf(':'),name=x.slice(0,j).trim(),premise=x.slice(j+1).trim();
+    append(' '.repeat(4+2*depth));mark(a,'claim '+fresh()+' : ('+premise+') → ('+y+') :=');put('');
+    depth++;append(' '.repeat(4+2*depth));mark(a,'intro '+name);put('');continue;
+   }
    case 'Have':command='have '+(named?x:fresh()+' : '+x);break;
    case 'Claim':command='claim '+(named?x:fresh()+' : '+x)+' :=';break;
    case 'End':check(depth>0,'Missing subproof');depth--;continue;

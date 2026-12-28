@@ -49,6 +49,24 @@ function align(doc,edition,expanded,partial=false){
   previous=s.id;if(!s.after)originalPrevious=s.id;
  }
  assert(partial||!missing.length,'Missing '+missing.length+' atoms: '+missing.join(', '));
+ // A parent fragment can close a subproof. Keep immediately attached
+ // elaborations within that scope by postponing only its terminal delimiters.
+ if(expanded&&body.some(a=>a.kind==='When')){
+  const original=body.slice(),order=[];
+  for(const [i,row] of rows.entries()){
+   if(row.after)continue;
+   const commands=row.ops.map(j=>original[j-prelude.length]);
+   let k=commands.length;
+   while(k&&['End','Conclude'].includes(commands[k-1].kind))k--;
+   order.push(...commands.slice(0,k));
+   for(let j=i+1;j<rows.length&&rows[j].after===row.id;j++)
+    order.push(...rows[j].ops.map(n=>original[n-prelude.length]));
+   order.push(...commands.slice(k));
+  }
+  assert(order.length===original.length,'Insertion ordering mismatch');
+  body.splice(0,body.length,...order);
+  for(const row of rows)row.ops=row.ops.map(n=>prelude.length+body.indexOf(original[n-prelude.length]));
+ }
  const input={prelude,body,...Object.fromEntries(['opens','scopes','imports','records'].filter(k=>edition[k]).map(k=>[k,edition[k]]))};
  const document=language.write(input),reparsed=language.parse(document);
  const result=M.compile(reparsed);

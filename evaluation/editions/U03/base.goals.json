@@ -1,0 +1,182 @@
+[
+  {
+    "target": "a ≤ b",
+    "tag": "obligation.step_1",
+    "range": {
+      "end": {
+        "column": 23,
+        "line": 11
+      },
+      "start": {
+        "column": 4,
+        "line": 11
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g a < 0",
+    "tag": "obligation.step_3",
+    "range": {
+      "end": {
+        "column": 27,
+        "line": 16
+      },
+      "start": {
+        "column": 6,
+        "line": 16
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g b > 0",
+    "tag": "obligation.step_4",
+    "range": {
+      "end": {
+        "column": 27,
+        "line": 17
+      },
+      "start": {
+        "column": 6,
+        "line": 17
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ c ∈ Set.Ioo a b, g c = 0",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 63,
+        "line": 18
+      },
+      "start": {
+        "column": 6,
+        "line": 18
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g c = 0 → f c = y",
+    "tag": "obligation.step_5",
+    "range": {
+      "end": {
+        "column": 37,
+        "line": 19
+      },
+      "start": {
+        "column": 6,
+        "line": 19
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ c ∈ Set.Ioo a b, f c = y",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 20
+      },
+      "start": {
+        "column": 6,
+        "line": 20
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g a < 0",
+    "tag": "obligation.step_7",
+    "range": {
+      "end": {
+        "column": 27,
+        "line": 24
+      },
+      "start": {
+        "column": 6,
+        "line": 24
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g b > 0",
+    "tag": "obligation.step_8",
+    "range": {
+      "end": {
+        "column": 27,
+        "line": 25
+      },
+      "start": {
+        "column": 6,
+        "line": 25
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ c ∈ Set.Ioo a b, g c = 0",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 63,
+        "line": 26
+      },
+      "start": {
+        "column": 6,
+        "line": 26
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g c = 0 → f c = y",
+    "tag": "obligation.step_9",
+    "range": {
+      "end": {
+        "column": 37,
+        "line": 27
+      },
+      "start": {
+        "column": 6,
+        "line": 27
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ c ∈ Set.Ioo a b, f c = y",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 28
+      },
+      "start": {
+        "column": 6,
+        "line": 28
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ c ∈ Set.Ioo a b, f c = y",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 12,
+        "line": 29
+      },
+      "start": {
+        "column": 4,
+        "line": 29
+      }
+    },
+    "origin": "tactic"
+  }
+]

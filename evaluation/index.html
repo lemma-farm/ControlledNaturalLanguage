@@ -25,6 +25,23 @@ const box=document.querySelector('#results');
 for(const f of data){
 const h=document.createElement('h3');h.textContent=f.label+' · '+f.count+' proofs';box.append(h);
 const p=document.createElement('p');p.textContent=f.summary;box.append(p);
+if(f.rows){
+const table=document.createElement('table');
+table.innerHTML='<thead><tr><th>Proof</th><th>Base goals</th><th>Expanded goals</th><th>Checked companions</th></tr></thead>';
+for(const row of f.rows){
+ const tr=table.insertRow(),id=tr.insertCell();
+ if(row.public){
+  const a=document.createElement('a');a.href='../?formal=1&left=cnl&right=lean#'+row.id+'.T01';a.textContent=row.id+' ↗';id.append(a);
+ }else id.textContent=row.id;
+ for(const n of [row.base,row.expanded])tr.insertCell().textContent=n??'Pending';
+ const source=tr.insertCell();
+ if(row.public)for(const mode of ['base','expanded']){
+  const a=document.createElement('a');a.textContent=mode;a.href='editions/'+row.id+'/'+mode+'.checked.lean';source.append(a,' ');
+ }else source.textContent=row.base!=null&&row.expanded!=null?'Local edition':'Pending';
+}
+const wrap=document.createElement('div');wrap.className='scroll';wrap.append(table);
+const detail=document.createElement('details'),caption=document.createElement('summary');caption.textContent='Results and linked readings by document';detail.append(caption,wrap);box.append(detail);
+}
 if(f.files.length){const nav=document.createElement('nav');for(const [label,file] of f.files){const a=document.createElement('a');a.textContent=label;a.href=file;nav.append(a)}box.append(nav)}
 }
 }).catch(()=>document.querySelector('#results').textContent='The current scores could not load. See the repository for the recorded results.');

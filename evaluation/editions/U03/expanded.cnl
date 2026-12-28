@@ -1,0 +1,43 @@
+Controlled mathematics 1.
+Context.
+Argument.
+Fix `(a b : ℝ) (f : ℝ → ℝ)`.
+We have `a ≤ b`.
+Assume `(continuous : ContinuousOn f (Set.Icc a b))`.
+Fix `(y : ℝ)`.
+Assume `(signs : (f a < y ∧ y < f b) ∨ (f a > y ∧ y > f b))`.
+We must show there exists `c : ℝ` such that `c ∈ Set.Ioo a b ∧ f c = y`.
+Explanation "The theorem says that a continuous function on a closed interval achieves all the values between the values at the endpoints.".
+When `increasing : f a < y ∧ y < f b`, show `∃ c : ℝ, c ∈ Set.Ioo a b ∧ f c = y`.
+Define `g : ℝ → ℝ` as `fun x => f x - y`.
+We have `g a < 0`.
+We have `g b > 0`.
+Choose `⟨c, hc, zero⟩` such that there exists `c : ℝ` such that `c ∈ Set.Ioo a b ∧ g c = 0`.
+We have `ContinuousOn f (Set.Icc a b)`.
+We have `ContinuousOn (fun _ : ℝ => y) (Set.Icc a b)`.
+We have `ContinuousOn g (Set.Icc a b)`.
+We have `g a = f a - y ∧ f a - y < 0`.
+We have `g b = f b - y ∧ f b - y > 0`.
+We have if `ContinuousOn g (Set.Icc a b)`, then if `g a < 0`, then if `0 < g b`, then there exists `z : ℝ` such that `z ∈ Set.Ioo a b ∧ g z = 0`.
+We have if `g c = 0`, then `f c = y`.
+We have if `g c = 0`, then `0 = g c ∧ g c = f c - y ∧ y = f c`.
+We have if `y = f c`, then `f c = y ∧ c ∈ Set.Ioo a b`.
+Conclude.
+End proof.
+When `decreasing : f a > y ∧ y > f b`, show `∃ c : ℝ, c ∈ Set.Ioo a b ∧ f c = y`.
+Define `g : ℝ → ℝ` as `fun x => y - f x`.
+We have `g a < 0`.
+We have `g b > 0`.
+Choose `⟨c, hc, zero⟩` such that there exists `c : ℝ` such that `c ∈ Set.Ioo a b ∧ g c = 0`.
+We have `ContinuousOn (fun _ : ℝ => y) (Set.Icc a b)`.
+We have `ContinuousOn f (Set.Icc a b)`.
+We have `ContinuousOn g (Set.Icc a b)`.
+We have `g a = y - f a ∧ y - f a < 0`.
+We have `g b = y - f b ∧ y - f b > 0`.
+We have if `ContinuousOn g (Set.Icc a b)`, then if `g a < 0`, then if `0 < g b`, then there exists `z : ℝ` such that `z ∈ Set.Ioo a b ∧ g z = 0`.
+We have if `g c = 0`, then `f c = y`.
+We have if `g c = 0`, then `0 = g c ∧ g c = y - f c ∧ f c = y`.
+We have `(f a < y ∧ y < f b ∨ f a > y ∧ y > f b) ∧ (∃ c : ℝ, c ∈ Set.Ioo a b ∧ f c = y)`.
+Conclude.
+End proof.
+End.

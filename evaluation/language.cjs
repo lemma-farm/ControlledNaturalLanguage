@@ -33,6 +33,7 @@ function phrase(value){
 function surface(node){
  const [x,y]=node.values;
  switch(node.kind){
+  case 'When':return 'When '+q(x)+', show '+q(y)+'.';
   case 'Have':return 'We have '+phrase(x)+'.';
   case 'Show':return 'We must show '+phrase(x)+'.';
   case 'Assume':return 'Assume '+q(x)+'.';

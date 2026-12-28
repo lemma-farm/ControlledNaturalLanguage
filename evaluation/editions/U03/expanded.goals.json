@@ -1,0 +1,422 @@
+[
+  {
+    "target": "a ≤ b",
+    "tag": "obligation.step_1",
+    "range": {
+      "end": {
+        "column": 23,
+        "line": 11
+      },
+      "start": {
+        "column": 4,
+        "line": 11
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g a < 0",
+    "tag": "obligation.step_3",
+    "range": {
+      "end": {
+        "column": 27,
+        "line": 16
+      },
+      "start": {
+        "column": 6,
+        "line": 16
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g b > 0",
+    "tag": "obligation.step_4",
+    "range": {
+      "end": {
+        "column": 27,
+        "line": 17
+      },
+      "start": {
+        "column": 6,
+        "line": 17
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ c ∈ Set.Ioo a b, g c = 0",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 63,
+        "line": 18
+      },
+      "start": {
+        "column": 6,
+        "line": 18
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn f (Set.Icc a b)",
+    "tag": "obligation.step_5",
+    "range": {
+      "end": {
+        "column": 48,
+        "line": 19
+      },
+      "start": {
+        "column": 6,
+        "line": 19
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn (fun x => y) (Set.Icc a b)",
+    "tag": "obligation.step_6",
+    "range": {
+      "end": {
+        "column": 63,
+        "line": 20
+      },
+      "start": {
+        "column": 6,
+        "line": 20
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn g (Set.Icc a b)",
+    "tag": "obligation.step_7",
+    "range": {
+      "end": {
+        "column": 48,
+        "line": 21
+      },
+      "start": {
+        "column": 6,
+        "line": 21
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g a = f a - y ∧ f a - y < 0",
+    "tag": "obligation.step_8",
+    "range": {
+      "end": {
+        "column": 47,
+        "line": 22
+      },
+      "start": {
+        "column": 6,
+        "line": 22
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g b = f b - y ∧ f b - y > 0",
+    "tag": "obligation.step_9",
+    "range": {
+      "end": {
+        "column": 47,
+        "line": 23
+      },
+      "start": {
+        "column": 6,
+        "line": 23
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn g (Set.Icc a b) → g a < 0 → 0 < g b → ∃ z ∈ Set.Ioo a b, g z = 0",
+    "tag": "obligation.step_10",
+    "range": {
+      "end": {
+        "column": 106,
+        "line": 24
+      },
+      "start": {
+        "column": 6,
+        "line": 24
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g c = 0 → f c = y",
+    "tag": "obligation.step_11",
+    "range": {
+      "end": {
+        "column": 38,
+        "line": 25
+      },
+      "start": {
+        "column": 6,
+        "line": 25
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g c = 0 → 0 = g c ∧ g c = f c - y ∧ y = f c",
+    "tag": "obligation.step_12",
+    "range": {
+      "end": {
+        "column": 64,
+        "line": 26
+      },
+      "start": {
+        "column": 6,
+        "line": 26
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "y = f c → f c = y ∧ c ∈ Set.Ioo a b",
+    "tag": "obligation.step_13",
+    "range": {
+      "end": {
+        "column": 56,
+        "line": 27
+      },
+      "start": {
+        "column": 6,
+        "line": 27
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ c ∈ Set.Ioo a b, f c = y",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 28
+      },
+      "start": {
+        "column": 6,
+        "line": 28
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g a < 0",
+    "tag": "obligation.step_15",
+    "range": {
+      "end": {
+        "column": 28,
+        "line": 32
+      },
+      "start": {
+        "column": 6,
+        "line": 32
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g b > 0",
+    "tag": "obligation.step_16",
+    "range": {
+      "end": {
+        "column": 28,
+        "line": 33
+      },
+      "start": {
+        "column": 6,
+        "line": 33
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ c ∈ Set.Ioo a b, g c = 0",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 63,
+        "line": 34
+      },
+      "start": {
+        "column": 6,
+        "line": 34
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn (fun x => y) (Set.Icc a b)",
+    "tag": "obligation.step_17",
+    "range": {
+      "end": {
+        "column": 64,
+        "line": 35
+      },
+      "start": {
+        "column": 6,
+        "line": 35
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn f (Set.Icc a b)",
+    "tag": "obligation.step_18",
+    "range": {
+      "end": {
+        "column": 49,
+        "line": 36
+      },
+      "start": {
+        "column": 6,
+        "line": 36
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn g (Set.Icc a b)",
+    "tag": "obligation.step_19",
+    "range": {
+      "end": {
+        "column": 49,
+        "line": 37
+      },
+      "start": {
+        "column": 6,
+        "line": 37
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g a = y - f a ∧ y - f a < 0",
+    "tag": "obligation.step_20",
+    "range": {
+      "end": {
+        "column": 48,
+        "line": 38
+      },
+      "start": {
+        "column": 6,
+        "line": 38
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g b = y - f b ∧ y - f b > 0",
+    "tag": "obligation.step_21",
+    "range": {
+      "end": {
+        "column": 48,
+        "line": 39
+      },
+      "start": {
+        "column": 6,
+        "line": 39
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn g (Set.Icc a b) → g a < 0 → 0 < g b → ∃ z ∈ Set.Ioo a b, g z = 0",
+    "tag": "obligation.step_22",
+    "range": {
+      "end": {
+        "column": 106,
+        "line": 40
+      },
+      "start": {
+        "column": 6,
+        "line": 40
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g c = 0 → f c = y",
+    "tag": "obligation.step_23",
+    "range": {
+      "end": {
+        "column": 38,
+        "line": 41
+      },
+      "start": {
+        "column": 6,
+        "line": 41
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g c = 0 → 0 = g c ∧ g c = y - f c ∧ f c = y",
+    "tag": "obligation.step_24",
+    "range": {
+      "end": {
+        "column": 64,
+        "line": 42
+      },
+      "start": {
+        "column": 6,
+        "line": 42
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(f a < y ∧ y < f b ∨ f a > y ∧ y > f b) ∧ ∃ c ∈ Set.Ioo a b, f c = y",
+    "tag": "obligation.step_25",
+    "range": {
+      "end": {
+        "column": 99,
+        "line": 43
+      },
+      "start": {
+        "column": 6,
+        "line": 43
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ c ∈ Set.Ioo a b, f c = y",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 44
+      },
+      "start": {
+        "column": 6,
+        "line": 44
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ c ∈ Set.Ioo a b, f c = y",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 12,
+        "line": 45
+      },
+      "start": {
+        "column": 4,
+        "line": 45
+      }
+    },
+    "origin": "tactic"
+  }
+]
