@@ -223,7 +223,16 @@
   {
     "label": "Test",
     "count": 16,
-    "summary": "Reserved until the preceding phase is frozen.",
-    "files": []
+    "summary": "Before typed annotation, 0 of 32 readings generated code. 0 emitted every operation. 0 of 16 documents met that condition in both readings.",
+    "files": [
+      [
+        "Original readings",
+        "results/test-original.json"
+      ],
+      [
+        "Frozen code",
+        "freeze-test.json"
+      ]
+    ]
   }
 ]
