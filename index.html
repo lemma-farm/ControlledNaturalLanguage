@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Proof browser · Controlled Natural Language</title>
+<style>body{background:#faf9f5;color:#182f33;max-width:980px;margin:6vh auto;padding:0 5%;font:17px/1.6 system-ui}h1,article{font-family:Georgia,serif} h1{font-size:clamp(28px,5vw,46px);line-height:1.1}article{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ccc;font-size:20px;gap:4%}article:hover{background:#e2efe9}a,b{color:#10675d}small{font-size:14px} @media(max-width:600px){article{display:block}}</style>
+<b>Controlled Natural Language　 /　 U03</b>
+<h1>The intermediate value theorem</h1>
+<p>Let 𝑓 be continuous on [𝑎, 𝑏]. If 𝑦 lies strictly between 𝑓(𝑎) and 𝑓(𝑏), there is a 𝑐 ∈ (𝑎, 𝑏) with 𝑓(𝑐) = 𝑦.</p>
+<article><b>Source proof</b><b>Controlled English</b></article>
+<article><p>If 𝑓(𝑎) &lt; 𝑦 &lt; 𝑓(𝑏), then define 𝑔(𝑥) ≔ 𝑓(𝑥) − 𝑦.</p><p>Assume 𝑓(𝑎) &lt; 𝑦 and 𝑦 &lt; 𝑓(𝑏). Let 𝑔 be the continuous function 𝑥 ↦ 𝑓(𝑥) − 𝑦.</p></article>
+<article><p>Then 𝑔(𝑎) &lt; 0 and 𝑔(𝑏) &gt; 0, and we apply Lemma 3.3.7 to 𝑔 to find 𝑐.</p><p>We have 𝑔(𝑎) &lt; 0 &lt; 𝑔(𝑏). By Lemma 3.3.7 choose 𝑐 ∈ (𝑎, 𝑏) with 𝑔(𝑐) = 0.</p></article>
+<article><p>If 𝑔(𝑐) = 0, then 𝑓(𝑐) = 𝑦.</p><p>Since 𝑓(𝑐) − 𝑦 = 0, conclude 𝑓(𝑐) = 𝑦.</p></article>
+<article><p>Similarly, if 𝑓(𝑎) &gt; 𝑦 &gt; 𝑓(𝑏), then define 𝑔(𝑥) ≔ 𝑦 − 𝑓(𝑥).</p><p>Assume 𝑓(𝑎) &gt; 𝑦 and 𝑦 &gt; 𝑓(𝑏). Let 𝑔 be the continuous function 𝑥 ↦ 𝑦 − 𝑓(𝑥).</p></article>
+<article><p>Again, 𝑔(𝑎) &lt; 0 and 𝑔(𝑏) &gt; 0, and we apply Lemma 3.3.7 to find 𝑐.</p><p>Again 𝑔(𝑎) &lt; 0 &lt; 𝑔(𝑏). By Lemma 3.3.7 choose 𝑐 ∈ (𝑎, 𝑏) with 𝑔(𝑐) = 0.</p></article>
+<article><p>As before, if 𝑔(𝑐) = 0, then 𝑓(𝑐) = 𝑦. □</p><p>Since 𝑦 − 𝑓(𝑐) = 0, conclude 𝑓(𝑐) = 𝑦.</p></article>
+<small>Jiří Lebl, <a href="https://www.jirka.org/ra/realanal.pdf#page=133">Basic Analysis I, v6.3, p. 133</a> © 2009–2026. Retypeset source and controlled English adaptation under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</small></html>
