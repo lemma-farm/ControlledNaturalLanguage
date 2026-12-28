@@ -7,7 +7,7 @@ const site=process.argv[2]||'http://127.0.0.1:4173/';
   const p=await browser.newPage();p.setDefaultTimeout(40000);
   const seen=new Set(),base='https://github.com/lemma-farm/ControlledNaturalLanguage/blob/main/experiments/';
   for(const [id,names] of [['U03.03',['Bolzano.lean','Sign.lean','Deferred.lean','translate.cjs','U03Auto.lean','SignControl.lean','U03Deferred.lean','README.md']],['U08.55',['picard/Picard.lean','picard/reading.json','CalcU08.lean','README.md']]]){
-   await p.goto(site+'?lean='+Date.now()+'#'+id);
+   await p.goto(site+'?pilot=1&lean='+Date.now()+'#'+id);
    await p.waitForSelector('.lean-links a');
    const links=await p.locator('.lean-links a').evaluateAll(as=>as.map(a=>a.href));
    const expected=names.map(name=>base+name);

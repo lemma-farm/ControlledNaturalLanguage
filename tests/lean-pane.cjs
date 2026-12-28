@@ -31,7 +31,7 @@ const local=process.argv.includes('--local')?'local=1&':'';
  try{
   const p=await browser.newPage({viewport:{width:1290,height:790}}),errors=[];
   p.setDefaultTimeout(10000);p.on('pageerror',e=>errors.push(e.message));
-  const open=(left,right,id)=>p.goto(base+'?'+local+'left='+left+'&right='+right+'#U03.'+id);
+  const open=(left,right,id)=>p.goto(base+'?pilot=1&'+local+'left='+left+'&right='+right+'#U03.'+id);
   const el=s=>p.locator(s),set=(i,v)=>el('#view'+i).selectOption(v);
   const loaded=i=>p.waitForSelector('#paper'+i+' .lean-source');
   const unit=(i,id)=>el('#paper'+i+' [data-atom="U03.'+id+'"]').first();
@@ -108,11 +108,21 @@ const local=process.argv.includes('--local')?'local=1&':'';
   await set(1,'lean');await set(0,'expandedCnl');
   await u(1,'57').last().click();await mouseOff();
   assert.equal(await el('#paper0 .chosen[data-atom="U08.57"]').count(),1);
-  await u(0,'X24').hover();assert.equal(await el('#paper1 .active').count(),0);
+  // A wrapped inline span's bounding-box centre can be in the following atom.
+  const point=await u(0,'X24').evaluate(span=>{
+    span.scrollIntoView({block:'center'});
+    for(const r of span.getClientRects()){
+      const x=r.left+r.width/2,y=r.top+r.height/2;
+      if(r.width>2&&span.contains(document.elementFromPoint(x,y)))return {x,y};
+    }
+  });
+  assert(point);await p.mouse.move(point.x,point.y);
+  await p.waitForFunction(()=>proof.steps[hover]?.id==='X24');
+  assert.equal(await el('#paper1 .active').count(),0);
   await el('#atoms').uncheck();
   await u(1,'55').first().hover();assert.equal(await el('#paper0 .active').count(),4);
   await set(0,'lean');await set(1,'text');
-  await p.evaluate(()=>{location.hash='U10';});await p.waitForSelector('#paper0 .lean-empty');
+  await p.evaluate(()=>{location.hash='U01';});await p.waitForSelector('#paper0 .lean-empty');
   assert.match(await el('#paper0').innerText(),/No mapped Human Lean/);
   assert.equal(await el('#paper0 .lean-range').count(),0);
   await set(0,'text');assert(await el('#paper0 .unit').count());

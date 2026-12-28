@@ -143,6 +143,9 @@ function meta(){
     review.onclick=()=>reviewGoals(basis());
     wrap.append(button,review,note);
     const report=document.createElement('a');report.href='evaluation/index.html';report.textContent='Evaluation';wrap.append(report);
+    if(!privateMode&&Object.hasOwn(LeanPane.sources,x.id)){
+      const pilot=document.createElement('a');pilot.href='?pilot=1&left=cnl&right=lean#'+x.id+(x.id==='U08'?'.54':'.03');pilot.textContent='Earlier pilot';wrap.append(pilot);
+    }
     if(!offline&&globalThis.publishedEditions?.[x.id]){
       for(const [key,label] of [['base.cnl','CNL'],['expanded.cnl','Expanded CNL'],['base.lean','Lean'],['expanded.lean','Expanded Lean'],['base.goals.json','Goals'],['expanded.goals.json','Expanded goals']]){
         const a=document.createElement('a');a.textContent=label;a.href='evaluation/editions/'+x.id+'/'+key;a.target='_blank';wrap.append(a);
@@ -356,7 +359,7 @@ function switchView(i,key){
     history.replaceState(null,'','#'+entry.id+'.'+proof.steps[selected].id);
   }
   rememberView();
-  if(edition){
+  if(edition&&views.includes('lean')){
     leanReading=null;pane(0);pane(1);
   }else pane(i);
   highlight();scrollToAnchor(i,pos);
@@ -487,7 +490,7 @@ async function route(){
     const privateFile=!!localIndex[x.id]?.aligned&&!x.authorText&&!fallbackMode;
     const directory=privateFile?'.local/proofs/':fallbackMode&&x.archivedFallback?'fallbacks/':'proofs/';
     const data=await Promise.all([json(directory+x.id+'.json'),json('definitions/'+x.id+'.json')]);
-    if(!offline&&!fallbackMode&&data[0].kind==='source'&&!editions[x.id]&&globalThis.publishedEditions?.[x.id]&&
+    if(!params.has('pilot')&&!offline&&!fallbackMode&&data[0].kind==='source'&&!editions[x.id]&&globalThis.publishedEditions?.[x.id]&&
        (!Object.hasOwn(LeanPane.sources,x.id)||params.has('formal')||views.some((_,i)=>isTyped(i))||!views.includes('lean'))){
       editions[x.id]=await json('evaluation/editions/'+x.id+'/reader.json');
     }

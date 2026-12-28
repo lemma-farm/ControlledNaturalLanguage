@@ -8,7 +8,7 @@ const url=process.argv[2]||'http://127.0.0.1:4173/';
   p.setDefaultTimeout(45000);
   p.on('pageerror',error=>errors.push(error.message));
   const l=s=>p.locator(s);
-  await p.goto(url+'?check='+Date.now()+'#U03.06');
+  await p.goto(url+'?left=text&right=cnl&check='+Date.now()+'#U03.06');
   await l('[data-parse="06"]').click();
   assert.match(await l('#parse-status').innerText(),/Implies/);
   const input=l('#parse-input'),original=await input.inputValue();

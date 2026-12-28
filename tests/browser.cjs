@@ -5,7 +5,7 @@ try{
 const p=await browser.newPage({viewport:{width:1366,height:840}}),errors=[];
 p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])});
 p.setDefaultTimeout(45000);
-await p.goto(url+'?check='+Date.now()+'#U03');await p.waitForSelector('#paper0 .unit');
+await p.goto(url+'?left=text&right=cnl&check='+Date.now()+'#U03');await p.waitForSelector('#paper0 .unit');
 const loc=s=>p.locator(s),cnt=s=>loc(s).count(), go=async id=>{await p.evaluate(id=>location.hash=id,id);await p.waitForSelector('#paper0 [data-atom^="'+id+'."]')};
 assert.equal(await cnt('.item'),50);assert.equal(await cnt('.context,.active'),0);
 await loc('#search').fill('bezout');assert.equal(await cnt('.item'),1);await loc('#clear').click();
