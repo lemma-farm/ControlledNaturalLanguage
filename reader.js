@@ -2,13 +2,14 @@
 const $ = id => document.getElementById(id);
 const levels = {U:'Undergraduate', G:'Graduate', R:'Research'};
 const kinds = {source:'Source text', reconstruction:'Independent reconstruction', adaptation:'Adaptation', sketch:'Proof sketch'};
-const modes={...Alignment.modes,lean:{title:'Human Lean',field:'lean',expanded:true}};
+const modes={...Alignment.modes,typed:{title:'Executable CNL',field:'typed'},expandedTyped:{title:'Expanded executable CNL',field:'typed',expanded:true},lean:{title:'Human Lean',field:'lean',expanded:true}};
 let leanReading=null,editions={},edition=null;
 function basis(){
- const paired=views.find(v=>v!=='lean');
- return !paired||Alignment.modes[paired]?.expanded?'expanded':'base';
+ const paired=views.find(v=>modes[v]?.field==='typed')||views.find(v=>v!=='lean');
+ return !paired||modes[paired]?.expanded?'expanded':'base';
 }
 function typedReading(){return edition?.[basis()]}
+const isTyped=i=>modes[views[i]]?.field==='typed';
 const isLean=i=>views[i]==='lean';
 function permalink(atom){
   const u=new URL(location.href);
@@ -52,7 +53,7 @@ function ensureLean(){
   });
 }
 let transcriptions = [],localIndex={},sources={},localRecord=false;
-const offline=location.protocol==='file:'&&!!globalThis.localRecords;
+const offline=!!globalThis.localRecords&&(['127.0.0.1','localhost','[::1]'].includes(location.hostname)||location.protocol==='file:');
 const privateMode=offline||new URLSearchParams(location.search).has('local')&&['127.0.0.1','localhost','[::1]'].includes(location.hostname);
 const fallbackMode=new URLSearchParams(location.search).has('fallback');
 
@@ -135,13 +136,13 @@ function meta(){
     const wrap=document.createElement('div');wrap.className='lean-links';
     const button=document.createElement('button');button.type='button';button.className='edition-switch';
     button.textContent='Open typed CNL and Human Lean';
-    button.onclick=()=>{switchView(0,'cnl');switchView(1,'lean');};
+    button.onclick=()=>{switchView(0,'typed');switchView(1,'lean');};
     const note=document.createElement('span');note.textContent=' · '+edition.base.stage+' · manually annotated formulas';
     const review=document.createElement('button');review.type='button';review.className='edition-switch';review.id='review-goals';
     review.textContent='Goals & model notes'+(edition.base.gaps.length?' · '+edition.base.gaps.length+' caveats':'');
     review.onclick=()=>reviewGoals(basis());
     wrap.append(button,review,note);
-    const report=document.createElement('a');report.href='evaluation/';report.textContent='Evaluation';wrap.append(report);
+    const report=document.createElement('a');report.href='evaluation/index.html';report.textContent='Evaluation';wrap.append(report);
     if(!offline&&globalThis.publishedEditions?.[x.id]){
       for(const [key,label] of [['base.cnl','CNL'],['expanded.cnl','Expanded CNL'],['base.lean','Lean'],['expanded.lean','Expanded Lean'],['base.goals.json','Goals'],['expanded.goals.json','Expanded goals']]){
         const a=document.createElement('a');a.textContent=label;a.href='evaluation/editions/'+x.id+'/'+key;a.target='_blank';wrap.append(a);
@@ -179,7 +180,7 @@ function reviewGoals(key){
     for(const r of atoms){
       const jump=add(item,'button',entry.id+'.'+r.id+' ↗');
       jump.onclick=()=>{
-        dialog.close();switchView(0,key==='base'?'cnl':'expandedCnl');switchView(1,'lean');
+        dialog.close();switchView(0,key==='base'?'typed':'expandedTyped');switchView(1,'lean');
         const i=proof.byId.get(r.id).index;selectAtom(i);reveal(0,i);reveal(1,i);
       };
     }
@@ -189,12 +190,12 @@ function reviewGoals(key){
 }
 const expanded=i=>isLean(i)?(edition?basis()==='expanded':entry.id==='U03'):Boolean(modes[views[i]].expanded);
 const visibleSteps=()=>Alignment.project(proof,expanded(0)||expanded(1)?'expanded':'text');
-const corresponding=(i,k)=>isLean(i)?(edition&&basis()==='base'?Alignment.counterpart(proof,k,'cnl'):k):Alignment.counterpart(proof,k,views[i]);
+const corresponding=(i,k)=>isLean(i)?(edition&&basis()==='base'?Alignment.counterpart(proof,k,'cnl'):k):Alignment.counterpart(proof,k,isTyped(i)?(expanded(i)?'expandedCnl':'cnl'):views[i]);
 const units=i=>[...$('paper'+i).querySelectorAll('.unit')];
 function item(i,k){
   const paper=$('paper'+i);
-  if(isLean(i)&&edition)k=corresponding(i,k);
-  if(!isLean(i))return paper.querySelector('[data-i="'+corresponding(i,k)+'"]');
+  if((isLean(i)||isTyped(i))&&edition)k=corresponding(i,k);
+  if(!isLean(i)&&!isTyped(i))return paper.querySelector('[data-i="'+corresponding(i,k)+'"]');
   // A branch guard can occur both in the theorem and at the branch itself.
   // Prefer a clause's own command to a shared occurrence in the declaration.
   return paper.querySelector('[data-indices="'+k+'"]')||
@@ -205,9 +206,9 @@ function pane(i){
   const mode=modes[views[i]], key=mode.field;
   if(isLean(i))ensureLean();
   const stats=mode.field==='cnl'?ParsePanel.stats(views[i]):null;
-  const label=edition&&views.includes('lean')&&key==='cnl'?'Editorial + typed CNL':isLean(i)?(leanReading.status==='ready'?leanReading.label:leanReading.status==='loading'?'Checking alignment…':'No aligned code'):stats?stats.drafts?stats.drafts+' drafts / '+stats.total:stats.total+' parsed · '+stats.holes+' with holes':localRecord?'Local author text':kinds[proof.kind];
-  const options=Object.entries(modes).map(([k,m])=>
-    '<option value="'+k+'" '+(k===views[i]?'selected':'')+'>'+m.title+(m.field==='cnl'&&ParsePanel.stats(k).drafts?' · draft':'')+'</option>').join('');
+  const label=isTyped(i)?'Complete input':isLean(i)?(leanReading.status==='ready'?leanReading.label:leanReading.status==='loading'?'Checking alignment…':'No aligned code'):stats?stats.drafts?stats.drafts+' drafts / '+stats.total:stats.total+' parsed · '+stats.holes+' with holes':localRecord?'Local author text':kinds[proof.kind];
+  const options=Object.entries(modes).filter(([,m])=>edition||m.field!=='typed').map(([k,m])=>
+    '<option value="'+k+'" '+(k===views[i]?'selected':'')+'>'+(m.field==='cnl'?(m.expanded?'Expanded editorial English':'Editorial English'):m.title)+(m.field==='cnl'&&ParsePanel.stats(k).drafts?' · draft':'')+'</option>').join('');
   const side=i?'Right':'Left';
   const note=mode.expanded&&!isLean(i)?'<span class="legend">+'+proof.insertions.length+' insertions</span>':'';
   $('pane'+i).innerHTML='<div class="panehead"><select aria-label="'+side+' representation" id="view'+i+'">'+options+'</select><small>'+label+note+'</small></div><div class="paper" tabindex="0" id="paper'+i+'" aria-label="'+side+' proof"></div>';
@@ -224,7 +225,8 @@ function pane(i){
         wrap.append(bar,jump);paper.before(wrap);
       }else paper.before(bar);
     }
-  }else renderProse();
+  }else if(isTyped(i))ExecutablePane.render(paper,i,proof,entry.id,edition[mode.expanded?'expanded':'base']);
+  else renderProse();
   function renderProse(){
   function unit(s){
     const syntax=ParsePanel.result(s,views[i]);
@@ -240,10 +242,6 @@ function pane(i){
     if(s.sourceHeading)text='<b class="source-heading">'+escapeHTML(s.sourceHeading)+'</b> '+text;
     if(s.figure&&/^figures\/[A-Za-z0-9._-]+\.png$/.test(s.figure))
       text='<img class="illustration" src="'+(localRecord?'.local/':'')+s.figure+'" alt="'+escapeHTML(s.alt||'Source figure')+'">'+text;
-    if(key==='cnl'&&views.includes('lean')&&edition){
-      const formal=typedReading().rows.find(r=>r.id===s.id);
-      if(formal?.formal.length)text+='<span class="typed-cnl">'+formal.formal.map(c=>escapeHTML(c)).join('<br>')+'</span>';
-    }
     return '<span class="unit'+kind+'"'+draft+' data-i="'+s.index+'" data-op="'+escapeHTML(s.op)+'" data-atom="'+entry.id+'.'+s.id+'" data-sentence="'+(s.sentence||s.id)+'"'+extra+'>'+text+'</span>';
   }
   const paragraphs=rows=>rows.map((s,n)=>(n?s.breakBefore?'</p><p>':' ':'')+unit(s)).join('');
@@ -291,7 +289,7 @@ function anchors(i,all=false){
   const rows=[{j:-1,y:0}];
   // Mapped code can repeat a clause or emit an insertion before its parent.
   // Traverse document order and use a single monotone knot per shared address.
-  if(views.includes('lean')&&leanReading?.status==='ready'){
+  if((views.includes('lean')&&leanReading?.status==='ready')||views.some((_,n)=>isTyped(n))){
     const elements=new Map();
     for(const el of units(i)){
       for(const token of (el.dataset.indices||el.dataset.i).split(' ')){
@@ -301,7 +299,7 @@ function anchors(i,all=false){
     }
     for(const step of proof.steps){
       const el=elements.get(step.index);
-      if(!el||(!all&&(!leanReading.byId.get(step.id)?.ranges.length||
+      if(!el||(!all&&(views.includes('lean')&&!leanReading?.byId?.get(step.id)?.ranges.length||
           step.after&&!(expanded(0)&&expanded(1)))))continue;
       const y=el.getBoundingClientRect().top-top+p.scrollTop-p.clientHeight*.18;
       rows.push({j:step.index,y:Math.min(ymax(p),Math.max(rows.at(-1).y,y))});
@@ -380,7 +378,7 @@ function highlight(){
       key.title=key.textContent;
     }
     for(const el of units(i)){
-      if(isLean(i)){
+      if(isLean(i)||isTyped(i)){
         const owners=el.dataset.indices.split(' ').map(j=>proof.steps[Number(j)]);
         const atomic=mark||!!s?.after||!!match?.id.startsWith('T');
         const direct=owners.some(o=>o.index===target);
@@ -490,11 +488,15 @@ async function route(){
     const directory=privateFile?'.local/proofs/':fallbackMode&&x.archivedFallback?'fallbacks/':'proofs/';
     const data=await Promise.all([json(directory+x.id+'.json'),json('definitions/'+x.id+'.json')]);
     if(!offline&&!fallbackMode&&data[0].kind==='source'&&!editions[x.id]&&globalThis.publishedEditions?.[x.id]&&
-       (!Object.hasOwn(LeanPane.sources,x.id)||params.has('formal'))){
+       (!Object.hasOwn(LeanPane.sources,x.id)||params.has('formal')||views.some((_,i)=>isTyped(i))||!views.includes('lean'))){
       editions[x.id]=await json('evaluation/editions/'+x.id+'/reader.json');
     }
     if(current!==request)return;
     edition=(!fallbackMode&&data[0].kind==='source')?editions[x.id]:null;
+    for(const i of [0,1]){
+      if(!edition&&isTyped(i))views[i]=modes[views[i]].expanded?'expandedCnl':'cnl';
+      else if(edition&&i===1&&!params.has('right')&&!entry&&views[i]==='cnl')views[i]='typed';
+    }
     entry=x;localRecord=privateFile;leanReading=null;proof=Alignment.prepare(data[0]);defs=data[1];hover=selected=-1;
     ParsePanel.load(proof,defs,vocab);
     meta();list();dictionary();
@@ -506,8 +508,8 @@ async function route(){
   if(k>=0){
     toggle(false);
     if(proof.steps[k].after&&!expanded(0)&&!expanded(1)){
-      if(!isLean(0))views[0]='expanded';
-      if(!isLean(1))views[1]='expandedCnl';
+      if(!isLean(0))views[0]=isTyped(0)?'expandedTyped':'expanded';
+      if(!isLean(1))views[1]=isTyped(1)?'expandedTyped':'expandedCnl';
       pane(0);pane(1);
     }
     selectAtom(k);document.fonts.ready.then(()=>{if(current===request){reveal(0,k);reveal(1,k)}});}
@@ -518,7 +520,7 @@ async function start(){
   [catalog,vocab,sources]=await Promise.all([json('catalog.json'),json('vocabulary.json'),json('sources.json')]);
   if(privateMode){
     localIndex=await json('.local/index.json');
-    if(offline)editions=globalThis.formalEditions||{};
+    if(globalThis.formalEditions)editions=globalThis.formalEditions;
     else if(params.has('formal'))editions=await json('.local/editions.json');
   }
   transcriptions=catalog.filter(x=>fallbackMode?x.authorText&&!x.archivedFallback:x.authorText||localIndex[x.id]?.aligned).map(x=>x.id);
@@ -538,7 +540,7 @@ async function start(){
   });
   $('prev').onclick=()=>advance(-1);$('next').onclick=()=>advance(1);
   document.onkeydown=e=>{
-    if($('parser-dialog').open||$('info').open||$('workspace').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.altKey||e.ctrlKey)return;
+    if($('goal-review').open||$('parser-dialog').open||$('info').open||$('workspace').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.altKey||e.ctrlKey)return;
     if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();advance(e.key==='ArrowRight'?1:-1);}
     if(e.key==='Escape'){showAtoms(false);if(innerWidth<=1000)document.body.classList.remove('compact');}
   };

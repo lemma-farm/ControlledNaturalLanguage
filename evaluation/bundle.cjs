@@ -13,7 +13,7 @@ const output=[
  'const language=(()=>{const module={exports:{}};',
  "const require=name=>{if(name==='./map.cjs')return compiler;throw Error(name)};",
  read('language.cjs').split('if(require.main===module)')[0],'return module.exports})();',
- 'return {compiler,language,example:'+JSON.stringify(draft)+'}})();',''
+ 'return {compiler,language,example:'+JSON.stringify(draft)+'}})();',read('typeset.js').trimEnd(),''
 ].join('\n');
 const ctx={};vm.runInNewContext(output,ctx);
 const {compiler,language}=ctx.CNLCompiler;

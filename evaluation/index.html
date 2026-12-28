@@ -13,6 +13,9 @@
 <p>Automatic generation uses existing controlled English. A second track adds manually authored terms and binders in a standalone controlled file. A successful build on that track measures the compiler and those annotations together.</p>
 <div id="results"></div>
 <p><small>An open draft may report only unsolved goals. Each companion build registers the remaining goals, checks their contexts against the draft and creates no theorem from the gaps. A proof counts as closed only if the original declaration also succeeds with no obligations.</small></p></section>
+<section><h2>Read the compiler input</h2>
+<p>Select <b>Executable CNL</b> or <b>Expanded executable CNL</b> opposite Human Lean. Both views include the full context and every binder. <b>Recompile</b> runs the parser and emitter on the actual displayed text and checks the resulting bytes. <b>Save .cnl</b> exports it. <b>Typeset</b> uses the same parsed sentences to format unambiguous expressions. More complex expressions retain their original notation. <b>Editorial English</b> preserves the earlier prose.</p>
+<p>Try <a href="../?formal=1&amp;left=typed&amp;right=lean#U06.T01">a tiling argument</a>, <a href="../?formal=1&amp;left=expandedTyped&amp;right=lean#R09.T01">a coding argument for sunflowers</a> or <a href="../?formal=1&amp;left=typed&amp;right=lean#U03.03">a conditional branch in the intermediate value theorem</a>.</p></section>
 <section><h2>Why an open goal matters</h2>
 <p>R07 illustrates the distinction between compiling a statement and proving it. Over the field of seven elements, take the surjective linear map (x, y, z) ↦ (x, y + z) and the sets {0}, {0, 1, 2, 3, 4}, {0, 1, 2, 3, 4}. The global size condition holds. The kernel support is the last two coordinates. The claimed lower bound is 25 − 16 = 9, but all 25 inputs produce only 7 distinct outputs. The expansion records the counterexample. <a href="check-counterexample.cjs">Verify by enumeration</a>.</p></section>
 <section><h2>The executable map</h2><p><a href="translate.html">Edit a controlled argument and inspect the generated Lean</a> · <a href="translate.html#guide">See all mapping rules</a></p>
@@ -30,6 +33,11 @@ const box=document.querySelector('#results');
 for(const f of data){
 const h=document.createElement('h3');h.textContent=f.label+' · '+f.count+' proofs';box.append(h);
 const p=document.createElement('p');p.textContent=f.summary;box.append(p);
+if(f.forward){
+ const n=f.forward,x=document.createElement('p');x.className='forward';
+ x.textContent=n.readings+' readings regenerated the checked Lean from both the displayed and downloaded CNL, in both pane orders. '+n.directRows+' rows map directly, '+n.continuations+' share another row’s command, and '+n.titles+' titles are metadata. '+n.nonEmittingNodes+' scope endings change indentation without emitting a line.';
+ box.append(x);
+}
 if(f.first){
  const detail=document.createElement('details'),caption=document.createElement('summary');caption.textContent='First typed test before any repairs';detail.append(caption);
  const t=document.createElement('table');
@@ -43,7 +51,7 @@ table.innerHTML='<thead><tr><th>Proof</th><th>Base goals</th><th>Expanded goals<
 for(const row of f.rows){
  const tr=table.insertRow(),id=tr.insertCell();
  if(row.public||local&&row.base!=null&&row.expanded!=null){
-  const a=document.createElement('a');a.href=(local?'../Local-reader.html':'../')+'?formal=1&left=cnl&right=lean#'+row.id+'.T01';a.textContent=row.id+' ↗';id.append(a);
+  const a=document.createElement('a');a.href=(local?'../Local-reader.html':'../')+'?formal=1&left=typed&right=lean#'+row.id+'.T01';a.textContent=row.id+' ↗';id.append(a);
  }else id.textContent=row.id;
  for(const n of [row.base,row.expanded])tr.insertCell().textContent=n??'Pending';
  const source=tr.insertCell();

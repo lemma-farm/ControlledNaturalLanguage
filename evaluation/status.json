@@ -13,10 +13,36 @@
         "results/development-inputs.json"
       ],
       [
+        "Displayed and downloaded input audit",
+        "results/development-display.json"
+      ],
+      [
         "Lean evidence",
         "results/development.json"
       ]
     ],
+    "forward": {
+      "documents": 17,
+      "readings": 34,
+      "panePairs": 68,
+      "downloads": 68,
+      "recompilations": 136,
+      "syntaxNodes": 4555,
+      "preludeNodes": 974,
+      "bodyNodes": 3581,
+      "emittingNodes": 4457,
+      "nonEmittingNodes": 98,
+      "endNodes": 98,
+      "emittedRanges": 4457,
+      "whenNodes": 0,
+      "hintNodes": 248,
+      "framingLines": 136,
+      "contextLines": 382,
+      "rows": 3161,
+      "titles": 2,
+      "continuations": 190,
+      "directRows": 2969
+    },
     "rows": [
       {
         "id": "U05",
@@ -127,10 +153,36 @@
         "results/validation-inputs.json"
       ],
       [
+        "Displayed and downloaded input audit",
+        "results/validation-display.json"
+      ],
+      [
         "Lean evidence",
         "results/validation.json"
       ]
     ],
+    "forward": {
+      "documents": 17,
+      "readings": 34,
+      "panePairs": 68,
+      "downloads": 68,
+      "recompilations": 136,
+      "syntaxNodes": 5879,
+      "preludeNodes": 938,
+      "bodyNodes": 4941,
+      "emittingNodes": 5581,
+      "nonEmittingNodes": 298,
+      "endNodes": 298,
+      "emittedRanges": 5587,
+      "whenNodes": 6,
+      "hintNodes": 212,
+      "framingLines": 136,
+      "contextLines": 312,
+      "rows": 3589,
+      "titles": 2,
+      "continuations": 184,
+      "directRows": 3403
+    },
     "rows": [
       {
         "id": "U18",
@@ -225,7 +277,7 @@
   {
     "label": "Test",
     "count": 16,
-    "summary": "Before typed annotation, 0 of 32 readings generated code. 0 emitted every operation. 0 of 16 documents met that condition in both readings. On the first typed attempt, 9 of 16 scored pairs passed both checks (18 readings).",
+    "summary": "Before typed annotation, 0 of 32 readings generated code. 0 emitted every operation. 0 of 16 documents met that condition in both readings. On the first typed attempt, 9 of 16 scored pairs passed both checks (18 readings). After test remediation, 7 of 16 pairs have matching native and companion checks. The 16 checked readings have 1,183 open goals in total. 0 proofs closed.",
     "files": [
       [
         "Original readings",
@@ -236,8 +288,16 @@
         "freeze-test.json"
       ],
       [
+        "Typed input hashes",
+        "results/test-repaired-inputs.json"
+      ],
+      [
         "First typed test",
         "results/test-first.json"
+      ],
+      [
+        "Lean evidence",
+        "results/test-repaired.json"
       ]
     ],
     "first": [
@@ -352,6 +412,72 @@
           "Elaboration failed",
           "Elaboration failed"
         ]
+      }
+    ],
+    "rows": [
+      {
+        "id": "U08"
+      },
+      {
+        "id": "U11"
+      },
+      {
+        "id": "U14",
+        "base": 73
+      },
+      {
+        "id": "U16"
+      },
+      {
+        "id": "U02",
+        "base": 31,
+        "expanded": 40
+      },
+      {
+        "id": "U12"
+      },
+      {
+        "id": "G13",
+        "base": 124,
+        "expanded": 144
+      },
+      {
+        "id": "G15"
+      },
+      {
+        "id": "G03",
+        "base": 21,
+        "expanded": 32
+      },
+      {
+        "id": "G06",
+        "base": 36,
+        "expanded": 51
+      },
+      {
+        "id": "G11",
+        "expanded": 123
+      },
+      {
+        "id": "R11"
+      },
+      {
+        "id": "R03",
+        "base": 40,
+        "expanded": 53
+      },
+      {
+        "id": "R10"
+      },
+      {
+        "id": "R05",
+        "base": 34,
+        "expanded": 45
+      },
+      {
+        "id": "R14",
+        "base": 162,
+        "expanded": 174
       }
     ]
   }

@@ -67,3 +67,13 @@ dialog{max-width:min(580px,94vw);padding:28px;border:none;border-radius:12px;bac
 .goal-item{border-top:1px solid var(--rule);padding:12px 0}
 .goal-item small{margin-right:12px;color:var(--pine)}.goal-item code{display:block;white-space:pre-wrap;margin:8px 0;font:14px/1.5 ui-monospace,Menlo,monospace}
 .study-nav{font:600 12px/1.35 system-ui}.study-nav a{color:var(--pine);text-underline-offset:2px}
+.cnl-paper{padding:0;background:#fcfbf6}.cnl-source{font:13px/1.75 ui-monospace,Menlo,monospace;margin:0;padding:16px 21px 5vh;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:normal;color:#324d4a}
+.cnl-source code{font:inherit}.cnl-range{color:var(--ink)}.cnl-range.addition{color:#14745a}
+.cnl-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;padding:6px 12px;border-bottom:1px solid var(--rule);background:#f0f5f2}
+.cnl-actions button{font:600 12px system-ui;color:var(--pine);padding:4px 7px;background:#fff;border:1px solid var(--rule)}
+.cnl-actions small{color:#325e55;font:11px/1.3 system-ui}.cnl-actions button:hover{background:#dcece6}
+.math-cnl{padding:16px 21px 5vh;font:17px/1.65 var(--serif);overflow-wrap:anywhere}
+.math-cnl-line{display:block;margin:0 0 11px}.math-cnl-line[data-kind=Frame]{font:600 13px/1.55 system-ui;color:#52716c;margin:8px 0}
+.math-cnl-term .katex{font-size:1.04em}.math-cnl-term{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+.math-cnl-code{font:14px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.math-cnl-connective{color:#18584e;font-weight:600}.math-cnl-line.addition{border-left:2px solid #60998b;padding-left:9px}

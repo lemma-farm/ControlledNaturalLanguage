@@ -18,6 +18,12 @@ for(const [i,group] of groups.entries()){
  status.files.push(['Original readings','results/'+group+'-original.json']);
  if(fs.existsSync(file('evaluation','freeze-'+group+'.json')))status.files.push(['Frozen code','freeze-'+group+'.json']);
  if(fs.existsSync(file('evaluation','results',stage+'-inputs.json')))status.files.push(['Typed input hashes','results/'+stage+'-inputs.json']);
+ const audit=file('evaluation','results',stage+'-display.json');
+ if(fs.existsSync(audit)){
+  const a=read(audit);
+  status.files.push(['Displayed and downloaded input audit','results/'+stage+'-display.json']);
+  status.forward=a.totals;
+ }
  if(group==='test'){
   const first=file('evaluation','results','test-first.json');
   if(fs.existsSync(first)){

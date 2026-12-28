@@ -1,0 +1,704 @@
+{
+  "stage": "test-repaired",
+  "version": "1.1.0-validation",
+  "documents": {
+    "U08": {
+      "annotation": "df2ba9a661351ed292ec4211e362afddb3ebaf940c178e803f514e5f6300e7f1",
+      "base": {
+        "rows": 81,
+        "typed": "3f0ffc46be829c09e43e0400f679cd07b790c3e406cc314ab8cd7a2bdb337ea3",
+        "lean": "f9eb65e1377146a9bee3df522a1787e92907fc7f07e7859fb33e28ed1db27f65",
+        "operations": {
+          "Fix": 3,
+          "Assume": 5,
+          "Define": 11,
+          "Choose": 4,
+          "Show": 1,
+          "Claim": 6,
+          "Introduce": 5,
+          "Have": 47,
+          "End": 7,
+          "Explain": 4,
+          "Suffices": 1,
+          "When": 1,
+          "Conclude": 2
+        },
+        "shared": 6,
+        "unmapped": 0,
+        "modelNotes": 1
+      },
+      "expanded": {
+        "rows": 111,
+        "typed": "7f249cbe9d056dcdb9658592330148118de0d80b998f650c706c3830b54b8b33",
+        "lean": "fa0b732f2dc0b3413b95c9557cc60c5e057615925b4c47fa2497f339fcbac4c6",
+        "operations": {
+          "Fix": 3,
+          "Assume": 5,
+          "Define": 11,
+          "Choose": 4,
+          "Show": 1,
+          "Claim": 6,
+          "Introduce": 5,
+          "Have": 77,
+          "End": 7,
+          "Explain": 4,
+          "Suffices": 1,
+          "When": 1,
+          "Conclude": 2
+        },
+        "shared": 6,
+        "unmapped": 0,
+        "modelNotes": 1
+      }
+    },
+    "U11": {
+      "annotation": "cdf6696477ecaa958450232c14fe88774b7d00697a822cf017d76adc1c435525",
+      "base": {
+        "rows": 104,
+        "typed": "ed28349d70d157243f13e4db5e5b1faa8b1a327d956ff3db23ba07584ac28446",
+        "lean": "5bb8ef76971a016ecf7a07442cb9a95c12bcec2b9c07c12c0f73012b364345d7",
+        "operations": {
+          "Define": 18,
+          "Have": 59,
+          "Explain": 17,
+          "Choose": 6,
+          "Claim": 5,
+          "Introduce": 4,
+          "Conclude": 6,
+          "End": 5,
+          "Show": 1
+        },
+        "shared": 11,
+        "unmapped": 0,
+        "modelNotes": 0
+      },
+      "expanded": {
+        "rows": 119,
+        "typed": "a4346d0f42e3d9433283d2d0bd6ccf772c4e7cd3440147266b5a7404681b7b2a",
+        "lean": "cdf927af532abcb41f47661be7edc0bd33f351dc4024c81d41d74383ccbbc3c3",
+        "operations": {
+          "Define": 19,
+          "Have": 73,
+          "Explain": 17,
+          "Choose": 7,
+          "Claim": 5,
+          "Introduce": 4,
+          "Conclude": 6,
+          "End": 5,
+          "Show": 1
+        },
+        "shared": 11,
+        "unmapped": 0,
+        "modelNotes": 0
+      }
+    },
+    "U14": {
+      "annotation": "41e16023fb754c6eb689a63da6b5312b624f9ddc3f0184967c77d07b05001f79",
+      "base": {
+        "rows": 87,
+        "typed": "09ae8228cf3f4bcba29bcb0121921f2de4ca276c09c3e449c424abfd23e7af9b",
+        "lean": "faff833fcc0958b5c358bc54b68a3c08347ec3be76775320316ad0a7c8b9f24e",
+        "operations": {
+          "Fix": 2,
+          "Assume": 4,
+          "Define": 19,
+          "Have": 59,
+          "Claim": 10,
+          "Introduce": 9,
+          "Conclude": 11,
+          "End": 10,
+          "Explain": 4,
+          "Show": 1,
+          "Choose": 3
+        },
+        "shared": 6,
+        "unmapped": 0,
+        "modelNotes": 0
+      },
+      "expanded": {
+        "rows": 103,
+        "typed": "e63c3e2baf27948a0167dfbd4962841049527d3279549c4c2d92103b69be5e41",
+        "lean": "9afc4757969dfebbb06ef5affb525dd7507be555606835300f03acc510719d48",
+        "operations": {
+          "Fix": 2,
+          "Assume": 4,
+          "Define": 19,
+          "Have": 75,
+          "Claim": 10,
+          "Introduce": 9,
+          "Conclude": 11,
+          "End": 10,
+          "Explain": 4,
+          "Show": 1,
+          "Choose": 3
+        },
+        "shared": 6,
+        "unmapped": 0,
+        "modelNotes": 0
+      }
+    },
+    "U16": {
+      "annotation": "e7e39562ddcd5cc6b022457c393cd8d2b5240c68b10628391138e81f4124b62d",
+      "base": {
+        "rows": 141,
+        "typed": "c53cc07945595f8ef3066ef0fef7452a32212ec8d7977eb07333375086340b24",
+        "lean": "b89b7de20537eb14675a656234b127c2421401f7782c88a28da86abaf811ac50",
+        "operations": {
+          "Explain": 25,
+          "Claim": 7,
+          "Introduce": 6,
+          "Have": 103,
+          "Define": 7,
+          "Choose": 3,
+          "Conclude": 7,
+          "End": 7,
+          "Show": 1
+        },
+        "shared": 4,
+        "unmapped": 0,
+        "modelNotes": 0
+      },
+      "expanded": {
+        "rows": 162,
+        "typed": "dc44b2115bff2fca81ab45393cac60596667b5f954a1bc0f429509764a946b19",
+        "lean": "3e28e617f0dadcfddf52fc4c4693f173e24bbdf4a8dcbe8b63ff486a81e8383d",
+        "operations": {
+          "Explain": 25,
+          "Claim": 7,
+          "Introduce": 6,
+          "Have": 124,
+          "Define": 7,
+          "Choose": 3,
+          "Conclude": 7,
+          "End": 7,
+          "Show": 1
+        },
+        "shared": 4,
+        "unmapped": 0,
+        "modelNotes": 0
+      }
+    },
+    "U02": {
+      "annotation": "2ad7136f2d288d83a8df2ce13b399a6ae4357eb04b6d895488ca3a391c9e8ca3",
+      "base": {
+        "rows": 37,
+        "typed": "89e86a15b4784393755e7ffbc28067ec8b454c7d28474352f393a5ad3e674e39",
+        "lean": "f0cb65e8acee5c3add74331b29945600552a656f132b3a6652270f6e64c6c54e",
+        "operations": {
+          "Explain": 4,
+          "Have": 23,
+          "Define": 3,
+          "Show": 1,
+          "Introduce": 1,
+          "Choose": 5,
+          "Claim": 2,
+          "Conclude": 2,
+          "End": 2
+        },
+        "shared": 1,
+        "unmapped": 0,
+        "modelNotes": 0
+      },
+      "expanded": {
+        "rows": 46,
+        "typed": "9d43bae74911208225a3db57b8022609e73e7a6d5cc2f23bc7e1bacfaad4b0dc",
+        "lean": "17d5b411a1ef8f1e553988b26230cedbdd36b13fd2a95f1bbc027e453f74d9a0",
+        "operations": {
+          "Explain": 4,
+          "Have": 32,
+          "Define": 5,
+          "Show": 1,
+          "Introduce": 1,
+          "Choose": 5,
+          "Claim": 2,
+          "Conclude": 2,
+          "End": 2
+        },
+        "shared": 1,
+        "unmapped": 0,
+        "modelNotes": 0
+      }
+    },
+    "U12": {
+      "annotation": "f36d9eeffa1fc46b0081566c268b7e464e4fb86d5fd0eaed9777a58286b15a07",
+      "base": {
+        "rows": 135,
+        "typed": "1a4c7ad84ff0dbac7412933115e1409e9520714b8c78fd45bb6ab702eff520c8",
+        "lean": "289ed4479feeb385a5369fa341f091a0886c6f270b8e21882fae77bb57edea33",
+        "operations": {
+          "Explain": 19,
+          "Have": 74,
+          "Define": 10,
+          "Choose": 13,
+          "Fix": 2,
+          "Assume": 1,
+          "Claim": 18,
+          "Introduce": 21,
+          "Conclude": 19,
+          "End": 18,
+          "Show": 1
+        },
+        "shared": 7,
+        "unmapped": 0,
+        "modelNotes": 2
+      },
+      "expanded": {
+        "rows": 158,
+        "typed": "71a7764fba5ceac304430a6607240e82735b110e5f6a9b3dae0e18bc688e30e6",
+        "lean": "569b34ca6c6570efe58b17d600cc39386f548cb47746c2ad7d05406b46da14c3",
+        "operations": {
+          "Explain": 19,
+          "Have": 97,
+          "Define": 10,
+          "Choose": 13,
+          "Fix": 2,
+          "Assume": 1,
+          "Claim": 18,
+          "Introduce": 21,
+          "Conclude": 19,
+          "End": 18,
+          "Show": 1
+        },
+        "shared": 7,
+        "unmapped": 0,
+        "modelNotes": 2
+      }
+    },
+    "G13": {
+      "annotation": "764dcd3d330dc9a79931460e01a69f7e4621583c488456939aea46760d1e1864",
+      "base": {
+        "rows": 136,
+        "typed": "2db95a8f9f3055e33a0a664d203b970b9429800d581651abc1ab243b05846640",
+        "lean": "f438306eae42c9904b4b5ecc5d36fcfbd116dd24bcc3ab86543bd29c60e40330",
+        "operations": {
+          "Fix": 1,
+          "Assume": 1,
+          "Show": 1,
+          "Have": 100,
+          "Claim": 13,
+          "Introduce": 17,
+          "Conclude": 14,
+          "End": 13,
+          "Choose": 10,
+          "Explain": 1,
+          "Define": 11
+        },
+        "shared": 2,
+        "unmapped": 0,
+        "modelNotes": 3
+      },
+      "expanded": {
+        "rows": 156,
+        "typed": "5040f63c7a7117aac07ae09a04c70a5199548d7558338a4b2e9c7c17c270aea8",
+        "lean": "212cad36f3ce5b0efd26da89f7cd5a4f270aece0b3cfe4c7ed7a6c79248e3f06",
+        "operations": {
+          "Fix": 1,
+          "Assume": 1,
+          "Show": 1,
+          "Have": 120,
+          "Claim": 13,
+          "Introduce": 17,
+          "Conclude": 14,
+          "End": 13,
+          "Choose": 10,
+          "Explain": 1,
+          "Define": 11
+        },
+        "shared": 2,
+        "unmapped": 0,
+        "modelNotes": 3
+      }
+    },
+    "G15": {
+      "annotation": "36c0d061bec93f5e249f259f816f2192f410edc4a9d301bf2f0b5d8b0844b134",
+      "base": {
+        "rows": 186,
+        "typed": "699a1e190a6f4ba7196c8dd611889f5a5605844a543701285489e461390de2a1",
+        "lean": "db7ab9936433b22e8ea1d304be99256ee3502716827eb938c695d12d2ce1dd4c",
+        "operations": {
+          "Fix": 1,
+          "Show": 1,
+          "Claim": 18,
+          "Introduce": 17,
+          "Choose": 30,
+          "Have": 134,
+          "Conclude": 18,
+          "End": 18,
+          "Explain": 9,
+          "Define": 25
+        },
+        "shared": 18,
+        "unmapped": 0,
+        "modelNotes": 0
+      },
+      "expanded": {
+        "rows": 204,
+        "typed": "ee1960e8df616889b53af8b439d10a0f6fe02c7ad78cc05e7b68ec7225128cd3",
+        "lean": "70f9ef2440211e6ff7fa80b9f9e14aaed7f74aba2b4ed6ce73b2ef313472b5be",
+        "operations": {
+          "Fix": 1,
+          "Show": 1,
+          "Claim": 18,
+          "Introduce": 17,
+          "Choose": 31,
+          "Have": 151,
+          "Conclude": 18,
+          "End": 18,
+          "Explain": 9,
+          "Define": 26
+        },
+        "shared": 18,
+        "unmapped": 0,
+        "modelNotes": 0
+      }
+    },
+    "G03": {
+      "annotation": "766b10843d7638005175e3cb3f3ff63c31de26a523667266e097f14ef9c3c099",
+      "base": {
+        "rows": 27,
+        "typed": "b02c4ba356bbf8069decfc418323783a40e1037329526d5dd6a04a5b0692faec",
+        "lean": "338bdb102c485ffcd424f33b4f525915393e25324f576fdd997da0af0e824f19",
+        "operations": {
+          "Fix": 3,
+          "Assume": 3,
+          "Show": 1,
+          "Claim": 3,
+          "Introduce": 3,
+          "Have": 15,
+          "Define": 2,
+          "Conclude": 4,
+          "End": 3,
+          "Choose": 2
+        },
+        "shared": 2,
+        "unmapped": 0,
+        "modelNotes": 0
+      },
+      "expanded": {
+        "rows": 38,
+        "typed": "b2605823639b74a635e8cc6c508672136df3ab3aefc5a35ab1a9c5e2bc0699cf",
+        "lean": "6d089000d37ee66d26e23dd965c0b67272dcc950a25503af650705da584677df",
+        "operations": {
+          "Fix": 3,
+          "Assume": 3,
+          "Show": 1,
+          "Claim": 3,
+          "Introduce": 3,
+          "Have": 26,
+          "Define": 2,
+          "Conclude": 4,
+          "End": 3,
+          "Choose": 2
+        },
+        "shared": 2,
+        "unmapped": 0,
+        "modelNotes": 0
+      }
+    },
+    "G06": {
+      "annotation": "1260d25807c754e0adcb592dace8c30a0bfbeeba5b63a83319525ee8029307ac",
+      "base": {
+        "rows": 36,
+        "typed": "faa3eed89c19da664a2bf3f04f301b39dbefc9dca7147a742d2c8388fbde76ff",
+        "lean": "b88766a07396e85f57b1d330583d8e6a7392027032c27bbe2b4949c845a1d64c",
+        "operations": {
+          "Fix": 1,
+          "Assume": 1,
+          "Show": 1,
+          "Explain": 1,
+          "Have": 30,
+          "Define": 7,
+          "Claim": 3,
+          "Introduce": 3,
+          "Conclude": 4,
+          "End": 3,
+          "Choose": 2
+        },
+        "shared": 0,
+        "unmapped": 0,
+        "modelNotes": 0
+      },
+      "expanded": {
+        "rows": 51,
+        "typed": "4a36c68b7b7a19cc9fb1e0a8c4688f0e0b3fa74a42ba43db604abd22e280cbcd",
+        "lean": "ad66a27f1e33f8c00f1fc8abfba7fdd8dabae161e44d010778e49a8bef0e258a",
+        "operations": {
+          "Fix": 1,
+          "Assume": 1,
+          "Show": 1,
+          "Explain": 1,
+          "Have": 45,
+          "Define": 7,
+          "Claim": 3,
+          "Introduce": 3,
+          "Conclude": 4,
+          "End": 3,
+          "Choose": 2
+        },
+        "shared": 0,
+        "unmapped": 0,
+        "modelNotes": 0
+      }
+    },
+    "G11": {
+      "annotation": "024a4c74f2363ba8d3e2dbf6c699b3113684957d97a26c6f0dd271a5a402e066",
+      "base": {
+        "rows": 85,
+        "typed": "6985570f64a90ae552e93261a2cbcd4cebfbf20f565d2544fe717c0a97037001",
+        "lean": "e28e4d0aa44097edc21cb8d14354c6d3f248528693599d6b6d882dcabd85c321",
+        "operations": {
+          "Fix": 2,
+          "Assume": 3,
+          "Show": 1,
+          "Have": 77,
+          "Claim": 8,
+          "Introduce": 6,
+          "Define": 28,
+          "Choose": 7,
+          "Conclude": 8,
+          "End": 8,
+          "Explain": 1
+        },
+        "shared": 0,
+        "unmapped": 0,
+        "modelNotes": 3
+      },
+      "expanded": {
+        "rows": 113,
+        "typed": "986845279c10c4f5f6322ea47b0721ea43eea50e84e6e62ff00b8654c7ab9fec",
+        "lean": "bec89ef56651b970c1e6bc8c6b26e2e623e1c2bb98613e668bc4865cca755f00",
+        "operations": {
+          "Fix": 2,
+          "Assume": 3,
+          "Show": 1,
+          "Have": 107,
+          "Claim": 8,
+          "Introduce": 6,
+          "Define": 28,
+          "Choose": 7,
+          "Conclude": 8,
+          "End": 8,
+          "Explain": 1
+        },
+        "shared": 0,
+        "unmapped": 0,
+        "modelNotes": 3
+      }
+    },
+    "R11": {
+      "annotation": "0130d8500e83a4d06f212880bf5307ab670c8118f454bfeb5b45b5bd42ddb059",
+      "base": {
+        "rows": 104,
+        "typed": "5f8f5982c6fa20efb992a3e66afab5c1b6251bfa86ea0023440c3a87519c7d97",
+        "lean": "e184c20764b881239e7a391333c843bc62cfcb1934bd71eccb961fa25552fd65",
+        "operations": {
+          "Define": 25,
+          "Explain": 17,
+          "Have": 78,
+          "Claim": 8,
+          "Introduce": 9,
+          "Conclude": 9,
+          "End": 8,
+          "Fix": 1,
+          "Assume": 2,
+          "Show": 1
+        },
+        "shared": 0,
+        "unmapped": 0,
+        "modelNotes": 2
+      },
+      "expanded": {
+        "rows": 118,
+        "typed": "d168ed4adb261651607133e3ac1f9230dd820114182a4380e7962f7090eaa46a",
+        "lean": "456e4a77b228cc3712a7456b1e5f7dc1b700283d2be9d835f1928eb9f47034cd",
+        "operations": {
+          "Define": 25,
+          "Explain": 17,
+          "Have": 94,
+          "Claim": 8,
+          "Introduce": 9,
+          "Conclude": 9,
+          "End": 8,
+          "Fix": 1,
+          "Assume": 2,
+          "Show": 1
+        },
+        "shared": 0,
+        "unmapped": 0,
+        "modelNotes": 2
+      }
+    },
+    "R03": {
+      "annotation": "1b45df3ae68d6e752a119bb4c7eb59b161c7200785acc02a0a17ef6bf141167f",
+      "base": {
+        "rows": 43,
+        "typed": "1c6d4d7de00e5291c52e1a9b88540fbb626d7e212f782680642539652f9aba73",
+        "lean": "4afcef15a73a06c1b75d86ab9e48adddc94f4352d05ef8afa7f9ce433b475518",
+        "operations": {
+          "Show": 1,
+          "Claim": 4,
+          "Introduce": 4,
+          "Choose": 13,
+          "Define": 10,
+          "Have": 22,
+          "Conclude": 4,
+          "End": 4
+        },
+        "shared": 3,
+        "unmapped": 0,
+        "modelNotes": 1
+      },
+      "expanded": {
+        "rows": 56,
+        "typed": "0da3413eeba914fd937ba921002eeccfa4dfff3ef456b004fb127090c53b95f9",
+        "lean": "1f6064d7ecaf574921925a16e331d9ccf06e5ebd6f44713d0db71f3921d38764",
+        "operations": {
+          "Show": 1,
+          "Claim": 4,
+          "Introduce": 4,
+          "Choose": 13,
+          "Define": 10,
+          "Have": 35,
+          "Conclude": 4,
+          "End": 4
+        },
+        "shared": 3,
+        "unmapped": 0,
+        "modelNotes": 1
+      }
+    },
+    "R10": {
+      "annotation": "1d80ae4ea5a379e69140f3913f74429c39942ce221fde07191da45ee6556f02a",
+      "base": {
+        "rows": 100,
+        "typed": "2844ce040de55b201a8022e215ee96e19ef81d48317f79eafc6b2a82b978d5b2",
+        "lean": "4bbe5c9a2a5d90cc49a43c43afc054d250bdf79d6b6637612ee5f93ef60c3bfe",
+        "operations": {
+          "Define": 49,
+          "Have": 80,
+          "Show": 1,
+          "Claim": 15,
+          "Introduce": 17,
+          "Conclude": 16,
+          "End": 15,
+          "Choose": 7,
+          "Explain": 3
+        },
+        "shared": 0,
+        "unmapped": 0,
+        "modelNotes": 3
+      },
+      "expanded": {
+        "rows": 116,
+        "typed": "d3cf54b08dc12ae82bb58535894098ddc08be3f64eb9ff19849b712e5db8e5e8",
+        "lean": "e6c9069e4383c7f10bd35622e177dd37ee281aab9cb032e9560a56608287077d",
+        "operations": {
+          "Define": 49,
+          "Have": 99,
+          "Show": 1,
+          "Claim": 15,
+          "Introduce": 17,
+          "Conclude": 16,
+          "End": 15,
+          "Choose": 7,
+          "Explain": 3
+        },
+        "shared": 0,
+        "unmapped": 0,
+        "modelNotes": 3
+      }
+    },
+    "R05": {
+      "annotation": "9c4d67342da7b7638b36922315cb6c80922bd301b1e2fdd53f6ed12d619ee7df",
+      "base": {
+        "rows": 40,
+        "typed": "6e511cfd3dd0c870fdf542625ea0f952816b2d52a57ad08904bd6aa7239d65e3",
+        "lean": "6cd69e184208266a64fe605c2281362053b5daed9f24794859cbc7b3ebe92026",
+        "operations": {
+          "Fix": 1,
+          "Assume": 2,
+          "Have": 23,
+          "Explain": 1,
+          "Show": 1,
+          "Define": 7,
+          "Claim": 4,
+          "Introduce": 4,
+          "Choose": 6,
+          "Conclude": 4,
+          "End": 4
+        },
+        "shared": 3,
+        "unmapped": 0,
+        "modelNotes": 1
+      },
+      "expanded": {
+        "rows": 51,
+        "typed": "ef4dcc238a1108889b87574de599d7fa08f12ac2bf5acbc8480bbee58a0d63e7",
+        "lean": "e2cc628e04767c6e9b66bce8386da65eeb275eeb8a287e51d9638927207cbedc",
+        "operations": {
+          "Fix": 1,
+          "Assume": 2,
+          "Have": 34,
+          "Explain": 1,
+          "Show": 1,
+          "Define": 7,
+          "Claim": 4,
+          "Introduce": 4,
+          "Choose": 6,
+          "Conclude": 4,
+          "End": 4
+        },
+        "shared": 3,
+        "unmapped": 0,
+        "modelNotes": 1
+      }
+    },
+    "R14": {
+      "annotation": "f4b250db9bf019cd4c77455c1a5997265d24572da43a3f7fbc94d528897d99ea",
+      "base": {
+        "rows": 149,
+        "typed": "43ca7db75fdc7505d7ac5285b14f8dad2873f0ce7435e11031907731ce54ba8b",
+        "lean": "e0b61b5477389dee767e943279f771288b51a1646303f3c95cfe7b64a2c3dd1f",
+        "operations": {
+          "Fix": 1,
+          "Assume": 1,
+          "Show": 1,
+          "Explain": 18,
+          "Have": 120,
+          "Claim": 18,
+          "Introduce": 8,
+          "Define": 32,
+          "Conclude": 20,
+          "End": 19,
+          "When": 1,
+          "Choose": 22
+        },
+        "shared": 14,
+        "unmapped": 0,
+        "modelNotes": 3
+      },
+      "expanded": {
+        "rows": 161,
+        "typed": "8c0b0380a72e3d998960455fbbb11d7eff2452618f7fcb8be0ef1014314296ac",
+        "lean": "e6da00003beded3f327727ab2e81a4cbbc2322aca5b1c878118006ebb9be2ef7",
+        "operations": {
+          "Fix": 1,
+          "Assume": 1,
+          "Show": 1,
+          "Explain": 18,
+          "Have": 132,
+          "Claim": 18,
+          "Introduce": 8,
+          "Define": 32,
+          "Conclude": 20,
+          "End": 19,
+          "When": 1,
+          "Choose": 22
+        },
+        "shared": 14,
+        "unmapped": 0,
+        "modelNotes": 3
+      }
+    }
+  }
+}

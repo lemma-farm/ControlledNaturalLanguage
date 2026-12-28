@@ -13,9 +13,9 @@ assert(ids.length&&ids.every(id=>require('./split.json')[stage.replace(/-repaire
   const base=pathToFileURL(path.resolve(__dirname,'../Local-reader.html')).href;
   p.setDefaultTimeout(10000);
   for(const id of ids){
-   await p.goto(base+'?left=cnl&right=lean#'+id+'.T01');
+   await p.goto(base+'?left=typed&right=lean#'+id+'.T01');
    await p.waitForSelector('#paper1 .lean-source');
-   for(const [mode,key] of [['cnl','base'],['expandedCnl','expanded']]){
+   for(const [mode,key] of [['typed','base'],['expandedTyped','expanded']]){
     await p.locator('#view0').selectOption(mode);
     const expected=JSON.parse(fs.readFileSync(path.join(__dirname,'../.local/runs',stage,id,key+'.json')));
     assert.equal(await p.locator('#paper1 code').textContent(),expected.code);
@@ -23,13 +23,13 @@ assert(ids.length&&ids.every(id=>require('./split.json')[stage.replace(/-repaire
      const paper=document.querySelector('#paper1'),items=[...paper.querySelectorAll('.lean-range')];
      const seen=new Set(items.flatMap(e=>e.dataset.indices.split(' ').map(Number)));
      const missing=atoms.filter(k=>!seen.has(proof.byId.get(k).index));
-     return [missing,document.querySelectorAll('#paper0 .typed-cnl').length];
+     return [missing,document.querySelector('#paper0 .cnl-source code').textContent];
     },{id,atoms:expected.rows.filter(x=>!x.meta).map(x=>x.id)});
-    assert.deepEqual(counts,[[],expected.rows.filter(x=>!x.meta).length],id+' '+key);
+    assert.deepEqual(counts,[[],expected.document],id+' '+key);
     const item=expected.rows.find(row=>row.section==='body'&&!!row.after===(key==='expanded')&&row.ranges.length);
     if(item){
      const n=await p.evaluate(id=>proof.byId.get(id).index,item.id);
-     await p.locator('#paper0 [data-i="'+n+'"]').first().evaluate(e=>e.click());
+     await p.locator('#paper0 [data-indices~="'+n+'"]').first().evaluate(e=>e.click());
      assert(await p.locator('#paper1 .chosen[data-indices~="'+n+'"]').count());
      await p.locator('#paper1 [data-indices~="'+n+'"]').first().evaluate(e=>e.click());
      assert(await p.locator('#paper0 .chosen').count());
