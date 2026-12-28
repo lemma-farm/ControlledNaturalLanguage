@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Compact metric space",
+    "meaning": "A metric space $X$ is compact when every open cover has a finite subcover.",
+    "phrase": "{X} is a compact metric space."
+  },
+  {
+    "name": "Open cover",
+    "meaning": "An open cover of $X$ is a family of open subsets of $X$ whose union is $X$. A subcover is a subfamily still covering $X$.",
+    "phrase": "{U} is an open cover of {X}."
+  },
+  {
+    "name": "Continuous function space",
+    "meaning": "The space $C(X,\\mathbb R)$ consists of continuous functions from $X$ to the real numbers.",
+    "phrase": "{f} is a continuous real-valued function on {X}."
+  },
+  {
+    "name": "Real function algebra",
+    "meaning": "A real function algebra $A$ is a real vector subspace of $C(X,\\mathbb R)$ closed under pointwise multiplication. It need not contain the constant function $1$.",
+    "phrase": "{A} is a real algebra of continuous functions on {X}."
+  },
+  {
+    "name": "Separation of points",
+    "meaning": "An algebra $A$ separates points if for any distinct $x,y$ some $w\\in A$ satisfies $w(x)\\ne w(y)$.",
+    "phrase": "{A} separates points of {X}.",
+    "lean": "def separatesPoints {X Y : Type} (A : (X → Y) → Prop) : Prop := ∀ x y : X, x ≠ y → ∃ w, A w ∧ w x ≠ w y"
+  },
+  {
+    "name": "Collective nonvanishing",
+    "meaning": "The algebra $A$ vanishes nowhere collectively if for each $x$ there exists $u\\in A$ with $u(x)\\ne0$. The choice may depend on $x$.",
+    "phrase": "{A} vanishes nowhere collectively on {X}.",
+    "lean": "def noCommonZero {X Y : Type} [Zero Y] (A : (X → Y) → Prop) : Prop := ∀ x : X, ∃ u, A u ∧ u x ≠ 0"
+  },
+  {
+    "name": "Uniform norm",
+    "meaning": "The uniform norm of $f$ on nonempty compact $X$ is $\\|f\\|_\\infty=\\sup_{x\\in X}|f(x)|$.",
+    "phrase": "{r} is the uniform norm of {f}."
+  },
+  {
+    "name": "Uniform convergence",
+    "meaning": "A sequence $f_n$ converges uniformly to $f$ if for each $\\varepsilon>0$ there is an $N$ such that $\\|f_n-f\\|_\\infty<\\varepsilon$ for every $n\\ge N$.",
+    "phrase": "{seq} converges uniformly to {f} on {X}."
+  },
+  {
+    "name": "Uniform closure",
+    "meaning": "The uniform closure $\\overline A$ consists of the functions $f$ for which every $\\varepsilon>0$ admits a $g\\in A$ with $\\|g-f\\|_\\infty<\\varepsilon$.",
+    "phrase": "{B} is the uniform closure of {A}."
+  },
+  {
+    "name": "Uniform density",
+    "meaning": "The algebra $A$ is uniformly dense in $C(X,\\mathbb R)$ if its uniform closure equals all of $C(X,\\mathbb R)$.",
+    "phrase": "{A} is uniformly dense in {space}."
+  },
+  {
+    "name": "Zero constant term",
+    "meaning": "A polynomial $p$ has zero constant term if $p(0)=0$. This allows evaluation in an algebra without a multiplicative identity.",
+    "phrase": "{p} has zero constant term."
+  },
+  {
+    "name": "Pointwise maximum",
+    "meaning": "The function $\\max(u,v)$ takes the value $\\max(u(x),v(x))$ at each $x$.",
+    "phrase": "{h} is the pointwise maximum of {u} and {v}.",
+    "lean": "def pointwiseMax {X Y : Type} [Max Y] (u v : X → Y) (x : X) : Y := max (u x) (v x)"
+  },
+  {
+    "name": "Pointwise minimum",
+    "meaning": "The function $\\min(u,v)$ takes the value $\\min(u(x),v(x))$ at each $x$.",
+    "phrase": "{h} is the pointwise minimum of {u} and {v}.",
+    "lean": "def pointwiseMin {X Y : Type} [Min Y] (u v : X → Y) (x : X) : Y := min (u x) (v x)"
+  },
+  {
+    "name": "Lattice property",
+    "meaning": "A family of functions has the lattice property when the pointwise maximum and minimum of any two members belong to the family.",
+    "phrase": "{B} is closed under pointwise maxima and minima."
+  },
+  {
+    "name": "Two-point interpolation",
+    "meaning": "A function $h$ interpolates $f$ at $x,y$ if $h(x)=f(x)$ and $h(y)=f(y)$.",
+    "phrase": "{h} interpolates {f} at {x} and {y}.",
+    "lean": "def matchesAtTwo {X Y : Type} (h f : X → Y) (x y : X) : Prop := h x = f x ∧ h y = f y"
+  }
+]

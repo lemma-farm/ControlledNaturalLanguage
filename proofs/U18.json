@@ -1,0 +1,266 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of the real Stone–Weierstrass theorem. See Jiří Lebl, Basic Analysis II, v6.3, §11.7. The absolute-value approximation is proved here by a polynomial recurrence.",
+  "imports": [
+    "Compactness via finite subcovers",
+    "Uniform limits of continuous functions are continuous",
+    "Elementary properties of the supremum norm"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let $X$ be a compact metric space and $A\\subseteq C(X,\\mathbb R)$ a real algebra that separates points and vanishes nowhere collectively."
+    },
+    {
+      "id": "02",
+      "op": "Explain",
+      "text": "For each $x\\in X$ some member of $A$ is nonzero at $x$, but $A$ need not initially contain the constant function $1$."
+    },
+    {
+      "id": "03",
+      "op": "Case",
+      "text": "If $X$ is empty there is only one real-valued function, so density is immediate."
+    },
+    {
+      "id": "04",
+      "op": "Assume",
+      "text": "Henceforth $X\\ne\\varnothing$."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "Let $B$ be the closure of $A$ in the uniform norm."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "The continuity of addition, scalar multiplication and multiplication in that norm makes $B$ a closed real algebra."
+    },
+    {
+      "id": "07",
+      "op": "Explain",
+      "text": "We first obtain absolute values without using any constant function in the algebra."
+    },
+    {
+      "id": "08",
+      "op": "Define",
+      "text": "Set $p_0(t)=0$ and $p_{n+1}(t)=p_n(t)+(t^2-p_n(t)^2)/2$."
+    },
+    {
+      "id": "09",
+      "op": "Derive",
+      "text": "Each $p_n$ is a polynomial with zero constant term by induction."
+    },
+    {
+      "id": "10",
+      "op": "Fix",
+      "text": "For $|t|\\le 1$, put $s=|t|$."
+    },
+    {
+      "id": "11",
+      "op": "Rewrite",
+      "text": "The error factors as $$s-p_{n+1}(t)=(s-p_n(t))\\left(1-\\frac{s+p_n(t)}2\\right).$$"
+    },
+    {
+      "id": "12",
+      "op": "Derive",
+      "text": "Starting at $p_0=0$, the recurrence and factorization imply $0\\le p_n(t)\\le p_{n+1}(t)\\le s$ by induction."
+    },
+    {
+      "id": "13",
+      "op": "Derive",
+      "text": "Iterating the error bound yields $0\\le s-p_n(t)\\le s(1-s/2)^n$."
+    },
+    {
+      "id": "14",
+      "op": "Fix",
+      "text": "Choose any $0<\\delta<1$."
+    },
+    {
+      "id": "15",
+      "op": "Case",
+      "text": "For $s\\le\\delta$ the error is at most $\\delta$."
+    },
+    {
+      "id": "16",
+      "op": "Case",
+      "text": "For $s>\\delta$ the error is at most $(1-\\delta/2)^n$, eventually less than $\\delta$ independently of $s$."
+    },
+    {
+      "id": "17",
+      "op": "Conclude",
+      "text": "Thus $p_n(t)\\to |t|$ uniformly on $[-1,1]$."
+    },
+    {
+      "id": "18",
+      "op": "Fix",
+      "text": "Take any $h\\in B$."
+    },
+    {
+      "id": "19",
+      "op": "Define",
+      "text": "Set $M=1+\\|h\\|_\\infty$."
+    },
+    {
+      "id": "20",
+      "op": "Derive",
+      "text": "Each $M p_n(h/M)$ belongs to $B$ because only positive powers of $h$ occur."
+    },
+    {
+      "id": "21",
+      "op": "Conclude",
+      "text": "Closedness and uniform convergence give $|h|\\in B$."
+    },
+    {
+      "id": "22",
+      "op": "Derive",
+      "text": "For $u,v\\in B$, the identities $\\max(u,v)=(u+v+|u-v|)/2$ and $\\min(u,v)=(u+v-|u-v|)/2$ give closure under both lattice operations."
+    },
+    {
+      "id": "23",
+      "op": "Fix",
+      "text": "Now fix $f\\in C(X,\\mathbb R)$ and $\\varepsilon>0$."
+    },
+    {
+      "id": "24",
+      "op": "Fix",
+      "text": "Consider any two points $x,y\\in X$."
+    },
+    {
+      "id": "25",
+      "op": "Choose",
+      "text": "Choose $u\\in A$ with $u(x)\\ne 0$."
+    },
+    {
+      "id": "26",
+      "op": "Case",
+      "text": "If $x=y$, the function $h_{xx}=f(x)u/u(x)$ matches $f$ at that point."
+    },
+    {
+      "id": "27",
+      "op": "Assume",
+      "text": "For the remaining interpolation case assume $x\\ne y$."
+    },
+    {
+      "id": "28",
+      "op": "Choose",
+      "text": "Choose $v\\in A$ with $v(y)\\ne 0$."
+    },
+    {
+      "id": "29",
+      "op": "Choose",
+      "text": "By separation choose $w\\in A$ with $w(x)\\ne w(y)$."
+    },
+    {
+      "id": "30",
+      "op": "Define",
+      "text": "Put $p=(uw-w(y)u)/(u(x)(w(x)-w(y)))\\in A$."
+    },
+    {
+      "id": "31",
+      "op": "Derive",
+      "text": "Evaluating gives $p(x)=1$ and $p(y)=0$."
+    },
+    {
+      "id": "32",
+      "op": "Define",
+      "text": "Put $q=(vw-w(x)v)/(v(y)(w(y)-w(x)))\\in A$."
+    },
+    {
+      "id": "33",
+      "op": "Derive",
+      "text": "Evaluating gives $q(x)=0$ and $q(y)=1$."
+    },
+    {
+      "id": "34",
+      "op": "Define",
+      "text": "Set $h_{xy}=f(x)p+f(y)q\\in A$."
+    },
+    {
+      "id": "35",
+      "op": "Conclude",
+      "text": "In either case $h_{xy}$ agrees with $f$ at both specified points."
+    },
+    {
+      "id": "36",
+      "op": "Fix",
+      "text": "Hold $x$ fixed for the first compactness argument."
+    },
+    {
+      "id": "37",
+      "op": "Define",
+      "text": "For each $y$ put $U_y=\\{z:h_{xy}(z)>f(z)-\\varepsilon\\}$."
+    },
+    {
+      "id": "38",
+      "op": "Derive",
+      "text": "These sets are open by continuity and cover $X$ because $y\\in U_y$."
+    },
+    {
+      "id": "39",
+      "op": "Choose",
+      "text": "By compactness choose $y_1,\\ldots,y_m$ whose sets cover $X$."
+    },
+    {
+      "id": "40",
+      "op": "Define",
+      "text": "Set $g_x=\\max_{1\\le i\\le m}h_{xy_i}\\in B$."
+    },
+    {
+      "id": "41",
+      "op": "Derive",
+      "text": "At every $z$ one of the chosen functions exceeds $f(z)-\\varepsilon$, hence $g_x(z)>f(z)-\\varepsilon$."
+    },
+    {
+      "id": "42",
+      "op": "Derive",
+      "text": "At $x$ every chosen function agrees with $f$, so $g_x(x)=f(x)$."
+    },
+    {
+      "id": "43",
+      "op": "Define",
+      "text": "For the second compactness argument put $V_x=\\{z:g_x(z)<f(z)+\\varepsilon\\}$."
+    },
+    {
+      "id": "44",
+      "op": "Derive",
+      "text": "The $V_x$ form an open cover since each $g_x$ is continuous and $x\\in V_x$."
+    },
+    {
+      "id": "45",
+      "op": "Choose",
+      "text": "Choose a finite subcover indexed by $x_1,\\ldots,x_k$."
+    },
+    {
+      "id": "46",
+      "op": "Define",
+      "text": "Set $g=\\min_{1\\le j\\le k}g_{x_j}\\in B$."
+    },
+    {
+      "id": "47",
+      "op": "Derive",
+      "text": "Every term in this minimum exceeds $f-\\varepsilon$ everywhere, so $g>f-\\varepsilon$."
+    },
+    {
+      "id": "48",
+      "op": "Derive",
+      "text": "At every point the second cover supplies at least one term below $f+\\varepsilon$, so $g<f+\\varepsilon$."
+    },
+    {
+      "id": "49",
+      "op": "Conclude",
+      "text": "The continuous error attains its maximum on $X$, giving $\\|g-f\\|_\\infty<\\varepsilon$."
+    },
+    {
+      "id": "50",
+      "op": "Conclude",
+      "text": "As $\\varepsilon$ was arbitrary and $B$ is closed, $f\\in B$."
+    },
+    {
+      "id": "51",
+      "op": "Conclude",
+      "text": "Hence $\\overline A=C(X,\\mathbb R)$."
+    }
+  ]
+}

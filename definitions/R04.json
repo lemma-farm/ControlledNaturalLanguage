@@ -1,0 +1,61 @@
+[
+  {
+    "name": "Hypercube",
+    "meaning": "The graph $Q_n$ has all length-$n$ bit strings as vertices. Two strings are adjacent if exactly one coordinate differs.",
+    "phrase": "{u} and {v} are adjacent in the {n}-cube",
+    "lean": "def CubeAdjacent {n : Nat} (u v : Fin n → Bool) : Prop := ∃ i, u i ≠ v i ∧ ∀ j, u j ≠ v j → j = i"
+  },
+  {
+    "name": "Induced subgraph",
+    "meaning": "For $S\\subseteq V(G)$, the graph $G[S]$ has vertices $S$ and every edge of $G$ with both endpoints in $S$.",
+    "phrase": "{H} is the subgraph of {G} induced by {S}"
+  },
+  {
+    "name": "Degree",
+    "meaning": "The degree $\\deg_H(u)$ counts vertices $w$ adjacent to $u$ in the simple graph $H$.",
+    "phrase": "{u} has degree {d} in {H}"
+  },
+  {
+    "name": "Maximum degree",
+    "meaning": "For a nonempty finite graph $H$, $\\Delta(H)=\\max_{u\\in V(H)}\\deg_H(u)$.",
+    "phrase": "{d} is the maximum degree of {H}",
+    "lean": "def MaximumDegree {V : Type} (deg : V → Nat) (d : Nat) : Prop := (∃ u, deg u = d) ∧ ∀ u, deg u ≤ d"
+  },
+  {
+    "name": "Signed adjacency matrix",
+    "meaning": "A real symmetric matrix indexed by vertices is a signed adjacency matrix when each edge has entry $1$ or $-1$ and every other entry is zero.",
+    "phrase": "{A} is a signed adjacency matrix of {H}"
+  },
+  {
+    "name": "Symmetric matrix",
+    "meaning": "A matrix $A$ is symmetric if $A_{ij}=A_{ji}$ for all indices.",
+    "phrase": "{A} is symmetric",
+    "lean": "def SymmetricArray {ι K : Type} (A : ι → ι → K) : Prop := ∀ i j, A i j = A j i"
+  },
+  {
+    "name": "Principal submatrix",
+    "meaning": "The principal submatrix $A[S,S]$ is obtained by keeping exactly the rows and columns indexed by $S$.",
+    "phrase": "{B} is the principal submatrix of {A} on {S}"
+  },
+  {
+    "name": "Trace",
+    "meaning": "The trace of a square matrix is the diagonal sum $\\operatorname{tr}(A)=\\sum_i A_{ii}$.",
+    "phrase": "{t} is the trace of {A}"
+  },
+  {
+    "name": "Eigenpair",
+    "meaning": "A scalar $\\lambda$ and a nonzero vector $v$ form an eigenpair of $A$ if $Av=\\lambda v$.",
+    "phrase": "{v} is an eigenvector of {A} for {λ}"
+  },
+  {
+    "name": "Eigenvalue multiplicity",
+    "meaning": "The algebraic multiplicity of an eigenvalue is the number of times it occurs as a root of the characteristic polynomial.",
+    "phrase": "{λ} has multiplicity {m} in {A}"
+  },
+  {
+    "name": "Maximal coordinate",
+    "meaning": "An index $u$ is maximal in absolute value for $v$ if $|v_w|\\le |v_u|$ for every index $w$.",
+    "phrase": "{u} maximizes the absolute coordinates of {v}",
+    "lean": "def Maximizes {ι α : Type} [LE α] (score : ι → α) (u : ι) : Prop := ∀ w, score w ≤ score u"
+  }
+]

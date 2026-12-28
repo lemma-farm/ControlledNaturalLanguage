@@ -1,0 +1,211 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of Moshkovitz and Shapira, Theorem 2 and Lemma 2.4. The balanced-split lemmas and random rounding estimate are used as imported results.",
+  "imports": [
+    "Lemma 2.2, existence of balanced bipartitions of the child indices",
+    "Lemma 2.3, a diffuse distribution is split by at least one sixth of the bipartitions",
+    "Claim 2.1, simultaneous density approximation by independent edge sampling"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Define",
+      "text": "For a weighted graph let $d(A,B)$ be the mean weight over ordered pairs in $A\\times B$."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "A pair is $\\varepsilon$-regular if restricting each set to a subset of at least an $\\varepsilon$ fraction changes density by at most $\\varepsilon$."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "An equipartition into $k$ parts is $\\varepsilon$-nice if each part has at most $\\varepsilon k$ irregular partners."
+    },
+    {
+      "id": "04",
+      "op": "Fix",
+      "text": "Take sufficiently small $\\varepsilon>0$ and put $\\delta=30\\sqrt\\varepsilon$, $s=\\lfloor1/\\delta\\rfloor$."
+    },
+    {
+      "id": "05",
+      "op": "Construct",
+      "text": "Starting with one class, refine $s$ times. At a level with $m$ classes split each into $M=2^{\\lceil m/512\\rceil}$ equal children, choosing the total order $n$ sufficiently large and divisible."
+    },
+    {
+      "id": "06",
+      "op": "Define",
+      "text": "Denote the partitions by $\\mathcal X_0,\\ldots,\\mathcal X_s$."
+    },
+    {
+      "id": "07",
+      "op": "Derive",
+      "text": "The recurrence $m\\mapsto m2^{\\lceil m/512\\rceil}$ at least doubles at every step and, once $m\\ge512$, sends $m/512$ to at least $2^{m/512}$ after rescaling. Thus the final count grows as a tower of height $\\Omega(s)$."
+    },
+    {
+      "id": "08",
+      "op": "Choose",
+      "text": "At level $r$, use Lemma 2.2 to select $m$ cuts of the $M$ children into equal halves, with each pair together in at most $9m/16$ cuts."
+    },
+    {
+      "id": "09",
+      "op": "Define",
+      "text": "In parent $X_i$ denote the halves of cut $j$ by $A_{ij},B_{ij}$."
+    },
+    {
+      "id": "10",
+      "op": "Construct",
+      "text": "For $x\\in X_i,y\\in X_j$, give layer $G_r$ weight $\\delta$ if their halves in cuts $j,i$ match, and zero otherwise."
+    },
+    {
+      "id": "11",
+      "op": "Define",
+      "text": "Sum the layers into $G$, whose weights are at most $s\\delta\\le1$."
+    },
+    {
+      "id": "12",
+      "op": "Observe",
+      "text": "In each layer every vertex has mean weight $\\delta/2$ toward every parent, since the halves have equal size."
+    },
+    {
+      "id": "13",
+      "op": "Derive",
+      "text": "Hence for $F=\\sum_{h>r}G_h$ and any nonempty $Z$, $d_F(A_{ji},Z)=(s-r)\\delta/2$, since $A_{ji}$ is a union of later parents."
+    },
+    {
+      "id": "14",
+      "op": "Define",
+      "text": "Say $\\mathcal Z$ refines $\\mathcal X$ up to $\\beta$ if each part of $\\mathcal Z$ has at least a $1-\\beta$ fraction in one class of $\\mathcal X$."
+    },
+    {
+      "id": "15",
+      "op": "Claim",
+      "text": "The key step is that an $\\varepsilon$-nice partition refining $\\mathcal X_{r-1}$ up to $\\beta\\le\\delta/60$ refines $\\mathcal X_r$ up to $\\beta+8\\varepsilon$."
+    },
+    {
+      "id": "16",
+      "op": "Apply",
+      "text": "Assuming this step, start at zero error and iterate to obtain final error $8s\\varepsilon\\le\\delta/60<1/2$."
+    },
+    {
+      "id": "17",
+      "op": "Count",
+      "text": "A part of size $n/k$ must then fit more than half its vertices into a final class of size $n/|\\mathcal X_s|$, giving $k\\ge|\\mathcal X_s|/2$."
+    },
+    {
+      "id": "18",
+      "op": "Explain",
+      "text": "It remains to justify the key step and pass to an unweighted graph."
+    },
+    {
+      "id": "19",
+      "op": "Assume",
+      "text": "For a contradiction choose a part $Z_0$ concentrated in $X_i$ up to $\\beta$, but in no child up to $\\beta+8\\varepsilon$."
+    },
+    {
+      "id": "20",
+      "op": "Define",
+      "text": "Normalize the child masses by $\\lambda_t=|Z_0\\cap X_{i,t}|/|Z_0\\cap X_i|$."
+    },
+    {
+      "id": "21",
+      "op": "Derive",
+      "text": "Each $\\lambda_t<(1-\\beta-8\\varepsilon)/(1-\\beta)=1-8\\varepsilon/(1-\\beta)$."
+    },
+    {
+      "id": "22",
+      "op": "Apply",
+      "text": "Lemma 2.3 gives at least $m/6$ indices $j$ for which $Z^1=Z_0\\cap A_{ij}$ and $Z^2=Z_0\\cap B_{ij}$ both have size at least $\\varepsilon|Z_0|$."
+    },
+    {
+      "id": "23",
+      "op": "Define",
+      "text": "Assign each part to its unique parent of concentration. Call a vertex misplaced when it lies outside its assigned parent."
+    },
+    {
+      "id": "24",
+      "op": "Count",
+      "text": "At most $\\beta n$ vertices are misplaced, so at most $m/12$ parents have more than a $12\\beta$ fraction misplaced."
+    },
+    {
+      "id": "25",
+      "op": "Choose",
+      "text": "Retain the at least $m/12$ split indices with few misplaced vertices."
+    },
+    {
+      "id": "26",
+      "op": "Choose",
+      "text": "Some retained $X_j$ has at most $12\\varepsilon k/m$ assigned parts irregular with $Z_0$, since the total is at most $\\varepsilon k$."
+    },
+    {
+      "id": "27",
+      "op": "Define",
+      "text": "On $A=A_{ji}$ write $D(x)=d_F(\\{x\\},Z^2)-d_F(\\{x\\},Z^1)$."
+    },
+    {
+      "id": "28",
+      "op": "Bound",
+      "text": "Misplaced vertices occupy at most $24\\beta$ of $A$ as a fraction, since $|A|=|X_j|/2$."
+    },
+    {
+      "id": "29",
+      "op": "Bound",
+      "text": "Assigned irregular parts cover at most a $24\\varepsilon$ fraction of $A$ by equipartition."
+    },
+    {
+      "id": "30",
+      "op": "Fix",
+      "text": "In each assigned regular part $Z$, consider $Z'=\\{x\\in Z\\cap A:D(x)<3\\delta/4\\}$."
+    },
+    {
+      "id": "31",
+      "op": "Derive",
+      "text": "If $|Z'|\\ge\\varepsilon|Z|$, earlier layers cancel on comparison with $Z^1,Z^2$, and layer $r$ contributes $\\delta$, so $d_G(Z',Z^1)-d_G(Z',Z^2)>\\delta/4>2\\varepsilon$."
+    },
+    {
+      "id": "32",
+      "op": "Contradict",
+      "text": "Both densities would be within $\\varepsilon$ of $d_G(Z,Z_0)$ by regularity, forcing $|Z'|<\\varepsilon|Z|$."
+    },
+    {
+      "id": "33",
+      "op": "Count",
+      "text": "Assigned parts have total size at most $|X_j|/(1-\\beta)$, so all these exceptional subsets cover at most a $4\\varepsilon$ fraction of $A$."
+    },
+    {
+      "id": "34",
+      "op": "Sum",
+      "text": "Except on a fraction at most $24\\beta+28\\varepsilon\\le\\delta/2$, we have $D(x)\\ge3\\delta/4$."
+    },
+    {
+      "id": "35",
+      "op": "Bound",
+      "text": "Since $D(x)\\ge-1$ everywhere, its mean on $A$ is at least $(1-\\delta/2)3\\delta/4-\\delta/2>0$."
+    },
+    {
+      "id": "36",
+      "op": "Contradict",
+      "text": "The later layers have equal mean toward $Z^1$ and $Z^2$ on $A$, so this mean must be zero. This proves the key step."
+    },
+    {
+      "id": "37",
+      "op": "Apply",
+      "text": "By Claim 2.1 choose a simple graph with densities within $\\varepsilon/4$ of $G$ on all pairs of subsets of sizes at least $20(\\varepsilon/4)^{-2}\\log n$."
+    },
+    {
+      "id": "38",
+      "op": "Check",
+      "text": "With $n$ sufficiently large, every subset tested for weighted regularity in a partition below the tower bound exceeds this threshold."
+    },
+    {
+      "id": "39",
+      "op": "Derive",
+      "text": "An $(\\varepsilon/2)$-regular pair there would be $\\varepsilon$-regular in $G$ by two density errors of at most $\\varepsilon/4$."
+    },
+    {
+      "id": "40",
+      "op": "Conclude",
+      "text": "An $(\\varepsilon/2)$-nice small partition would therefore contradict the weighted bound. Rescaling the parameter gives tower height $\\Omega(1/\\sqrt\\varepsilon)$ for ordinary graphs."
+    }
+  ]
+}

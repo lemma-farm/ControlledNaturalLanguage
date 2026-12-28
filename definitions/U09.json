@@ -1,0 +1,83 @@
+[
+  {
+    "name": "Jordan chain",
+    "meaning": "A list $(v_1,\\ldots,v_k)$ with $k\\ge1$ is a Jordan chain for $T$ at $\\lambda$ if $v_1\\ne0$, $(T-\\lambda I)v_1=0$ and $(T-\\lambda I)v_j=v_{j-1}$ for $2\\le j\\le k$.",
+    "phrase": "{vectors} form a Jordan chain for {T} at {lambda}."
+  },
+  {
+    "name": "Jordan block",
+    "meaning": "The block $J_k(\\lambda)$ has size $k\\times k$, with $\\lambda$ on the diagonal, $1$ immediately above it and zero elsewhere.",
+    "phrase": "{B} is the Jordan block of size {k} at {lambda}."
+  },
+  {
+    "name": "Jordan basis",
+    "meaning": "A Jordan basis is an ordered basis formed by concatenating Jordan chains. In this basis the matrix is block diagonal with one Jordan block per chain.",
+    "phrase": "{basis} is a Jordan basis for {T}."
+  },
+  {
+    "name": "Nilpotent operator",
+    "meaning": "An endomorphism $N$ is nilpotent if $N^m$ is the zero operator for some positive integer $m$.",
+    "phrase": "{N} is nilpotent.",
+    "lean": "def NilpotentOp {R : Type} [MonoidWithZero R] (N : R) : Prop :=\n  ∃ m : ℕ, 0 < m ∧ N ^ m = 0"
+  },
+  {
+    "name": "Endomorphism",
+    "meaning": "An endomorphism of $V$ is a linear map from $V$ to $V$.",
+    "phrase": "{T} is an endomorphism of {V}."
+  },
+  {
+    "name": "Invariant subspace",
+    "meaning": "A subspace $W$ is invariant under $T$ if every $w\\in W$ satisfies $Tw\\in W$.",
+    "phrase": "{W} is invariant under {T}.",
+    "lean": "def InvariantUnder {V : Type} (T : V → V) (W : Set V) : Prop :=\n  ∀ v ∈ W, T v ∈ W"
+  },
+  {
+    "name": "Kernel",
+    "meaning": "The kernel of $T$ is the subspace $\\{v:Tv=0\\}$.",
+    "phrase": "{v} belongs to the kernel of {T}.",
+    "lean": "def InKernel {V W : Type} [Zero W] (T : V → W) (v : V) : Prop := T v = 0"
+  },
+  {
+    "name": "Image",
+    "meaning": "The image of $N$ on $E$ consists of vectors $w$ for which some $v\\in E$ satisfies $Nv=w$.",
+    "phrase": "{w} belongs to the image of {N} on {E}.",
+    "lean": "def InImageOn {V W : Type} (N : V → W) (E : Set V) (w : W) : Prop :=\n  ∃ v ∈ E, N v = w"
+  },
+  {
+    "name": "Eigenvalue",
+    "meaning": "A scalar $\\lambda$ is an eigenvalue of $T$ if $Tv=\\lambda v$ for some nonzero vector $v$.",
+    "phrase": "{lambda} is an eigenvalue of {T}."
+  },
+  {
+    "name": "Generalized eigenspace",
+    "meaning": "In dimension $n$, the generalized eigenspace at $\\lambda$ consists of the vectors killed by $(T-\\lambda I)^n$, equivalently by some positive power of $T-\\lambda I$.",
+    "phrase": "{E} is the generalized eigenspace of {T} at {lambda}.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Eigenspace/Basic.html#Module.End.maxGenEigenspace"
+  },
+  {
+    "name": "Basis",
+    "meaning": "A basis of $V$ is a linearly independent family whose finite linear combinations give every vector in $V$.",
+    "phrase": "{family} is a basis of {V}.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Basis/Defs.html#Module.Basis"
+  },
+  {
+    "name": "Span",
+    "meaning": "The span of a family is the set of all finite linear combinations of its members.",
+    "phrase": "{L} is the span of {family}."
+  },
+  {
+    "name": "Independence modulo a subspace",
+    "meaning": "Vectors $u_i$ are independent modulo $W$ if $\\sum_i a_i u_i\\in W$ forces every coefficient $a_i$ to vanish.",
+    "phrase": "{vectors} are linearly independent modulo {W}."
+  },
+  {
+    "name": "Direct sum",
+    "meaning": "A sum of subspaces is direct if each vector of the sum has a unique decomposition into one vector from each summand, with only finitely many nonzero terms.",
+    "phrase": "{V} is the direct sum of {summands}."
+  },
+  {
+    "name": "Complement",
+    "meaning": "A subspace $C$ complements $L$ in $E$ if $L+C=E$ and $L\\cap C=\\{0\\}$.",
+    "phrase": "{C} complements {L} in {E}."
+  }
+]

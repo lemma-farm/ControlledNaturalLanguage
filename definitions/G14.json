@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Eilenberg–Mac Lane space",
+    "meaning": "A connected $K(A,n)$ has homotopy group $A$ in degree $n$ and zero positive homotopy groups in every other degree.",
+    "phrase": "{K} is an Eilenberg–Mac Lane space of type {A} in degree {n}"
+  },
+  {
+    "name": "Fundamental class",
+    "meaning": "In $K_n=K(\\mathbb F_2,n)$ the universal class $\\iota_n$ corresponds to the identity map under the representing bijection.",
+    "phrase": "{ι} is the universal class on {K}"
+  },
+  {
+    "name": "Smash product",
+    "meaning": "The smash product $X\\wedge Y$ is the quotient of $X\\times Y$ by the union of the two basepoint slices.",
+    "phrase": "{Z} is the smash product of {X} and {Y}"
+  },
+  {
+    "name": "Borel construction",
+    "meaning": "For a $G$-space $Y$ the Borel construction is the quotient $(EG\\times Y)/G$ for the diagonal action, with $EG$ contractible and free.",
+    "phrase": "{B} is the Borel construction for {G} acting on {Y}"
+  },
+  {
+    "name": "Reduced extended square",
+    "meaning": "Here $\\Lambda X$ is the Borel construction for the interchange action on $X\\wedge X$ with the entire basepoint section collapsed to one point.",
+    "phrase": "{L} is the reduced extended square of {X}"
+  },
+  {
+    "name": "External square",
+    "meaning": "For $x$ represented by $f:X\\to K_n$, its external square $P(x)$ is the pullback along $\\Lambda f$ of the universal class extending $\\iota_n\\otimes\\iota_n$ in degree $2n$.",
+    "phrase": "{p} is the external square of {x}"
+  },
+  {
+    "name": "Steenrod square",
+    "meaning": "For a class $x$ of degree $n$, $\\mathrm{Sq}^i x$ is the coefficient of $z^{n-i}$ in the diagonal pullback of $P(x)$, with $z$ the degree-one generator of $H^*(\\mathbb{RP}^\\infty;\\mathbb F_2)$.",
+    "phrase": "{y} is the {i}th Steenrod square of {x}"
+  },
+  {
+    "name": "Cartan formula",
+    "meaning": "The product rule for squares is $\\mathrm{Sq}^i(xy)=\\sum_{a+b=i}\\mathrm{Sq}^a(x)\\mathrm{Sq}^b(y)$.",
+    "phrase": "Apply the Cartan formula to {x} and {y} in degree {i}"
+  },
+  {
+    "name": "Mod-two Bockstein",
+    "meaning": "This is the connecting map in cohomology for $0\\to\\mathbb Z/2\\to\\mathbb Z/4\\to\\mathbb Z/2\\to0$.",
+    "phrase": "{y} is the mod-two Bockstein of {x}"
+  },
+  {
+    "name": "Adem relation",
+    "meaning": "For $0<a<2b$, the relation rewrites $\\mathrm{Sq}^a\\mathrm{Sq}^b$ as the sum of $\\mathrm{Sq}^{a+b-j}\\mathrm{Sq}^j$ weighted modulo two by $\\binom{b-j-1}{a-2j}$ for $0\\le2j\\le a$.",
+    "phrase": "Rewrite the composite of squares {a} and {b} by the Adem relation"
+  }
+]

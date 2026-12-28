@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Legal split",
+    "meaning": "A split of a stack of size $n$ into two stacks of sizes $a,b$ is legal when $a,b\\ge 1$ and $a+b=n$.",
+    "phrase": "{a} and {b} form a legal split of {n}.",
+    "lean": "def legalSplit (n a b : Nat) : Prop := 0 < a ∧ 0 < b ∧ a + b = n"
+  },
+  {
+    "name": "Move score",
+    "meaning": "A legal split into sizes $a$ and $b$ earns $ab$ points.",
+    "phrase": "Splitting into {a} and {b} scores {p} points.",
+    "lean": "def moveScore (a b : Nat) : Nat := a*b"
+  },
+  {
+    "name": "Complete play",
+    "meaning": "A complete play starts with one stack and applies legal splits until every stack has size one.",
+    "phrase": "{play} is a complete play from a stack of {n} blocks."
+  },
+  {
+    "name": "Total score",
+    "meaning": "The total score is the sum of all move scores in the play. A play with no moves scores zero.",
+    "phrase": "{s} is the total score of {play}."
+  },
+  {
+    "name": "Descendant stack",
+    "meaning": "A stack descends from $S$ if it is $S$ itself or is obtained from $S$ by following one child at each of a sequence of splits.",
+    "phrase": "{T} descends from {S}."
+  },
+  {
+    "name": "Target score",
+    "meaning": "The proposed total for $n$ blocks is $T(n)=n(n-1)/2$, the number of unordered pairs of distinct blocks.",
+    "phrase": "{s} is the target score for {n} blocks.",
+    "lean": "def targetScore (n : Nat) : Nat := n * (n - 1) / 2"
+  },
+  {
+    "name": "Strong induction hypothesis",
+    "meaning": "For a step proving $P(n+1)$, the strong induction hypothesis supplies $P(k)$ for every integer $1\\le k\\le n$.",
+    "phrase": "Assume {P} holds for each positive size at most {n}.",
+    "lean": "def positiveInductionHyp (P : Nat → Prop) (n : Nat) : Prop := ∀ k, 1 ≤ k → k ≤ n → P k"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Measurable function",
+    "meaning": "A map $f$ between measurable spaces is measurable if $f^{-1}(B)$ is measurable for every measurable target set $B$.",
+    "phrase": "{f} is measurable from {X} to {Y}."
+  },
+  {
+    "name": "Extended reals",
+    "meaning": "The ordered set $[-\\infty,+\\infty]$ adjoins a least and a greatest element to $\\mathbb R$.",
+    "phrase": "{y} is an extended real number."
+  },
+  {
+    "name": "Simple function",
+    "meaning": "A real-valued function is simple here if its range is finite.",
+    "phrase": "{f} takes only finitely many values.",
+    "lean": "def HasFiniteRange {X Y : Type*} (f : X → Y) : Prop := (Set.range f).Finite"
+  },
+  {
+    "name": "Truncation",
+    "meaning": "The magnitude truncated at $k$ equals $\\min\\{|f(x)|,k\\}$ at $x$.",
+    "phrase": "{u} is the magnitude of {f} truncated at {k}."
+  },
+  {
+    "name": "Dyadic grid",
+    "meaning": "The dyadic grid of order $k$ consists of the numbers $j/2^k$ for integers $j$.",
+    "phrase": "{y} lies on the dyadic grid of order {k}.",
+    "lean": "def OnDyadicGrid (y : ℝ) (k : ℕ) : Prop := ∃ j : ℤ, y = (j : ℝ) / 2 ^ k"
+  },
+  {
+    "name": "Floor",
+    "meaning": "The integer $\\lfloor t\\rfloor$ is characterized by $\\lfloor t\\rfloor\\le t<\\lfloor t\\rfloor+1$.",
+    "phrase": "{m} is the floor of {t}.",
+    "lean": "def IsFloorValue (m : ℤ) (t : ℝ) : Prop := (m : ℝ) ≤ t ∧ t < (m : ℝ) + 1"
+  },
+  {
+    "name": "Pointwise convergence",
+    "meaning": "For every $x$ and every neighborhood $U$ of $f(x)$, all sufficiently late $f_k(x)$ belong to $U$.",
+    "phrase": "{s} converges pointwise to {f} on {X}."
+  },
+  {
+    "name": "Uniform convergence",
+    "meaning": "For each $\\varepsilon>0$ one cutoff $N$ ensures $|f_k(x)-f(x)|<\\varepsilon$ for all $k\\ge N$ and all $x$.",
+    "phrase": "{s} converges uniformly to {f} on {X}.",
+    "lean": "def UniformLimitReal {X : Type*} (s : ℕ → X → ℝ) (f : X → ℝ) : Prop := ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ k ≥ N, ∀ x, |s k x - f x| < ε"
+  }
+]

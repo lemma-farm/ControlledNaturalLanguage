@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Square-integrable kernel",
+    "meaning": "A measurable kernel $K$ on $X\\times X$ is square-integrable if $\\int |K|^2\\,d(\\mu\\times\\mu)<\\infty$.",
+    "phrase": "{K} is a square-integrable kernel for {μ}"
+  },
+  {
+    "name": "Integral operator",
+    "meaning": "The kernel $K$ defines $T_K f(x)=\\int K(x,y)f(y)\\,d\\mu(y)$ almost everywhere on its domain.",
+    "phrase": "{T} is the integral operator with kernel {K}"
+  },
+  {
+    "name": "Finite-rank operator",
+    "meaning": "A linear operator has finite rank if its range is finite-dimensional.",
+    "phrase": "{T} has finite rank"
+  },
+  {
+    "name": "Compact operator",
+    "meaning": "A bounded linear operator is compact if the closure of the image of the unit ball is compact.",
+    "phrase": "{T} is a compact operator from {H} to {G}"
+  },
+  {
+    "name": "Adjoint",
+    "meaning": "The adjoint $T^*$ is characterized by $\\langle Tf,g\\rangle=\\langle f,T^*g\\rangle$ for all vectors of the appropriate spaces.",
+    "phrase": "{S} is the adjoint of {T}"
+  },
+  {
+    "name": "Positive operator",
+    "meaning": "A self-adjoint operator $A$ is positive when $\\langle Af,f\\rangle$ is nonnegative for every $f$.",
+    "phrase": "{A} is positive on {H}"
+  },
+  {
+    "name": "Singular values",
+    "meaning": "For compact $T$, list the positive square roots of nonzero eigenvalues of $T^*T$ in decreasing order with multiplicity and add zeros when only finitely many are positive.",
+    "phrase": "{s} is the sequence of singular values of {T}"
+  },
+  {
+    "name": "Orthonormal basis",
+    "meaning": "A family of unit vectors is an orthonormal basis if distinct vectors are orthogonal and its linear span is dense.",
+    "phrase": "{e} is an orthonormal basis of {H}"
+  },
+  {
+    "name": "Product basis",
+    "meaning": "With the inner product linear in its first argument, the kernel basis used here consists of $g_{jk}(x,y)=h_k(x)\\overline{e_j(y)}$ for source and target bases $e,h$.",
+    "phrase": "{g} is the kernel product basis formed from {e} and {h}"
+  },
+  {
+    "name": "Parseval identity",
+    "meaning": "For an orthonormal basis $(e_j)$ of a Hilbert space, $\\|x\\|^2=\\sum_j|\\langle x,e_j\\rangle|^2$.",
+    "phrase": "Expand the squared norm of {x} in the basis {e}"
+  }
+]

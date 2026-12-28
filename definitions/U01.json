@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Even integer",
+    "meaning": "$n$ is even if some integer $k$ satisfies $n=k+k$.",
+    "phrase": "{n} is even.",
+    "lean": "def Even (a : α) : Prop := ∃ r, a = r + r",
+    "reference": "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Algebra/Group/Even.lean#L54-L56"
+  },
+  {
+    "name": "Odd integer",
+    "meaning": "$n$ is odd if $n=2k+1$ for some integer $k$.",
+    "phrase": "{n} is odd.",
+    "lean": "def oddInt (n : ℤ) := ∃ k : ℤ, n = 2*k + 1"
+  },
+  {
+    "name": "Reduced fraction",
+    "meaning": "$m/n$ is reduced when $n>0$ and $\\gcd(m,n)=1$.",
+    "phrase": "{m} over {n} is in lowest terms.",
+    "lean": "def reduced (m n : ℕ) := 0 < n ∧ Nat.gcd m n = 1"
+  },
+  {
+    "name": "Irrational real number",
+    "meaning": "$x$ is irrational if no rational number has real value $x$.",
+    "phrase": "{x} is irrational.",
+    "lean": "def notRational (x : ℝ) := ¬ ∃ q : ℚ, (q : ℝ) = x"
+  }
+]

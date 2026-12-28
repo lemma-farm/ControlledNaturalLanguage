@@ -1,0 +1,121 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction in new wording. Reference: Sheldon Axler, Measure, Integration & Real Analysis, 11.59–11.82, pp. 367–376. This stops at the norm identity on the intersection.",
+  "imports": [
+    "Fourier inversion when the function and transform are integrable (11.76)",
+    "Poisson kernel transform (11.79) and L² approximation by Poisson convolution (11.74)",
+    "Fubini, Young’s convolution inequality and monotone convergence"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Take $f\\in L^1(\\mathbb R)\\cap L^2(\\mathbb R)$."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "Use the convention $\\widehat f(t)=\\int_{\\mathbb R} f(x)e^{-2\\pi ixt}\\,dx$."
+    },
+    {
+      "id": "03",
+      "op": "Derive",
+      "text": "For $u,v\\in L^1$, the double integral of $|u(x)v(t)|$ is finite, so Fubini gives $\\int\\widehat u\\,v=\\int u\\,\\widehat v$."
+    },
+    {
+      "id": "04",
+      "op": "Case",
+      "text": "First assume also $\\widehat f\\in L^1$."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "Let $g(x)=\\overline{f(-x)}$."
+    },
+    {
+      "id": "06",
+      "op": "Compute",
+      "text": "Changing the sign of the integration variable gives $\\widehat g(t)=\\overline{\\widehat f(t)}$."
+    },
+    {
+      "id": "07",
+      "op": "Apply",
+      "text": "Fourier inversion gives $\\widehat{\\widehat f}(x)=f(-x)$ almost everywhere."
+    },
+    {
+      "id": "08",
+      "op": "Rewrite",
+      "text": "Reflecting the norm integral, obtain $\\|f\\|_2^2=\\int\\widehat{\\widehat f}(x)g(x)\\,dx$."
+    },
+    {
+      "id": "09",
+      "op": "Apply",
+      "text": "The Fubini identity for $u=\\widehat f$ and $v=g$ turns this into $\\int\\widehat f(t)\\widehat g(t)\\,dt$."
+    },
+    {
+      "id": "10",
+      "op": "Conclude",
+      "text": "This is $\\int|\\widehat f(t)|^2\\,dt$, proving the squared norm identity in the first case."
+    },
+    {
+      "id": "11",
+      "op": "Case",
+      "text": "Now drop the extra integrability assumption on $\\widehat f$."
+    },
+    {
+      "id": "12",
+      "op": "Define",
+      "text": "For $y>0$ set $P_y(x)=y/(\\pi(x^2+y^2))$."
+    },
+    {
+      "id": "13",
+      "op": "Define",
+      "text": "Put $f_y=f*P_y$."
+    },
+    {
+      "id": "14",
+      "op": "Derive",
+      "text": "Young’s inequality and $\\|P_y\\|_1=1$ put $f_y$ in both $L^1$ and $L^2$."
+    },
+    {
+      "id": "15",
+      "op": "Compute",
+      "text": "The convolution formula and the transform of $P_y$ give $\\widehat{f_y}(t)=\\widehat f(t)e^{-2\\pi y|t|}$."
+    },
+    {
+      "id": "16",
+      "op": "Bound",
+      "text": "Since $|\\widehat f(t)|\\le\\|f\\|_1$, this product is integrable for every positive $y$."
+    },
+    {
+      "id": "17",
+      "op": "Apply",
+      "text": "The first case gives $\\|f_y\\|_2^2=\\int|\\widehat f(t)|^2e^{-4\\pi y|t|}\\,dt$."
+    },
+    {
+      "id": "18",
+      "op": "Choose",
+      "text": "Take $y=1/m$ for positive integers $m$."
+    },
+    {
+      "id": "19",
+      "op": "Derive",
+      "text": "The approximate identity property gives $f_{1/m}\\to f$ in $L^2$, hence the left side tends to $\\|f\\|_2^2$."
+    },
+    {
+      "id": "20",
+      "op": "Derive",
+      "text": "On the right the nonnegative integrands increase pointwise to $|\\widehat f|^2$."
+    },
+    {
+      "id": "21",
+      "op": "Apply",
+      "text": "Monotone convergence identifies their integral limit as $\\int |\\widehat f|^2$, without presupposing its finiteness."
+    },
+    {
+      "id": "22",
+      "op": "Conclude",
+      "text": "The limits agree, proving $\\widehat f\\in L^2$ and $\\|\\widehat f\\|_2=\\|f\\|_2$."
+    }
+  ]
+}

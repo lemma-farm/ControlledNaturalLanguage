@@ -1,0 +1,96 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of Bézout’s identity. Compare Richard Hammack, Book of Proof, 3rd ed., Proposition 7.1.",
+  "imports": [
+    "Well-ordering of the positive integers",
+    "Division with remainder",
+    "A common divisor divides every integer linear combination"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let $a$ and $b$ be positive integers."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "Let $S=\\{ax+by:x,y\\in\\mathbb Z,\\ ax+by>0\\}$."
+    },
+    {
+      "id": "03",
+      "op": "Derive",
+      "text": "The choice $(x,y)=(1,0)$ puts $a$ in $S$, so $S$ is nonempty."
+    },
+    {
+      "id": "04",
+      "op": "Choose",
+      "text": "By well-ordering, take $d$ to be the least member of $S$."
+    },
+    {
+      "id": "05",
+      "op": "Choose",
+      "text": "Unpack $d\\in S$ by fixing integers $u,v$ with $d=au+bv$."
+    },
+    {
+      "id": "06",
+      "op": "Apply",
+      "text": "Divide $a$ by $d$ to obtain $a=qd+r$ with $0\\le r<d$."
+    },
+    {
+      "id": "07",
+      "op": "Rewrite",
+      "text": "Substitution gives $r=a(1-qu)+b(-qv)$."
+    },
+    {
+      "id": "08",
+      "op": "Derive",
+      "text": "If $r>0$, these integer coefficients would put $r$ in $S$ below its least member."
+    },
+    {
+      "id": "09",
+      "op": "Conclude",
+      "text": "Thus $r=0$, so $d\\mid a$."
+    },
+    {
+      "id": "10",
+      "op": "Apply",
+      "text": "Divide $b$ by $d$ to obtain $b=q'd+r'$ with $0\\le r'<d$."
+    },
+    {
+      "id": "11",
+      "op": "Rewrite",
+      "text": "This time $r'=a(-q'u)+b(1-q'v)$."
+    },
+    {
+      "id": "12",
+      "op": "Derive",
+      "text": "Again $r'>0$ would contradict the minimality of $d$."
+    },
+    {
+      "id": "13",
+      "op": "Conclude",
+      "text": "Hence $r'=0$ and $d\\mid b$."
+    },
+    {
+      "id": "14",
+      "op": "Fix",
+      "text": "Let $c$ be any positive common divisor of $a$ and $b$."
+    },
+    {
+      "id": "15",
+      "op": "Derive",
+      "text": "Since $c$ divides both summands in $au+bv$, it divides $d$."
+    },
+    {
+      "id": "16",
+      "op": "Derive",
+      "text": "Positivity now gives $c\\le d$."
+    },
+    {
+      "id": "17",
+      "op": "Conclude",
+      "text": "Thus $d$ is the greatest common divisor, and the chosen $u,v$ witness $\\gcd(a,b)=au+bv$."
+    }
+  ]
+}

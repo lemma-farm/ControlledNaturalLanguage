@@ -1,0 +1,181 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of Robin A. Moser’s randomized argument in §§2–4. The counting step uses a traversal encoding of the glued trees.",
+  "imports": [
+    "Independence of fair random bits",
+    "Union bound",
+    "Geometric series"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Assume",
+      "text": "Let the formula have $m\\ge1$ clauses, each involving $k$ distinct variables. The empty formula requires no work."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "For each clause $C$, let $N[C]$ be the clauses sharing a variable with $C$, including $C$ itself."
+    },
+    {
+      "id": "03",
+      "op": "Assume",
+      "text": "Suppose $d=\\max_C |N[C]|\\le 2^{k-5}$."
+    },
+    {
+      "id": "04",
+      "op": "Choose",
+      "text": "Fix one total ordering of the clauses."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "Give every variable a private stream of independent fair bits, initially using its first bit."
+    },
+    {
+      "id": "06",
+      "op": "Define",
+      "text": "A repair of a false clause $C$ advances every variable in $C$ by one bit."
+    },
+    {
+      "id": "07",
+      "op": "Define",
+      "text": "After this advance, recursively repair the first false member of $N[C]$ until none remains, then return."
+    },
+    {
+      "id": "08",
+      "op": "Define",
+      "text": "At top level repeatedly repair the first false clause in the whole formula."
+    },
+    {
+      "id": "09",
+      "op": "Define",
+      "text": "Restart with fresh streams if a single top-level repair reaches $L=\\lceil\\log_2 m\\rceil+2$ invocations, including itself and all recursive calls."
+    },
+    {
+      "id": "10",
+      "op": "Derive",
+      "text": "When a repair returns, every clause touching a variable advanced during that repair is true. Indeed, the last invocation that advanced such a variable checked the clause before returning, and no subsequent advance changed it."
+    },
+    {
+      "id": "11",
+      "op": "Derive",
+      "text": "A completed top-level repair therefore removes at least one violation and introduces none."
+    },
+    {
+      "id": "12",
+      "op": "Bound",
+      "text": "There are at most $m$ top-level repairs per trial, so the cutoff makes each trial polynomial in the input size."
+    },
+    {
+      "id": "13",
+      "op": "Define",
+      "text": "Represent each top-level repair by its tree of calls with clauses as labels, retaining the partial last tree on a restart."
+    },
+    {
+      "id": "14",
+      "op": "Derive",
+      "text": "Siblings have strictly increasing labels, since a completed call creates no new violation and makes its own label true."
+    },
+    {
+      "id": "15",
+      "op": "Derive",
+      "text": "The same argument puts the root labels in strictly increasing order."
+    },
+    {
+      "id": "16",
+      "op": "Define",
+      "text": "Join two trees when their labels involve some common variable."
+    },
+    {
+      "id": "17",
+      "op": "Choose",
+      "text": "On a restart, keep the connected component $W$ containing the interrupted tree."
+    },
+    {
+      "id": "18",
+      "op": "Derive",
+      "text": "Its total number $u$ of nodes is at least $L$."
+    },
+    {
+      "id": "19",
+      "op": "Derive",
+      "text": "Trees left out of $W$ never advance a stream used by $W$."
+    },
+    {
+      "id": "20",
+      "op": "Define",
+      "text": "Read the retained trees in root order and each tree in preorder, sorting siblings by label, to recover the chronology of invocations."
+    },
+    {
+      "id": "21",
+      "op": "Derive",
+      "text": "At each node the $k$ bits immediately before its advance are prescribed by falsity of the clause, with stream indices given by earlier occurrences of the respective variables."
+    },
+    {
+      "id": "22",
+      "op": "Derive",
+      "text": "All $ku$ prescribed positions are distinct, so a fixed candidate $W$ is consistent with probability $2^{-ku}$."
+    },
+    {
+      "id": "23",
+      "op": "Explain",
+      "text": "We count possible components by encoding them as one tree with marked edges."
+    },
+    {
+      "id": "24",
+      "op": "Choose",
+      "text": "Start with one of the trees, adding the others in an order in which each new tree shares a variable with the assembled part. Connectivity permits this."
+    },
+    {
+      "id": "25",
+      "op": "Choose",
+      "text": "For each addition pick a node in the new tree and a node in the assembled part sharing a variable."
+    },
+    {
+      "id": "26",
+      "op": "Define",
+      "text": "Reorient the new tree away from the chosen node, marking all reversed edges to preserve their original directions."
+    },
+    {
+      "id": "27",
+      "op": "Define",
+      "text": "Attach this node as a child of the chosen old node, marking the connecting edge as a join."
+    },
+    {
+      "id": "28",
+      "op": "Derive",
+      "text": "Each edge now has one of three types, unchanged, reversed or join, and each child label belongs to its parent’s closed neighborhood."
+    },
+    {
+      "id": "29",
+      "op": "Derive",
+      "text": "Deleting joins and undoing reversals recovers the original rooted trees, whose chronological order is determined by their labels."
+    },
+    {
+      "id": "30",
+      "op": "Bound",
+      "text": "Ordering the children for encoding gives at most $4^{u-1}$ tree shapes, since a depth-first tour records $2(u-1)$ down or up moves."
+    },
+    {
+      "id": "31",
+      "op": "Bound",
+      "text": "Including root label, neighbor indices and edge types gives at most $m(12d)^{u-1}\\le m2^{(k-1)u}$ components."
+    },
+    {
+      "id": "32",
+      "op": "Apply",
+      "text": "By the union bound the restart probability is at most $\\sum_{u\\ge L}m2^{-u}=m2^{1-L}\\le1/2$."
+    },
+    {
+      "id": "33",
+      "op": "Derive",
+      "text": "Independent trials therefore take at most two attempts in expectation."
+    },
+    {
+      "id": "34",
+      "op": "Conclude",
+      "text": "A successful trial ends only when all clauses are true, so the algorithm finds a satisfying assignment in expected polynomial time."
+    }
+  ]
+}

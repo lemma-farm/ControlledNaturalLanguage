@@ -1,0 +1,55 @@
+[
+  {
+    "name": "Closed interval",
+    "meaning": "$x$ belongs to $[a,b]$ if and only if $a\\le x$ and $x\\le b$.",
+    "phrase": "{x} belongs to the closed interval from {a} to {b}.",
+    "lean": "def Icc (a b : α) := { x | a ≤ x ∧ x ≤ b }",
+    "reference": "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Order/Interval/Set/Defs.lean#L81",
+    "forms": {
+      "Noun phrase": "the closed interval from {a} to {b}",
+      "Membership": "{x} belongs to the closed interval from {a} to {b}.",
+      "Binder": "Let {x} belong to [{a}, {b}]."
+    }
+  },
+  {
+    "name": "Open interval",
+    "meaning": "$x$ belongs to $(a,b)$ if and only if $a<x$ and $x<b$.",
+    "phrase": "{x} belongs to the open interval from {a} to {b}.",
+    "lean": "def Ioo (a b : α) := { x | a < x ∧ x < b }",
+    "reference": "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Order/Interval/Set/Defs.lean#L55",
+    "forms": {
+      "Noun phrase": "the open interval from {a} to {b}",
+      "Membership": "{x} belongs to the open interval from {a} to {b}.",
+      "Binder": "Let {x} belong to ({a}, {b})."
+    }
+  },
+  {
+    "name": "Continuity on a set",
+    "meaning": "$f$ is continuous on $S$ if it is continuous within $S$ at every point of $S$.",
+    "phrase": "{f} is continuous on {S}.",
+    "lean": "def ContinuousOn (f : X → Y) (s : Set X) : Prop :=\n  ∀ x ∈ s, ContinuousWithinAt f s x",
+    "reference": "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Topology/Defs/Filter.lean#L189-L190",
+    "forms": {
+      "Predicate": "{f} is continuous on {S}.",
+      "Hypothesis": "Suppose {f} is continuous on {S}."
+    }
+  },
+  {
+    "name": "Strictly between",
+    "meaning": "Either $u<y<v$ or $v<y<u$.",
+    "phrase": "{y} lies strictly between {u} and {v}.",
+    "lean": "def betweenEnds (y u v : ℝ) : Prop :=\n  (u < y ∧ y < v) ∨ (v < y ∧ y < u)"
+  },
+  {
+    "name": "Zero in an interval",
+    "meaning": "$c$ lies in $(a,b)$ and $g(c)=0$.",
+    "phrase": "{c} is a zero of {g} in ({a}, {b}).",
+    "lean": "def interiorZero (g : ℝ → ℝ) (a b c : ℝ) : Prop :=\n  c ∈ Set.Ioo a b ∧ g c = 0"
+  },
+  {
+    "name": "Shifted function",
+    "meaning": "Subtract $y$ from each value of $f$. In the reverse case negate the result.",
+    "phrase": "Define {g} by subtracting {y} from {f}.",
+    "lean": "def shifted (f : ℝ → ℝ) (y x : ℝ) := f x - y\ndef reversedShift (f : ℝ → ℝ) (y x : ℝ) := y - f x"
+  }
+]

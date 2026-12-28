@@ -1,0 +1,217 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction in new wording. Reference: Allen Hatcher, Algebraic Topology, §4.E, Theorem 4E.1, pp. 448–452.",
+  "imports": [
+    "Reduced cohomology axioms including arbitrary wedges, exactness and suspension",
+    "Cellular approximation and the Whitehead theorem for CW pairs",
+    "Reduced mapping telescopes and the suspension–loop adjunction",
+    "Loop spaces of CW complexes have CW homotopy type"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Fix a reduced cohomology theory $h^*$ on pointed CW complexes."
+    },
+    {
+      "id": "02",
+      "op": "Restrict",
+      "text": "For now work on connected complexes in a single degree, writing $F=h^n$."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "For a pointed connected complex $K$ and $u\\in F(K)$, put $T_u([f])=f^*u$ for based maps $f:X\\to K$."
+    },
+    {
+      "id": "04",
+      "op": "Explain",
+      "text": "On suspensions this map preserves addition. The pinch map adds the two wedge components in cohomology, since each projection after pinching is homotopic to the identity."
+    },
+    {
+      "id": "05",
+      "op": "Choose",
+      "text": "Start with any connected pointed CW complex $Z$ and any $z\\in F(Z)$."
+    },
+    {
+      "id": "06",
+      "op": "Construct",
+      "text": "Form $K_1$ by adjoining at the basepoint one circle for every element of $F(S^1)$."
+    },
+    {
+      "id": "07",
+      "op": "Choose",
+      "text": "Use the wedge axiom to choose $u_1$ restricting to $z$ on $Z$ and to the specified element on each circle."
+    },
+    {
+      "id": "08",
+      "op": "Derive",
+      "text": "Then $T_{u_1}$ is onto on $\\pi_1$, by the circle inclusions."
+    },
+    {
+      "id": "09",
+      "op": "Assume",
+      "text": "Suppose $T_{u_m}$ is bijective on spheres of positive dimension below $m$ and onto in dimension $m$."
+    },
+    {
+      "id": "10",
+      "op": "Choose",
+      "text": "For each element of its kernel on $\\pi_m$, choose a representing map $S^m\\to K_m$."
+    },
+    {
+      "id": "11",
+      "op": "Construct",
+      "text": "Attach an $(m+1)$-cell along each chosen map, obtaining $C$."
+    },
+    {
+      "id": "12",
+      "op": "Extend",
+      "text": "Exactness for the mapping cone extends $u_m$ to $C$, since its pullback along the wedge of attaching maps vanishes."
+    },
+    {
+      "id": "13",
+      "op": "Construct",
+      "text": "Make $K_{m+1}$ by wedging onto $C$ one $(m+1)$-sphere for each element of $F(S^{m+1})$."
+    },
+    {
+      "id": "14",
+      "op": "Choose",
+      "text": "Use the wedge axiom again to extend the class to $u_{m+1}$ with the prescribed sphere values."
+    },
+    {
+      "id": "15",
+      "op": "Derive",
+      "text": "Cellular approximation preserves $\\pi_i$ for $i<m$ and makes $\\pi_m(K_m)\\to\\pi_m(K_{m+1})$ surjective."
+    },
+    {
+      "id": "16",
+      "op": "Derive",
+      "text": "Any new kernel element in dimension $m$ lifts to an old kernel element, which now bounds an attached cell."
+    },
+    {
+      "id": "17",
+      "op": "Conclude",
+      "text": "Thus $T_{u_{m+1}}$ is bijective through dimension $m$ and onto in dimension $m+1$."
+    },
+    {
+      "id": "18",
+      "op": "Define",
+      "text": "Let $K=\\bigcup_m K_m$ with its CW topology."
+    },
+    {
+      "id": "19",
+      "op": "Construct",
+      "text": "Split the reduced mapping telescope of the inclusions into its odd and even cylinders."
+    },
+    {
+      "id": "20",
+      "op": "Choose",
+      "text": "On each half use the wedge axiom to assemble the classes $u_m$ from the cylinder bases."
+    },
+    {
+      "id": "21",
+      "op": "Apply",
+      "text": "The two classes agree on the overlaps, so Mayer–Vietoris gives a class on the telescope."
+    },
+    {
+      "id": "22",
+      "op": "Transfer",
+      "text": "Transport this class to $u\\in F(K)$ along the telescope equivalence."
+    },
+    {
+      "id": "23",
+      "op": "Derive",
+      "text": "Since later cells do not change a fixed $\\pi_i$ after stage $i+1$, $T_u$ is bijective on every positive-dimensional sphere."
+    },
+    {
+      "id": "24",
+      "op": "Fix",
+      "text": "Now let $(X,A)$ be a pointed CW pair with $X$ connected and let $x\\in F(X)$."
+    },
+    {
+      "id": "25",
+      "op": "Assume",
+      "text": "Suppose $f:A\\to K$ satisfies $f^*u=x|_A$."
+    },
+    {
+      "id": "26",
+      "op": "Construct",
+      "text": "Form the homotopy pushout $P$ of $X\\leftarrow A\\xrightarrow{f}K$ using a reduced mapping cylinder."
+    },
+    {
+      "id": "27",
+      "op": "Apply",
+      "text": "Mayer–Vietoris glues $x$ and $u$ to a class on $P$."
+    },
+    {
+      "id": "28",
+      "op": "Apply",
+      "text": "Apply the preceding construction starting at $P$ to obtain a larger sphere-universal pair $(K',u')$."
+    },
+    {
+      "id": "29",
+      "op": "Derive",
+      "text": "The inclusion $K\\hookrightarrow K'$ induces isomorphisms on homotopy groups, as the two sphere evaluations agree."
+    },
+    {
+      "id": "30",
+      "op": "Apply",
+      "text": "Whitehead’s theorem for CW pairs supplies a deformation retraction onto $K$."
+    },
+    {
+      "id": "31",
+      "op": "Extend",
+      "text": "Retract the copy of $X$ into $K$, using the cylinder homotopy and homotopy extension along $A$ to agree exactly with $f$."
+    },
+    {
+      "id": "32",
+      "op": "Derive",
+      "text": "The resulting map pulls $u$ back to $x$ because the retraction followed by inclusion is homotopic to the identity."
+    },
+    {
+      "id": "33",
+      "op": "Apply",
+      "text": "Taking $A$ to be the basepoint gives surjectivity of $T_u$."
+    },
+    {
+      "id": "34",
+      "op": "Apply",
+      "text": "Applying the extension result to the two ends of the reduced cylinder on $X$ with the common class pulled back from $X$ gives injectivity."
+    },
+    {
+      "id": "35",
+      "op": "Choose",
+      "text": "For each $n$ denote the resulting connected representative of $h^n$ on connected spaces by $Y_n$."
+    },
+    {
+      "id": "36",
+      "op": "Define",
+      "text": "For arbitrary pointed $X$, take $K_n$ to be a pointed CW model for $\\Omega Y_{n+1}$."
+    },
+    {
+      "id": "37",
+      "op": "Derive",
+      "text": "As $\\Sigma X$ is connected, suspension and adjunction give $h^n(X)\\cong[\\Sigma X,Y_{n+1}]_*\\cong[X,K_n]_*$ naturally, with addition given by pinching."
+    },
+    {
+      "id": "38",
+      "op": "Define",
+      "text": "Let $\\Phi_X:[X,K_n]_*\\to[X,\\Omega K_{n+1}]_*$ be the natural bijection obtained from the suspension isomorphism."
+    },
+    {
+      "id": "39",
+      "op": "Define",
+      "text": "Set $e_n=\\Phi_{K_n}([\\mathrm{id}_{K_n}])$."
+    },
+    {
+      "id": "40",
+      "op": "Derive",
+      "text": "Naturality gives $\\Phi_X([f])=[e_n\\circ f]$."
+    },
+    {
+      "id": "41",
+      "op": "Conclude",
+      "text": "The natural inverse similarly gives a homotopy inverse on CW models. Hence the $e_n$ exhibit an $\\Omega$-spectrum representing $h^*$."
+    }
+  ]
+}

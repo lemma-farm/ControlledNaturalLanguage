@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Prime field",
+    "meaning": "For prime $p$, the field $\\mathbb F_p$ consists of congruence classes of integers modulo $p$ with modular addition and multiplication.",
+    "phrase": "{F} is the field of order {p}"
+  },
+  {
+    "name": "Linear map",
+    "meaning": "A map $L$ between vector spaces over the same field is linear if $L(ax+by)=aL(x)+bL(y)$ for every pair of vectors and scalars.",
+    "phrase": "{L} is a linear map from {V} to {W}"
+  },
+  {
+    "name": "Full row rank",
+    "meaning": "For $L:\\mathbb F_p^{m+1}\\to\\mathbb F_p^m$, full row rank means that the image has dimension $m$, equivalently that $L$ is onto.",
+    "phrase": "{L} has full row rank"
+  },
+  {
+    "name": "Kernel",
+    "meaning": "The kernel of $L$ is $\\{x:L(x)=0\\}$. Two inputs have the same image precisely when their difference belongs to the kernel.",
+    "phrase": "{x} belongs to the kernel of {L}",
+    "lean": "def InKernel {V W : Type} [Zero W] (L : V → W) (x : V) : Prop := L x = 0"
+  },
+  {
+    "name": "Kernel generator",
+    "meaning": "A nonzero vector $v$ generates a one-dimensional kernel when the kernel is exactly $\\{cv:c\\in\\mathbb F_p\\}$.",
+    "phrase": "{v} generates the kernel of {L}"
+  },
+  {
+    "name": "Support of a vector",
+    "meaning": "The support of $v$ is $S=\\{i:v_i\\ne0\\}$. These are the active coordinates. Every nonzero multiple of $v$ has the same support.",
+    "phrase": "{i} is an active coordinate of {v}",
+    "lean": "def ActiveCoordinate {ι K : Type} [Zero K] (v : ι → K) (i : ι) : Prop := v i ≠ 0"
+  },
+  {
+    "name": "Cartesian product",
+    "meaning": "The set $\\prod_i A_i$ consists of the tuples $x$ with $x_i\\in A_i$ for every $i$.",
+    "phrase": "{x} belongs to the product of the sets {A}",
+    "lean": "def InProduct {ι K : Type} (A : ι → K → Prop) (x : ι → K) : Prop := ∀ i, A i (x i)"
+  },
+  {
+    "name": "Image",
+    "meaning": "The image $L(B)$ is the set of outputs $y$ for which some $x\\in B$ satisfies $L(x)=y$.",
+    "phrase": "{y} is in the image of {B} under {L}",
+    "lean": "def InImage {V W : Type} (L : V → W) (B : V → Prop) (y : W) : Prop := ∃ x, B x ∧ L x = y"
+  },
+  {
+    "name": "Sumset",
+    "meaning": "For subsets $A,B$ of the field, $A+B=\\{u+v:u\\in A,\\ v\\in B\\}$.",
+    "phrase": "{a} lies in the sumset of {A} and {B}",
+    "lean": "def InSumset {K : Type} [Add K] (A B : K → Prop) (a : K) : Prop := ∃ u v, A u ∧ B v ∧ u + v = a"
+  },
+  {
+    "name": "Slice",
+    "meaning": "A slice is the subset of a product or image obtained by fixing specified coordinate values while leaving the others free.",
+    "phrase": "{C} is the slice of {B} at coordinate {i} equal to {a}"
+  },
+  {
+    "name": "Sum fiber",
+    "meaning": "For a fixed sum $a$, the possible last coordinates form $T_a=B_d\\cap(a-B_1)=\\{z\\in B_d:a-z\\in B_1\\}$. Its size is $t_a$.",
+    "phrase": "{z} belongs to the sum fiber of {B₁} and {Bᵈ} at {a}",
+    "lean": "def InSumFiber {K : Type} [Sub K] (first last : K → Prop) (a z : K) : Prop := last z ∧ first (a - z)"
+  },
+  {
+    "name": "Active size condition",
+    "meaning": "The corrected hypothesis used here is $\\min_{i\\in S}|A_i|+\\max_{i\\in S}|A_i|\\le p+1$, with $S$ the support of a kernel generator.",
+    "phrase": "{A} satisfies the active size condition on {S} for {p}"
+  }
+]

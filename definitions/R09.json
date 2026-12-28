@@ -1,0 +1,48 @@
+[
+  {
+    "name": "Uniform family",
+    "meaning": "A family is $k$-uniform if every member contains exactly $k$ elements. Indices may distinguish equal members.",
+    "phrase": "{S} is a {k}-uniform family",
+    "lean": "def IsUniform {ι α : Type} (S : ι → Finset α) (k : ℕ) : Prop := ∀ i, (S i).card = k"
+  },
+  {
+    "name": "Spread bound",
+    "meaning": "In this version, each nonempty $B$ occurs in at most $r^{k-|B|}$ members of the indexed family. Occurrences are counted by index.",
+    "phrase": "{S} satisfies the spread bound for {r} and {k}"
+  },
+  {
+    "name": "Uniform sample",
+    "meaning": "A uniform sample of size $v$ gives each $v$-element subset of the population the same probability.",
+    "phrase": "{V} is sampled uniformly among the {v}-subsets of {A}"
+  },
+  {
+    "name": "Remainder",
+    "meaning": "Among $S_y\\subseteq S_x\\cup W$, minimize $|S_y\\setminus W|$ and break ties by least index. The remainder $\\chi(x,W)$ is that $S_y\\setminus W$.",
+    "phrase": "{D} is the remainder of index {x} after sampling {W}"
+  },
+  {
+    "name": "Prefix-free code",
+    "meaning": "A code is prefix-free if no codeword is a proper initial segment of another codeword.",
+    "phrase": "{C} is a prefix-free code"
+  },
+  {
+    "name": "Unary code",
+    "meaning": "Encode $s\\ge0$ by $s$ ones followed by a zero. The length is $s+1$ bits.",
+    "phrase": "encode {s} in unary"
+  },
+  {
+    "name": "Rank code",
+    "meaning": "For a fixed ordered list of $N$ candidates, the zero-based rank of a candidate is its position from $0$ to $N-1$, representable in $\\lceil\\log_2N\\rceil$ bits.",
+    "phrase": "encode {x} by its rank in {L}"
+  },
+  {
+    "name": "Bit mask",
+    "meaning": "For $B\\subseteq A$ in a fixed order on $A$, the mask records one membership bit for each element of $A$.",
+    "phrase": "{M} is the mask of {B} on {A}"
+  },
+  {
+    "name": "Expected code length",
+    "meaning": "The expected length is $\\sum_x\\Pr(X=x)\\,|C(x)|$, where $|C(x)|$ counts the bits sent for outcome $x$.",
+    "phrase": "{L} is the expected length of code {C} under {X}"
+  }
+]

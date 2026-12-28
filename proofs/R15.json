@@ -1,0 +1,193 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction following V. Dobrić and P. Garmirian’s direct CLT strategy. A normalized finite approximation and centered lattice coordinates simplify the comparison.",
+  "imports": [
+    "Approximation in L² by equal-probability step functions on the unit interval",
+    "Chebyshev’s inequality",
+    "Stirling’s formula with remainder",
+    "Riemann integration on bounded rectangles",
+    "Linear transformations of Gaussian vectors"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Assume",
+      "text": "Let the independent identically distributed variables have mean $\\mu$ and variance $0<\\sigma^2<\\infty$."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "Put $X_i=(X_i^{\\rm raw}-\\mu)/\\sigma$, so their common mean is zero and their variance is one."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Write $S_n=n^{-1/2}\\sum_i X_i$, with all sums over the first $n$ observations."
+    },
+    {
+      "id": "04",
+      "op": "Choose",
+      "text": "Fix a bounded continuous test function $f$ and tolerance $\\epsilon>0$."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "Set $B=\\max(1,\\|f\\|_\\infty)$."
+    },
+    {
+      "id": "06",
+      "op": "Choose",
+      "text": "Take $R$ large enough that $2B/R^2<\\epsilon/6$."
+    },
+    {
+      "id": "07",
+      "op": "Choose",
+      "text": "By uniform continuity on $[-R-1,R+1]$ take $0<\\rho<1$ so that distances below $\\rho$ there change $f$ by less than $\\epsilon/6$."
+    },
+    {
+      "id": "08",
+      "op": "Choose",
+      "text": "Realize the $X_i$ as copies of the common quantile function on independent uniform coordinates."
+    },
+    {
+      "id": "09",
+      "op": "Choose",
+      "text": "Approximate that function by its cell means on $m$ equal dyadic cells, normalizing the resulting step function $Y$ to variance one, with $2B\\,E|X-Y|^2/\\rho^2<\\epsilon/6$."
+    },
+    {
+      "id": "10",
+      "op": "Explain",
+      "text": "The cell means have mean zero and converge in $L^2$, so their standard deviations tend to one and normalization preserves convergence."
+    },
+    {
+      "id": "11",
+      "op": "Define",
+      "text": "Put $T_n=n^{-1/2}\\sum_i Y_i$ using the same uniform coordinates."
+    },
+    {
+      "id": "12",
+      "op": "Derive",
+      "text": "The centered independent errors give $E|S_n-T_n|^2=E|X-Y|^2$."
+    },
+    {
+      "id": "13",
+      "op": "Bound",
+      "text": "On $|S_n|\\le R$ and $|S_n-T_n|<\\rho$ the test values differ by less than $\\epsilon/6$."
+    },
+    {
+      "id": "14",
+      "op": "Bound",
+      "text": "By Chebyshev’s inequality the complement contributes at most $2B(R^{-2}+E|X-Y|^2/\\rho^2)$, so $|Ef(S_n)-Ef(T_n)|<\\epsilon/2$ uniformly in $n$."
+    },
+    {
+      "id": "15",
+      "op": "Define",
+      "text": "Denote the fixed cell values by $a_1,\\ldots,a_m$, with $\\sum a_j=0$ and $\\sum a_j^2=m$."
+    },
+    {
+      "id": "16",
+      "op": "Define",
+      "text": "Let $K_j$ count observations in cell $j$ and put $x_j=(K_j-n/m)/\\sqrt n$."
+    },
+    {
+      "id": "17",
+      "op": "Derive",
+      "text": "Then $x_m=-\\sum_{j<m}x_j$ and $T_n=\\sum_j a_jx_j$."
+    },
+    {
+      "id": "18",
+      "op": "Derive",
+      "text": "The mass of a count vector is $n!m^{-n}/\\prod_j K_j!$ by the multinomial formula."
+    },
+    {
+      "id": "19",
+      "op": "Choose",
+      "text": "Fix $L$ so large that $B(m-1)/(mL^2)<\\epsilon/8$."
+    },
+    {
+      "id": "20",
+      "op": "Bound",
+      "text": "Since $\\operatorname{Var}(x_j)\\le 1/m$, discarding the region $\\max_{j<m}|x_j|>L$ changes the expectation by less than $\\epsilon/8$."
+    },
+    {
+      "id": "21",
+      "op": "Define",
+      "text": "Set $r=m-1$ and write $u=(x_1,\\ldots,x_r)$."
+    },
+    {
+      "id": "22",
+      "op": "Derive",
+      "text": "On the retained box all $K_j=n/m+O_{m,L}(\\sqrt n)$, so every grid point there gives admissible counts for large $n$."
+    },
+    {
+      "id": "23",
+      "op": "Apply",
+      "text": "Stirling’s formula with $p_j=K_j/n$ gives the mass uniformly as $(2\\pi n)^{-r/2}(\\prod_jp_j)^{-1/2}\\exp(-n\\sum_jp_j\\log(mp_j))(1+O_{m,L}(n^{-1}))$."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "Taylor expansion at $1/m$ cancels the linear term because $\\sum x_j=0$, leaving $n\\sum_j p_j\\log(mp_j)=\\frac m2\\sum_j x_j^2+O_{m,L}(n^{-1/2})$."
+    },
+    {
+      "id": "25",
+      "op": "Define",
+      "text": "Set $g(u)=m^{m/2}(2\\pi)^{-r/2}\\exp[-\\tfrac m2(\\sum_{j<m}x_j^2+(\\sum_{j<m}x_j)^2)]$."
+    },
+    {
+      "id": "26",
+      "op": "Derive",
+      "text": "The probability at each retained point is $n^{-r/2}(g(u)+o(1))$ uniformly."
+    },
+    {
+      "id": "27",
+      "op": "Bound",
+      "text": "As the box contains $O_{m,L}(n^{r/2})$ grid points, the total weighted approximation error is $o(1)$."
+    },
+    {
+      "id": "28",
+      "op": "Apply",
+      "text": "The shifted mesh of width $n^{-1/2}$ gives a Riemann sum converging to the integral of $f(\\sum_j a_jx_j)g(u)$ on $[-L,L]^r$."
+    },
+    {
+      "id": "29",
+      "op": "Choose",
+      "text": "Take independent standard normal variables $Z_1,\\ldots,Z_m$."
+    },
+    {
+      "id": "30",
+      "op": "Define",
+      "text": "Put $W_j=(Z_j-\\bar Z)/\\sqrt m$."
+    },
+    {
+      "id": "31",
+      "op": "Derive",
+      "text": "The first $r$ coordinates have covariance $m^{-1}I_r-m^{-2}\\mathbf1\\mathbf1^T$, whose determinant is $m^{-m}$ and inverse is $m(I_r+\\mathbf1\\mathbf1^T)$."
+    },
+    {
+      "id": "32",
+      "op": "Derive",
+      "text": "Their Gaussian density is exactly $g$, and $W_m=-\\sum_{j<m}W_j$."
+    },
+    {
+      "id": "33",
+      "op": "Bound",
+      "text": "The Gaussian box discarded from the full expectation costs less than $\\epsilon/8$ by the same variance bound."
+    },
+    {
+      "id": "34",
+      "op": "Derive",
+      "text": "The projection $\\sum_j a_jW_j=m^{-1/2}\\sum_j a_jZ_j$ is standard normal because $\\sum a_j^2=m$."
+    },
+    {
+      "id": "35",
+      "op": "Choose",
+      "text": "Take $n$ large enough that the lattice approximation and Riemann sum errors together are below $\\epsilon/4$."
+    },
+    {
+      "id": "36",
+      "op": "Conclude",
+      "text": "Adding the four error allowances gives $|Ef(S_n)-Ef(Z_1)|<\\epsilon$, proving weak convergence."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Absolute continuity of measures",
+    "meaning": "We write $\\nu\\ll\\mu$ when $\\mu(E)=0$ implies $\\nu(E)=0$ for every measurable $E$.",
+    "phrase": "{ν} is absolutely continuous with respect to {μ}."
+  },
+  {
+    "name": "Sigma-finite measure",
+    "meaning": "The space is covered by a countable family of measurable sets of finite $\\mu$-measure.",
+    "phrase": "{μ} is sigma-finite."
+  },
+  {
+    "name": "Complex measure",
+    "meaning": "A complex measure is a countably additive function on a sigma-algebra with values in $\\mathbb C$ and value zero on the empty set.",
+    "phrase": "{ν} is a complex measure on {X}."
+  },
+  {
+    "name": "Density",
+    "meaning": "An integrable $h$ is a density of $\\nu$ relative to $\\mu$ when $\\nu(E)=\\int_E h\\,d\\mu$ for all measurable $E$.",
+    "phrase": "{h} is a density of {ν} with respect to {μ}."
+  },
+  {
+    "name": "Square-integrable functions",
+    "meaning": "The Hilbert space $L^2(\\rho)$ consists of measurable functions with finite $\\int |u|^2\\,d\\rho$, identified when equal almost everywhere.",
+    "phrase": "{u} belongs to L² of {ρ}."
+  },
+  {
+    "name": "Bounded linear functional",
+    "meaning": "A linear functional $T$ is bounded if some $C\\ge0$ satisfies $|T(u)|\\le C\\|u\\|$ for every $u$.",
+    "phrase": "{T} is bounded by {C}.",
+    "lean": "def FunctionalBound {E : Type*} [NormedAddCommGroup E] (T : E → ℝ) (C : ℝ) : Prop := 0 ≤ C ∧ ∀ u, |T u| ≤ C * ‖u‖"
+  },
+  {
+    "name": "Jordan decomposition",
+    "meaning": "This is the expression $\\nu=\\nu^+-\\nu^-$ of a signed measure as the difference of mutually singular positive measures.",
+    "phrase": "{p} and {m} are the positive and negative parts of {ν}."
+  },
+  {
+    "name": "Mutual singularity",
+    "meaning": "Two positive measures are mutually singular if some measurable $A$ satisfies $\\alpha(X\\setminus A)=\\beta(A)=0$.",
+    "phrase": "{α} and {β} are mutually singular."
+  }
+]

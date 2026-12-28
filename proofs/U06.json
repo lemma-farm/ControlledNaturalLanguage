@@ -1,0 +1,110 @@
+{
+  "kind": "adaptation",
+  "credit": "Adapted from Eric Lehman, F. Thomson Leighton and Albert R. Meyer, Mathematics for Computer Science (6 June 2018), © 2018 the authors. Source and adaptation under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Theorem 5.1.2, pp. 142–144. The two attempts are abridged and segmented, with the diagram described in words.",
+  "imports": [
+    "Ordinary induction on nonnegative integers",
+    "An L-tromino covers three of the four cells in a two-by-two square"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Explain",
+      "text": "Bill is a statue occupying one cell of a square courtyard. We want to tile all the other cells with L-shaped tiles."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "First attempt. Let $P(n)$ assert that a $2^n\\times2^n$ courtyard can be tiled around Bill in a central square."
+    },
+    {
+      "id": "03",
+      "op": "Derive",
+      "text": "The base case $P(0)$ holds because Bill fills the whole courtyard."
+    },
+    {
+      "id": "04",
+      "op": "Assume",
+      "text": "Suppose $P(n)$ holds."
+    },
+    {
+      "id": "05",
+      "op": "Explain",
+      "text": "Dividing the larger courtyard into four quadrants puts its central squares at corners of the smaller courtyards."
+    },
+    {
+      "id": "06",
+      "op": "Gap",
+      "text": "The hypothesis only promises central holes. It gives no general way to tile around a corner hole, so this attempt stops here."
+    },
+    {
+      "id": "07",
+      "op": "Define",
+      "text": "Successful attempt. Let $Q(n)$ say that for every location of Bill in a $2^n\\times2^n$ courtyard, there exists a tiling of the remainder."
+    },
+    {
+      "id": "08",
+      "op": "Derive",
+      "text": "For $n=0$, the empty tiling covers everything left after Bill takes the only square."
+    },
+    {
+      "id": "09",
+      "op": "Assume",
+      "text": "Assume $Q(n)$ for some $n\\ge0$."
+    },
+    {
+      "id": "10",
+      "op": "Fix",
+      "text": "Consider any location of Bill in a $2^{n+1}\\times2^{n+1}$ courtyard."
+    },
+    {
+      "id": "11",
+      "op": "Define",
+      "text": "Divide the courtyard into four quadrants, each $2^n\\times2^n$."
+    },
+    {
+      "id": "12",
+      "op": "Choose",
+      "text": "Identify the unique quadrant containing Bill."
+    },
+    {
+      "id": "13",
+      "op": "Choose",
+      "text": "Place a temporary Bill in each of the three central squares lying outside this quadrant."
+    },
+    {
+      "id": "14",
+      "op": "Derive",
+      "text": "Each quadrant now has exactly one occupied square."
+    },
+    {
+      "id": "15",
+      "op": "Apply",
+      "text": "By $Q(n)$, tile the remainder of each quadrant independently."
+    },
+    {
+      "id": "16",
+      "op": "Derive",
+      "text": "The three temporary statues occupy all but one square of the central $2\\times2$ block."
+    },
+    {
+      "id": "17",
+      "op": "Apply",
+      "text": "Replace those three statues with a single L-shaped tile."
+    },
+    {
+      "id": "18",
+      "op": "Conclude",
+      "text": "The four tilings and the added tile cover every square exactly once except Bill’s, proving $Q(n+1)$."
+    },
+    {
+      "id": "19",
+      "op": "Conclude",
+      "text": "Induction gives $Q(n)$ for every $n\\ge0$."
+    },
+    {
+      "id": "20",
+      "op": "Apply",
+      "text": "Taking Bill’s location to be a central square yields the desired $P(n)$."
+    }
+  ]
+}

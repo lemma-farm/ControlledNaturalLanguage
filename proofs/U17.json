@@ -1,0 +1,232 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of the finite Galois correspondence, including the fixed-field degree argument. See Thomas Judson, Abstract Algebra, 2011, Theorems 23.8–23.15.",
+  "imports": [
+    "Finite fields and fields of characteristic zero are perfect",
+    "A finite separable extension has as many embeddings into an algebraic closure as its degree",
+    "Extension of field embeddings and the embedding criterion for normality",
+    "Rank-nullity, the tower law and the first isomorphism theorem"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let $E/F$ be a finite normal extension with $F$ finite or of characteristic zero."
+    },
+    {
+      "id": "02",
+      "op": "Derive",
+      "text": "Since $F$ is perfect, $E/F$ is separable."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Put $G=\\operatorname{Aut}_F(E)$."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "For each intermediate field $K$, set $H_K=\\{\\sigma\\in G:\\sigma(x)=x\\text{ for every }x\\in K\\}$."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "For every subgroup $H\\le G$, put $E^H=\\{x\\in E:\\sigma(x)=x\\text{ for all }\\sigma\\in H\\}$."
+    },
+    {
+      "id": "06",
+      "op": "Observe",
+      "text": "The simultaneous fixed points form a field containing $F$, since automorphisms preserve the field operations."
+    },
+    {
+      "id": "07",
+      "op": "Derive",
+      "text": "Every $K$-embedding of $E$ into an algebraic closure preserves $E$ by normality over $F$."
+    },
+    {
+      "id": "08",
+      "op": "Derive",
+      "text": "As $E/K$ is separable, counting these embeddings gives $|H_K|=[E:K]$."
+    },
+    {
+      "id": "09",
+      "op": "Fix",
+      "text": "Now take any subgroup $H\\le G$ of order $m$."
+    },
+    {
+      "id": "10",
+      "op": "Define",
+      "text": "Write $L=E^H$."
+    },
+    {
+      "id": "11",
+      "op": "Derive",
+      "text": "The inclusion $H\\subseteq H_L$ gives $m\\le [E:L]$."
+    },
+    {
+      "id": "12",
+      "op": "Assume",
+      "text": "Suppose $[E:L]>m$."
+    },
+    {
+      "id": "13",
+      "op": "Choose",
+      "text": "Pick $m+1$ elements $x_1,\\ldots,x_{m+1}$ of $E$ linearly independent over $L$."
+    },
+    {
+      "id": "14",
+      "op": "Define",
+      "text": "Consider the homogeneous system over $E$ given by $$\\sum_{j=1}^{m+1}\\sigma(x_j)a_j=0\\qquad(\\sigma\\in H).$$"
+    },
+    {
+      "id": "15",
+      "op": "Derive",
+      "text": "There is a nonzero solution because there are more unknowns than equations."
+    },
+    {
+      "id": "16",
+      "op": "Choose",
+      "text": "Choose a nonzero solution $a$ with as few nonzero coordinates as possible."
+    },
+    {
+      "id": "17",
+      "op": "Choose",
+      "text": "Pick an index $k$ with $a_k\\ne 0$."
+    },
+    {
+      "id": "18",
+      "op": "Normalize",
+      "text": "Divide the entire solution by $a_k$ so that $a_k=1$."
+    },
+    {
+      "id": "19",
+      "op": "Fix",
+      "text": "Take $\\tau\\in H$."
+    },
+    {
+      "id": "20",
+      "op": "Derive",
+      "text": "Applying $\\tau$ to the equations shows that $(\\tau(a_j))_j$ is a solution, since $\\sigma\\mapsto\\tau\\sigma$ permutes $H$."
+    },
+    {
+      "id": "21",
+      "op": "Derive",
+      "text": "The difference $(\\tau(a_j)-a_j)_j$ is a solution by linearity."
+    },
+    {
+      "id": "22",
+      "op": "Derive",
+      "text": "Its support is strictly smaller than that of $a$, since no new nonzero entry appears and coordinate $k$ vanishes."
+    },
+    {
+      "id": "23",
+      "op": "Conclude",
+      "text": "Minimality forces $\\tau(a_j)=a_j$ for every $j$."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "Since $\\tau$ was arbitrary, every coefficient belongs to $L$."
+    },
+    {
+      "id": "25",
+      "op": "Derive",
+      "text": "The equation for the identity automorphism gives a nontrivial $L$-linear relation among the $x_j$, a contradiction."
+    },
+    {
+      "id": "26",
+      "op": "Conclude",
+      "text": "Thus $[E:E^H]=|H|$."
+    },
+    {
+      "id": "27",
+      "op": "Conclude",
+      "text": "Since $H\\subseteq H_{E^H}$ and the orders coincide, $H_{E^H}=H$."
+    },
+    {
+      "id": "28",
+      "op": "Fix",
+      "text": "Return to an arbitrary intermediate field $K$."
+    },
+    {
+      "id": "29",
+      "op": "Observe",
+      "text": "By definition $K\\subseteq E^{H_K}$."
+    },
+    {
+      "id": "30",
+      "op": "Derive",
+      "text": "The fixed-field degree formula gives $[E:E^{H_K}]=|H_K|=[E:K]$."
+    },
+    {
+      "id": "31",
+      "op": "Conclude",
+      "text": "The tower law forces $E^{H_K}=K$, so the two assignments are inverse bijections."
+    },
+    {
+      "id": "32",
+      "op": "Derive",
+      "text": "If $K\\subseteq M$, fixing $M$ pointwise implies fixing $K$ pointwise, hence $H_M\\subseteq H_K$."
+    },
+    {
+      "id": "33",
+      "op": "Derive",
+      "text": "Conversely, $H_M\\subseteq H_K$ implies $K=E^{H_K}\\subseteq E^{H_M}=M$."
+    },
+    {
+      "id": "34",
+      "op": "Derive",
+      "text": "The tower law gives $[K:F]=[E:F]/[E:K]=|G|/|H_K|=[G:H_K]$."
+    },
+    {
+      "id": "35",
+      "op": "Fix",
+      "text": "For the normality assertion, take $\\sigma\\in G$."
+    },
+    {
+      "id": "36",
+      "op": "Derive",
+      "text": "Conjugating the pointwise fixing condition gives $H_{\\sigma(K)}=\\sigma H_K\\sigma^{-1}$."
+    },
+    {
+      "id": "37",
+      "op": "Derive",
+      "text": "Injectivity of the correspondence makes $H_K$ normal in $G$ exactly when every $\\sigma\\in G$ preserves $K$ setwise."
+    },
+    {
+      "id": "38",
+      "op": "Derive",
+      "text": "Every $F$-embedding of $K$ into an algebraic closure extends to one of $E$, which lies in $G$ by normality."
+    },
+    {
+      "id": "39",
+      "op": "Conclude",
+      "text": "By the embedding criterion this setwise invariance is equivalent to normality of $K/F$."
+    },
+    {
+      "id": "40",
+      "op": "Assume",
+      "text": "Finally suppose $K/F$ is normal."
+    },
+    {
+      "id": "41",
+      "op": "Define",
+      "text": "Restriction gives a homomorphism $\\rho:G\\to\\operatorname{Aut}_F(K)$ by $\\rho(\\sigma)=\\sigma|_K$."
+    },
+    {
+      "id": "42",
+      "op": "Derive",
+      "text": "The extension argument makes $\\rho$ surjective."
+    },
+    {
+      "id": "43",
+      "op": "Derive",
+      "text": "Its kernel is precisely $H_K$ by the pointwise fixing condition."
+    },
+    {
+      "id": "44",
+      "op": "Conclude",
+      "text": "The first isomorphism theorem yields $G/H_K\\cong\\operatorname{Aut}_F(K)$."
+    }
+  ]
+}

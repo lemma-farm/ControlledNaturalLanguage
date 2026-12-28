@@ -1,0 +1,115 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of Hao Huang’s signed-matrix proof of Theorem 1.1 via Lemmas 2.2–2.3. The wording and proposed segmentation are editorial.",
+  "imports": [
+    "Spectral theorem for real symmetric matrices",
+    "Cauchy interlacing (Lemma 2.1): in decreasing order, the largest eigenvalue of an m by m principal submatrix of an N by N symmetric matrix is at least the (N − m + 1)st eigenvalue of the full matrix."
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let $n\\ge1$ and identify the vertices of $Q_n$ with bit strings of length $n$, adjacent when they differ in exactly one coordinate."
+    },
+    {
+      "id": "02",
+      "op": "Choose",
+      "text": "Take an induced subgraph $H$ on $m=2^{n-1}+1$ vertices."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Start with the matrix $A_1=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "For $k\\ge2$ set $A_k=\\begin{pmatrix}A_{k-1}&I\\\\I&-A_{k-1}\\end{pmatrix}$, where $I$ has size $2^{k-1}$."
+    },
+    {
+      "id": "05",
+      "op": "Reindex",
+      "text": "Order strings by first bit and then recursively by the remaining bits."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "Each diagonal block encodes the edges within a half-cube up to sign, while the identity blocks pair equal suffixes across halves. Thus, inductively, $|(A_k)_{uv}|$ is precisely the adjacency indicator of $Q_k$."
+    },
+    {
+      "id": "07",
+      "op": "Compute",
+      "text": "Direct multiplication gives $A_1^2=I_2$."
+    },
+    {
+      "id": "08",
+      "op": "Assume",
+      "text": "In the induction step suppose $A_{k-1}^2=(k-1)I$."
+    },
+    {
+      "id": "09",
+      "op": "Compute",
+      "text": "In $A_k^2$ the off-diagonal blocks cancel as $A_{k-1}-A_{k-1}=0$."
+    },
+    {
+      "id": "10",
+      "op": "Compute",
+      "text": "Each diagonal block is $A_{k-1}^2+I=kI$."
+    },
+    {
+      "id": "11",
+      "op": "Conclude",
+      "text": "By induction $A_n^2=nI$."
+    },
+    {
+      "id": "12",
+      "op": "Derive",
+      "text": "Symmetry and the square identity restrict the spectrum of $A_n$ to $\\{\\sqrt n,-\\sqrt n\\}$."
+    },
+    {
+      "id": "13",
+      "op": "Count",
+      "text": "The diagonal is zero, so the trace forces both signs to occur $2^{n-1}$ times."
+    },
+    {
+      "id": "14",
+      "op": "Define",
+      "text": "Let $B=A_n[V(H),V(H)]$ be the principal submatrix indexed by the chosen vertices."
+    },
+    {
+      "id": "15",
+      "op": "Apply",
+      "text": "In decreasing eigenvalue order, interlacing gives $\\lambda_1(B)\\ge\\lambda_{2^n-m+1}(A_n)$."
+    },
+    {
+      "id": "16",
+      "op": "Compute",
+      "text": "The index is $2^{n-1}$, the last occurrence of $\\sqrt n$."
+    },
+    {
+      "id": "17",
+      "op": "Choose",
+      "text": "Take a nonzero eigenvector $v$ for $\\lambda_1(B)$."
+    },
+    {
+      "id": "18",
+      "op": "Choose",
+      "text": "Choose a vertex $u$ maximizing $|v_u|$, so $|v_u|>0$."
+    },
+    {
+      "id": "19",
+      "op": "Expand",
+      "text": "In row $u$ the eigenvector equation reads $\\lambda_1(B)v_u=\\sum_{w\\sim_H u} B_{uw}v_w$ by the signed adjacency property."
+    },
+    {
+      "id": "20",
+      "op": "Bound",
+      "text": "Each summand has magnitude at most $|v_u|$, hence $|\\lambda_1(B)|\\,|v_u|\\le\\deg_H(u)|v_u|$."
+    },
+    {
+      "id": "21",
+      "op": "Conclude",
+      "text": "Cancel $|v_u|$ to get $\\Delta(H)\\ge\\deg_H(u)\\ge\\lambda_1(B)\\ge\\sqrt n$."
+    }
+  ]
+}

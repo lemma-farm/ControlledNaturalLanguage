@@ -1,0 +1,140 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of Jordan Ellenberg and Dion Gijswijt’s Theorem 4, including the rank argument from Proposition 2. The wording and proposed segmentation are editorial.",
+  "imports": [
+    "Rank–nullity and subadditivity of matrix rank",
+    "A reduced polynomial over a finite field is determined by its values on the full grid, by induction using the univariate root bound."
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Work in $V=\\mathbb F_q^n$ with $A\\subseteq V$."
+    },
+    {
+      "id": "02",
+      "op": "Assume",
+      "text": "Suppose $\\alpha+\\beta+\\gamma=0$ in $\\mathbb F_q$ and $\\gamma\\ne0$."
+    },
+    {
+      "id": "03",
+      "op": "Assume",
+      "text": "For $a,b,c\\in A$, assume $\\alpha a+\\beta b+\\gamma c=0$ forces $a=b=c$."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "Write $D=(q-1)n$."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "For real $s\\ge0$, let $S_s$ be the span of monomials with each exponent in $\\{0,\\ldots,q-1\\}$ and total degree at most $s$."
+    },
+    {
+      "id": "06",
+      "op": "Define",
+      "text": "Let $m_s=\\dim S_s$, the number of such monomials."
+    },
+    {
+      "id": "07",
+      "op": "Choose",
+      "text": "Use the degree cutoff $d=2D/3$, so integer degrees are automatically rounded down."
+    },
+    {
+      "id": "08",
+      "op": "Define",
+      "text": "Let $W=\\{P\\in S_d:P|_{V\\setminus(-\\gamma A)}=0\\}$."
+    },
+    {
+      "id": "09",
+      "op": "Bound",
+      "text": "Each vanishing condition costs at most one dimension. Since scaling by $-\\gamma$ is injective, $\\dim W\\ge m_d-q^n+|A|$."
+    },
+    {
+      "id": "10",
+      "op": "Choose",
+      "text": "Among the finitely many $P\\in W$, take one nonzero at as many points of $V$ as possible."
+    },
+    {
+      "id": "11",
+      "op": "Define",
+      "text": "Write $T=\\{v\\in V:P(v)\\ne0\\}$."
+    },
+    {
+      "id": "12",
+      "op": "Assume",
+      "text": "Suppose $|T|<\\dim W$."
+    },
+    {
+      "id": "13",
+      "op": "Choose",
+      "text": "By rank–nullity for evaluation on $T$, take a nonzero $Q\\in W$ vanishing on $T$."
+    },
+    {
+      "id": "14",
+      "op": "Derive",
+      "text": "Injectivity of evaluation on the full grid gives a point outside $T$ where $Q$ is nonzero."
+    },
+    {
+      "id": "15",
+      "op": "Contradict",
+      "text": "Then $P+Q\\in W$ keeps every point of $T$ in its support and adds that point, violating maximality."
+    },
+    {
+      "id": "16",
+      "op": "Conclude",
+      "text": "Consequently $\\dim W\\le |T|$."
+    },
+    {
+      "id": "17",
+      "op": "Define",
+      "text": "Form the matrix $M=(P(\\alpha a+\\beta b))_{a,b\\in A}$."
+    },
+    {
+      "id": "18",
+      "op": "Derive",
+      "text": "If $a\\ne b$, then $\\alpha a+\\beta b\\notin-\\gamma A$ by the hypothesis on triples. Thus $M$ is diagonal."
+    },
+    {
+      "id": "19",
+      "op": "Compute",
+      "text": "Its diagonal entries are $P(-\\gamma a)$, so $\\operatorname{rank} M=|T|$ since $T\\subseteq-\\gamma A$."
+    },
+    {
+      "id": "20",
+      "op": "Expand",
+      "text": "Expand $P(\\alpha x+\\beta y)$ into products $x^u y^v$, each with $|u|+|v|\\le d$ and all individual exponents below $q$."
+    },
+    {
+      "id": "21",
+      "op": "Partition",
+      "text": "Assign terms with $|u|\\le d/2$ to the first group. All remaining terms have $|v|\\le d/2$."
+    },
+    {
+      "id": "22",
+      "op": "Group",
+      "text": "Collect the first group by $x^u$ and the second by $y^v$ to obtain at most $2m_{d/2}$ products of a function of $x$ and a function of $y$."
+    },
+    {
+      "id": "23",
+      "op": "Bound",
+      "text": "Evaluating a product gives a matrix of rank at most one. Hence $|T|\\le2m_{d/2}$."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "Combining the dimension inequalities gives $|A|\\le 2m_{d/2}+q^n-m_d$."
+    },
+    {
+      "id": "25",
+      "op": "Count",
+      "text": "The exponent involution $u_i\\mapsto q-1-u_i$ sends the $q^n-m_d$ monomials of degree above $d$ to monomials of degree strictly below $D-d$."
+    },
+    {
+      "id": "26",
+      "op": "Conclude",
+      "text": "Since $D-d=d/2=D/3$, it follows that $|A|\\le3m_{D/3}$."
+    }
+  ]
+}

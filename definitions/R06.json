@@ -1,0 +1,75 @@
+[
+  {
+    "name": "Independent family",
+    "meaning": "Random variables are independent if the probability of every finite intersection of events $X_i\\in B_i$ with distinct indices is the product of the individual probabilities, for Borel sets $B_i$.",
+    "phrase": "The variables in {X} are independent"
+  },
+  {
+    "name": "Identical distribution",
+    "meaning": "Two real random variables have the same distribution when they give equal probabilities to every Borel set. An i.i.d. family is independent and all its variables have the same distribution.",
+    "phrase": "{X} and {Y} have the same distribution"
+  },
+  {
+    "name": "Expectation",
+    "meaning": "The expectation of an integrable random variable is $\\mathbb E X=\\int_\\Omega X\\,d\\mathbb P$. Its mean is this number.",
+    "phrase": "{μ} is the expectation of {X}"
+  },
+  {
+    "name": "Variance",
+    "meaning": "For a square-integrable variable $X$ of mean $\\mu$, $\\operatorname{Var}(X)=\\mathbb E[(X-\\mu)^2]$. Its standard deviation is the nonnegative square root $\\sigma$.",
+    "phrase": "{X} has variance {v}"
+  },
+  {
+    "name": "Standardization",
+    "meaning": "For $\\sigma>0$ the standardized variable is $(X-\\mu)/\\sigma$, where $\\mu$ and $\\sigma$ are its original mean and standard deviation.",
+    "phrase": "{U} is {X} standardized using {μ} and {σ}",
+    "lean": "def standardize {K : Type} [Sub K] [Div K] (x μ σ : K) : K := (x - μ) / σ"
+  },
+  {
+    "name": "Standard normal law",
+    "meaning": "The standard normal distribution has density $\\varphi(t)=(2\\pi)^{-1/2}e^{-t^2/2}$ and distribution function $\\Phi(x)=\\int_{-\\infty}^x\\varphi(t)\\,dt$.",
+    "phrase": "{Z} has the standard normal law"
+  },
+  {
+    "name": "Convergence in distribution",
+    "meaning": "The sequence $S_n$ converges in distribution to $Z$ if $\\Pr(S_n\\le x)\\to\\Pr(Z\\le x)$ at every continuity point of the distribution function of $Z$.",
+    "phrase": "{S} converges in distribution to {Z}"
+  },
+  {
+    "name": "Hybrid sum",
+    "meaning": "At swap index $i$, the hybrid sum uses the first $i$ standardized observations and the remaining $n-i$ independent normal variables, all divided by $\\sqrt n$.",
+    "phrase": "{T} is the hybrid sum at index {i} for sample size {n}"
+  },
+  {
+    "name": "Test function",
+    "meaning": "Here a test function is a real function $f$ of class $C^3$ for which $f,f',f'',f'''$ are all bounded on $\\mathbb R$.",
+    "phrase": "{f} is an admissible test function"
+  },
+  {
+    "name": "Supremum norm",
+    "meaning": "For a bounded function $f$, $\\|f\\|_\\infty=\\sup_{t\\in\\mathbb R}|f(t)|$.",
+    "phrase": "{M} is the supremum norm of {f}"
+  },
+  {
+    "name": "Taylor remainder",
+    "meaning": "The second-order remainder for base point $s$ and increment $h$ is $R(s,h)=f(s+h)-f(s)-hf'(s)-h^2 f''(s)/2$.",
+    "phrase": "{R} is the quadratic Taylor remainder of {f} at {s} with increment {h}"
+  },
+  {
+    "name": "Indicator",
+    "meaning": "The indicator $\\mathbf1_E$ is one on the event $E$ and zero elsewhere.",
+    "phrase": "{I} is the indicator of {E}",
+    "lean": "def eventIndicator {Ω : Type} (E : Ω → Prop) [DecidablePred E] (ω : Ω) : Nat := if E ω then 1 else 0"
+  },
+  {
+    "name": "Uniform bound in the swap index",
+    "meaning": "A bound holds uniformly in $i$ for all large $n$ if one threshold $N$ works simultaneously for every $n\\ge N$ and $1\\le i\\le n$.",
+    "phrase": "{P} holds eventually uniformly over the swap indices",
+    "lean": "def EventuallyAllSwaps (P : Nat → Nat → Prop) : Prop := ∃ N, ∀ n, N ≤ n → ∀ i, 1 ≤ i → i ≤ n → P n i"
+  },
+  {
+    "name": "Smooth cutoff",
+    "meaning": "A smooth cutoff here is a smooth nonincreasing function $g$ with $g(t)=1$ for $t\\le0$ and $g(t)=0$ for $t\\ge1$.",
+    "phrase": "{g} is a smooth cutoff from {a} to {b}"
+  }
+]

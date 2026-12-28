@@ -1,0 +1,109 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent demonstration using parity. See Hammack’s original proposition in the linked PDF. The English, CNL and illustrative outline here were written for this collection.",
+  "imports": [
+    "A positive rational number has a representation by relatively prime positive integers.",
+    "An integer whose square is even is even, since the square of an odd integer is odd."
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "sentence": "01",
+      "op": "Assume",
+      "text": "Suppose, to the contrary, that $\\sqrt 2$ is rational.",
+      "cnl": "Assume for contradiction that $\\sqrt 2$ is rational.",
+      "lean": "by_contra h",
+      "paragraph": false
+    },
+    {
+      "id": "02",
+      "sentence": "02",
+      "op": "Choose",
+      "text": "Write $\\sqrt 2=m/n$ with $m$ and $n$ relatively prime positive integers.",
+      "cnl": "Choose positive integers $m,n$ such that $\\gcd(m,n)=1$ and $\\sqrt 2=m/n$.",
+      "lean": "obtain ⟨m, n, hm, hn, hcop, heq⟩ := reduced_fraction h",
+      "paragraph": false
+    },
+    {
+      "id": "03",
+      "sentence": "03",
+      "op": "Derive",
+      "text": "Clearing the denominator and squaring gives $m^2=2n^2$.",
+      "cnl": "Since $n>0$, multiply by $n$ and square to obtain $m^2=2n^2$.",
+      "lean": "have hs : m ^ 2 = 2 * n ^ 2 := clear_and_square hn heq",
+      "paragraph": false
+    },
+    {
+      "id": "04",
+      "sentence": "04",
+      "op": "Derive",
+      "text": "In particular $m^2$ is even.",
+      "cnl": "By the displayed equality, $2$ divides $m^2$.",
+      "lean": "have hms : 2 ∣ m ^ 2 := ⟨n ^ 2, hs⟩",
+      "paragraph": true
+    },
+    {
+      "id": "05",
+      "sentence": "05",
+      "op": "Apply",
+      "text": "An odd integer has an odd square, so $m$ itself is even.",
+      "cnl": "By parity of squares, $2$ divides $m$.",
+      "lean": "have hme := even_of_even_square hms",
+      "paragraph": false
+    },
+    {
+      "id": "06",
+      "sentence": "06",
+      "op": "Choose",
+      "text": "Put $m=2k$.",
+      "cnl": "Choose a natural number $k$ such that $m=2k$.",
+      "lean": "obtain ⟨k, hk⟩ := hme",
+      "paragraph": false
+    },
+    {
+      "id": "07",
+      "sentence": "07",
+      "op": "Rewrite",
+      "text": "Substitution yields $4k^2=2n^2$,",
+      "cnl": "Substitute $2k$ for $m$ to obtain $4k^2=2n^2$.",
+      "lean": "rw [hk] at hs",
+      "paragraph": false
+    },
+    {
+      "id": "08",
+      "sentence": "07",
+      "op": "Simplify",
+      "text": "or $n^2=2k^2$.",
+      "cnl": "Cancel the common factor $2$ and obtain $n^2=2k^2$.",
+      "lean": "have hns : n ^ 2 = 2 * k ^ 2 := by nlinarith",
+      "paragraph": false
+    },
+    {
+      "id": "09",
+      "sentence": "08",
+      "op": "Apply",
+      "text": "The same parity argument now shows that $n$ is even.",
+      "cnl": "Since $2$ divides $n^2$, parity of squares gives that $2$ divides $n$.",
+      "lean": "have hne := even_of_even_square (show 2 ∣ n ^ 2 from ⟨k ^ 2, hns⟩)",
+      "paragraph": false
+    },
+    {
+      "id": "10",
+      "sentence": "09",
+      "op": "Contradict",
+      "text": "But the common factor $2$ contradicts the choice of a reduced fraction.",
+      "cnl": "The number $2$ divides both $m$ and $n$, contrary to $\\gcd(m,n)=1$.",
+      "lean": "have absurdity := coprime_no_two hcop ⟨k, hk⟩ hne",
+      "paragraph": true
+    },
+    {
+      "id": "11",
+      "sentence": "10",
+      "op": "Conclude",
+      "text": "Thus $\\sqrt 2$ is irrational.",
+      "cnl": "Discharge the assumption. Conclude that $\\sqrt 2$ is irrational.",
+      "lean": "exact absurdity",
+      "paragraph": false
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "name": "Integer linear combination",
+    "meaning": "An integer $z$ is a linear combination of $a,b$ over $\\mathbb Z$ if there exist integers $x,y$ with $z=ax+by$.",
+    "phrase": "{z} is an integer linear combination of {a} and {b}.",
+    "lean": "def isCombination (a b z : Int) : Prop := ∃ x y : Int, z = a*x + b*y"
+  },
+  {
+    "name": "Positive combination set",
+    "meaning": "The set $S$ contains the strictly positive values of $ax+by$ for $x,y\\in\\mathbb Z$. The coefficients may be negative.",
+    "phrase": "{z} belongs to the positive combination set of {a} and {b}.",
+    "lean": "def positiveCombination (a b z : Int) : Prop := 0 < z ∧ ∃ x y : Int, z = a*x + b*y"
+  },
+  {
+    "name": "Least element",
+    "meaning": "An element $d$ is least in $S$ if $d\\in S$ and $d\\le s$ for every $s\\in S$.",
+    "phrase": "{d} is the least element of {S}.",
+    "lean": "def leastInteger (S : Int → Prop) (d : Int) : Prop := S d ∧ ∀ s, S s → d ≤ s"
+  },
+  {
+    "name": "Divisibility",
+    "meaning": "For integers $d,a$, the relation $d\\mid a$ means $a=dq$ for some integer $q$.",
+    "phrase": "{d} divides {a}.",
+    "lean": "def dividesInt (d a : Int) : Prop := ∃ q : Int, a = d*q"
+  },
+  {
+    "name": "Common divisor",
+    "meaning": "An integer $d$ is a common divisor of $a,b$ when $d\\mid a$ and $d\\mid b$.",
+    "phrase": "{d} is a common divisor of {a} and {b}.",
+    "lean": "def commonDivisor (a b d : Int) : Prop := d ∣ a ∧ d ∣ b"
+  },
+  {
+    "name": "Greatest common divisor",
+    "meaning": "For positive integers $a,b$, the integer $d=\\gcd(a,b)$ is the largest positive common divisor of $a$ and $b$.",
+    "phrase": "{d} is the greatest common divisor of {a} and {b}.",
+    "lean": "def greatestDivisor (a b d : Int) : Prop := 0 < d ∧ d ∣ a ∧ d ∣ b ∧ ∀ c : Int, c ∣ a → c ∣ b → c ≤ d"
+  },
+  {
+    "name": "Euclidean remainder",
+    "meaning": "For $d>0$, the remainder of $a$ on division by $d$ is the integer $r$ satisfying $0\\le r<d$ and $a=qd+r$ for some integer $q$.",
+    "phrase": "{r} is the remainder of {a} modulo {d}.",
+    "lean": "def isRemainder (a d r : Int) : Prop := 0 ≤ r ∧ r < d ∧ ∃ q : Int, a = q*d + r"
+  },
+  {
+    "name": "Bézout coefficients",
+    "meaning": "Integers $u,v$ are Bézout coefficients for $a,b$ when $au+bv=\\gcd(a,b)$.",
+    "phrase": "{u} and {v} witness Bézout’s identity for {a} and {b}."
+  }
+]

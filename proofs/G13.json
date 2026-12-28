@@ -1,0 +1,233 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction in new wording. Reference: J. S. Milne, Class Field Theory, Chapter VII, §§5–6, pp. 212–219. This version works directly with the prime-degree Kummer case.",
+  "imports": [
+    "Tate cohomology, Sylow restriction, cyclic periodicity and inflation–restriction",
+    "Idèle class invariants, the cyclic Herbrand quotient and the first inequality (VII §4)",
+    "Generation by Frobenius elements outside a finite set (VII 4.7)",
+    "Dirichlet’s S-unit theorem, the product formula and Kummer theory",
+    "Local reciprocity, unramified unit norms and the local power-index formula (VII 6.8)"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let $L/K$ be a finite Galois extension of number fields with group $G$."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "Write $I_F$ for the idèles and $C_F=I_F/F^\\times$ for the idèle classes of a field $F$."
+    },
+    {
+      "id": "03",
+      "op": "Identify",
+      "text": "The norm quotient $C_K/N_{L/K}C_L$ is $\\widehat H^0(G,C_L)$ because $C_L^G=C_K$."
+    },
+    {
+      "id": "04",
+      "op": "Reduce",
+      "text": "Restriction to a Sylow $p$-subgroup is injective on the $p$-primary part of each Tate cohomology group. It suffices to prove the three assertions for $p$-groups, since $|G|$ annihilates these groups."
+    },
+    {
+      "id": "05",
+      "op": "Choose",
+      "text": "For a nontrivial $p$-group choose a normal subgroup $H$ of index $p$ with fixed field $F$."
+    },
+    {
+      "id": "06",
+      "op": "Assume",
+      "text": "Inductively assume the assertions for $L/F$ and suppose they hold for prime-degree cyclic extensions, including $F/K$."
+    },
+    {
+      "id": "07",
+      "op": "Apply",
+      "text": "Inflation–restriction places $H^1(G,C_L)$ between the zero groups $H^1(G/H,C_F)$ and $H^1(H,C_L)$."
+    },
+    {
+      "id": "08",
+      "op": "Derive",
+      "text": "Vanishing of $H^1(H,C_L)$ gives exactness of $0\\to H^2(G/H,C_F)\\to H^2(G,C_L)\\to H^2(H,C_L)$."
+    },
+    {
+      "id": "09",
+      "op": "Conclude",
+      "text": "The middle order thus divides $p|H|$."
+    },
+    {
+      "id": "10",
+      "op": "Derive",
+      "text": "The index $[C_K:N_{L/K}C_L]$ factors through $N_{F/K}C_F$, whose quotient by $N_{L/K}C_L$ is an image of $C_F/N_{L/F}C_L$."
+    },
+    {
+      "id": "11",
+      "op": "Conclude",
+      "text": "The two factors divide $p$ and $|H|$ respectively, completing the inductive reduction."
+    },
+    {
+      "id": "12",
+      "op": "Case",
+      "text": "Now take $L/K$ cyclic of prime degree $p$."
+    },
+    {
+      "id": "13",
+      "op": "Reduce",
+      "text": "By periodicity, $H^2(G,C_L)\\cong\\widehat H^0(G,C_L)$. The cyclic Herbrand quotient is $p$, so an index dividing $p$ forces index $p$ and trivial $H^1$."
+    },
+    {
+      "id": "14",
+      "op": "Define",
+      "text": "Set $K'=K(\\zeta_p)$ for a primitive $p$th root of unity and $L'=LK'$."
+    },
+    {
+      "id": "15",
+      "op": "Derive",
+      "text": "Since $m=[K':K]$ divides $p-1$, the fields $K'$ and $L$ are linearly disjoint over $K$."
+    },
+    {
+      "id": "16",
+      "op": "Derive",
+      "text": "Extension followed by norm on the norm quotients acts by the $m$th power, invertible on the original quotient since all $p$th powers are norms."
+    },
+    {
+      "id": "17",
+      "op": "Reduce",
+      "text": "Consequently the original quotient embeds in the new one. We may assume $\\mu_p\\subset K$."
+    },
+    {
+      "id": "18",
+      "op": "Choose",
+      "text": "Write $L=K(\\sqrt[p]{a})$ by Kummer theory."
+    },
+    {
+      "id": "19",
+      "op": "Choose",
+      "text": "Choose a finite $S$ containing the archimedean places, places over $p$, support of $a$, and primes generating the ideal class group."
+    },
+    {
+      "id": "20",
+      "op": "Define",
+      "text": "Put $s=|S|$, and let $U_S$ denote the $S$-units of $K$."
+    },
+    {
+      "id": "21",
+      "op": "Derive",
+      "text": "The unit theorem gives $|U_S/U_S^p|=p^s$, with the torsion contributing one factor $p$."
+    },
+    {
+      "id": "22",
+      "op": "Define",
+      "text": "Set $M=K(\\sqrt[p]{U_S})$, adjoining roots of all $S$-units."
+    },
+    {
+      "id": "23",
+      "op": "Derive",
+      "text": "A $p$th root in $K$ of an $S$-unit is itself an $S$-unit, so Kummer theory gives $[M:K]=p^s$ and $L\\subseteq M$."
+    },
+    {
+      "id": "24",
+      "op": "Choose",
+      "text": "Choose $t=s-1$ primes outside $S$ whose Frobenius elements in $M/K$ form a basis for $\\operatorname{Gal}(M/L)$; call their set $T$."
+    },
+    {
+      "id": "25",
+      "op": "Explain",
+      "text": "Indeed, take a Frobenius basis over $L$ outside $S$ and project the primes to $K$. Each nontrivial local degree over $L$ is already $p$, the largest possible unramified degree in the exponent-$p$ group over $K$."
+    },
+    {
+      "id": "26",
+      "op": "Derive",
+      "text": "Every $v\\in T$ splits completely in $L$, since its Frobenius fixes $L$."
+    },
+    {
+      "id": "27",
+      "op": "Derive",
+      "text": "An $S$-unit is a local $p$th power throughout $T$ precisely when a root in $M$ is fixed by that basis, equivalently when the root belongs to $L$."
+    },
+    {
+      "id": "28",
+      "op": "Derive",
+      "text": "By Kummer theory over $L$ the image of $U_S\\to\\prod_{v\\in T}U_v/U_v^p$ has order $[M:L]=p^t$, where $U_v$ denotes the local units."
+    },
+    {
+      "id": "29",
+      "op": "Conclude",
+      "text": "The map is onto, since each factor has order $p$ by the local power-index formula."
+    },
+    {
+      "id": "30",
+      "op": "Define",
+      "text": "Let $E$ have components $K_v^{\\times p}$ on $S$, $K_v^\\times$ on $T$, and $U_v$ elsewhere."
+    },
+    {
+      "id": "31",
+      "op": "Derive",
+      "text": "Then $E\\subseteq N_{L/K}I_L$ by the local norm index on $S$, splitting on $T$, and unramified unit norms elsewhere."
+    },
+    {
+      "id": "32",
+      "op": "Define",
+      "text": "Write $I_A$ for idèles of $K$ that are units outside a finite set of places $A$."
+    },
+    {
+      "id": "33",
+      "op": "Derive",
+      "text": "Our class group choice gives $I_K=K^\\times I_S$."
+    },
+    {
+      "id": "34",
+      "op": "Rewrite",
+      "text": "Taking the quotient by principal idèles gives $[I_K:K^\\times E]=[I_{S\\cup T}:E]/[U_{S\\cup T}:K^\\times\\cap E]$."
+    },
+    {
+      "id": "35",
+      "op": "Compute",
+      "text": "The numerator is $\\prod_{v\\in S}p^2/|p|_v=p^{2s}$ by the local formula and the product formula."
+    },
+    {
+      "id": "36",
+      "op": "Fix",
+      "text": "To compute the denominator take $b\\in K^\\times\\cap E$."
+    },
+    {
+      "id": "37",
+      "op": "Define",
+      "text": "Put $B=K(\\sqrt[p]{b})$."
+    },
+    {
+      "id": "38",
+      "op": "Define",
+      "text": "Let $D$ have components $K_v^\\times$ on $S$, $U_v^p$ on $T$, and $U_v$ elsewhere."
+    },
+    {
+      "id": "39",
+      "op": "Derive",
+      "text": "Then $D\\subseteq N_{B/K}I_B$: the extension splits on $S$, has local degree dividing $p$ on $T$, and is unramified elsewhere."
+    },
+    {
+      "id": "40",
+      "op": "Derive",
+      "text": "Surjectivity of the $S$-unit map onto the factors on $T$ gives $I_S=D U_S$."
+    },
+    {
+      "id": "41",
+      "op": "Conclude",
+      "text": "Thus $K^\\times N_{B/K}I_B=I_K$, forcing $B=K$ by the first inequality for the cyclic extension $B/K$."
+    },
+    {
+      "id": "42",
+      "op": "Derive",
+      "text": "A root of $b$ in $K$ is a unit outside $S\\cup T$, so $K^\\times\\cap E=U_{S\\cup T}^p$; the reverse inclusion is componentwise."
+    },
+    {
+      "id": "43",
+      "op": "Compute",
+      "text": "The denominator is therefore $p^{s+t}$ by the unit theorem."
+    },
+    {
+      "id": "44",
+      "op": "Conclude",
+      "text": "The norm index divides $p^{2s-(s+t)}=p$, establishing the prime-degree case and hence all three claims by the reductions above."
+    }
+  ]
+}

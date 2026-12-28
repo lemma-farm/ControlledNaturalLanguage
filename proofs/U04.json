@@ -1,0 +1,69 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of Cantor’s diagonal argument. Compare Richard Hammack, Book of Proof, 3rd ed., Theorem 14.7.",
+  "imports": [
+    "Strict cardinal comparison by injection and absence of a bijection"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Take any set $A$, possibly empty."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "Map $A$ into its power set by $i(x)=\\{x\\}$."
+    },
+    {
+      "id": "03",
+      "op": "Derive",
+      "text": "If $i(x)=i(y)$, then $x\\in\\{y\\}$, which forces $x=y$."
+    },
+    {
+      "id": "04",
+      "op": "Conclude",
+      "text": "Thus $i$ is injective."
+    },
+    {
+      "id": "05",
+      "op": "Explain",
+      "text": "To rule out a bijection, it suffices to find a missed subset for each proposed map."
+    },
+    {
+      "id": "06",
+      "op": "Fix",
+      "text": "Let $f:A\\to\\mathcal P(A)$ be arbitrary."
+    },
+    {
+      "id": "07",
+      "op": "Define",
+      "text": "Form the subset $D=\\{x\\in A:x\\notin f(x)\\}$."
+    },
+    {
+      "id": "08",
+      "op": "Assume",
+      "text": "Suppose $D=f(a)$ for some $a\\in A$."
+    },
+    {
+      "id": "09",
+      "op": "Derive",
+      "text": "The membership test for $D$ gives $a\\in D\\iff a\\notin f(a)$."
+    },
+    {
+      "id": "10",
+      "op": "Rewrite",
+      "text": "Replacing $f(a)$ by $D$ yields the contradiction $a\\in D\\iff a\\notin D$."
+    },
+    {
+      "id": "11",
+      "op": "Conclude",
+      "text": "Therefore $D$ lies outside the image of $f$."
+    },
+    {
+      "id": "12",
+      "op": "Conclude",
+      "text": "No map from $A$ onto $\\mathcal P(A)$ exists, so the injection above gives $|A|<|\\mathcal P(A)|$."
+    }
+  ]
+}

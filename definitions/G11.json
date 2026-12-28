@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Filtration",
+    "meaning": "A filtration is a family of $\\sigma$-algebras $\\mathcal F_k$ with $\\mathcal F_k\\subseteq\\mathcal F_{k+1}$.",
+    "phrase": "{F} is a filtration on {Ω}"
+  },
+  {
+    "name": "Martingale difference array",
+    "meaning": "In each row the integrable variables $X_{n,k}$ are $\\mathcal F_{n,k}$-measurable and $E(X_{n,k}\\mid\\mathcal F_{n,k-1})=0$ almost surely.",
+    "phrase": "{X} is a martingale difference array for {F}"
+  },
+  {
+    "name": "Predictable process",
+    "meaning": "A process $A_k$ is predictable in discrete time if each $A_k$ is measurable with respect to the preceding $\\mathcal F_{k-1}$.",
+    "phrase": "{A} is predictable for {F}"
+  },
+  {
+    "name": "Conditional variance clock",
+    "meaning": "The predictable quadratic variation of a centered row is $V_{n,j}=\\sum_{k\\le j}E(X_{n,k}^2\\mid\\mathcal F_{n,k-1})$.",
+    "phrase": "{V} is the conditional variance clock of {X}"
+  },
+  {
+    "name": "Conditional Lindeberg condition",
+    "meaning": "For every $a>0$, the sum of conditional second moments of increments on $\\{|X_{n,k}|>a\\}$ tends to zero in probability as $n\\to\\infty$.",
+    "phrase": "{X} satisfies the conditional Lindeberg condition for {F}"
+  },
+  {
+    "name": "Convergence in probability",
+    "meaning": "$Z_n\\to Z$ in probability means $\\Pr(|Z_n-Z|>\\varepsilon)\\to0$ for every $\\varepsilon>0$.",
+    "phrase": "{Z_n} converges in probability to {Z}"
+  },
+  {
+    "name": "Brownian motion",
+    "meaning": "Standard Brownian motion starts at zero, has almost surely continuous paths and independent increments, and satisfies $B_t-B_s\\sim N(0,t-s)$ for $0\\le s<t$.",
+    "phrase": "{B} is a standard Brownian motion"
+  },
+  {
+    "name": "Stopping time",
+    "meaning": "A random time $T$ is a stopping time if $\\{T\\le t\\}\\in\\mathcal F_t$ for every $t$.",
+    "phrase": "{T} is a stopping time for {F}"
+  },
+  {
+    "name": "Brownian embedding",
+    "meaning": "A row is embedded in Brownian motion if its partial sums have the joint distribution of Brownian values at an increasing sequence of stopping times.",
+    "phrase": "{T} embeds the partial sums of {X} in {B}"
+  },
+  {
+    "name": "Modulus of continuity",
+    "meaning": "On a compact interval $I$ put $\\omega_f(\\delta)=\\sup\\{|f(t)-f(s)|:s,t\\in I,\\ |s-t|\\le\\delta\\}$.",
+    "phrase": "{ω} is the modulus of continuity of {f} on {I}"
+  },
+  {
+    "name": "Weak convergence of paths",
+    "meaning": "In $C[0,1]$ with the uniform norm, $S_n\\Rightarrow B$ means $E\\Phi(S_n)\\to E\\Phi(B)$ for every bounded continuous real functional $\\Phi$.",
+    "phrase": "{S_n} converges in law to {B} in {C}"
+  }
+]

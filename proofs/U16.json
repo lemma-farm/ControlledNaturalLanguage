@@ -1,0 +1,161 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of the jug theorem in Lehman, Leighton & Meyer, Mathematics for Computer Science, June 2018, Theorem 9.2.5. The general construction here works directly with the designated target jug.",
+  "imports": [
+    "Bézout’s identity for positive integers",
+    "Division algorithm for integers",
+    "Induction on a finite sequence of moves"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let the target jug have positive integer capacity $a$ and the other jug positive integer capacity $b$."
+    },
+    {
+      "id": "02",
+      "op": "Fix",
+      "text": "Take an integer target $0\\le c\\le a$."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Put $d=\\gcd(a,b)$."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "A state $(x,y)$ records the current amounts in the jugs of capacities $a,b$, respectively."
+    },
+    {
+      "id": "05",
+      "op": "Explain",
+      "text": "A move fills a jug, empties a jug, or pours from one jug to the other until the source is empty or the destination is full."
+    },
+    {
+      "id": "06",
+      "op": "Claim",
+      "text": "Both coordinates of every reachable state are multiples of $d$."
+    },
+    {
+      "id": "07",
+      "op": "Observe",
+      "text": "The initial state $(0,0)$ satisfies the claim."
+    },
+    {
+      "id": "08",
+      "op": "Assume",
+      "text": "Suppose $d\\mid x$ and $d\\mid y$ before a move."
+    },
+    {
+      "id": "09",
+      "op": "Case",
+      "text": "Filling or emptying replaces one coordinate by $0$, $a$ or $b$, each divisible by $d$."
+    },
+    {
+      "id": "10",
+      "op": "Case",
+      "text": "A pour into the target jug transfers $\\min(y,a-x)$, a multiple of $d$ since both candidates are multiples of $d$."
+    },
+    {
+      "id": "11",
+      "op": "Case",
+      "text": "A pour in the other direction transfers $\\min(x,b-y)$, also divisible by $d$."
+    },
+    {
+      "id": "12",
+      "op": "Derive",
+      "text": "Subtracting and adding the transferred amount therefore preserves the claim."
+    },
+    {
+      "id": "13",
+      "op": "Conclude",
+      "text": "Induction on the number of moves shows that attaining $x=c$ requires $d\\mid c$."
+    },
+    {
+      "id": "14",
+      "op": "Assume",
+      "text": "Conversely suppose $d\\mid c$."
+    },
+    {
+      "id": "15",
+      "op": "Case",
+      "text": "If $c=0$, leave both jugs empty."
+    },
+    {
+      "id": "16",
+      "op": "Case",
+      "text": "If $c=a$, fill the target jug."
+    },
+    {
+      "id": "17",
+      "op": "Assume",
+      "text": "It remains to treat $0<c<a$."
+    },
+    {
+      "id": "18",
+      "op": "Choose",
+      "text": "By Bézout’s identity scaled by $c/d$, choose integers $u,v$ with $ua+vb=c$."
+    },
+    {
+      "id": "19",
+      "op": "Choose",
+      "text": "Choose a nonnegative $n$ congruent to $v$ modulo $a$."
+    },
+    {
+      "id": "20",
+      "op": "Derive",
+      "text": "It follows that $nb\\equiv c\\pmod a$."
+    },
+    {
+      "id": "21",
+      "op": "Define",
+      "text": "A round starts at $(r,0)$ with $0\\le r<a$ by filling the $b$-jug."
+    },
+    {
+      "id": "22",
+      "op": "Define",
+      "text": "Pour the $b$-jug into the target, emptying the target each time it fills and resuming until the $b$-jug is empty."
+    },
+    {
+      "id": "23",
+      "op": "Explain",
+      "text": "Empty the target even when it fills on the last drop, so the final target amount is strictly below $a$."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "The round terminates because each emptying discards $a>0$ from the finite total $r+b$ and a pour without a full target exhausts the source."
+    },
+    {
+      "id": "25",
+      "op": "Derive",
+      "text": "If the target was emptied $q$ times, the final state is $(r+b-qa,0)$ by conservation of water between emptyings."
+    },
+    {
+      "id": "26",
+      "op": "Conclude",
+      "text": "By uniqueness of remainders the new target amount is $(r+b)\\bmod a$."
+    },
+    {
+      "id": "27",
+      "op": "Derive",
+      "text": "Starting at $(0,0)$, induction gives target amount $(kb)\\bmod a$ after $k$ rounds."
+    },
+    {
+      "id": "28",
+      "op": "Apply",
+      "text": "Taking $k=n$ gives exactly $c$ in the target jug because $0<c<a$ and $nb\\equiv c\\pmod a$."
+    },
+    {
+      "id": "29",
+      "op": "Explain",
+      "text": "For example, with $a=26$ and $b=21$, fifteen rounds leave $15\\cdot21-12\\cdot26=3$ in the target."
+    },
+    {
+      "id": "30",
+      "op": "Conclude",
+      "text": "The construction and the invariant prove the equivalence."
+    }
+  ]
+}

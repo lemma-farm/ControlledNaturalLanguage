@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Multiplicative character",
+    "meaning": "A character of $G$ over $F$ is a map $\\chi:G\\to F^\\times$ satisfying $\\chi(xy)=\\chi(x)\\chi(y)$ for every $x,y\\in G$.",
+    "phrase": "{χ} is a multiplicative character of {G} over {F}.",
+    "lean": "def IsCharacter {G F : Type*} [Group G] [Field F] (χ : G → Fˣ) : Prop := ∀ x y, χ (x * y) = χ x * χ y"
+  },
+  {
+    "name": "Distinct characters",
+    "meaning": "Two characters are distinct if they take different values at some element of $G$.",
+    "phrase": "{χ} and {ψ} differ at some element of {G}.",
+    "lean": "def DifferSomewhere {G A : Type*} (χ ψ : G → A) : Prop := ∃ x, χ x ≠ ψ x"
+  },
+  {
+    "name": "Linear relation",
+    "meaning": "A relation on a finite family $(\\chi_i)$ is a tuple of scalars $(a_i)$ such that $\\sum_i a_i\\chi_i(x)=0$ for every $x$.",
+    "phrase": "{a} is a linear relation on {χ}.",
+    "lean": "def IsRelation {ι G F : Type*} [Fintype ι] [Field F] (χ : ι → G → F) (a : ι → F) : Prop := ∀ x, (∑ i, a i * χ i x) = 0"
+  },
+  {
+    "name": "Linear independence",
+    "meaning": "A family of functions is linearly independent over $F$ if every finite linear relation on it has only zero coefficients.",
+    "phrase": "{χ} is linearly independent over {F}."
+  },
+  {
+    "name": "Left translation",
+    "meaning": "The left translate used here is the function $x\\mapsto\\chi(gx)$ for a fixed $g$.",
+    "phrase": "{ψ} is obtained by evaluating {χ} at {g} times its input.",
+    "lean": "def TranslateInput {G A : Type*} [Mul G] (g : G) (χ : G → A) : G → A := fun x => χ (g * x)"
+  }
+]

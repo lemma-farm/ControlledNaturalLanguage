@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Pointed CW complex",
+    "meaning": "A CW complex $X$ is pointed by designating one of its zero-cells as the basepoint. Maps and homotopies here preserve this point.",
+    "phrase": "{X} is a CW complex pointed at {x}"
+  },
+  {
+    "name": "Reduced cohomology theory",
+    "meaning": "Each $h^n$ is a contravariant, homotopy-invariant functor to abelian groups, zero on a point. It satisfies cofiber exactness and takes wedges to products, with natural suspension isomorphisms $h^n(X)\\cong h^{n+1}(\\Sigma X)$.",
+    "phrase": "{h} is a reduced cohomology theory on {C}"
+  },
+  {
+    "name": "Wedge",
+    "meaning": "The wedge $\\bigvee_i X_i$ identifies the basepoints of the disjoint union into one point.",
+    "phrase": "{W} is the wedge of {family}"
+  },
+  {
+    "name": "Universal pair",
+    "meaning": "A pair $(K,u)$ represents $F$ when $u\\in F(K)$ and $[f]\\mapsto f^*u$ is a bijection from based homotopy classes $[X,K]_*$ to $F(X)$ for every allowed $X$.",
+    "phrase": "{K} represents {F} with universal class {u}"
+  },
+  {
+    "name": "Sphere-universal pair",
+    "meaning": "In the connected category, $u$ is sphere-universal when evaluation $\\pi_i(K)\\to F(S^i)$ is bijective for each $i\\ge1$.",
+    "phrase": "{u} is sphere-universal on {K}"
+  },
+  {
+    "name": "Reduced mapping cone",
+    "meaning": "For a based map $f:A\\to B$, the cone $C_f$ attaches the reduced cone on $A$ to $B$ via $f$ at its base.",
+    "phrase": "{C} is the reduced mapping cone of {f}"
+  },
+  {
+    "name": "Mapping telescope",
+    "meaning": "Glue the mapping cylinders of successive maps $X_i\\to X_{i+1}$ end to end. In the reduced version identify the basepoint path to a point.",
+    "phrase": "{T} is the reduced mapping telescope of {sequence}"
+  },
+  {
+    "name": "Reduced suspension",
+    "meaning": "The space $\\Sigma X$ is the quotient of $X\\times[0,1]$ collapsing both ends and the basepoint interval together to one point.",
+    "phrase": "{Y} is the reduced suspension of {X}"
+  },
+  {
+    "name": "Loop space",
+    "meaning": "The based loop space $\\Omega X$ consists of maps $[0,1]\\to X$ with both endpoints at the basepoint, with the compact-open topology.",
+    "phrase": "{Y} is the based loop space of {X}"
+  },
+  {
+    "name": "Weak homotopy equivalence",
+    "meaning": "A map is a weak homotopy equivalence when it induces a bijection on path components and isomorphisms on all positive homotopy groups at every basepoint.",
+    "phrase": "{f} is a weak homotopy equivalence"
+  },
+  {
+    "name": "Ω-spectrum",
+    "meaning": "An $\\Omega$-spectrum is a sequence of pointed spaces $K_n$ with structure maps $K_n\\to\\Omega K_{n+1}$ that are weak homotopy equivalences.",
+    "phrase": "{K} is an Ω-spectrum with structure maps {e}"
+  }
+]

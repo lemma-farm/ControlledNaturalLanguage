@@ -1,0 +1,217 @@
+{
+  "kind": "adaptation",
+  "credit": "Adapted from Jiří Lebl, Basic Analysis II, v6.3, Theorem 8.5.1, pp. 51–54, © 2012–2026 Jiří Lebl. Reworded, segmented and retypeset with intermediate estimates made explicit. This adaptation is licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).",
+  "imports": [
+    "Chain rule and mean value inequality on a convex set",
+    "Completeness of closed balls in Euclidean space",
+    "Contraction mapping theorem",
+    "Continuity of matrix inversion on the invertible matrices"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Assume",
+      "text": "Let $f:U\\to\\mathbb R^n$ be continuously differentiable on an open set $U\\subseteq\\mathbb R^n$, with $n\\ge1$."
+    },
+    {
+      "id": "02",
+      "op": "Fix",
+      "text": "Fix $p\\in U$ where $A=Df(p)$ is invertible."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Write $M=\\|A^{-1}\\|$ in the operator norm."
+    },
+    {
+      "id": "04",
+      "op": "Choose",
+      "text": "By continuity of $Df$, choose an open ball $V$ about $p$ inside $U$ on which $\\|A-Df(x)\\|<1/(2M)$."
+    },
+    {
+      "id": "05",
+      "op": "Derive",
+      "text": "For $x\\in V$ we have $\\|I-A^{-1}Df(x)\\|\\le M\\|A-Df(x)\\|<1/2$."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "If $Df(x)v=0$, this bound gives $\\|v\\|\\le\\|v\\|/2$, forcing $v=0$."
+    },
+    {
+      "id": "07",
+      "op": "Conclude",
+      "text": "Thus $Df(x)$ is invertible throughout $V$ by finite dimensionality."
+    },
+    {
+      "id": "08",
+      "op": "Fix",
+      "text": "Take an arbitrary target $y\\in\\mathbb R^n$."
+    },
+    {
+      "id": "09",
+      "op": "Define",
+      "text": "For $x\\in V$ set $\\phi_y(x)=x+A^{-1}(y-f(x))$."
+    },
+    {
+      "id": "10",
+      "op": "Derive",
+      "text": "Since $A^{-1}$ is injective, $\\phi_y(x)=x$ holds exactly when $f(x)=y$."
+    },
+    {
+      "id": "11",
+      "op": "Derive",
+      "text": "The chain rule gives $D\\phi_y(x)=I-A^{-1}Df(x)$."
+    },
+    {
+      "id": "12",
+      "op": "Apply",
+      "text": "The mean value inequality on the convex ball $V$ gives $$\\|\\phi_y(u)-\\phi_y(v)\\|\\le\\tfrac12\\|u-v\\|\\qquad(u,v\\in V).$$"
+    },
+    {
+      "id": "13",
+      "op": "Derive",
+      "text": "Two fixed points would have distance at most half their distance, so they coincide."
+    },
+    {
+      "id": "14",
+      "op": "Conclude",
+      "text": "Hence $f$ is injective on $V$."
+    },
+    {
+      "id": "15",
+      "op": "Define",
+      "text": "Put $W=f(V)$."
+    },
+    {
+      "id": "16",
+      "op": "Define",
+      "text": "Let $g:W\\to V$ be the inverse of $f|_V$."
+    },
+    {
+      "id": "17",
+      "op": "Explain",
+      "text": "Existence of fixed points for nearby targets needs a complete set that the map sends into itself."
+    },
+    {
+      "id": "18",
+      "op": "Fix",
+      "text": "Fix $y_0\\in W$."
+    },
+    {
+      "id": "19",
+      "op": "Define",
+      "text": "Set $x_0=g(y_0)$."
+    },
+    {
+      "id": "20",
+      "op": "Choose",
+      "text": "As $V$ is open, choose $r>0$ with $C=\\overline B(x_0,r)\\subset V$."
+    },
+    {
+      "id": "21",
+      "op": "Assume",
+      "text": "Now let $\\|y-y_0\\|<r/(2M)$."
+    },
+    {
+      "id": "22",
+      "op": "Derive",
+      "text": "The displacement of the center satisfies $\\|\\phi_y(x_0)-x_0\\|=\\|A^{-1}(y-y_0)\\|<r/2$."
+    },
+    {
+      "id": "23",
+      "op": "Fix",
+      "text": "Take $x\\in C$."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "By contraction, $\\|\\phi_y(x)-\\phi_y(x_0)\\|\\le\\|x-x_0\\|/2\\le r/2$."
+    },
+    {
+      "id": "25",
+      "op": "Derive",
+      "text": "The triangle inequality gives $\\|\\phi_y(x)-x_0\\|<r$."
+    },
+    {
+      "id": "26",
+      "op": "Conclude",
+      "text": "Thus $\\phi_y(C)\\subseteq C$."
+    },
+    {
+      "id": "27",
+      "op": "Apply",
+      "text": "The contraction mapping theorem on the nonempty complete ball $C$ gives a fixed point of $\\phi_y$ in $C$."
+    },
+    {
+      "id": "28",
+      "op": "Derive",
+      "text": "This point maps to $y$ under $f$, so $y\\in W$."
+    },
+    {
+      "id": "29",
+      "op": "Conclude",
+      "text": "Since $B(y_0,r/(2M))\\subseteq W$ for each $y_0\\in W$, the image is open."
+    },
+    {
+      "id": "30",
+      "op": "Fix",
+      "text": "To differentiate $g$, fix $y\\in W$ and let $k\\ne0$ tend to zero with $y+k\\in W$."
+    },
+    {
+      "id": "31",
+      "op": "Define",
+      "text": "Write $x=g(y)$."
+    },
+    {
+      "id": "32",
+      "op": "Define",
+      "text": "Set $h=g(y+k)-x$."
+    },
+    {
+      "id": "33",
+      "op": "Derive",
+      "text": "Substituting $f(x+h)=y+k$ gives $\\phi_y(x+h)-\\phi_y(x)=h-A^{-1}k$."
+    },
+    {
+      "id": "34",
+      "op": "Apply",
+      "text": "The contraction bound yields $\\|h-A^{-1}k\\|\\le\\|h\\|/2$."
+    },
+    {
+      "id": "35",
+      "op": "Derive",
+      "text": "By the triangle inequality, $\\|h\\|\\le 2M\\|k\\|$, so $h\\to0$."
+    },
+    {
+      "id": "36",
+      "op": "Define",
+      "text": "Put $B=Df(x)^{-1}$."
+    },
+    {
+      "id": "37",
+      "op": "Apply",
+      "text": "Differentiability at $x$ gives $k=Df(x)h+R(h)$ with $\\|R(h)\\|/\\|h\\|\\to0$."
+    },
+    {
+      "id": "38",
+      "op": "Derive",
+      "text": "Multiplication by $B$ gives $h-Bk=-BR(h)$."
+    },
+    {
+      "id": "39",
+      "op": "Derive",
+      "text": "Since $k\\ne0$ implies $h\\ne0$, we obtain $$\\frac{\\|h-Bk\\|}{\\|k\\|}\\le 2M\\|B\\|\\frac{\\|R(h)\\|}{\\|h\\|}\\longrightarrow0.$$"
+    },
+    {
+      "id": "40",
+      "op": "Conclude",
+      "text": "Thus $Dg(y)=Df(g(y))^{-1}$."
+    },
+    {
+      "id": "41",
+      "op": "Conclude",
+      "text": "This derivative is continuous by continuity of $g$, of $Df$, and of matrix inversion, proving that $g$ is continuously differentiable."
+    }
+  ]
+}

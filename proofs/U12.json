@@ -1,0 +1,177 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of the Sylow count in Thomas Judson, Abstract Algebra, Theory and Applications, §15.1. The existence argument here uses subsets of the group.",
+  "imports": [
+    "Lagrange’s theorem",
+    "Orbit–stabilizer theorem",
+    "Binomial theorem over a prime field",
+    "Order formula for a product of finite subgroups"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Assume",
+      "text": "Let $G$ be a finite group and $p$ a prime divisor of its order."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "Write $|G|=p^r m$ with $p\\nmid m$ and $r\\ge1$."
+    },
+    {
+      "id": "03",
+      "op": "Explain",
+      "text": "A Sylow subgroup for $p$ has order $p^r$. We first produce one."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "Let $X$ consist of all subsets of $G$ with $p^r$ elements."
+    },
+    {
+      "id": "05",
+      "op": "Derive",
+      "text": "The coefficient of $t^{p^r}$ in $(1+t)^{p^r m}$ is $|X|$."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "Over $\\mathbb F_p$ the binomial theorem gives $(1+t)^p=1+t^p$ because all intermediate coefficients vanish."
+    },
+    {
+      "id": "07",
+      "op": "Derive",
+      "text": "Iterating this identity gives $(1+t)^{p^r m}=(1+t^{p^r})^m$ over $\\mathbb F_p$."
+    },
+    {
+      "id": "08",
+      "op": "Conclude",
+      "text": "Comparing coefficients yields $|X|\\equiv m\\not\\equiv0\\pmod p$."
+    },
+    {
+      "id": "09",
+      "op": "Define",
+      "text": "Let $G$ act on $X$ by left translation."
+    },
+    {
+      "id": "10",
+      "op": "Choose",
+      "text": "Since the orbit sizes sum to $|X|$, choose $S\\in X$ whose orbit size is prime to $p$."
+    },
+    {
+      "id": "11",
+      "op": "Define",
+      "text": "Put $P=\\{g\\in G:gS=S\\}$."
+    },
+    {
+      "id": "12",
+      "op": "Apply",
+      "text": "Orbit–stabilizer gives $|G|=|G\\cdot S|\\,|P|$, hence $p^r\\mid |P|$."
+    },
+    {
+      "id": "13",
+      "op": "Choose",
+      "text": "Fix $s\\in S$."
+    },
+    {
+      "id": "14",
+      "op": "Derive",
+      "text": "The map $h\\mapsto hs$ embeds $P$ into $S$ as a set by right cancellation, so $|P|\\le p^r$."
+    },
+    {
+      "id": "15",
+      "op": "Conclude",
+      "text": "Thus $|P|=p^r$."
+    },
+    {
+      "id": "16",
+      "op": "Define",
+      "text": "Let $\\mathcal C=\\{gPg^{-1}:g\\in G\\}$."
+    },
+    {
+      "id": "17",
+      "op": "Define",
+      "text": "Write $N_G(P)=\\{g\\in G:gPg^{-1}=P\\}$ for the stabilizer under conjugation."
+    },
+    {
+      "id": "18",
+      "op": "Apply",
+      "text": "Orbit–stabilizer gives $|\\mathcal C|=[G:N_G(P)]$."
+    },
+    {
+      "id": "19",
+      "op": "Derive",
+      "text": "Because $P\\le N_G(P)$, we have $|\\mathcal C|\\mid [G:P]=m$."
+    },
+    {
+      "id": "20",
+      "op": "Conclude",
+      "text": "In particular $p$ does not divide $|\\mathcal C|$."
+    },
+    {
+      "id": "21",
+      "op": "Fix",
+      "text": "Let $Q$ be any subgroup of $p$-power order in $G$."
+    },
+    {
+      "id": "22",
+      "op": "Define",
+      "text": "Restrict the conjugation action on $\\mathcal C$ to $Q$."
+    },
+    {
+      "id": "23",
+      "op": "Derive",
+      "text": "Each $Q$-orbit has size dividing $|Q|$, so every orbit of size greater than one contributes a multiple of $p$."
+    },
+    {
+      "id": "24",
+      "op": "Choose",
+      "text": "As $p\\nmid|\\mathcal C|$, some $R\\in\\mathcal C$ is fixed by all of $Q$."
+    },
+    {
+      "id": "25",
+      "op": "Derive",
+      "text": "This means that $Q$ normalizes $R$, so $RQ$ is a subgroup of $G$."
+    },
+    {
+      "id": "26",
+      "op": "Apply",
+      "text": "Its order $|RQ|=|R||Q|/|R\\cap Q|$ is a power of $p$."
+    },
+    {
+      "id": "27",
+      "op": "Derive",
+      "text": "Since $|R|=p^r$ already exhausts the $p$-part of $|G|$, Lagrange’s theorem forces $RQ=R$."
+    },
+    {
+      "id": "28",
+      "op": "Conclude",
+      "text": "Thus $Q\\subseteq R$, with equality whenever $Q$ is Sylow."
+    },
+    {
+      "id": "29",
+      "op": "Conclude",
+      "text": "All Sylow subgroups lie in $\\mathcal C$, so their number $n_p=|\\mathcal C|$ divides $m$ and hence $|G|$."
+    },
+    {
+      "id": "30",
+      "op": "Define",
+      "text": "Now let $P$ itself act on the same set $\\mathcal C$ by conjugation."
+    },
+    {
+      "id": "31",
+      "op": "Derive",
+      "text": "The subgroup $P$ fixes itself."
+    },
+    {
+      "id": "32",
+      "op": "Derive",
+      "text": "If $P$ fixes any $R\\in\\mathcal C$, the normalization argument above with $Q=P$ gives $P=R$."
+    },
+    {
+      "id": "33",
+      "op": "Conclude",
+      "text": "Exactly one orbit is a singleton and every other orbit has size divisible by $p$, giving $n_p\\equiv1\\pmod p$."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "name": "Singular simplex",
+    "meaning": "A singular $n$-simplex of $X$ is a continuous map $\\sigma:\\Delta^n\\to X$ from the standard geometric simplex.",
+    "phrase": "{σ} is a singular {n}-simplex of {X}"
+  },
+  {
+    "name": "Singular chain",
+    "meaning": "A singular $n$-chain is a finite integer linear combination of singular $n$-simplices. Its boundary is the linear extension of the alternating sum of face restrictions.",
+    "phrase": "{c} is a singular {n}-chain in {X}"
+  },
+  {
+    "name": "Small simplex",
+    "meaning": "A simplex is $\\mathcal U$-small if some $U\\in\\mathcal U$ contains its entire image. A small chain is a linear combination of small simplices.",
+    "phrase": "{σ} is small for the cover {U}",
+    "lean": "def IsSmallFor {D X : Type} (σ : D → X) (U : Set (Set X)) : Prop := ∃ V ∈ U, ∀ x, σ x ∈ V"
+  },
+  {
+    "name": "Barycenter",
+    "meaning": "The barycenter of an ordered simplex is the arithmetic mean of its vertices.",
+    "phrase": "{b} is the barycenter of {σ}"
+  },
+  {
+    "name": "Barycentric subdivision",
+    "meaning": "Its smaller simplices have vertices the barycenters of strictly nested nonempty faces. The chain operator uses the orientations induced by the original simplex.",
+    "phrase": "{S} is the barycentric subdivision operator on {C}"
+  },
+  {
+    "name": "Lebesgue number",
+    "meaning": "A positive $\\delta$ is a Lebesgue number if every subset of diameter below $\\delta$ lies in one member of the cover.",
+    "phrase": "{δ} is a Lebesgue number for {U}"
+  },
+  {
+    "name": "Chain map",
+    "meaning": "A degree-zero family of additive maps $f_n$ is a chain map if $\\partial f_n=f_{n-1}\\partial$ in every degree.",
+    "phrase": "{f} is a chain map from {C} to {D}"
+  },
+  {
+    "name": "Chain homotopy",
+    "meaning": "A degree-one family $H$ is a chain homotopy between chain maps $f,g$ if $f-g=\\partial H+H\\partial$.",
+    "phrase": "{H} is a chain homotopy from {f} to {g}"
+  },
+  {
+    "name": "Chain homotopy equivalence",
+    "meaning": "A chain map $j$ is a chain homotopy equivalence if another chain map $r$ makes both $jr$ and $rj$ chain homotopic to the corresponding identities.",
+    "phrase": "{j} is a chain homotopy equivalence with inverse {r}"
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Binary codeword",
+    "meaning": "A binary codeword is a finite list of bits, possibly empty. Each bit selects an edge of a binary tree.",
+    "phrase": "{w} is a binary codeword.",
+    "lean": "def BinaryWord := List Bool"
+  },
+  {
+    "name": "Prefix",
+    "meaning": "A word $u$ is a prefix of $v$ if some word $t$ satisfies $v=ut$, where juxtaposition denotes concatenation.",
+    "phrase": "{u} is a prefix of {v}.",
+    "lean": "def WordPrefix (u v : List Bool) : Prop :=\n  ∃ t : List Bool, v = u ++ t"
+  },
+  {
+    "name": "Prefix code",
+    "meaning": "A code $c$ is prefix-free if $c(a)$ being a prefix of $c(b)$ forces $a=b$.",
+    "phrase": "{c} is a binary prefix code on {alphabet}.",
+    "lean": "def PrefixCode {A : Type} (c : A → List Bool) : Prop :=\n  ∀ a b, (∃ t : List Bool, c b = c a ++ t) → a = b"
+  },
+  {
+    "name": "Leaf",
+    "meaning": "A leaf of a rooted tree is a vertex with no children. In a prefix tree each symbol labels one leaf.",
+    "phrase": "{v} is a leaf of {T}."
+  },
+  {
+    "name": "Full binary tree",
+    "meaning": "A rooted tree is full binary if every vertex has either zero or two children.",
+    "phrase": "{T} is a full binary tree.",
+    "lean": "def FullBranching {V : Type} (childCount : V → ℕ) : Prop :=\n  ∀ v, childCount v = 0 ∨ childCount v = 2"
+  },
+  {
+    "name": "Depth",
+    "meaning": "The depth $d_T(s)$ is the number of edges from the root to the leaf labeled $s$. It equals the codeword length.",
+    "phrase": "{d} is the depth of {s} in {T}.",
+    "lean": "def CodeDepth {A : Type} (c : A → List Bool) (s : A) : ℕ := (c s).length"
+  },
+  {
+    "name": "Sibling leaves",
+    "meaning": "Two leaves are siblings if they are distinct and have the same parent.",
+    "phrase": "{a} and {b} label sibling leaves in {T}."
+  },
+  {
+    "name": "Symbol weight",
+    "meaning": "The weight $w_s$ is a nonnegative number assigned to symbol $s$, such as its frequency.",
+    "phrase": "{s} has weight {w}."
+  },
+  {
+    "name": "Weighted length",
+    "meaning": "The total weighted length is $C(T)=\\sum_s w_s d_T(s)$.",
+    "phrase": "{cost} is the weighted length of {T} for {weights}.",
+    "lean": "noncomputable def WeightedLength {A : Type} [Fintype A] (w : A → ℝ) (d : A → ℕ) : ℝ :=\n  Finset.univ.sum (fun s => w s * (d s : ℝ))"
+  },
+  {
+    "name": "Optimal code",
+    "meaning": "A prefix code is optimal for the given weights if its weighted length is at most that of every other prefix code on the same alphabet.",
+    "phrase": "{c} minimizes weighted length for {weights}."
+  },
+  {
+    "name": "Huffman merge",
+    "meaning": "A Huffman merge replaces two symbols of least weight by one fresh symbol with weight equal to their sum.",
+    "phrase": "Merge {a} and {b} into {z} with weight {wa} plus {wb}."
+  },
+  {
+    "name": "Expansion",
+    "meaning": "Expanding a merged leaf $z$ makes it an internal vertex with the two original symbols as its children. Each new leaf has depth $d_T(z)+1$.",
+    "phrase": "Expand {z} into sibling leaves {a} and {b}."
+  }
+]

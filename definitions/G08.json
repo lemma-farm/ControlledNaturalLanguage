@@ -1,0 +1,61 @@
+[
+  {
+    "name": "Orientation over a ring",
+    "meaning": "An $R$-orientation assigns a generator of $H_n(M,M\\setminus\\{x\\};R)$ at every point $x$, locally induced by a single relative class.",
+    "phrase": "{o} is an orientation of {M} over {R}."
+  },
+  {
+    "name": "Relative fundamental class",
+    "meaning": "For compact $K\\subset M$, the class $\\mu_K\\in H_n(M,M\\setminus K;R)$ restricts at each point of $K$ to its chosen local orientation.",
+    "phrase": "{μ} is the fundamental class along {K}."
+  },
+  {
+    "name": "Compactly supported cohomology",
+    "meaning": "The group $H_c^k(M;R)$ is the direct limit of $H^k(M,M\\setminus K;R)$ over compact subsets $K$ ordered by inclusion.",
+    "phrase": "{H} is the degree {k} compactly supported cohomology of {M} over {R}."
+  },
+  {
+    "name": "Cap product",
+    "meaning": "On an $n$-simplex and a degree-$k$ cochain, the cap product evaluates the cochain on the first $k$-face and multiplies the remaining $(n-k)$-face by that scalar.",
+    "phrase": "{z} is the cap product of {c} with {u}."
+  },
+  {
+    "name": "Duality map",
+    "meaning": "The map $D_M$ sends a compactly supported cohomology class represented at $K$ to its cap product with $\\mu_K$, with the homology class first.",
+    "phrase": "{D} is the duality map of {M}."
+  },
+  {
+    "name": "Cocycle",
+    "meaning": "A degree-$k$ cochain $\\phi$ is a cocycle if $d\\phi=0$.",
+    "phrase": "{φ} is a cocycle for {d}.",
+    "lean": "def IsCocycleFor {A B : Type*} [Zero B] (d : A → B) (φ : A) : Prop := d φ = 0"
+  },
+  {
+    "name": "Exactness",
+    "meaning": "A sequence $A\\xrightarrow{f}B\\xrightarrow{g}C$ is exact at $B$ if the image of $f$ equals the kernel of $g$.",
+    "phrase": "{f} and {g} are exact at their common group.",
+    "lean": "def ExactAtMiddle {A B C : Type*} [Zero C] (f : A → B) (g : B → C) : Prop := ∀ b, g b = 0 ↔ ∃ a, f a = b"
+  },
+  {
+    "name": "Commutativity up to sign",
+    "meaning": "Two composites around a square agree up to sign if one equals the other multiplied by a fixed sign $+1$ or $-1$.",
+    "phrase": "{f} agrees with {g} up to sign.",
+    "lean": "def AgreeUpToSign {A B : Type*} [Neg B] (f g : A → B) : Prop := f = g ∨ ∀ a, f a = -(g a)"
+  },
+  {
+    "name": "Directed family of open sets",
+    "meaning": "The family is nonempty and each pair of members is contained in some common member.",
+    "phrase": "{U} is directed by inclusion."
+  },
+  {
+    "name": "Cofinal family",
+    "meaning": "A subfamily is cofinal under inclusion when each set in the original family is contained in some member of the subfamily.",
+    "phrase": "{A} is cofinal in {B} under inclusion."
+  },
+  {
+    "name": "Maximal open set",
+    "meaning": "A member $P$ is maximal in the chosen collection if no other member properly contains $P$.",
+    "phrase": "{P} is maximal in {A} under inclusion.",
+    "lean": "def IsMaximalSet {X : Type*} (A : Set (Set X)) (P : Set X) : Prop := P ∈ A ∧ ∀ Q ∈ A, P ⊆ Q → Q = P"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Square board",
+    "meaning": "A board of side $m$ consists of the cells $(i,j)$ with $0\\le i,j<m$ and integer coordinates.",
+    "phrase": "{cell} is a cell of the board of side {m}.",
+    "lean": "def onBoard (m : Nat) (cell : Nat × Nat) : Prop := cell.1 < m ∧ cell.2 < m"
+  },
+  {
+    "name": "L-tromino",
+    "meaning": "An L-tromino consists of exactly three of the four cells of a $2\\times2$ block. All four orientations are allowed.",
+    "phrase": "{tile} is an L-tromino."
+  },
+  {
+    "name": "Hole",
+    "meaning": "A hole is a designated cell of the board excluded from the region to tile.",
+    "phrase": "{cell} is the hole of {board}."
+  },
+  {
+    "name": "Tiling",
+    "meaning": "A tiling of a region $R$ by L-trominoes is a family of such tiles contained in $R$ that covers each cell of $R$ exactly once.",
+    "phrase": "{tiles} tile {region} with L-trominoes."
+  },
+  {
+    "name": "Quadrant",
+    "meaning": "For a board of side $2m$, a quadrant is one of the four $m\\times m$ squares cut out by the two midlines.",
+    "phrase": "{Q} is a quadrant of {board}."
+  },
+  {
+    "name": "Central cell",
+    "meaning": "On a board of side $2m$ with $m\\ge1$, each central cell has both coordinates in $\\{m-1,m\\}$. On a board of side one, its only cell is central.",
+    "phrase": "{cell} is central in {board}."
+  },
+  {
+    "name": "Strengthened induction claim",
+    "meaning": "The assertion $Q(n)$ requires a tiling after removal of any single cell of a board of side $2^n$. The weaker $P(n)$ only requires central holes.",
+    "phrase": "For every hole {c} in {board}, the remainder admits a tiling."
+  }
+]

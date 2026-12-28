@@ -1,0 +1,123 @@
+{
+  "kind": "source",
+  "credit": "Jiří Lebl, Basic Analysis I, v6.3, © 2009–2026. Source theorem and proof retypeset with clause markup. Controlled English and outline adapted under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).",
+  "tex": "https://github.com/jirilebl/ra/blob/master/ch-contfunc.tex#L1666-L1688",
+  "imports": [
+    "Lemma 3.3.7. A continuous real function on [a,b] negative at a and positive at b has a zero in (a,b).",
+    "Subtraction preserves continuity."
+  ],
+  "heading": "Theorem 3.3.8",
+  "subtitle": "(Bolzano’s intermediate value theorem).",
+  "theorem": "Let $f \\colon [a,b] \\to \\mathbb R$ be a continuous function. Suppose $y \\in \\mathbb R$ is such that $f(a) < y < f(b)$ or $f(a) > y > f(b)$. Then there exists a $c \\in (a,b)$ such that $f(c) = y$.",
+  "note": "The theorem says that a continuous function on a closed interval achieves all the values between the values at the endpoints.",
+  "steps": [
+    {
+      "id": "01",
+      "sentence": "01",
+      "op": "Case",
+      "text": "If $f(a) < y < f(b)$,",
+      "cnl": "First suppose that $f(a)<y$ and $y<f(b)$.",
+      "lean": "rcases endpoints with ⟨ha, hb⟩ or ⟨ha, hb⟩",
+      "paragraph": false
+    },
+    {
+      "id": "02",
+      "sentence": "01",
+      "op": "Define",
+      "text": "then define $g(x) \\coloneqq f(x)-y$.",
+      "cnl": "Define $g$ on $[a,b]$ by $g(x)=f(x)-y$. This function is continuous by subtraction.",
+      "lean": "· let g : ℝ → ℝ := fun x => f x - y",
+      "paragraph": false
+    },
+    {
+      "id": "03",
+      "sentence": "02",
+      "op": "Derive",
+      "text": "Then $g(a) < 0$",
+      "cnl": "Since $f(a)<y$, we have $g(a)<0$.",
+      "lean": "  have h₁ : g a < 0 := sub_neg.mpr ha",
+      "paragraph": false
+    },
+    {
+      "id": "04",
+      "sentence": "02",
+      "op": "Derive",
+      "text": "and $g(b) > 0$,",
+      "cnl": "Since $y<f(b)$, we have $0<g(b)$.",
+      "lean": "  have h₂ : 0 < g b := sub_pos.mpr hb",
+      "paragraph": false
+    },
+    {
+      "id": "05",
+      "sentence": "02",
+      "op": "Choose",
+      "text": "and we apply Lemma 3.3.7 to $g$ to find $c$.",
+      "cnl": "By Lemma 3.3.7 applied to $g$, choose $c\\in(a,b)$ such that $g(c)=0$.",
+      "lean": "  obtain ⟨c, hc, hz⟩ := zero_between g (hf.sub continuousOn_const) h₁ h₂",
+      "paragraph": false
+    },
+    {
+      "id": "06",
+      "sentence": "03",
+      "op": "Conclude",
+      "text": "If $g(c) = 0$, then $f(c) = y$.",
+      "cnl": "From $f(c)-y=0$ conclude that $f(c)=y$. This $c$ is the required witness.",
+      "lean": "  exact ⟨c, hc, sub_eq_zero.mp hz⟩",
+      "paragraph": false
+    },
+    {
+      "id": "07",
+      "sentence": "04",
+      "op": "Case",
+      "text": "Similarly, if $f(a) > y > f(b)$,",
+      "cnl": "Now suppose that $y<f(a)$ and $f(b)<y$.",
+      "lean": "· -- Reverse the order of subtraction.",
+      "paragraph": true
+    },
+    {
+      "id": "08",
+      "sentence": "04",
+      "op": "Define",
+      "text": "then define $g(x) \\coloneqq y-f(x)$.",
+      "cnl": "Define $g$ on $[a,b]$ by $g(x)=y-f(x)$. This function is continuous by subtraction.",
+      "lean": "  let g : ℝ → ℝ := fun x => y - f x",
+      "paragraph": false
+    },
+    {
+      "id": "09",
+      "sentence": "05",
+      "op": "Derive",
+      "text": "Again, $g(a) < 0$",
+      "cnl": "Since $y<f(a)$, we have $g(a)<0$.",
+      "lean": "  have h₁ : g a < 0 := sub_neg.mpr ha",
+      "paragraph": false
+    },
+    {
+      "id": "10",
+      "sentence": "05",
+      "op": "Derive",
+      "text": "and $g(b) > 0$,",
+      "cnl": "Since $f(b)<y$, we have $0<g(b)$.",
+      "lean": "  have h₂ : 0 < g b := sub_pos.mpr hb",
+      "paragraph": false
+    },
+    {
+      "id": "11",
+      "sentence": "05",
+      "op": "Choose",
+      "text": "and we apply Lemma 3.3.7 to find $c$.",
+      "cnl": "By Lemma 3.3.7 applied to $g$, choose $c\\in(a,b)$ such that $g(c)=0$.",
+      "lean": "  obtain ⟨c, hc, hz⟩ := zero_between g (continuousOn_const.sub hf) h₁ h₂",
+      "paragraph": false
+    },
+    {
+      "id": "12",
+      "sentence": "06",
+      "op": "Conclude",
+      "text": "As before, if $g(c) = 0$, then $f(c) = y$.",
+      "cnl": "From $y-f(c)=0$ obtain $y=f(c)$. By symmetry $f(c)=y$, as required.",
+      "lean": "  exact ⟨c, hc, (sub_eq_zero.mp hz).symm⟩",
+      "paragraph": false
+    }
+  ]
+}

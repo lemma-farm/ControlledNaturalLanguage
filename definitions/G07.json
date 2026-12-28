@@ -1,0 +1,49 @@
+[
+  {
+    "name": "Neighborhood retraction",
+    "meaning": "A continuous map $r:N\\to K$ is a neighborhood retraction if $N$ is a neighborhood of $K$ and $r(x)=x$ for every $x\\in K$.",
+    "phrase": "{r} retracts the neighborhood {N} onto {K}."
+  },
+  {
+    "name": "Nullhomotopy",
+    "meaning": "A map $f:V\\to U$ is nullhomotopic if a continuous $H:V\\times[0,1]\\to U$ starts at $f$ and ends at a constant map.",
+    "phrase": "{H} contracts {f} inside {U}."
+  },
+  {
+    "name": "Weak local contractibility",
+    "meaning": "At each $x\\in K$, every neighborhood $U$ in $K$ contains a neighborhood $V$ of $x$ whose inclusion into $U$ is nullhomotopic.",
+    "phrase": "{K} is weakly locally contractible."
+  },
+  {
+    "name": "Dyadic cube",
+    "meaning": "A closed dyadic cube of level $k$ is a product of intervals $[m_i2^{-k},(m_i+1)2^{-k}]$ with integer $m_i$.",
+    "phrase": "{Q} is a dyadic cube of level {k}."
+  },
+  {
+    "name": "Locally finite family",
+    "meaning": "A family in $X$ is locally finite if every point of $X$ has a neighborhood meeting only finitely many members.",
+    "phrase": "{A} is locally finite in {X}."
+  },
+  {
+    "name": "Subcomplex",
+    "meaning": "A collection of simplices in a simplicial complex is a subcomplex if it contains every face of every simplex it contains.",
+    "phrase": "{Z} is a subcomplex of {X}."
+  },
+  {
+    "name": "Diameter",
+    "meaning": "The diameter of a nonempty set is the supremum of the distances between pairs of its points.",
+    "phrase": "{d} is the diameter of {A}."
+  },
+  {
+    "name": "Nearest point",
+    "meaning": "A point $y\\in K$ is nearest to $v$ when $d(v,y)\\le d(v,z)$ for all $z\\in K$.",
+    "phrase": "{y} is a nearest point of {K} to {v}.",
+    "lean": "def IsNearestPoint {X : Type*} [MetricSpace X] (K : Set X) (v y : X) : Prop := y ∈ K ∧ ∀ z ∈ K, dist v y ≤ dist v z"
+  },
+  {
+    "name": "Extension",
+    "meaning": "A map on a simplex extends its boundary map if their values agree at every boundary point.",
+    "phrase": "{g} extends {f} from {A}.",
+    "lean": "def ExtendsOn {X Y : Type*} (A : Set X) (f g : X → Y) : Prop := ∀ x ∈ A, g x = f x"
+  }
+]

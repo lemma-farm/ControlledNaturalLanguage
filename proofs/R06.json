@@ -1,0 +1,178 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of Calvin Wooyoung Chin’s Lemma 2 and Theorem 1, with explicit centering and a smooth cutoff argument. The wording and proposed segmentation are editorial.",
+  "imports": [
+    "Independent standard normal variables on a product extension",
+    "Closure of the normal law under independent sums",
+    "Taylor’s formula with integral remainder",
+    "Dominated convergence",
+    "Smooth transition functions on a compact interval"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Assume",
+      "text": "Let $X_1,X_2,\\ldots$ be independent and identically distributed with mean $\\mu$ and variance $0<\\sigma^2<\\infty$."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "Set $U_i=(X_i-\\mu)/\\sigma$, so each $U_i$ has mean zero and second moment one."
+    },
+    {
+      "id": "03",
+      "op": "Choose",
+      "text": "Introduce independent standard normal variables $Y_1,Y_2,\\ldots$ independent of all the $U_i$."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "Write $Z$ for a standard normal variable with distribution function $\\Phi$."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "For $0\\le i\\le n$ put $T_i=n^{-1/2}(\\sum_{j\\le i}U_j+\\sum_{i<j\\le n}Y_j)$, suppressing the dependence on $n$."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "By stability of independent normal sums, $T_0$ has the law of $Z$."
+    },
+    {
+      "id": "07",
+      "op": "Explain",
+      "text": "At the other endpoint $T_n$ is exactly the standardized sum whose law we seek."
+    },
+    {
+      "id": "08",
+      "op": "Fix",
+      "text": "Take a bounded $C^3$ function $f$ with all its first three derivatives bounded."
+    },
+    {
+      "id": "09",
+      "op": "Fix",
+      "text": "For a single swap choose any $1\\le i\\le n$."
+    },
+    {
+      "id": "10",
+      "op": "Define",
+      "text": "Let $S_i=T_i-U_i/\\sqrt n=T_{i-1}-Y_i/\\sqrt n$."
+    },
+    {
+      "id": "11",
+      "op": "Derive",
+      "text": "Since the remaining sum omits index $i$, it is independent of the pair $(U_i,Y_i)$."
+    },
+    {
+      "id": "12",
+      "op": "Define",
+      "text": "Set $R(s,h)=f(s+h)-f(s)-hf'(s)-\\tfrac12 h^2 f''(s)$."
+    },
+    {
+      "id": "13",
+      "op": "Apply",
+      "text": "Taylor’s integral formula gives $R(s,h)=h^2\\int_0^1(1-t)\\big(f''(s+th)-f''(s)\\big)\\,dt$."
+    },
+    {
+      "id": "14",
+      "op": "Fix",
+      "text": "Let $\\varepsilon>0$."
+    },
+    {
+      "id": "15",
+      "op": "Choose",
+      "text": "Choose $\\delta>0$ with $\\delta\\|f'''\\|_\\infty\\le\\varepsilon$."
+    },
+    {
+      "id": "16",
+      "op": "Bound",
+      "text": "When $|h|\\le\\delta$, the mean value theorem in the integral gives $|R(s,h)|\\le\\varepsilon h^2/2$ uniformly in $s$."
+    },
+    {
+      "id": "17",
+      "op": "Bound",
+      "text": "For all $h$, boundedness of the second derivative gives $|R(s,h)|\\le\\|f''\\|_\\infty h^2$."
+    },
+    {
+      "id": "18",
+      "op": "Fix",
+      "text": "Let $W$ stand for either $U_i$ or $Y_i$."
+    },
+    {
+      "id": "19",
+      "op": "Split",
+      "text": "Split at $|W|=\\delta\\sqrt n$ to obtain $$n\\,\\mathbb E|R(S_i,W/\\sqrt n)|\\le\\frac{\\varepsilon}{2}+\\|f''\\|_\\infty\\mathbb E[W^2\\mathbf1_{\\{|W|>\\delta\\sqrt n\\}}].$$"
+    },
+    {
+      "id": "20",
+      "op": "Apply",
+      "text": "The tail expectation tends to zero by dominated convergence, since each of the two possible laws has finite second moment."
+    },
+    {
+      "id": "21",
+      "op": "Derive",
+      "text": "The bound is independent of the swap index, so for all large $n$ both expected absolute remainders are at most $\\varepsilon/n$ simultaneously for every $i$."
+    },
+    {
+      "id": "22",
+      "op": "Compute",
+      "text": "Independence and centering give $\\mathbb E[f'(S_i)W]=0$."
+    },
+    {
+      "id": "23",
+      "op": "Compute",
+      "text": "Independence and the common second moment give $\\mathbb E[f''(S_i)W^2]=\\mathbb E[f''(S_i)]$."
+    },
+    {
+      "id": "24",
+      "op": "Subtract",
+      "text": "Subtract the two expected expansions about $S_i$. All but the remainders cancel, leaving $|\\mathbb E f(T_i)-\\mathbb E f(T_{i-1})|\\le2\\varepsilon/n$."
+    },
+    {
+      "id": "25",
+      "op": "Sum",
+      "text": "Summing the $n$ swap estimates gives $|\\mathbb E f(T_n)-\\mathbb E f(Z)|\\le2\\varepsilon$ for all large $n$."
+    },
+    {
+      "id": "26",
+      "op": "Conclude",
+      "text": "As $\\varepsilon$ was arbitrary, the expectations converge for every such $f$."
+    },
+    {
+      "id": "27",
+      "op": "Fix",
+      "text": "To recover distribution functions, fix $x\\in\\mathbb R$ and $\\eta>0$."
+    },
+    {
+      "id": "28",
+      "op": "Choose",
+      "text": "Take a smooth nonincreasing $g$ equal to one on $(-\\infty,0]$ and zero on $[1,\\infty)$."
+    },
+    {
+      "id": "29",
+      "op": "Define",
+      "text": "Let $f_-(t)=g((t-x+\\eta)/\\eta)$."
+    },
+    {
+      "id": "30",
+      "op": "Define",
+      "text": "Let $f_+(t)=g((t-x)/\\eta)$."
+    },
+    {
+      "id": "31",
+      "op": "Bound",
+      "text": "These functions satisfy $\\mathbf1_{t\\le x-\\eta}\\le f_-(t)\\le\\mathbf1_{t\\le x}\\le f_+(t)\\le\\mathbf1_{t\\le x+\\eta}$."
+    },
+    {
+      "id": "32",
+      "op": "Apply",
+      "text": "Expectation convergence for both smooth cutoffs bounds the lower and upper limits of $\\Pr(T_n\\le x)$ between $\\Phi(x-\\eta)$ and $\\Phi(x+\\eta)$."
+    },
+    {
+      "id": "33",
+      "op": "Conclude",
+      "text": "Send $\\eta$ down to zero. Continuity of $\\Phi$ yields $\\Pr(T_n\\le x)\\to\\Phi(x)$ for every real $x$."
+    }
+  ]
+}

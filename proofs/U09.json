@@ -1,0 +1,160 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent proof of the Jordan basis result in Sheldon Axler, Linear Algebra Done Right, 4th ed., 8.44–8.46.",
+  "imports": [
+    "Basis extension and complements of subspaces",
+    "Generalized eigenspace decomposition over the complex numbers (Axler, 8.22)"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Explain",
+      "text": "In a Jordan chain the operator, after subtraction of a scalar, sends each vector to its predecessor and kills the first vector."
+    },
+    {
+      "id": "02",
+      "op": "Assume",
+      "text": "First let $N$ be a nilpotent operator on a finite-dimensional space $E$."
+    },
+    {
+      "id": "03",
+      "op": "Induct",
+      "text": "We construct a basis of chains for $N$ by induction on $\\dim E$."
+    },
+    {
+      "id": "04",
+      "op": "Case",
+      "text": "If $N=0$, any basis consists of one-vector chains, including the empty basis when $E=0$."
+    },
+    {
+      "id": "05",
+      "op": "Assume",
+      "text": "Suppose now that $N\\ne 0$."
+    },
+    {
+      "id": "06",
+      "op": "Define",
+      "text": "Set $W=N(E)$."
+    },
+    {
+      "id": "07",
+      "op": "Derive",
+      "text": "We have $W\\ne E$, since surjectivity of $N$ would make every power surjective, although $N^m$ is the zero map for large $m$."
+    },
+    {
+      "id": "08",
+      "op": "Derive",
+      "text": "The restriction $N|_W$ is a nilpotent endomorphism because $N(W)\\subseteq W$ and $N^m|_W=0$."
+    },
+    {
+      "id": "09",
+      "op": "Apply",
+      "text": "By induction, choose a basis of $W$ consisting of chains $(w_{i,1},\\ldots,w_{i,\\ell_i})$ for $1\\le i\\le s$."
+    },
+    {
+      "id": "10",
+      "op": "Explain",
+      "text": "Thus $Nw_{i,1}=0$ and $Nw_{i,j}=w_{i,j-1}$ for $2\\le j\\le\\ell_i$."
+    },
+    {
+      "id": "11",
+      "op": "Choose",
+      "text": "For each $i$, take $u_i\\in E$ with $Nu_i=w_{i,\\ell_i}$, possible because $w_{i,\\ell_i}\\in W$."
+    },
+    {
+      "id": "12",
+      "op": "Derive",
+      "text": "The space $N(W)$ is spanned by exactly the nonterminal members of the chosen chains."
+    },
+    {
+      "id": "13",
+      "op": "Derive",
+      "text": "Consequently the terminal vectors are independent modulo $N(W)$, since the entire list is a basis of $W$."
+    },
+    {
+      "id": "14",
+      "op": "Assume",
+      "text": "Consider a relation $w+\\sum_i a_i u_i=0$ with $w\\in W$."
+    },
+    {
+      "id": "15",
+      "op": "Apply",
+      "text": "Applying $N$ gives $Nw+\\sum_i a_i w_{i,\\ell_i}=0$."
+    },
+    {
+      "id": "16",
+      "op": "Derive",
+      "text": "Reducing modulo $N(W)$ forces every $a_i=0$."
+    },
+    {
+      "id": "17",
+      "op": "Conclude",
+      "text": "The extended chains obtained by appending $u_i$ are independent."
+    },
+    {
+      "id": "18",
+      "op": "Define",
+      "text": "Let $L$ be their span."
+    },
+    {
+      "id": "19",
+      "op": "Derive",
+      "text": "We have $N(L)=W$, since the images of the extended chains include every original basis vector of $W$."
+    },
+    {
+      "id": "20",
+      "op": "Choose",
+      "text": "For any $v\\in E$, pick $z\\in L$ such that $Nz=Nv$."
+    },
+    {
+      "id": "21",
+      "op": "Derive",
+      "text": "Since $v-z\\in\\ker N$, we have $E=L+\\ker N$."
+    },
+    {
+      "id": "22",
+      "op": "Choose",
+      "text": "Take a basis of a complement of $L\\cap\\ker N$ in $\\ker N$."
+    },
+    {
+      "id": "23",
+      "op": "Conclude",
+      "text": "Appending those basis vectors as singleton chains gives a basis of $E$, completing the induction."
+    },
+    {
+      "id": "24",
+      "op": "Assume",
+      "text": "Now let $T$ act on an $n$-dimensional complex vector space $V$."
+    },
+    {
+      "id": "25",
+      "op": "Apply",
+      "text": "The generalized eigenspace theorem gives $V=\\bigoplus_{\\lambda} E_\\lambda$, where $E_\\lambda=\\ker (T-\\lambda I)^n$ and $\\lambda$ runs over the distinct eigenvalues."
+    },
+    {
+      "id": "26",
+      "op": "Derive",
+      "text": "Each $E_\\lambda$ is invariant under $T$ because $T$ commutes with $(T-\\lambda I)^n$."
+    },
+    {
+      "id": "27",
+      "op": "Define",
+      "text": "On $E_\\lambda$ put $N_\\lambda=(T-\\lambda I)|_{E_\\lambda}$."
+    },
+    {
+      "id": "28",
+      "op": "Apply",
+      "text": "Since $N_\\lambda^n=0$, choose the chain basis just constructed on each summand."
+    },
+    {
+      "id": "29",
+      "op": "Derive",
+      "text": "On a chain $(v_1,\\ldots,v_k)$ we have $Tv_1=\\lambda v_1$ and $Tv_j=\\lambda v_j+v_{j-1}$ for $j>1$."
+    },
+    {
+      "id": "30",
+      "op": "Conclude",
+      "text": "Concatenating the bases gives Jordan blocks with diagonal $\\lambda$ and superdiagonal $1$, as required."
+    }
+  ]
+}

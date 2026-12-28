@@ -1,0 +1,137 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction in new wording. Reference: Sheldon Axler, Measure, Integration & Real Analysis, §10D through 10.120, pp. 326–335. The product-basis verification is supplied here.",
+  "imports": [
+    "Fubini–Tonelli, Cauchy–Schwarz and Parseval’s identity",
+    "Density of finite-measure rectangle indicators in product L² for σ-finite measures",
+    "Spectral theorem for compact positive operators",
+    "Extension of an orthonormal family to a Hilbert basis"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let $(X,\\mu)$ be $\\sigma$-finite and $K\\in L^2(\\mu\\times\\mu)$."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "On $H=L^2(\\mu)$ take the inner product linear in its first argument."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Set $Tf(x)=\\int_X K(x,y)f(y)\\,d\\mu(y)$ almost everywhere."
+    },
+    {
+      "id": "04",
+      "op": "Bound",
+      "text": "Cauchy–Schwarz in $y$ and integration in $x$ give $\\|Tf\\|_2\\le\\|K\\|_2\\|f\\|_2$."
+    },
+    {
+      "id": "05",
+      "op": "Choose",
+      "text": "Approximate $K$ in product $L^2$ by finite linear combinations of indicators of finite-measure rectangles."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "Each such kernel has finite-rank operator because a rectangle contributes a multiple of its first-factor indicator."
+    },
+    {
+      "id": "07",
+      "op": "Conclude",
+      "text": "The operator estimate gives convergence in operator norm, so $T$ is compact."
+    },
+    {
+      "id": "08",
+      "op": "Define",
+      "text": "Let $A=T^*T$, a compact positive self-adjoint operator."
+    },
+    {
+      "id": "09",
+      "op": "Choose",
+      "text": "By the compact spectral theorem choose orthonormal eigenvectors $(e_j)_{j\\in J}$ for its positive spectrum, with multiplicity, spanning $(\\ker A)^\\perp$ after closure."
+    },
+    {
+      "id": "10",
+      "op": "Define",
+      "text": "Write $Ae_j=s_j^2e_j$ with $s_j>0$."
+    },
+    {
+      "id": "11",
+      "op": "Define",
+      "text": "Set $h_j=Te_j/s_j$ for $j\\in J$."
+    },
+    {
+      "id": "12",
+      "op": "Derive",
+      "text": "The identity $\\langle Te_j,Te_k\\rangle=\\langle Ae_j,e_k\\rangle$ shows that the $h_j$ are orthonormal."
+    },
+    {
+      "id": "13",
+      "op": "Choose",
+      "text": "Extend the $e_j$ to a Hilbert basis indexed by $I$, using a basis of $\\ker A$."
+    },
+    {
+      "id": "14",
+      "op": "Choose",
+      "text": "Extend the $h_j$ to a Hilbert basis indexed by $L$, retaining the common indices $J$."
+    },
+    {
+      "id": "15",
+      "op": "Derive",
+      "text": "For $j\\in I\\setminus J$ we have $\\|Te_j\\|^2=\\langle Ae_j,e_j\\rangle=0$."
+    },
+    {
+      "id": "16",
+      "op": "Define",
+      "text": "For $(j,k)\\in I\\times L$ put $g_{jk}(x,y)=h_k(x)\\overline{e_j(y)}$."
+    },
+    {
+      "id": "17",
+      "op": "Derive",
+      "text": "Fubini factors their inner products into the corresponding basis inner products, proving orthonormality."
+    },
+    {
+      "id": "18",
+      "op": "Derive",
+      "text": "Conjugation is an isometry onto $H$, so the conjugated $e_j$ also form a Hilbert basis."
+    },
+    {
+      "id": "19",
+      "op": "Approximate",
+      "text": "Approximate each factor of a finite-measure rectangle indicator by finite combinations of the corresponding basis elements."
+    },
+    {
+      "id": "20",
+      "op": "Derive",
+      "text": "The product approximations converge in product $L^2$ because $\\|u(x)v(y)\\|_2=\\|u\\|_2\\|v\\|_2$ and the approximating sequences are bounded."
+    },
+    {
+      "id": "21",
+      "op": "Conclude",
+      "text": "Density of the rectangle span gives completeness of the family $(g_{jk})$."
+    },
+    {
+      "id": "22",
+      "op": "Apply",
+      "text": "Parseval now yields $\\|K\\|_2^2=\\sum_{j\\in I,k\\in L}|\\langle K,g_{jk}\\rangle|^2$, with arbitrary nonnegative sums interpreted by finite subsums."
+    },
+    {
+      "id": "23",
+      "op": "Compute",
+      "text": "Since $K\\overline{g_{jk}}$ is integrable by Cauchy–Schwarz, Fubini gives $\\langle K,g_{jk}\\rangle=\\langle Te_j,h_k\\rangle$."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "These coefficients vanish unless $j=k\\in J$, in which case they equal $s_j$."
+    },
+    {
+      "id": "25",
+      "op": "Conclude",
+      "text": "Listing the positive singular values with multiplicity and padding by zeros in finite rank yields $\\|K\\|_{L^2(\\mu\\times\\mu)}^2=\\sum_{n\\ge1}s_n(T)^2$."
+    }
+  ]
+}

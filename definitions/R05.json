@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Finite affine line",
+    "meaning": "For $z,y\\in\\mathbb F_q^n$ with $y\\ne0$, the line through $z$ in direction $y$ is $\\{z+ay:a\\in\\mathbb F_q\\}$.",
+    "phrase": "{x} lies on the line through {z} in direction {y}"
+  },
+  {
+    "name": "Incidence",
+    "meaning": "A point and a line are incident if the point belongs to the line. The incidence count of $K$ on $\\ell$ is $|K\\cap\\ell|$.",
+    "phrase": "{ℓ} contains at least {k} points of {K}"
+  },
+  {
+    "name": "Partial Kakeya set",
+    "meaning": "A set $K$ is a $(\\delta,\\gamma)$-Kakeya set if at least $\\delta q^n$ vectors $y$ admit a translate $z+\\mathbb F_q y$ containing at least $\\gamma q$ points of $K$. Vectors are counted before identifying scalar multiples.",
+    "phrase": "{K} is a ({δ}, {γ})-Kakeya set"
+  },
+  {
+    "name": "Floor",
+    "meaning": "The integer $m=\\lfloor x\\rfloor$ is characterized by $m\\le x<m+1$.",
+    "phrase": "{m} is the floor of {x}"
+  },
+  {
+    "name": "Homogeneous polynomial",
+    "meaning": "A polynomial is homogeneous of degree $d$ if each monomial with nonzero coefficient has total degree $d$. In particular $g(cx)=c^d g(x)$.",
+    "phrase": "{g} is homogeneous of degree {d}"
+  },
+  {
+    "name": "Monomial of degree d",
+    "meaning": "An exponent vector $u\\in\\mathbb N^n$ determines $x^u=\\prod_i x_i^{u_i}$ of degree $\\sum_i u_i$.",
+    "phrase": "{u} indexes a monomial of degree {d}"
+  },
+  {
+    "name": "Evaluation kernel",
+    "meaning": "The kernel of evaluation on $K$ consists of polynomials $g$ with $g(x)=0$ for all $x\\in K$.",
+    "phrase": "{g} vanishes on {K}",
+    "lean": "def VanishesOn {V K : Type} [Zero K] (g : V → K) (S : V → Prop) : Prop := ∀ x, S x → g x = 0"
+  },
+  {
+    "name": "Scalar closure",
+    "meaning": "The scalar closure $K^*=\\{cx:c\\in\\mathbb F_q,\\ x\\in K\\}$ is the union of all scalar multiples of points of $K$.",
+    "phrase": "{y} belongs to the scalar closure of {K}",
+    "lean": "def InScalarClosure {F V : Type} (scale : F → V → V) (K : V → Prop) (y : V) : Prop := ∃ c x, K x ∧ scale c x = y"
+  },
+  {
+    "name": "Line restriction",
+    "meaning": "The restriction of $g$ along the parametrization $t\\mapsto y+tz$ is the univariate polynomial $h(t)=g(y+tz)$.",
+    "phrase": "{h} restricts {g} along {line}",
+    "lean": "def alongLine {F V K : Type} (g : V → K) (line : F → V) : F → K := fun t => g (line t)"
+  },
+  {
+    "name": "Root",
+    "meaning": "A root of a polynomial $h$ is a field element $b$ with $h(b)=0$.",
+    "phrase": "{b} is a root of {h}",
+    "lean": "def IsRootValue {F : Type} [Zero F] (h : F → F) (b : F) : Prop := h b = 0"
+  }
+]

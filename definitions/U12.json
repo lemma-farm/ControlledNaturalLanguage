@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Sylow subgroup",
+    "meaning": "If $|G|=p^r m$ with $p$ prime and $p\\nmid m$, a Sylow $p$-subgroup of $G$ is a subgroup of order $p^r$.",
+    "phrase": "{P} is a Sylow {p}-subgroup of {G}.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Sylow.html#Sylow"
+  },
+  {
+    "name": "Group order",
+    "meaning": "The order $|G|$ of a finite group is the number of its elements.",
+    "phrase": "{G} has order {n}."
+  },
+  {
+    "name": "Prime-power subgroup",
+    "meaning": "A finite subgroup $Q$ is a $p$-subgroup if $|Q|=p^k$ for some integer $k\\ge0$.",
+    "phrase": "{Q} is a {p}-subgroup of {G}.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/PGroup.html#IsPGroup"
+  },
+  {
+    "name": "Group action",
+    "meaning": "A left action on $X$ assigns a point $g\\cdot x$ to each $g\\in G$ and $x\\in X$, with $1\\cdot x=x$ and $(gh)\\cdot x=g\\cdot(h\\cdot x)$.",
+    "phrase": "{G} acts on {X} by {action}.",
+    "lean": "def LeftActionLaws {G X : Type} [Group G] (act : G → X → X) : Prop :=\n  (∀ x, act 1 x = x) ∧ (∀ g h x, act (g * h) x = act g (act h x))"
+  },
+  {
+    "name": "Orbit",
+    "meaning": "The orbit of $x$ under $G$ is $\\{g\\cdot x:g\\in G\\}$.",
+    "phrase": "{O} is the orbit of {x} under {G}.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/GroupAction/Defs.html#MulAction.orbit"
+  },
+  {
+    "name": "Stabilizer",
+    "meaning": "The stabilizer of $x$ in $G$ is the subgroup $\\{g\\in G:g\\cdot x=x\\}$.",
+    "phrase": "{H} is the stabilizer of {x} in {G}.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/GroupAction/Defs.html#MulAction.stabilizer"
+  },
+  {
+    "name": "Fixed point of an action",
+    "meaning": "A point $x$ is fixed by $Q$ if $q\\cdot x=x$ for every $q\\in Q$. Equivalently, its $Q$-orbit has one element.",
+    "phrase": "{Q} fixes {x}.",
+    "lean": "def FixedByAll {Q X : Type} (act : Q → X → X) (x : X) : Prop :=\n  ∀ q, act q x = x"
+  },
+  {
+    "name": "Left translation",
+    "meaning": "For a subset $S\\subseteq G$, its translate by $g$ is $gS=\\{gs:s\\in S\\}$.",
+    "phrase": "{T} is the left translate of {S} by {g}.",
+    "lean": "def LeftTranslate {G : Type} [Group G] (g : G) (S : Set G) : Set G :=\n  {x | ∃ s ∈ S, g * s = x}"
+  },
+  {
+    "name": "Conjugate subgroup",
+    "meaning": "A conjugate of $P$ by $g$ is the subgroup $gPg^{-1}=\\{ghg^{-1}:h\\in P\\}$.",
+    "phrase": "{R} is the conjugate of {P} by {g}."
+  },
+  {
+    "name": "Normalizer",
+    "meaning": "The normalizer $N_G(P)$ consists of all $g\\in G$ satisfying $gPg^{-1}=P$.",
+    "phrase": "{N} is the normalizer of {P} in {G}.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Defs.html#Subgroup.normalizer"
+  },
+  {
+    "name": "Subgroup index",
+    "meaning": "The index $[G:H]$ counts the left cosets of $H$ in $G$. For finite $G$ it equals $|G|/|H|$.",
+    "phrase": "{H} has index {k} in {G}."
+  },
+  {
+    "name": "Subgroup product",
+    "meaning": "The product set $RQ$ consists of all $rq$ with $r\\in R$ and $q\\in Q$. It is a subgroup when $Q$ normalizes $R$.",
+    "phrase": "{S} is the product set of {R} and {Q}.",
+    "lean": "def ProductSet {G : Type} [Group G] (R Q : Set G) : Set G :=\n  {x | ∃ r ∈ R, ∃ q ∈ Q, r * q = x}"
+  },
+  {
+    "name": "Congruence",
+    "meaning": "For integers $a,b$ and prime $p$, the relation $a\\equiv b\\pmod p$ means that $p$ divides $a-b$.",
+    "phrase": "{a} is congruent to {b} modulo {p}.",
+    "lean": "def CongruentMod (a b p : ℤ) : Prop := p ∣ a - b"
+  }
+]

@@ -1,0 +1,154 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of the arrow-field proof by Manuel Fendler and Daniel Grieser. The local configurations in their Figures 2–4 are described in words.",
+  "imports": [
+    "Elementary counting by fibers of a map"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Define",
+      "text": "Let $A_n$ consist of the unit lattice squares meeting $|x|+|y|<n$, and let $T_n$ count its domino tilings."
+    },
+    {
+      "id": "02",
+      "op": "Check",
+      "text": "The square $A_1$ has two tilings, so $T_1=2$."
+    },
+    {
+      "id": "03",
+      "op": "Fix",
+      "text": "Fix $n\\ge1$ and work on $A_{n+1}$, calling the squares outside $A_n$ the rim."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "Mark each lattice vertex $(i,j)$ with $i+j\\equiv n\\pmod 2$ as a node."
+    },
+    {
+      "id": "05",
+      "op": "Observe",
+      "text": "Every square has two diagonally opposite nodes. The nodes in $A_n$ are interior and each touches four squares."
+    },
+    {
+      "id": "06",
+      "op": "Define",
+      "text": "Draw an arrow between the nodes of each square, classifying it by its direction from tail to head."
+    },
+    {
+      "id": "07",
+      "op": "Define",
+      "text": "Require each interior node to have four outgoing arrows, four incoming arrows, or uninterrupted travel on both diagonal lines. Here are a source, a sink and one through node, in that order. $$\\begin{matrix}\\nwarrow&\\nearrow\\\\\\swarrow&\\searrow\\end{matrix}\\qquad\\begin{matrix}\\searrow&\\swarrow\\\\\\nearrow&\\nwarrow\\end{matrix}\\qquad\\begin{matrix}\\searrow&\\nearrow\\\\\\nearrow&\\searrow\\end{matrix}$$"
+    },
+    {
+      "id": "08",
+      "op": "Define",
+      "text": "Call these types sources, sinks and through nodes, respectively. Write $r(F)$ and $a(F)$ for the source and sink counts of a field $F$."
+    },
+    {
+      "id": "09",
+      "op": "Construct",
+      "text": "For each domino of a tiling, direct each of its two arrows toward the node at an outer corner of the domino."
+    },
+    {
+      "id": "10",
+      "op": "Derive",
+      "text": "The arrows in a domino share a tail at the midpoint of a long side, so outgoing squares at any interior node come in adjacent pairs."
+    },
+    {
+      "id": "11",
+      "op": "Check",
+      "text": "Zero, one or two such pairs give precisely the sink, through and source patterns."
+    },
+    {
+      "id": "12",
+      "op": "Derive",
+      "text": "A tiling of $A_{n+1}$ gives outward rim arrows because each rim square has its outer node at a domino corner."
+    },
+    {
+      "id": "13",
+      "op": "Construct",
+      "text": "For a tiling of $A_n$, fill the rim with inward arrows. These add only incoming arrows at interior nodes, so the same local test applies."
+    },
+    {
+      "id": "14",
+      "op": "Fix",
+      "text": "Conversely fix an outward field for the larger diamond or an inward field for the smaller one."
+    },
+    {
+      "id": "15",
+      "op": "Observe",
+      "text": "Every square of the diamond being tiled has an interior tail. In the inward case no square in the rim has an interior tail."
+    },
+    {
+      "id": "16",
+      "op": "Group",
+      "text": "Group the squares being tiled by their arrow tails. Every compatible domino lies in one group by the shared-tail rule."
+    },
+    {
+      "id": "17",
+      "op": "Case",
+      "text": "A through node gives two adjacent squares, forcing a single domino."
+    },
+    {
+      "id": "18",
+      "op": "Case",
+      "text": "A source gives four squares in a $2\\times2$ block, with either horizontal or vertical dominoes."
+    },
+    {
+      "id": "19",
+      "op": "Check",
+      "text": "Each permitted pairing recreates the prescribed arrows, since its two heads are precisely the marked outer corners."
+    },
+    {
+      "id": "20",
+      "op": "Count",
+      "text": "The groups are disjoint, so the number of tilings inducing $F$ is $2^{r(F)}$."
+    },
+    {
+      "id": "21",
+      "op": "Fix",
+      "text": "Now let $F$ point outward on the rim."
+    },
+    {
+      "id": "22",
+      "op": "Count",
+      "text": "The interior nodes lie on the $n+1$ northeast lines $i-j=-n,-n+2,\\ldots,n$."
+    },
+    {
+      "id": "23",
+      "op": "Observe",
+      "text": "On each line the first arrow points southwest and the last northeast by the rim condition."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "Reading northeast, a switch from backward to forward occurs at a source, and the reverse switch at a sink."
+    },
+    {
+      "id": "25",
+      "op": "Count",
+      "text": "The net number of forward switches on each line is one, hence $r(F)-a(F)=n+1$."
+    },
+    {
+      "id": "26",
+      "op": "Construct",
+      "text": "Reverse every arrow to get an inward field $F^*$, a bijective operation since reversal is involutive."
+    },
+    {
+      "id": "27",
+      "op": "Derive",
+      "text": "Sources of $F^*$ are sinks of $F$, so $2^{r(F)}=2^{n+1}2^{r(F^*)}$."
+    },
+    {
+      "id": "28",
+      "op": "Sum",
+      "text": "Sum over all outward fields to obtain $T_{n+1}=2^{n+1}T_n$."
+    },
+    {
+      "id": "29",
+      "op": "Conclude",
+      "text": "Iteration gives $T_n=2^{1+\\cdots+n}=2^{n(n+1)/2}$."
+    }
+  ]
+}

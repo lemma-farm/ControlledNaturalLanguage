@@ -1,0 +1,39 @@
+[
+  {
+    "name": "Standard Brownian motion",
+    "meaning": "The process starts at zero, has almost surely continuous paths and independent increments, and $B_t-B_s$ has law $N(0,t-s)$ for $0\\le s<t$.",
+    "phrase": "{B} is standard Brownian motion."
+  },
+  {
+    "name": "Independent increments",
+    "meaning": "For every finite increasing list of times, the increments of the process over consecutive intervals are mutually independent.",
+    "phrase": "{B} has independent increments."
+  },
+  {
+    "name": "Almost surely",
+    "meaning": "An event occurs almost surely if its probability equals one.",
+    "phrase": "{A} occurs almost surely."
+  },
+  {
+    "name": "Iterated-logarithm scale",
+    "meaning": "For $t>e$ the normalizing function is $L(t)=\\sqrt{2t\\log\\log t}$, with natural logarithms.",
+    "phrase": "{y} is the iterated-logarithm scale at time {t}.",
+    "lean": "noncomputable def LILScale (t : ℝ) : ℝ := Real.sqrt (2 * t * Real.log (Real.log t))"
+  },
+  {
+    "name": "Upper limit at infinity",
+    "meaning": "For a real function $h$ the upper limit is $\\inf_{T>e}\\sup_{t\\ge T}h(t)$, evaluated in the extended reals.",
+    "phrase": "{a} is the upper limit of {h} at infinity."
+  },
+  {
+    "name": "Infinitely often",
+    "meaning": "Events $F_n$ occur infinitely often on an outcome $\\omega$ if every $N$ admits $n\\ge N$ with $\\omega\\in F_n$.",
+    "phrase": "{ω} belongs to infinitely many events in {F}.",
+    "lean": "def InfinitelyOften {Ω : Type*} (F : ℕ → Set Ω) (ω : Ω) : Prop := ∀ N, ∃ n ≥ N, ω ∈ F n"
+  },
+  {
+    "name": "Gaussian upper tail",
+    "meaning": "For $Z\\sim N(0,1)$ its upper tail at $x$ is $\\Pr(Z>x)=(2\\pi)^{-1/2}\\int_x^\\infty e^{-u^2/2}\\,du$.",
+    "phrase": "{p} is the standard normal upper tail at {x}."
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Weighted density",
+    "meaning": "For nonempty $A,B$, the density $d_w(A,B)$ is $\\sum_{x\\in A,y\\in B}w(x,y)/(|A||B|)$. Ordered pairs are counted.",
+    "phrase": "{p} is the density between {A} and {B} for weights {w}",
+    "lean": "noncomputable def weightedDensity {α : Type} (w : α → α → ℝ) (A B : Finset α) : ℝ := (∑ x ∈ A, ∑ y ∈ B, w x y) / ((A.card : ℝ) * B.card)"
+  },
+  {
+    "name": "Regular pair",
+    "meaning": "A pair $(A,B)$ is $\\epsilon$-regular if every $A'\\subseteq A$ and $B'\\subseteq B$ of relative sizes at least $\\epsilon$ satisfies $|d(A',B')-d(A,B)|\\le\\epsilon$.",
+    "phrase": "{A} and {B} form an {ε}-regular pair"
+  },
+  {
+    "name": "Equipartition",
+    "meaning": "In the divisible case here, an equipartition consists of disjoint nonempty classes of equal size whose union is the vertex set.",
+    "phrase": "{P} is an equipartition of {V}"
+  },
+  {
+    "name": "Nice partition",
+    "meaning": "An equipartition into $k$ parts is $\\epsilon$-nice if every part has at most $\\epsilon k$ partners with which it fails regularity.",
+    "phrase": "{P} is {ε}-nice"
+  },
+  {
+    "name": "Approximate refinement",
+    "meaning": "A partition $Z$ refines $X$ up to $\\beta$ if each $A\\in Z$ has some $B\\in X$ with $|A\\cap B|\\ge(1-\\beta)|A|$.",
+    "phrase": "{Z} refines {X} up to {β}"
+  },
+  {
+    "name": "Balanced cut",
+    "meaning": "A balanced cut partitions a class into two pieces of equal size.",
+    "phrase": "{A} and {B} form a balanced cut of {X}"
+  },
+  {
+    "name": "Misplaced vertex",
+    "meaning": "After each fine part is assigned to its concentrated parent, a vertex is misplaced if it lies outside the parent assigned to its part.",
+    "phrase": "{v} is misplaced under assignment {a}"
+  },
+  {
+    "name": "Tower of twos",
+    "meaning": "Set $T(0)=1$ and $T(j+1)=2^{T(j)}$. The integer $j$ is the tower height.",
+    "phrase": "{t} is the height-{j} tower of twos",
+    "lean": "def towerTwo : ℕ → ℕ\n  | 0 => 1\n  | n + 1 => 2 ^ towerTwo n"
+  }
+]

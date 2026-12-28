@@ -1,0 +1,48 @@
+[
+  {
+    "name": "Literal",
+    "meaning": "A literal is a Boolean variable or its negation.",
+    "phrase": "{l} is a literal on variable {x}"
+  },
+  {
+    "name": "Clause",
+    "meaning": "A clause is a disjunction of literals. It is false exactly when every one of its literals is false.",
+    "phrase": "{C} is a clause over {V}"
+  },
+  {
+    "name": "Uniform CNF",
+    "meaning": "A $k$-CNF here is a conjunction of clauses, each involving exactly $k$ distinct variables.",
+    "phrase": "{F} is a {k}-CNF"
+  },
+  {
+    "name": "Closed neighborhood",
+    "meaning": "The closed neighborhood $N[C]$ consists of $C$ and every clause sharing a variable with $C$.",
+    "phrase": "{D} lies in the closed neighborhood of {C}",
+    "lean": "def ClauseNeighbor {α ι : Type} (vars : ι → Set α) (c d : ι) : Prop := c = d ∨ ∃ x, x ∈ vars c ∧ x ∈ vars d"
+  },
+  {
+    "name": "Assignment table",
+    "meaning": "A table $A(x,j)$ specifies the value of variable $x$ after its stream has advanced $j$ times. Its entries are independent fair bits.",
+    "phrase": "{A} is the assignment table indexed by variable and advance count"
+  },
+  {
+    "name": "Repair tree",
+    "meaning": "A node records one invocation of the repair procedure. Its children record the calls made directly by that invocation, in call order.",
+    "phrase": "{T} is the repair tree rooted at {C}"
+  },
+  {
+    "name": "Composite witness",
+    "meaning": "A collection of repair trees with distinct roots is a composite witness if the graph joining trees with a shared variable is connected.",
+    "phrase": "{W} is a composite witness for {F}"
+  },
+  {
+    "name": "Consistent witness",
+    "meaning": "A witness is consistent with a table if every recorded clause is false at its invocation, using for each variable the table index given by its earlier occurrences.",
+    "phrase": "{W} is consistent with assignment table {A}"
+  },
+  {
+    "name": "Restart threshold",
+    "meaning": "For $m\\ge1$ clauses the trial is stopped when one top-level repair reaches $\\lceil\\log_2 m\\rceil+2$ invocations.",
+    "phrase": "{L} is the restart threshold for {m} clauses"
+  }
+]

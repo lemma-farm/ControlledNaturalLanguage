@@ -1,0 +1,145 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of Kim and Potukuchi, §2 (arXiv v1). The argument below states the size condition on the kernel support. Step 05 tests the all-indices reading of Theorem 1.2.",
+  "imports": [
+    "Rank–nullity theorem",
+    "Cauchy–Davenport theorem for nonempty subsets of a prime field"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Assume",
+      "text": "Let $L:\\mathbb F_p^{m+1}\\to\\mathbb F_p^m$ have rank $m$, and take nonempty $A_i\\subseteq\\mathbb F_p$ with $k_i=|A_i|$."
+    },
+    {
+      "id": "02",
+      "op": "Choose",
+      "text": "Choose a generator $v$ of the one-dimensional kernel of $L$."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Write $S=\\{i:v_i\\ne 0\\}$ for its support."
+    },
+    {
+      "id": "04",
+      "op": "Gap",
+      "text": "If the extrema in $\\min_i k_i+\\max_i k_i<p$ range over all inputs, the hypothesis of Lemma 2.1 need not hold on $S$."
+    },
+    {
+      "id": "05",
+      "op": "Example",
+      "text": "Over $\\mathbb F_7$ take $L(x,y,z)=(x,y+z)$ with $A_1=\\{0\\}$ and $A_2=A_3=\\{0,1,2,3,4\\}$. Then $S=\\{2,3\\}$ and $1+5<7$, yet the image has size $7$ and the proposed bound is $25-16=9$."
+    },
+    {
+      "id": "06",
+      "op": "Assume",
+      "text": "For the support version assume $\\min_{i\\in S}k_i+\\max_{i\\in S}k_i\\le p+1$."
+    },
+    {
+      "id": "07",
+      "op": "Claim",
+      "text": "We will prove $|L(\\prod_i A_i)|\\ge (\\prod_{j\\notin S}k_j)(\\prod_{i\\in S}k_i-\\prod_{i\\in S}(k_i-1))$."
+    },
+    {
+      "id": "08",
+      "op": "Derive",
+      "text": "Equal outputs require equal coordinates outside $S$, since an input difference lies in $\\langle v\\rangle$."
+    },
+    {
+      "id": "09",
+      "op": "Reduce",
+      "text": "Fix the outside coordinates. Changing their fixed values translates the slice image, so it suffices to count one slice."
+    },
+    {
+      "id": "10",
+      "op": "Relabel",
+      "text": "Put $S=\\{1,\\ldots,d\\}$ by permuting columns together with their sets."
+    },
+    {
+      "id": "11",
+      "op": "Case",
+      "text": "If $d=1$, the sole active column is zero, giving exactly one output per slice."
+    },
+    {
+      "id": "12",
+      "op": "Define",
+      "text": "For $d\\ge2$ change variables to $z_i=x_i/v_i$ for $i<d$ and $z_d=-x_d/v_d$."
+    },
+    {
+      "id": "13",
+      "op": "Derive",
+      "text": "The new sets $B_i$ have unchanged sizes because the rescalings are invertible."
+    },
+    {
+      "id": "14",
+      "op": "Derive",
+      "text": "Two active inputs have the same output exactly when their tuples $(z_1+z_d,\\ldots,z_{d-1}+z_d)$ agree, by the kernel criterion."
+    },
+    {
+      "id": "15",
+      "op": "Induct",
+      "text": "Count these tuples by induction on $d$."
+    },
+    {
+      "id": "16",
+      "op": "Apply",
+      "text": "At $d=2$, Cauchy–Davenport gives at least $k_1+k_2-1=k_1k_2-(k_1-1)(k_2-1)$ sums."
+    },
+    {
+      "id": "17",
+      "op": "Choose",
+      "text": "For $d>2$, reorder the first $d-1$ sets so that $k_1$ is smallest among them."
+    },
+    {
+      "id": "18",
+      "op": "Define",
+      "text": "For $a\\in B_1+B_d$, put $T_a=B_d\\cap(a-B_1)$ and $t_a=|T_a|$."
+    },
+    {
+      "id": "19",
+      "op": "Derive",
+      "text": "With first sum $a$, the remaining sums range over the same construction on $B_2,\\ldots,B_{d-1},T_a$, since $z_1=a-z_d$ is forced."
+    },
+    {
+      "id": "20",
+      "op": "Check",
+      "text": "The new minimum is at most $t_a\\le\\min(k_1,k_d)$ and the maximum cannot increase, so the size condition persists."
+    },
+    {
+      "id": "21",
+      "op": "Define",
+      "text": "Write $P=\\prod_{i=2}^{d-1}k_i$ and $Q=\\prod_{i=2}^{d-1}(k_i-1)$."
+    },
+    {
+      "id": "22",
+      "op": "Apply",
+      "text": "By induction the slice at $a$ contributes at least $Pt_a-Q(t_a-1)$ outputs."
+    },
+    {
+      "id": "23",
+      "op": "Count",
+      "text": "Counting ordered pairs in $B_1\\times B_d$ gives $\\sum_a t_a=k_1k_d$."
+    },
+    {
+      "id": "24",
+      "op": "Apply",
+      "text": "Cauchy–Davenport yields $|B_1+B_d|\\ge k_1+k_d-1$, because one of these two sizes is the minimum."
+    },
+    {
+      "id": "25",
+      "op": "Derive",
+      "text": "Hence $\\sum_a(t_a-1)\\le(k_1-1)(k_d-1)$ over the nonempty slices."
+    },
+    {
+      "id": "26",
+      "op": "Sum",
+      "text": "The disjoint slices give at least $Pk_1k_d-Q(k_1-1)(k_d-1)$ tuples, completing the induction."
+    },
+    {
+      "id": "27",
+      "op": "Conclude",
+      "text": "Multiply by the $\\prod_{j\\notin S}k_j$ disjoint choices of outside coordinates to obtain the support version of the bound."
+    }
+  ]
+}

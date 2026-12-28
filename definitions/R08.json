@@ -1,0 +1,71 @@
+[
+  {
+    "name": "Unit lattice square",
+    "meaning": "A unit lattice square has the form $[i,i+1]\\times[j,j+1]$ for integers $i,j$. Its position is specified by its lower-left corner $(i,j)$.",
+    "phrase": "{s} is the lattice square at {i}, {j}"
+  },
+  {
+    "name": "Aztec diamond",
+    "meaning": "The order-$n$ diamond $A_n$ consists of the unit lattice squares meeting $|x|+|y|<n$. Equivalently a square with lower-left corner $(i,j)$ belongs when $|2i+1|+|2j+1|\\le2n$.",
+    "phrase": "The square at {i}, {j} lies in the diamond of order {n}",
+    "lean": "def InDiamond (n : Nat) (i j : Int) : Prop := (2*i+1).natAbs + (2*j+1).natAbs ≤ 2*n"
+  },
+  {
+    "name": "Domino",
+    "meaning": "A domino is a pair of unit squares sharing a full side. It forms a horizontal or vertical rectangle.",
+    "phrase": "The squares {s} and {t} form a domino",
+    "lean": "def DominoNeighbors (i j k l : Int) : Prop := (i-k).natAbs + (j-l).natAbs = 1"
+  },
+  {
+    "name": "Domino tiling",
+    "meaning": "A domino tiling partitions a region into dominoes so that every square is covered exactly once. The count of such tilings of $A_n$ is $T_n$.",
+    "phrase": "{T} is a domino tiling of {A}"
+  },
+  {
+    "name": "Rim",
+    "meaning": "At the induction step the rim is $A_{n+1}\\setminus A_n$, the new squares of the larger diamond.",
+    "phrase": "{s} belongs to the rim between orders {n} and {n+1}"
+  },
+  {
+    "name": "Node",
+    "meaning": "For the passage from $n$ to $n+1$, a lattice vertex $(i,j)$ is a node if $i+j\\equiv n\\pmod 2$.",
+    "phrase": "The vertex at {i}, {j} is a node for order {n}",
+    "lean": "def IsNode (n : Nat) (i j : Int) : Prop := (i+j) % 2 = (Int.ofNat n) % 2"
+  },
+  {
+    "name": "Arrow field",
+    "meaning": "An arrow field assigns a direction to the diagonal joining the two nodes of each square. At an interior node the arrows must form a source, a sink, or a through pattern.",
+    "phrase": "{F} is an admissible arrow field on {A}"
+  },
+  {
+    "name": "Source",
+    "meaning": "An interior node is a source when all four incident arrows point away from it. The number of sources in $F$ is $r(F)$.",
+    "phrase": "{v} is a source in {F}"
+  },
+  {
+    "name": "Sink",
+    "meaning": "An interior node is a sink when all four incident arrows point toward it. The number of sinks in $F$ is $a(F)$.",
+    "phrase": "{v} is a sink in {F}"
+  },
+  {
+    "name": "Through node",
+    "meaning": "At a through node, each of the two straight diagonal lines has one incoming and one outgoing arrow, so travel continues without turning.",
+    "phrase": "{v} is a through node in {F}"
+  },
+  {
+    "name": "Rim orientation",
+    "meaning": "An outward field directs every rim arrow toward the exterior node. An inward field directs every rim arrow toward the interior node.",
+    "phrase": "{F} points {direction} on the rim"
+  },
+  {
+    "name": "Fiber of a tiling map",
+    "meaning": "For the map $\\pi$ assigning an arrow field to a tiling, the fiber over $F$ is the set $\\{T:\\pi(T)=F\\}$ of all compatible tilings.",
+    "phrase": "{T} lies in the fiber of {π} over {F}",
+    "lean": "def InFiber {A B : Type} (π : A → B) (F : B) (T : A) : Prop := π T = F"
+  },
+  {
+    "name": "Arrow reversal",
+    "meaning": "The field $F^*$ replaces the head of every arrow by its tail and its tail by its head. Applying reversal twice returns $F$.",
+    "phrase": "{G} is the reversal of {F}"
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Prime valuation",
+    "meaning": "For a prime $p$ and positive integer $m$, $v_p(m)$ is the largest integer $j\\ge0$ such that $p^j$ divides $m$.",
+    "phrase": "{j} is the valuation of {m} at {p}"
+  },
+  {
+    "name": "Prime counting function",
+    "meaning": "For real $x$, $\\pi(x)$ counts the primes at most $x$.",
+    "phrase": "{k} is the number of primes at most {x}"
+  },
+  {
+    "name": "Binomial coefficient",
+    "meaning": "For $0\\le k\\le n$, $\\binom nk=n!/(k!(n-k)!)$ counts the $k$-subsets of an $n$-element set.",
+    "phrase": "{c} is the binomial coefficient of {n} over {k}"
+  },
+  {
+    "name": "Floor carry",
+    "meaning": "For $0<b<a$ and $x>0$, set $D(a,b;x)=\\lfloor a/x\\rfloor-\\lfloor b/x\\rfloor-\\lfloor(a-b)/x\\rfloor$. This value is zero or one.",
+    "phrase": "{d} is the floor carry for {a} and {b} at {x}",
+    "lean": "noncomputable def floorCarry (a b x : ℝ) : ℤ := ⌊a / x⌋ - ⌊b / x⌋ - ⌊(a - b) / x⌋"
+  },
+  {
+    "name": "Factorial ratio",
+    "meaning": "The auxiliary ratio is $F(a,b)=\\lfloor an\\rfloor!/(\\lfloor bn\\rfloor!\\lfloor(a-b)n\\rfloor!)$ for fixed $n$.",
+    "phrase": "{F} is the factorial ratio for {a} and {b} at {n}"
+  },
+  {
+    "name": "Entropy exponent",
+    "meaning": "For $0<b<a$ define $H(a,b)=a\\log a-b\\log b-(a-b)\\log(a-b)$ with natural logarithms.",
+    "phrase": "{h} is the entropy exponent of {a} and {b}",
+    "lean": "noncomputable def binomialExponent (a b : ℝ) : ℝ := a * Real.log a - b * Real.log b - (a - b) * Real.log (a - b)"
+  },
+  {
+    "name": "Covering prime",
+    "meaning": "A prime $p$ covers $n$ if $3n\\le p\\le4n$, equivalently $\\lceil p/4\\rceil\\le n\\le\\lfloor p/3\\rfloor$.",
+    "phrase": "{p} is a covering prime for {n}",
+    "lean": "def CoversIndex (p n : ℕ) : Prop := Nat.Prime p ∧ 3 * n ≤ p ∧ p ≤ 4 * n"
+  }
+]

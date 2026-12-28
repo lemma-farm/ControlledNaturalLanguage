@@ -1,0 +1,193 @@
+{
+  "kind": "sketch",
+  "credit": "Independent proof sketch in new wording. Reference: Allen Hatcher, Algebraic Topology, §4.L, pp. 501–508. The construction is condensed. The coefficient argument is given explicitly.",
+  "imports": [
+    "Representability of ordinary cohomology by Eilenberg–Mac Lane spaces",
+    "Künneth over the field with two elements for the spaces used here",
+    "Cellular extension and uniqueness for the universal external square (§4.L, pp. 503–504)",
+    "The calculation of Sq⁰ on the circle and the identification of Sq¹ with the mod-2 Bockstein (Theorem 4L.12)",
+    "Lucas’s theorem modulo two"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Work with $\\mathbb F_2$ coefficients and a class $x\\in\\widetilde H^n(X)$ of positive degree on a pointed CW complex."
+    },
+    {
+      "id": "02",
+      "op": "Choose",
+      "text": "Represent $x$ by a pointed map $f:X\\to K_n=K(\\mathbb F_2,n)$ pulling the fundamental class $\\iota_n$ back to $x$."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Form $\\Lambda X=(S^\\infty\\times_{C_2}X^{\\wedge2})/\\mathbb{RP}^\\infty$, collapsing the basepoint section. The involution acts antipodally and swaps the smash factors."
+    },
+    {
+      "id": "04",
+      "op": "Apply",
+      "text": "Use the universal external-square extension to obtain $u_n\\in\\widetilde H^{2n}(\\Lambda K_n)$ restricting on the fiber to $\\iota_n\\otimes\\iota_n$."
+    },
+    {
+      "id": "05",
+      "op": "Explain",
+      "text": "The swapped class is invariant, permitting extension over the base one-skeleton. Higher cells above the bottom fiber have no further obstruction in the target $K_{2n}$."
+    },
+    {
+      "id": "06",
+      "op": "Define",
+      "text": "Set $P(x)=(\\Lambda f)^*u_n$."
+    },
+    {
+      "id": "07",
+      "op": "Define",
+      "text": "Let $d:\\mathbb{RP}^\\infty\\times X\\to\\Lambda X$ be induced by the diagonal on $X$."
+    },
+    {
+      "id": "08",
+      "op": "Define",
+      "text": "For the degree-one generator $z$ of $H^*(\\mathbb{RP}^\\infty)$, define $\\mathrm{Sq}^i x$ as the coefficient of $z^{n-i}$ in $d^*P(x)$."
+    },
+    {
+      "id": "09",
+      "op": "Derive",
+      "text": "Naturality follows by precomposition, and the operations raise degree by $i$."
+    },
+    {
+      "id": "10",
+      "op": "Derive",
+      "text": "Terms with $i<0$ vanish by the connectivity of $K_n$ and collapse of the section; terms with $i>n$ have negative $z$-degree."
+    },
+    {
+      "id": "11",
+      "op": "Derive",
+      "text": "The constant coefficient is the restriction to one fiber followed by the diagonal, so $\\mathrm{Sq}^n x=x^2$."
+    },
+    {
+      "id": "12",
+      "op": "Derive",
+      "text": "Comparing the two external squares of a product on the universal smash $K_m\\wedge K_n$ gives $P(xy)=P(x)P(y)$ by restriction to its bottom fiber, where the factors only permute."
+    },
+    {
+      "id": "13",
+      "op": "Compare",
+      "text": "Equating powers of $z$ gives the Cartan formula $\\mathrm{Sq}^i(xy)=\\sum_{k=0}^i\\mathrm{Sq}^k x\\,\\mathrm{Sq}^{i-k}y$."
+    },
+    {
+      "id": "14",
+      "op": "Apply",
+      "text": "For the generator $e\\in H^1(S^1)$ use the circle calculation $\\mathrm{Sq}^0e=e$; every higher square vanishes by dimension."
+    },
+    {
+      "id": "15",
+      "op": "Derive",
+      "text": "Cartan on $e\\otimes x$ gives $\\mathrm{Sq}^i\\Sigma x=\\Sigma\\mathrm{Sq}^i x$."
+    },
+    {
+      "id": "16",
+      "op": "Derive",
+      "text": "Suspending the circle calculation and restricting the universal class to the bottom sphere gives $\\mathrm{Sq}^0=1$ in positive degrees."
+    },
+    {
+      "id": "17",
+      "op": "Derive",
+      "text": "On a suspension addition is induced by pinching to a wedge, so naturality gives additivity there and suspension injectivity gives it on $X$."
+    },
+    {
+      "id": "18",
+      "op": "Explain",
+      "text": "The remaining standard normalization is $\\mathrm{Sq}^1=\\beta$, the mod-two Bockstein. We take that calculation as an input; it is unnecessary for the following coefficient comparison."
+    },
+    {
+      "id": "19",
+      "op": "Define",
+      "text": "Make the analogous fourfold construction using $(C_2)^2$ to exchange rows and columns of a two-by-two array of smash factors."
+    },
+    {
+      "id": "20",
+      "op": "Choose",
+      "text": "On the universal space take the degree-$4n$ class restricting to $\\iota_n^{\\otimes4}$, using the same cellular extension argument."
+    },
+    {
+      "id": "21",
+      "op": "Derive",
+      "text": "After diagonal pullback it gives a polynomial $F(u,v)$ in the two degree-one base generators, with coefficients in $H^*(K_n)$."
+    },
+    {
+      "id": "22",
+      "op": "Derive",
+      "text": "Transposing the array and swapping the two base factors preserves the fiber class, so uniqueness gives $F(u,v)=F(v,u)$."
+    },
+    {
+      "id": "23",
+      "op": "Gap",
+      "text": "The cellular comparison with the iterated square is compressed here. Repeating the inner sphere coordinate for both rows defines a map to $\\Lambda(\\Lambda K_n)$; the argument identifying the two universal classes by restriction is not expanded."
+    },
+    {
+      "id": "24",
+      "op": "Apply",
+      "text": "Using this comparison, write $F(u,v)=\\sum_{i,j}u^{2n-i}\\,\\mathrm{Sq}^i(v^{n-j}\\mathrm{Sq}^j\\iota_n)$."
+    },
+    {
+      "id": "25",
+      "op": "Compute",
+      "text": "Cartan and $\\mathrm{Sq}^1v=v^2$ give $\\mathrm{Sq}^k(v^m)=\\binom{m}{k}v^{m+k}$."
+    },
+    {
+      "id": "26",
+      "op": "Compute",
+      "text": "Thus the coefficient of $u^{2n-i}v^{2n-\\ell}$ is $\\sum_{j=0}^n\\binom{n-j}{n+j-\\ell}\\mathrm{Sq}^{i+\\ell-n-j}\\mathrm{Sq}^j\\iota_n$, with impossible indices contributing zero."
+    },
+    {
+      "id": "27",
+      "op": "Compare",
+      "text": "Symmetry equates this sum with the sum obtained by interchanging $i$ and $\\ell$."
+    },
+    {
+      "id": "28",
+      "op": "Fix",
+      "text": "Fix $0<a<2b$ and choose $r$ with $2^r>a+b$."
+    },
+    {
+      "id": "29",
+      "op": "Define",
+      "text": "Use degree $n=2^r-1+b$ in the universal calculation."
+    },
+    {
+      "id": "30",
+      "op": "Substitute",
+      "text": "Put $i=a$ and $\\ell=n+b$."
+    },
+    {
+      "id": "31",
+      "op": "Derive",
+      "text": "On the left the coefficient is $\\binom{2^r-1-(j-b)}{j-b}$. It vanishes for $j<b$ and is even for $j>b$ by complementary binary digits."
+    },
+    {
+      "id": "32",
+      "op": "Conclude",
+      "text": "Only $\\mathrm{Sq}^a\\mathrm{Sq}^b\\iota_n$ survives on the left."
+    },
+    {
+      "id": "33",
+      "op": "Rewrite",
+      "text": "On the right use complementary lower indices to obtain $\\binom{2^r+b-j-1}{a-2j}$."
+    },
+    {
+      "id": "34",
+      "op": "Derive",
+      "text": "Only $0\\le j\\le\\lfloor a/2\\rfloor<b$ can contribute, and Lucas’s theorem removes the high bit $2^r$ there."
+    },
+    {
+      "id": "35",
+      "op": "Conclude",
+      "text": "Naturality now gives, on all classes of this degree, $$\\mathrm{Sq}^a\\mathrm{Sq}^b x=\\sum_{j=0}^{\\lfloor a/2\\rfloor}\\binom{b-j-1}{a-2j}\\mathrm{Sq}^{a+b-j}\\mathrm{Sq}^j x.$$"
+    },
+    {
+      "id": "36",
+      "op": "Conclude",
+      "text": "Choose $r$ large enough to suspend any given class to that degree. Commutation with suspension and the suspension isomorphism bring the relation back down."
+    }
+  ]
+}

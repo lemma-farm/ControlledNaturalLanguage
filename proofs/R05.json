@@ -1,0 +1,157 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of Zeev Dvir’s Theorem 2 and its inner Claim 2.2, using the homogeneous polynomial argument. The wording and proposed segmentation are editorial.",
+  "imports": [
+    "Counting monomials by stars and bars",
+    "Rank–nullity",
+    "A nonzero univariate polynomial of degree at most d has at most d distinct roots.",
+    "Schwartz–Zippel bound (Lemma 2.1) on the full finite grid"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let $K\\subseteq\\mathbb F_q^n$ with $n\\ge1$ and $0<\\delta,\\gamma\\le1$."
+    },
+    {
+      "id": "02",
+      "op": "Assume",
+      "text": "As in Definition 1.2, suppose a set $L\\subseteq\\mathbb F_q^n$ of size at least $\\delta q^n$ has the following property: for each $y\\in L$ some line $z+\\mathbb F_q y$ meets $K$ in at least $\\gamma q$ points."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Set $d=\\lfloor q\\min(\\delta,\\gamma)\\rfloor-2$."
+    },
+    {
+      "id": "04",
+      "op": "Explain",
+      "text": "Consider the nontrivial range $d\\ge0$; for negative degree there are no homogeneous monomials to count."
+    },
+    {
+      "id": "05",
+      "op": "Derive",
+      "text": "We have $d+2\\le\\gamma q$ and $d<\\delta q$ by construction."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "The incidence hypothesis ensures that $K$ is nonempty since $L$ is nonempty."
+    },
+    {
+      "id": "07",
+      "op": "Case",
+      "text": "For $d=0$ the desired lower bound is $1$, which already follows."
+    },
+    {
+      "id": "08",
+      "op": "Assume",
+      "text": "Henceforth let $d\\ge1$."
+    },
+    {
+      "id": "09",
+      "op": "Count",
+      "text": "The space of homogeneous polynomials of degree $d$ in $n$ variables has dimension $N=\\binom{d+n-1}{n-1}$ by counting exponent vectors."
+    },
+    {
+      "id": "10",
+      "op": "Assume",
+      "text": "Suppose toward a contradiction that $|K|<N$."
+    },
+    {
+      "id": "11",
+      "op": "Choose",
+      "text": "Evaluation on $K$ then has a nonzero kernel element $g$, since the target has dimension $|K|$."
+    },
+    {
+      "id": "12",
+      "op": "Define",
+      "text": "Let $K^*=\\{cx:x\\in K,\\ c\\in\\mathbb F_q\\}$."
+    },
+    {
+      "id": "13",
+      "op": "Derive",
+      "text": "Homogeneity gives $g(cx)=c^d g(x)$, so $g$ vanishes on $K^*$."
+    },
+    {
+      "id": "14",
+      "op": "Explain",
+      "text": "The key intermediate claim is that $g$ also vanishes on every vector in $L$."
+    },
+    {
+      "id": "15",
+      "op": "Fix",
+      "text": "Fix $y\\in L$."
+    },
+    {
+      "id": "16",
+      "op": "Case",
+      "text": "For $y=0$ this follows from positive degree."
+    },
+    {
+      "id": "17",
+      "op": "Assume",
+      "text": "Now take $y\\ne0$."
+    },
+    {
+      "id": "18",
+      "op": "Choose",
+      "text": "Choose $z$ with $|K\\cap(z+\\mathbb F_q y)|\\ge\\gamma q$."
+    },
+    {
+      "id": "19",
+      "op": "Count",
+      "text": "Since the line parametrization is injective, at least $d+2$ distinct parameters $a$ satisfy $z+ay\\in K$."
+    },
+    {
+      "id": "20",
+      "op": "Choose",
+      "text": "Discard a possible zero parameter and select $d+1$ distinct nonzero parameters $a_1,\\ldots,a_{d+1}$ from the rest."
+    },
+    {
+      "id": "21",
+      "op": "Define",
+      "text": "Put $b_i=a_i^{-1}$ for these indices."
+    },
+    {
+      "id": "22",
+      "op": "Derive",
+      "text": "The rescaled point $y+b_i z=b_i(z+a_i y)$ lies in $K^*$ for each $i$."
+    },
+    {
+      "id": "23",
+      "op": "Define",
+      "text": "Restrict $g$ to $h(t)=g(y+tz)$, a polynomial of degree at most $d$."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "The $b_i$ are distinct roots of $h$, even if the parametrized points coincide when $z=0$."
+    },
+    {
+      "id": "25",
+      "op": "Apply",
+      "text": "The univariate root bound forces $h$ to be the zero polynomial."
+    },
+    {
+      "id": "26",
+      "op": "Conclude",
+      "text": "Therefore $g(y)=h(0)=0$, proving the intermediate claim."
+    },
+    {
+      "id": "27",
+      "op": "Bound",
+      "text": "Since $L$ consists of zeros, $g$ has at least $\\delta q^n$ zeros."
+    },
+    {
+      "id": "28",
+      "op": "Contradict",
+      "text": "Schwartz–Zippel allows at most $d q^{n-1}<\\delta q^n$ zeros for this nonzero $g$."
+    },
+    {
+      "id": "29",
+      "op": "Conclude",
+      "text": "Thus $|K|\\ge\\binom{d+n-1}{n-1}$."
+    }
+  ]
+}

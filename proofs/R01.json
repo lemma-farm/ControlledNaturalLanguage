@@ -1,0 +1,86 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of Steve Fisk’s determinant argument for Corollary 1. The wording and proposed segmentation are editorial.",
+  "imports": [
+    "Hermitian spectral theorem",
+    "Linearity in one row and cofactor expansion",
+    "Fisk, Theorem 1: for real-rooted polynomials f and g of degrees n and n − 1, real-rootedness of f + t g for every real t implies weak interlacing."
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let $A$ be Hermitian of size $n\\ge 2$."
+    },
+    {
+      "id": "02",
+      "op": "Choose",
+      "text": "Obtain $B$ by deleting row and column $k$ from $A$."
+    },
+    {
+      "id": "03",
+      "op": "Reindex",
+      "text": "Simultaneously permute the coordinates to put $k$ last. Unitary similarity preserves the spectrum."
+    },
+    {
+      "id": "04",
+      "op": "Decompose",
+      "text": "In these coordinates write $A=\\begin{pmatrix} B&u\\\\u^*&d\\end{pmatrix}$, where $d$ is real."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "Set $f(x)=\\det(A-xI_n)$."
+    },
+    {
+      "id": "06",
+      "op": "Define",
+      "text": "Set $g(x)=\\det(B-xI_{n-1})$."
+    },
+    {
+      "id": "07",
+      "op": "Derive",
+      "text": "Both polynomials have only real roots by the spectral theorem, since $B$ is itself Hermitian."
+    },
+    {
+      "id": "08",
+      "op": "Fix",
+      "text": "Take an arbitrary $t\\in\\mathbb R$."
+    },
+    {
+      "id": "09",
+      "op": "Define",
+      "text": "Put $A_t=A+t e_ne_n^*$, with $e_n$ the last coordinate vector."
+    },
+    {
+      "id": "10",
+      "op": "Derive",
+      "text": "The perturbation is Hermitian, so $\\det(A_t-xI_n)$ has only real zeros."
+    },
+    {
+      "id": "11",
+      "op": "Expand",
+      "text": "Split the last row of $A_t-xI_n$ into the last row of $A-xI_n$ and the row $t e_n^*$."
+    },
+    {
+      "id": "12",
+      "op": "Compute",
+      "text": "In the second determinant the sole contributing cofactor is the last one, with sign $(-1)^{2n}=1$ and minor $B-xI_{n-1}$."
+    },
+    {
+      "id": "13",
+      "op": "Derive",
+      "text": "Thus $\\det(A_t-xI_n)=f(x)+t g(x)$."
+    },
+    {
+      "id": "14",
+      "op": "Apply",
+      "text": "Since this holds for every real $t$, Theorem 1 gives interlacing of the roots of $f$ and $g$."
+    },
+    {
+      "id": "15",
+      "op": "Conclude",
+      "text": "In increasing order, counting multiplicity, the eigenvalues satisfy $\\lambda_i(A)\\le\\lambda_i(B)\\le\\lambda_{i+1}(A)$ for $1\\le i<n$."
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction in new wording. Reference: Rick Durrett, Probability: Theory and Examples, fifth edition, Appendix A.1, pp. 455–460. The argument starts at the algebra formulation, Theorem A.1.3.",
+  "imports": [
+    "Continuity from below for measures",
+    "Monotone sums of nonnegative numbers",
+    "Elementary set operations on algebras"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let $\\mu$ be a $\\sigma$-finite premeasure on an algebra $\\mathcal A$ of subsets of $X$."
+    },
+    {
+      "id": "02",
+      "op": "Explain",
+      "text": "A premeasure is countably additive on disjoint families in the algebra whose union also belongs to the algebra."
+    },
+    {
+      "id": "03",
+      "op": "Choose",
+      "text": "By taking successive finite unions of a finite-measure cover, choose $E_n\\in\\mathcal A$ with $E_n\\uparrow X$ and $\\mu(E_n)<\\infty$."
+    },
+    {
+      "id": "04",
+      "op": "Assume",
+      "text": "For uniqueness suppose $\\nu$ and $\\eta$ are measure extensions to $\\sigma(\\mathcal A)$."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "For fixed $n$, let $\\mathcal D_n$ consist of the measurable $B$ such that $\\nu(B\\cap E_n)=\\eta(B\\cap E_n)$."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "It contains $X$ and is closed under complements by subtraction from the same finite mass."
+    },
+    {
+      "id": "07",
+      "op": "Derive",
+      "text": "It is closed under countable disjoint unions by countable additivity, so it is a $\\lambda$-system."
+    },
+    {
+      "id": "08",
+      "op": "Observe",
+      "text": "It contains $\\mathcal A$, which is a $\\pi$-system by closure under intersections."
+    },
+    {
+      "id": "09",
+      "op": "Define",
+      "text": "Let $\\mathcal D$ be the smallest $\\lambda$-system containing $\\mathcal A$."
+    },
+    {
+      "id": "10",
+      "op": "Derive",
+      "text": "For each $A\\in\\mathcal A$, the class of $B\\in\\mathcal D$ with $A\\cap B\\in\\mathcal D$ is a $\\lambda$-system containing $\\mathcal A$, by closure under nested differences and disjoint unions."
+    },
+    {
+      "id": "11",
+      "op": "Conclude",
+      "text": "Minimality therefore puts $A\\cap B$ in $\\mathcal D$ for all $A\\in\\mathcal A$ and $B\\in\\mathcal D$."
+    },
+    {
+      "id": "12",
+      "op": "Apply",
+      "text": "Repeat the same argument with fixed $B\\in\\mathcal D$ to obtain closure of $\\mathcal D$ under all finite intersections."
+    },
+    {
+      "id": "13",
+      "op": "Derive",
+      "text": "Complements and finite intersections permit disjointification, so $\\mathcal D$ is a $\\sigma$-algebra."
+    },
+    {
+      "id": "14",
+      "op": "Conclude",
+      "text": "Thus $\\sigma(\\mathcal A)\\subseteq\\mathcal D_n$ for every $n$."
+    },
+    {
+      "id": "15",
+      "op": "Conclude",
+      "text": "Letting $n\\to\\infty$ in the restricted equalities gives $\\nu=\\eta$ by continuity from below."
+    },
+    {
+      "id": "16",
+      "op": "Define",
+      "text": "For existence put $\\mu^*(B)=\\inf\\{\\sum_j\\mu(A_j):A_j\\in\\mathcal A,\\ B\\subseteq\\bigcup_j A_j\\}$ for every subset $B$."
+    },
+    {
+      "id": "17",
+      "op": "Derive",
+      "text": "The empty cover gives $\\mu^*(\\varnothing)=0$, and containment of cover families gives monotonicity."
+    },
+    {
+      "id": "18",
+      "op": "Choose",
+      "text": "When $\\sum_i\\mu^*(B_i)$ is finite, choose a cover of each $B_i$ costing at most $\\mu^*(B_i)+\\varepsilon 2^{-i}$ for $i\\ge1$."
+    },
+    {
+      "id": "19",
+      "op": "Derive",
+      "text": "Combining the covers and letting $\\varepsilon\\downarrow0$ proves countable subadditivity; the infinite right side is automatic."
+    },
+    {
+      "id": "20",
+      "op": "Fix",
+      "text": "For $A\\in\\mathcal A$, a cover by $A$ itself gives $\\mu^*(A)\\le\\mu(A)$."
+    },
+    {
+      "id": "21",
+      "op": "Construct",
+      "text": "From any algebra cover $(A_j)$ of $A$ form $C_j=(A\\cap A_j)\\setminus\\bigcup_{k<j} A_k$."
+    },
+    {
+      "id": "22",
+      "op": "Derive",
+      "text": "These disjoint algebra sets cover $A$, so $\\mu(A)=\\sum_j\\mu(C_j)\\le\\sum_j\\mu(A_j)$."
+    },
+    {
+      "id": "23",
+      "op": "Conclude",
+      "text": "Taking the infimum gives $\\mu^*(A)=\\mu(A)$."
+    },
+    {
+      "id": "24",
+      "op": "Define",
+      "text": "Call $E$ measurable if for every $B\\subseteq X$ one has $\\mu^*(B)\\ge\\mu^*(B\\cap E)+\\mu^*(B\\setminus E)$."
+    },
+    {
+      "id": "25",
+      "op": "Observe",
+      "text": "Subadditivity always supplies the reverse inequality."
+    },
+    {
+      "id": "26",
+      "op": "Derive",
+      "text": "Splitting each algebra cover member along any $A\\in\\mathcal A$ preserves its total cost by finite additivity."
+    },
+    {
+      "id": "27",
+      "op": "Conclude",
+      "text": "Taking infima shows that all algebra sets are measurable."
+    },
+    {
+      "id": "28",
+      "op": "Derive",
+      "text": "The criterion is symmetric under complementation."
+    },
+    {
+      "id": "29",
+      "op": "Derive",
+      "text": "For measurable $E,F$, split $B$ first along $E$ and its remainder along $F$; subadditivity combines the first two pieces into $B\\cap(E\\cup F)$."
+    },
+    {
+      "id": "30",
+      "op": "Conclude",
+      "text": "The measurable sets form an algebra."
+    },
+    {
+      "id": "31",
+      "op": "Fix",
+      "text": "Take pairwise disjoint measurable $E_i$ with union $E$."
+    },
+    {
+      "id": "32",
+      "op": "Derive",
+      "text": "Repeated splitting and monotonicity give $\\mu^*(B)\\ge\\sum_{i=1}^m\\mu^*(B\\cap E_i)+\\mu^*(B\\setminus E)$ for every $m$."
+    },
+    {
+      "id": "33",
+      "op": "Derive",
+      "text": "Pass to the supremum over $m$ and use subadditivity on $B\\cap E$ to see that $E$ is measurable."
+    },
+    {
+      "id": "34",
+      "op": "Conclude",
+      "text": "Disjointifying any countable family now gives a $\\sigma$-algebra of measurable sets."
+    },
+    {
+      "id": "35",
+      "op": "Derive",
+      "text": "Using $B=E$ in the finite-sum bound and taking the limit gives $\\mu^*(E)\\ge\\sum_i\\mu^*(E_i)$."
+    },
+    {
+      "id": "36",
+      "op": "Conclude",
+      "text": "Subadditivity gives equality, hence restricting $\\mu^*$ to $\\sigma(\\mathcal A)$ yields the required measure."
+    }
+  ]
+}

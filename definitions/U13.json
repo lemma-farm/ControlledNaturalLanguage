@@ -1,0 +1,69 @@
+[
+  {
+    "name": "Multilinear form",
+    "meaning": "An $n$-linear form is a function $\\alpha:V^n\\to\\mathbb F$ that is linear in each argument while all other arguments are fixed.",
+    "phrase": "{alpha} is an {n}-linear form on {V}.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Multilinear/Basic.html#MultilinearMap"
+  },
+  {
+    "name": "Alternating form",
+    "meaning": "An $n$-linear form $\\alpha$ is alternating if it evaluates to zero whenever two distinct slots contain the same vector.",
+    "phrase": "{alpha} is alternating.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Alternating/Basic.html#AlternatingMap",
+    "lean": "def VanishesOnRepeats {V K : Type} [Zero K] {n : ℕ}\n    (a : (Fin n → V) → K) : Prop :=\n  ∀ (v : Fin n → V) (i j : Fin n), i ≠ j → v i = v j → a v = 0"
+  },
+  {
+    "name": "Top degree",
+    "meaning": "An alternating form on $V$ has top degree if the number of arguments is $\\dim V$. A zero-argument form is a scalar.",
+    "phrase": "{alpha} is a top-degree alternating form on {V}."
+  },
+  {
+    "name": "Ordered basis",
+    "meaning": "An ordered basis $(e_1,\\ldots,e_n)$ is an indexed list of linearly independent vectors spanning $V$.",
+    "phrase": "{e} is an ordered basis of {V}.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Basis/Defs.html#Module.Basis"
+  },
+  {
+    "name": "Dimension",
+    "meaning": "The dimension of a finite-dimensional vector space is the number of vectors in any basis.",
+    "phrase": "{V} has dimension {n}."
+  },
+  {
+    "name": "Coordinate matrix",
+    "meaning": "For vectors $v_1,\\ldots,v_n$, the coordinate matrix $(a_{ij})$ relative to a basis $e$ is specified by $v_j=\\sum_i a_{ij}e_i$.",
+    "phrase": "{A} is the coordinate matrix of {vectors} in {basis}."
+  },
+  {
+    "name": "Evaluation map",
+    "meaning": "Evaluation at an ordered basis $e$ sends each form $\\alpha$ to the scalar $\\alpha(e_1,\\ldots,e_n)$.",
+    "phrase": "{E} evaluates forms at {e}.",
+    "lean": "def EvalAtTuple {V K : Type} {n : ℕ} (e : Fin n → V)\n    (a : (Fin n → V) → K) : K := a e"
+  },
+  {
+    "name": "Permutation",
+    "meaning": "A permutation in $S_n$ is a bijection from $\\{1,\\ldots,n\\}$ to itself.",
+    "phrase": "{sigma} permutes the {n} indices."
+  },
+  {
+    "name": "Transposition",
+    "meaning": "A transposition $(r\\,s)$ exchanges two distinct indices $r,s$ and fixes every other index.",
+    "phrase": "{tau} exchanges {r} and {s} and fixes every other index."
+  },
+  {
+    "name": "Permutation sign",
+    "meaning": "The sign of $\\sigma$ is $1$ when a factorization into transpositions has even length and $-1$ when it has odd length.",
+    "phrase": "{epsilon} is the sign of {sigma}.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Sign.html#Equiv.Perm.sign"
+  },
+  {
+    "name": "Fixed-point-free involution",
+    "meaning": "A map $P:X\\to X$ is a fixed-point-free involution if $P(P(x))=x$ and $P(x)\\ne x$ for every $x\\in X$.",
+    "phrase": "{P} pairs the elements of {X} without fixed points.",
+    "lean": "def PairsWithoutFixedPoints {X : Type} (P : X → X) : Prop :=\n  ∀ x, P (P x) = x ∧ P x ≠ x"
+  },
+  {
+    "name": "Signed permutation sum",
+    "meaning": "Given a square matrix $A$, its signed permutation sum is $\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\prod_{j=1}^n a_{\\sigma(j),j}$. Each term uses one entry in every row and column.",
+    "phrase": "{D} is the signed permutation sum of {A}."
+  }
+]

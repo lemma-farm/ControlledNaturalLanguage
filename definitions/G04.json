@@ -1,0 +1,39 @@
+[
+  {
+    "name": "Integrable function",
+    "meaning": "A measurable function is integrable when $\\|f\\|_1=\\int_{\\mathbb R}|f(t)|\\,dt$ is finite.",
+    "phrase": "{f} is integrable on the real line."
+  },
+  {
+    "name": "Centered average",
+    "meaning": "For $r>0$, the average of $h$ over the interval centered at $x$ of radius $r$ is $(2r)^{-1}\\int_{x-r}^{x+r}h(t)\\,dt$.",
+    "phrase": "{a} is the centered average of {h} at {x} with radius {r}.",
+    "lean": "noncomputable def CenteredMean (h : ℝ → ℝ) (x r : ℝ) : ℝ := (∫ t in (x - r)..(x + r), h t) / (2 * r)"
+  },
+  {
+    "name": "Centered maximal function",
+    "meaning": "The value $Mh(x)$ is the supremum of centered averages of $|h|$ at $x$ over all positive radii.",
+    "phrase": "{M} is the centered maximal function of {h}."
+  },
+  {
+    "name": "Local mean oscillation",
+    "meaning": "At $x$ and scale $r$, this is the centered average of $t\\mapsto |f(t)-f(x)|$ over $[x-r,x+r]$.",
+    "phrase": "{a} is the mean deviation of {f} from its value at {x} at radius {r}."
+  },
+  {
+    "name": "Lebesgue point",
+    "meaning": "The point $x$ is a Lebesgue point of $f$ if the local mean deviation from $f(x)$ tends to zero as $r\\downarrow0$.",
+    "phrase": "{x} is a Lebesgue point of {f}.",
+    "lean": "def IsLebesguePointAt (avg : (ℝ → ℝ) → ℝ → ℝ → ℝ) (f : ℝ → ℝ) (x : ℝ) : Prop := ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ r : ℝ, 0 < r → r < δ → |avg (fun t => |f t - f x|) x r| < ε"
+  },
+  {
+    "name": "Compact support",
+    "meaning": "The closure of $\\{x:g(x)\\ne0\\}$ is compact.",
+    "phrase": "{g} has compact support."
+  },
+  {
+    "name": "Almost everywhere",
+    "meaning": "A property holds almost everywhere if the set where it fails is contained in a measurable set of measure zero.",
+    "phrase": "{P} holds almost everywhere for {μ}."
+  }
+]

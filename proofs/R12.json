@@ -1,0 +1,161 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of Andy Loo’s Theorem 2.1. The prime ranges follow §2. Binomial entropy bounds and an explicit finite covering replace the source’s factorial estimates and numerical check.",
+  "imports": [
+    "Legendre’s formula for factorial valuations",
+    "Loo, Lemmas 1.1–1.2 on the prime count and prime product",
+    "Binomial theorem"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Explain",
+      "text": "The case $n=1$ needs the closed interval, since the only prime in $[3,4]$ is $3$."
+    },
+    {
+      "id": "02",
+      "op": "Assume",
+      "text": "First take an integer $n\\ge 200000$."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Put $B=\\binom{4n}{n}$."
+    },
+    {
+      "id": "04",
+      "op": "Split",
+      "text": "Write $B=T_1T_2T_3$ by collecting its prime powers in the ranges $p\\le\\sqrt{4n}$, $\\sqrt{4n}<p\\le 3n$ and $3n<p\\le 4n$, respectively."
+    },
+    {
+      "id": "05",
+      "op": "Derive",
+      "text": "At each power $p^j\\le 4n$, Legendre’s formula contributes either zero or one to the valuation, by the floor inequality for a sum."
+    },
+    {
+      "id": "06",
+      "op": "Bound",
+      "text": "Thus $p^{v_p(B)}\\le 4n$ for every prime."
+    },
+    {
+      "id": "07",
+      "op": "Bound",
+      "text": "Since $\\pi(\\sqrt{4n})\\le\\sqrt n$, we have $T_1\\le (4n)^{\\sqrt n}$."
+    },
+    {
+      "id": "08",
+      "op": "Define",
+      "text": "Write $D(a,b;x)=\\lfloor a/x\\rfloor-\\lfloor b/x\\rfloor-\\lfloor (a-b)/x\\rfloor$."
+    },
+    {
+      "id": "09",
+      "op": "Derive",
+      "text": "For the middle range only the first power matters, so $v_p(B)=D(4,1;p/n)$."
+    },
+    {
+      "id": "10",
+      "op": "Bound",
+      "text": "The factors in $T_2$ with $p\\le n/6$ contribute at most $4^{n/6}$ by the prime product bound."
+    },
+    {
+      "id": "11",
+      "op": "Define",
+      "text": "Set $S=\\{(4/3,1),(2,3/2),(4/17,3/13),(2/7,4/15)\\}$."
+    },
+    {
+      "id": "12",
+      "op": "Define",
+      "text": "For $(a,b)\\in S$ put $F(a,b)=\\lfloor an\\rfloor!/(\\lfloor bn\\rfloor!\\,\\lfloor(a-b)n\\rfloor!)$."
+    },
+    {
+      "id": "13",
+      "op": "Derive",
+      "text": "Each $F$ is an integer because the numerator’s factorial argument equals the sum of the two lower arguments or exceeds it by one."
+    },
+    {
+      "id": "14",
+      "op": "Derive",
+      "text": "The valuation of $F(a,b)$ at $p$ is at least $D(a,b;p/n)$, since the higher-power terms are nonnegative."
+    },
+    {
+      "id": "15",
+      "op": "Check",
+      "text": "For $1/6<x\\le3$, one has $D(4,1;x)\\le\\sum_{(a,b)\\in S}D(a,b;x)$. To check, sort the breakpoints $c/j$ in this interval for $c\\in\\{a,b,a-b\\}$ over $S\\cup\\{(4,1)\\}$ and $1\\le j\\le24$, adding $3$. Evaluate at each right endpoint, since all floors are constant on the preceding left-open interval."
+    },
+    {
+      "id": "16",
+      "op": "Bound",
+      "text": "It follows that $T_2\\le 4^{n/6}\\prod_{S}F(a,b)$."
+    },
+    {
+      "id": "17",
+      "op": "Define",
+      "text": "Set $H(a,b)=a\\log a-b\\log b-(a-b)\\log(a-b)$ with natural logarithms."
+    },
+    {
+      "id": "18",
+      "op": "Bound",
+      "text": "For positive integers $u,v$, the term with $u$ successes in a binomial law of parameter $u/(u+v)$ is at most one, so $\\binom{u+v}{u}\\le e^{H(u+v,u)}$."
+    },
+    {
+      "id": "19",
+      "op": "Derive",
+      "text": "The function $H(u+v,u)$ is increasing in each variable, since its partial derivatives are $\\log((u+v)/u)$ and $\\log((u+v)/v)$."
+    },
+    {
+      "id": "20",
+      "op": "Bound",
+      "text": "Rounding the two lower arguments down and allowing one extra numerator factor gives $F(a,b)\\le 4n\\, e^{nH(a,b)}$."
+    },
+    {
+      "id": "21",
+      "op": "Bound",
+      "text": "In the binomial law with $4n$ trials and parameter $1/4$, the term at $n$ is maximal by the ratio of successive terms, so its mass is at least $1/(4n+1)$."
+    },
+    {
+      "id": "22",
+      "op": "Derive",
+      "text": "Hence $B\\ge e^{nH(4,1)}/(4n+1)$."
+    },
+    {
+      "id": "23",
+      "op": "Check",
+      "text": "Substitution gives $H(4,1)-\\sum_S H(a,b)-(\\log 4)/6>0.05$ (the difference is approximately $0.051501$)."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "Taking logarithms of $T_3=B/(T_1T_2)$ now gives $\\log T_3>0.05n-(\\sqrt n+5)\\log(4n+1)$."
+    },
+    {
+      "id": "25",
+      "op": "Bound",
+      "text": "The subtracted term divided by $n$ is below $0.031$ at $200000$ and decreases thereafter, by differentiation."
+    },
+    {
+      "id": "26",
+      "op": "Conclude",
+      "text": "Thus $T_3>1$, supplying a prime in $(3n,4n]$."
+    },
+    {
+      "id": "27",
+      "op": "Explain",
+      "text": "For the remaining integers a single prime $p$ covers every $n$ from $\\lceil p/4\\rceil$ through $\\lfloor p/3\\rfloor$."
+    },
+    {
+      "id": "28",
+      "op": "Check",
+      "text": "The following covering primes can be checked by trial division up to $\\sqrt p$ in each case. $3,7,11,13,19,23,31,43,59,79,107,139,181,241,317,421,563,751,997,1327,1759,2347,3121,4159,5531,7369,9817,13063,17419,23227,30971,41281,55021,73363,97813,130411,173867,231823,309091,412123,549481,732631$."
+    },
+    {
+      "id": "29",
+      "op": "Check",
+      "text": "For successive entries $p,q$ the endpoints satisfy $\\lceil q/4\\rceil\\le\\lfloor p/3\\rfloor+1$, and the last upper endpoint exceeds $200000$."
+    },
+    {
+      "id": "30",
+      "op": "Conclude",
+      "text": "The intervals cover every remaining positive integer, which proves the assertion."
+    }
+  ]
+}

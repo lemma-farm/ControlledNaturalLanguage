@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Finite field",
+    "meaning": "The notation $\\mathbb F_q$ denotes a field with $q$ elements, where $q$ is a prime power.",
+    "phrase": "{F} is a field with {q} elements"
+  },
+  {
+    "name": "Diagonal solution",
+    "meaning": "A triple $(a,b,c)$ solving $\\alpha a+\\beta b+\\gamma c=0$ is diagonal if $a=b=c$.",
+    "phrase": "{a}, {b}, {c} form a diagonal triple",
+    "lean": "def DiagonalTriple {α : Type} (a b c : α) : Prop := a = b ∧ b = c"
+  },
+  {
+    "name": "Reduced monomial",
+    "meaning": "A monomial $x^u=\\prod_{i=1}^n x_i^{u_i}$ is reduced over $\\mathbb F_q$ if $0\\le u_i<q$ for all $i$.",
+    "phrase": "{u} is a reduced exponent vector over the field of size {q}",
+    "lean": "def ReducedExponent {ι : Type} (q : Nat) (u : ι → Nat) : Prop := ∀ i, u i < q"
+  },
+  {
+    "name": "Total degree",
+    "meaning": "The total degree of $x^u$ is $|u|=\\sum_i u_i$. The degree of a nonzero polynomial is the largest degree among its monomials with nonzero coefficients.",
+    "phrase": "{P} has total degree at most {d}"
+  },
+  {
+    "name": "Degree cutoff space",
+    "meaning": "The vector space $S_s$ consists of linear combinations of reduced monomials of total degree at most $s$. Its dimension $m_s$ is their count.",
+    "phrase": "{P} belongs to the reduced polynomial space at cutoff {s}"
+  },
+  {
+    "name": "Support",
+    "meaning": "For a function $P$ on the grid, $\\operatorname{supp}P=\\{v:P(v)\\ne0\\}$. This is support on evaluation points, not a set of monomials.",
+    "phrase": "{v} belongs to the support of {P}",
+    "lean": "def InSupport {V K : Type} [Zero K] (P : V → K) (v : V) : Prop := P v ≠ 0"
+  },
+  {
+    "name": "Evaluation map",
+    "meaning": "Evaluation on $T$ takes $P$ to the tuple $(P(t))_{t\\in T}$. Its kernel consists of polynomials vanishing on $T$.",
+    "phrase": "{P} vanishes on {T}",
+    "lean": "def VanishesOn {V K : Type} [Zero K] (P : V → K) (T : V → Prop) : Prop := ∀ v, T v → P v = 0"
+  },
+  {
+    "name": "Scaled set",
+    "meaning": "For a scalar $c$ and a set $A$, $cA=\\{ca:a\\in A\\}$.",
+    "phrase": "{B} is {A} scaled by {c}"
+  },
+  {
+    "name": "Matrix rank",
+    "meaning": "The rank of a matrix over a field is the dimension of its column space.",
+    "phrase": "{M} has rank {r}"
+  },
+  {
+    "name": "Diagonal matrix",
+    "meaning": "A square matrix $M$ is diagonal if $M_{ab}=0$ whenever $a\\ne b$.",
+    "phrase": "{M} is diagonal",
+    "lean": "def DiagonalArray {ι K : Type} [Zero K] (M : ι → ι → K) : Prop := ∀ a b, a ≠ b → M a b = 0"
+  },
+  {
+    "name": "Outer product",
+    "meaning": "An outer product has entries $M_{ab}=u_a v_b$. All columns are scalar multiples of $u$.",
+    "phrase": "{M} is the outer product of {u} and {v}"
+  },
+  {
+    "name": "Involution",
+    "meaning": "A map $f$ from a set to itself is an involution if $f(f(x))=x$ for every $x$.",
+    "phrase": "{f} is an involution",
+    "lean": "def IsInvolution {α : Type} (f : α → α) : Prop := ∀ x, f (f x) = x"
+  }
+]

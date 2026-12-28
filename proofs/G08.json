@@ -1,0 +1,281 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent exposition. See Allen Hatcher, Algebraic Topology, Theorem 3.35 and Lemma 3.36, pp. 245–248. The diagram is redrawn in abbreviated notation.",
+  "imports": [
+    "Existence and uniqueness of oriented relative fundamental classes over compact sets",
+    "Excision and subdivision for singular chains",
+    "Cap product naturality and boundary formula",
+    "Mayer–Vietoris sequences",
+    "Exactness of filtered direct limits",
+    "Five lemma",
+    "Relative (co)homology of a simplex and its boundary",
+    "Zorn’s lemma"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let $M$ be an $R$-oriented $n$-manifold without boundary, with coefficients in the commutative ring $R$ throughout."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "For compact $K\\subset M$ abbreviate $(M,M\\setminus K)$ by $M|K$."
+    },
+    {
+      "id": "03",
+      "op": "Choose",
+      "text": "Let $\\mu_K\\in H_n(M|K)$ be the relative class realizing the orientation along $K$."
+    },
+    {
+      "id": "04",
+      "op": "Derive",
+      "text": "For $K\\subset L$ compact, restriction sends $\\mu_L$ to $\\mu_K$ by uniqueness."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "Define $D_M:H_c^k(M)\\to H_{n-k}(M)$ by $[\\phi]\\mapsto\\mu_K\\frown[\\phi]$ on the stage $H^k(M|K)$."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "Cap naturality and the restriction identity make this map well defined on the direct limit over $K$."
+    },
+    {
+      "id": "07",
+      "op": "Fix",
+      "text": "For the gluing argument take open $U,V$ with $M=U\\cup V$."
+    },
+    {
+      "id": "08",
+      "op": "Define",
+      "text": "Write $W=U\\cap V$, $p=n-k$, and $S^k=H_c^k(U)\\oplus H_c^k(V)$, $T_p=H_p(U)\\oplus H_p(V)$."
+    },
+    {
+      "id": "09",
+      "op": "Claim",
+      "text": "The two exact Mayer–Vietoris rows fit into the following diagram up to signs, where $D_\\oplus=D_U\\oplus D_V$. $$\\begin{array}{ccccccc}H_c^k(W)&\\to&S^k&\\to&H_c^k(M)&\\xrightarrow{\\delta}&H_c^{k+1}(W)\\\\ \\downarrow D_W&&\\downarrow D_\\oplus&&\\downarrow D_M&&\\downarrow D_W\\\\ H_p(W)&\\to&T_p&\\to&H_p(M)&\\xrightarrow{\\partial}&H_{p-1}(W)\\end{array}$$"
+    },
+    {
+      "id": "10",
+      "op": "Choose",
+      "text": "Work first with compact supports $K\\subset U$ and $L\\subset V$."
+    },
+    {
+      "id": "11",
+      "op": "Define",
+      "text": "Set $A=M\\setminus K$ and $B=M\\setminus L$."
+    },
+    {
+      "id": "12",
+      "op": "Apply",
+      "text": "Use the relative cochain sequence $$0\\to C^*(M,A+B)\\to C^*(M,A)\\oplus C^*(M,B)\\xrightarrow{-}C^*(M,A\\cap B)\\to0,$$ where the middle map to the right takes a difference and the first map is diagonal."
+    },
+    {
+      "id": "13",
+      "op": "Explain",
+      "text": "In the first group the cochains vanish on $C_*(A)+C_*(B)$, which computes the relative theory for $A\\cup B$ by subdivision."
+    },
+    {
+      "id": "14",
+      "op": "Derive",
+      "text": "The sequence is exact by splitting values on singular simplices according to whether they lie in $A$ or $B$."
+    },
+    {
+      "id": "15",
+      "op": "Apply",
+      "text": "Excision identifies the relative groups with supports $K$, $L$ and $K\\cap L$ in $U$, $V$ and $W$, respectively."
+    },
+    {
+      "id": "16",
+      "op": "Derive",
+      "text": "These supports are cofinal for $W$ since a compact subset of $W$ can serve as both $K$ and $L$."
+    },
+    {
+      "id": "17",
+      "op": "Derive",
+      "text": "Their unions are cofinal for $M$ since every compact subset has a finite cover by relatively compact neighborhoods with closures in $U$ or $V$."
+    },
+    {
+      "id": "18",
+      "op": "Apply",
+      "text": "Exactness of filtered direct limits yields the stated upper row."
+    },
+    {
+      "id": "19",
+      "op": "Derive",
+      "text": "The squares with inclusion maps commute using cap naturality and compatible orientation classes, with the corresponding choices of signs for differences."
+    },
+    {
+      "id": "20",
+      "op": "Choose",
+      "text": "For the connecting square represent a degree-$k$ class supported on $K\\cup L$ by a cocycle $\\phi$ vanishing on $A\\cap B$."
+    },
+    {
+      "id": "21",
+      "op": "Choose",
+      "text": "Lift $\\phi$ to $\\phi_A-\\phi_B$ where $\\phi_A$ vanishes on chains in $A$ and $\\phi_B$ on chains in $B$."
+    },
+    {
+      "id": "22",
+      "op": "Derive",
+      "text": "The connecting class is represented by $d\\phi_A=d\\phi_B$ because $d\\phi=0$."
+    },
+    {
+      "id": "23",
+      "op": "Choose",
+      "text": "Subdivide a representative $\\alpha$ of $\\mu_{K\\cup L}$ into $a+w+b$ supported respectively in $U\\setminus L$, $W$ and $V\\setminus K$, an open cover of $M$."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "The chain $w$ represents $\\mu_{K\\cap L}$ since the other pieces avoid the intersection."
+    },
+    {
+      "id": "25",
+      "op": "Derive",
+      "text": "Similarly $a+w$ represents $\\mu_K$ since $b$ avoids $K$."
+    },
+    {
+      "id": "26",
+      "op": "Derive",
+      "text": "Following the upper connecting map and then duality gives $[w\\frown d\\phi_A]$ in $H_{p-1}(W)$."
+    },
+    {
+      "id": "27",
+      "op": "Apply",
+      "text": "The cap boundary identity $\\partial(c\\frown u)=(-1)^k(\\partial c\\frown u-c\\frown du)$ for degree $k$ gives $[w\\frown d\\phi_A]=[\\partial w\\frown\\phi_A]$."
+    },
+    {
+      "id": "28",
+      "op": "Derive",
+      "text": "In the other direction the cycle $\\alpha\\frown\\phi$ splits into $a\\frown\\phi$ in $U$ and $(w+b)\\frown\\phi$ in $V$."
+    },
+    {
+      "id": "29",
+      "op": "Apply",
+      "text": "Its Mayer–Vietoris boundary is represented by $\\partial(a\\frown\\phi)=(-1)^k\\partial a\\frown\\phi$ since $d\\phi=0$."
+    },
+    {
+      "id": "30",
+      "op": "Derive",
+      "text": "Here $\\partial a\\frown\\phi=\\partial a\\frown\\phi_A$ because $a$ lies in $B$."
+    },
+    {
+      "id": "31",
+      "op": "Derive",
+      "text": "Also $\\partial(a+w)\\frown\\phi_A=0$ since $\\partial(a+w)$ lies in $A$."
+    },
+    {
+      "id": "32",
+      "op": "Conclude",
+      "text": "The second route gives $(-1)^{k+1}[\\partial w\\frown\\phi_A]$, proving the required compatibility up to sign."
+    },
+    {
+      "id": "33",
+      "op": "Apply",
+      "text": "Adjust signs along the exact rows and apply the five lemma to conclude that duality on $U,V,W$ in every degree implies duality on $M$."
+    },
+    {
+      "id": "34",
+      "op": "Claim",
+      "text": "Duality also passes to a directed union of open sets on which it holds."
+    },
+    {
+      "id": "35",
+      "op": "Derive",
+      "text": "Each compact support lies in a single member by compactness and directedness, so excision identifies compactly supported cohomology with the direct limit."
+    },
+    {
+      "id": "36",
+      "op": "Derive",
+      "text": "Each singular cycle and each bounding chain has compact image, so ordinary homology also agrees with the direct limit."
+    },
+    {
+      "id": "37",
+      "op": "Conclude",
+      "text": "Naturality identifies the duality map on the union with the direct limit of the given isomorphisms."
+    },
+    {
+      "id": "38",
+      "op": "Case",
+      "text": "For $M=\\mathbb R^n$, identify it with the interior of $\\Delta^n$."
+    },
+    {
+      "id": "39",
+      "op": "Apply",
+      "text": "By excision and collars of the boundary, the duality map becomes cap product with the oriented simplex from $H^k(\\Delta^n,\\partial\\Delta^n)$ to $H_{n-k}(\\Delta^n)$."
+    },
+    {
+      "id": "40",
+      "op": "Derive",
+      "text": "Outside degree $k=n$ both groups vanish."
+    },
+    {
+      "id": "41",
+      "op": "Derive",
+      "text": "In degree $n$ a cocycle taking value $1$ on the simplex caps to its final vertex, a generator of $H_0$, up to an orientation unit."
+    },
+    {
+      "id": "42",
+      "op": "Conclude",
+      "text": "Thus duality holds on Euclidean space and hence on each nonempty bounded convex open subset, which is homeomorphic to it."
+    },
+    {
+      "id": "43",
+      "op": "Induct",
+      "text": "For a finite union of such convex sets, intersecting the last set with the preceding union gives a union of fewer convex open sets after empty intersections are discarded."
+    },
+    {
+      "id": "44",
+      "op": "Apply",
+      "text": "Gluing proves the finite-union case by induction, with the empty set immediate."
+    },
+    {
+      "id": "45",
+      "op": "Apply",
+      "text": "Every open subset of $\\mathbb R^n$ is the directed union of finite unions of open balls contained in it, so duality holds there."
+    },
+    {
+      "id": "46",
+      "op": "Define",
+      "text": "Order the open subsets of $M$ satisfying duality in every degree by inclusion."
+    },
+    {
+      "id": "47",
+      "op": "Derive",
+      "text": "Each nonempty chain has its union as an upper bound by the directed-union argument, and the empty set belongs to the collection."
+    },
+    {
+      "id": "48",
+      "op": "Choose",
+      "text": "Zorn’s lemma gives a maximal such open set $P$."
+    },
+    {
+      "id": "49",
+      "op": "Assume",
+      "text": "Suppose there is a point $x\\in M\\setminus P$."
+    },
+    {
+      "id": "50",
+      "op": "Choose",
+      "text": "Take a chart neighborhood $Q$ containing $x$."
+    },
+    {
+      "id": "51",
+      "op": "Derive",
+      "text": "Duality holds on both $Q$ and $P\\cap Q$ by the Euclidean open-set case."
+    },
+    {
+      "id": "52",
+      "op": "Apply",
+      "text": "Gluing gives duality on $P\\cup Q$, contradicting maximality since $x\\notin P$."
+    },
+    {
+      "id": "53",
+      "op": "Conclude",
+      "text": "Therefore $P=M$ and $D_M$ is an isomorphism in every degree."
+    }
+  ]
+}

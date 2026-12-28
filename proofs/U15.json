@@ -1,0 +1,160 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of the recursive tree theorem in Lehman, Leighton & Meyer, Mathematics for Computer Science, June 2018, §§7.6.1–2.",
+  "imports": [
+    "Structural induction on a recursively generated class",
+    "Recursion on the natural numbers"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Work with nodes that are either leaves or have two designated children, left and right."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "A finite path is a word of left and right moves that can be followed from the starting node."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Write $D(T)$ for the nodes reached from $T$ by finite paths, including $T$ via the empty path."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "Sharing means that two different paths from the same start end at the very same node."
+    },
+    {
+      "id": "05",
+      "op": "Explain",
+      "text": "Copies with identical shapes may still be different nodes."
+    },
+    {
+      "id": "06",
+      "op": "Define",
+      "text": "An infinite path is a sequence of moves that can be followed for arbitrarily many steps without reaching a leaf."
+    },
+    {
+      "id": "07",
+      "op": "Define",
+      "text": "Let $\\mathcal F$ consist of roots with neither sharing nor an infinite path."
+    },
+    {
+      "id": "08",
+      "op": "Define",
+      "text": "Let $\\mathcal R$ be the least class containing every leaf and admitting a branching root whenever both children belong to $\\mathcal R$ and their sets of reachable nodes are disjoint."
+    },
+    {
+      "id": "09",
+      "op": "Induct",
+      "text": "Prove $T\\in\\mathcal F$ by structural induction on $T\\in\\mathcal R$."
+    },
+    {
+      "id": "10",
+      "op": "Case",
+      "text": "At a leaf the empty path is the only path, so neither obstruction occurs."
+    },
+    {
+      "id": "11",
+      "op": "Case",
+      "text": "Consider a branching constructor with children $L,R$ satisfying $D(L)\\cap D(R)=\\varnothing$."
+    },
+    {
+      "id": "12",
+      "op": "Assume",
+      "text": "By the induction hypotheses, $L,R\\in\\mathcal F$."
+    },
+    {
+      "id": "13",
+      "op": "Derive",
+      "text": "An infinite path from $T$ would have an infinite tail from one of its children, which is impossible."
+    },
+    {
+      "id": "14",
+      "op": "Derive",
+      "text": "A nonempty path cannot return to $T$, since repeating that path would give an infinite path."
+    },
+    {
+      "id": "15",
+      "op": "Assume",
+      "text": "Suppose two different paths from $T$ have the same endpoint."
+    },
+    {
+      "id": "16",
+      "op": "Derive",
+      "text": "Both must be nonempty by the exclusion of returns to $T$."
+    },
+    {
+      "id": "17",
+      "op": "Case",
+      "text": "If their first moves agree, deleting those moves witnesses sharing in one child, contrary to induction."
+    },
+    {
+      "id": "18",
+      "op": "Case",
+      "text": "If their first moves differ, their endpoint belongs to $D(L)\\cap D(R)$, contrary to disjointness."
+    },
+    {
+      "id": "19",
+      "op": "Conclude",
+      "text": "This proves $\\mathcal R\\subseteq\\mathcal F$."
+    },
+    {
+      "id": "20",
+      "op": "Fix",
+      "text": "For the converse fix $T\\in\\mathcal F$."
+    },
+    {
+      "id": "21",
+      "op": "Assume",
+      "text": "Suppose $T\\notin\\mathcal R$."
+    },
+    {
+      "id": "22",
+      "op": "Derive",
+      "text": "No $S\\in D(T)$ has sharing, since prepending a path from $T$ to $S$ would produce sharing at $T$."
+    },
+    {
+      "id": "23",
+      "op": "Fix",
+      "text": "Consider any $S\\in D(T)$ outside $\\mathcal R$."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "It must branch because every leaf belongs to $\\mathcal R$."
+    },
+    {
+      "id": "25",
+      "op": "Derive",
+      "text": "Its children have disjoint reachable sets, since a common endpoint would witness sharing at $S$."
+    },
+    {
+      "id": "26",
+      "op": "Derive",
+      "text": "At least one child lies outside $\\mathcal R$, or the constructor would put $S$ in $\\mathcal R$."
+    },
+    {
+      "id": "27",
+      "op": "Define",
+      "text": "Starting with $S_0=T$, take $S_{n+1}$ to be the left child of $S_n$ if that child lies outside $\\mathcal R$, and the right child otherwise."
+    },
+    {
+      "id": "28",
+      "op": "Derive",
+      "text": "Induction on $n$ gives $S_n\\in D(T)\\setminus\\mathcal R$ at every stage, so the rule always supplies a next move."
+    },
+    {
+      "id": "29",
+      "op": "Conclude",
+      "text": "These moves define an infinite path from $T$, contradicting $T\\in\\mathcal F$."
+    },
+    {
+      "id": "30",
+      "op": "Conclude",
+      "text": "Thus $\\mathcal F\\subseteq\\mathcal R$, proving equality."
+    }
+  ]
+}

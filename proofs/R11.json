@@ -1,0 +1,157 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of Justin Gilmer’s Theorem 1 and its entropy estimate. A concavity calculation supplies the numerical bound.",
+  "imports": [
+    "Chain rule for Shannon entropy",
+    "Conditioning reduces entropy",
+    "Markov’s inequality",
+    "Concavity of binary entropy"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Assume",
+      "text": "Let $A,B$ be independent copies of a random subset of $[n]$ with $\\Pr(i\\in A)\\le0.01$ for every $i$."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "Write $U=A\\cup B$, using subscripts for indicator bits and $<i$ for all bits before position $i$."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Write $h(t)=-t\\log_2t-(1-t)\\log_2(1-t)$, with $0\\log_2 0=0$."
+    },
+    {
+      "id": "04",
+      "op": "Apply",
+      "text": "The chain rule gives $H(U)=\\sum_i H(U_i\\mid U_{<i})$."
+    },
+    {
+      "id": "05",
+      "op": "Fix",
+      "text": "Fix one index $i$."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "Since the two histories determine their union, $H(U_i\\mid U_{<i})\\ge H(U_i\\mid A_{<i},B_{<i})$."
+    },
+    {
+      "id": "07",
+      "op": "Define",
+      "text": "Let $P=\\Pr(A_i=1\\mid A_{<i})$ and $Q=\\Pr(B_i=1\\mid B_{<i})$ be the random conditional probabilities."
+    },
+    {
+      "id": "08",
+      "op": "Derive",
+      "text": "The histories are independent copies, so $P,Q$ are independent and identically distributed."
+    },
+    {
+      "id": "09",
+      "op": "Derive",
+      "text": "Conditional on both histories the two bits are independent, whence $H(U_i\\mid A_{<i},B_{<i})=\\mathbb E h(P+Q-PQ)$."
+    },
+    {
+      "id": "10",
+      "op": "Observe",
+      "text": "The tower property gives $\\mathbb E P=\\Pr(i\\in A)\\le0.01$ even though individual histories can make $P$ large."
+    },
+    {
+      "id": "11",
+      "op": "Define",
+      "text": "Call a value low if it is at most $0.1$, and put $a=\\Pr(P\\le0.1)$."
+    },
+    {
+      "id": "12",
+      "op": "Apply",
+      "text": "By Markov’s inequality $a\\ge0.9$."
+    },
+    {
+      "id": "13",
+      "op": "Define",
+      "text": "Split $\\mathbb E h(P)$ into $L=\\mathbb E[h(P)\\mathbf1_{P\\le0.1}]$ and $D=\\mathbb E[h(P)\\mathbf1_{P>0.1}]$."
+    },
+    {
+      "id": "14",
+      "op": "Case",
+      "text": "First suppose both realized probabilities $p,q$ are low."
+    },
+    {
+      "id": "15",
+      "op": "Define",
+      "text": "Set $t=(p+q)/2$."
+    },
+    {
+      "id": "16",
+      "op": "Derive",
+      "text": "Since $pq\\le0.1(p+q)$, we have $1.8t\\le p+q-pq\\le0.2$."
+    },
+    {
+      "id": "17",
+      "op": "Apply",
+      "text": "Monotonicity of $h$ up to $1/2$ gives $h(p+q-pq)\\ge h(1.8t)$."
+    },
+    {
+      "id": "18",
+      "op": "Define",
+      "text": "Set $g(t)=h(1.8t)-1.4h(t)$ on $[0,0.1]$."
+    },
+    {
+      "id": "19",
+      "op": "Compute",
+      "text": "For $0<t<0.1$, $g''(t)=\\frac{1}{t\\ln 2}\\left(\\frac{1.4}{1-t}-\\frac{1.8}{1-1.8t}\\right)<0$."
+    },
+    {
+      "id": "20",
+      "op": "Check",
+      "text": "The endpoints satisfy $g(0)=0$ and $g(0.1)=h(0.18)-1.4h(0.1)>0.023$."
+    },
+    {
+      "id": "21",
+      "op": "Derive",
+      "text": "Concavity now gives $g(t)\\ge0$ throughout the interval."
+    },
+    {
+      "id": "22",
+      "op": "Apply",
+      "text": "By concavity of $h$, $1.4h(t)\\ge0.7(h(p)+h(q))$."
+    },
+    {
+      "id": "23",
+      "op": "Sum",
+      "text": "Independence therefore makes the low–low contribution at least $1.4aL\\ge1.26L$."
+    },
+    {
+      "id": "24",
+      "op": "Case",
+      "text": "Next suppose $p$ is low and $q$ is high."
+    },
+    {
+      "id": "25",
+      "op": "Apply",
+      "text": "Concavity gives $h(p\\cdot1+(1-p)q)\\ge(1-p)h(q)\\ge0.9h(q)$."
+    },
+    {
+      "id": "26",
+      "op": "Sum",
+      "text": "Including both orders, the mixed contribution is at least $2\\cdot0.9aD\\ge1.62D$."
+    },
+    {
+      "id": "27",
+      "op": "Bound",
+      "text": "Discard the nonnegative contribution from two high values."
+    },
+    {
+      "id": "28",
+      "op": "Derive",
+      "text": "Combining the events gives $\\mathbb E h(P+Q-PQ)\\ge1.26(L+D)=1.26H(A_i\\mid A_{<i})$."
+    },
+    {
+      "id": "29",
+      "op": "Conclude",
+      "text": "Sum over $i$ and use the chain rule for $A$ to obtain $H(A\\cup B)\\ge1.26H(A)$."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Copy of a graph",
+    "meaning": "A copy of $H$ in $G$ is a subgraph isomorphic to $H$. Additional edges among its vertices in $G$ are permitted.",
+    "phrase": "{C} is a copy of {H} in {G}"
+  },
+  {
+    "name": "Edge-disjoint packing",
+    "meaning": "A packing is a family of copies no two of which share an edge. A maximal packing admits no additional edge-disjoint copy.",
+    "phrase": "{P} is a maximal edge-disjoint packing of {H} in {G}"
+  },
+  {
+    "name": "Ordered density",
+    "meaning": "The density $p_{AB}$ is the number of adjacent ordered pairs in $A\\times B$ divided by $|A||B|$. For $A=B$ each internal edge counts twice.",
+    "phrase": "{p} is the ordered density of {A} and {B} in {G}"
+  },
+  {
+    "name": "Entropy function",
+    "meaning": "For $x>0$ put $f(x)=x\\log_2x$ and extend by $f(0)=0$.",
+    "phrase": "{y} is the entropy function value at {x}",
+    "lean": "noncomputable def densityEntropy (x : ℝ) : ℝ := x * Real.log x / Real.log 2"
+  },
+  {
+    "name": "Mean entropy density",
+    "meaning": "For a vertex partition $P$ of an $n$-vertex graph, set $J(P)=\\sum_{A,B\\in P}|A||B|f(p_{AB})/n^2$, summing over ordered pairs of parts.",
+    "phrase": "{J} is the mean entropy density of {P}"
+  },
+  {
+    "name": "Refinement",
+    "meaning": "A partition $Q$ refines $P$ if every class of $Q$ lies in some class of $P$.",
+    "phrase": "{Q} refines {P}",
+    "lean": "def RefinesParts {α : Type} (Q P : Set (Set α)) : Prop := ∀ A ∈ Q, ∃ B ∈ P, A ⊆ B"
+  },
+  {
+    "name": "Transversal copy",
+    "meaning": "A copy is transversal to labeled classes $V_1,\\ldots,V_h$ if vertex $i$ is represented in $V_i$ for each $i$.",
+    "phrase": "{C} is transversal to the classes {V}"
+  },
+  {
+    "name": "Shattering",
+    "meaning": "An $(\\alpha,c,t)$-shattering of $(A,B)$ partitions each side into at most $t$ parts so that rectangles of density below $\\alpha$ cover at least $c|A||B|$ ordered pairs.",
+    "phrase": "{Q} is an ({α}, {c}, {t})-shattering of {A} and {B}"
+  },
+  {
+    "name": "Tower of twos",
+    "meaning": "Write $T(1)=2$ and $T(j+1)=2^{T(j)}$. The index $j$ is the height.",
+    "phrase": "{t} is the height-{j} tower of twos",
+    "lean": "def towerTwo : ℕ → ℕ\n  | 0 => 1\n  | n + 1 => 2 ^ towerTwo n"
+  }
+]

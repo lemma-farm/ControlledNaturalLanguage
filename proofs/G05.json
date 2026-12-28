@@ -1,0 +1,183 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent exposition. See Sheldon Axler, Measure, Integration & Real Analysis, 14 December 2026, 9.36, pp. 272–274.",
+  "imports": [
+    "Cauchy–Schwarz inequality",
+    "Riesz representation for Hilbert spaces",
+    "Monotone convergence",
+    "Jordan decomposition for finite signed measures",
+    "Finiteness of total variation of complex measures"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Assume",
+      "text": "Let $\\mu$ be a positive $\\sigma$-finite measure and let the complex measure $\\nu$ satisfy $\\nu\\ll\\mu$."
+    },
+    {
+      "id": "02",
+      "op": "Case",
+      "text": "First suppose both measures are positive and finite."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Put $\\rho=\\mu+\\nu$."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "On real $L^2(\\rho)$ consider $T(u)=\\int u\\,d\\nu$."
+    },
+    {
+      "id": "05",
+      "op": "Derive",
+      "text": "This expression is independent of the representative since every $\\rho$-null set is $\\nu$-null."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "Cauchy–Schwarz gives $\\int |u|\\,d\\nu\\le \\rho(X)^{1/2}\\|u\\|_{L^2(\\rho)}$, so the linear functional is bounded."
+    },
+    {
+      "id": "07",
+      "op": "Apply",
+      "text": "Riesz representation yields $g\\in L^2(\\rho)$ such that $T(u)=\\int ug\\,d\\rho$ for all $u$."
+    },
+    {
+      "id": "08",
+      "op": "Derive",
+      "text": "Expanding $\\rho$ gives $$\\int u(1-g)\\,d\\nu=\\int ug\\,d\\mu.$$"
+    },
+    {
+      "id": "09",
+      "op": "Apply",
+      "text": "Test the identity with $u=\\mathbf1_{\\{g<0\\}}$ to get $\\mu\\{g<0\\}=0$, since the left side is nonnegative while the integrand on the right is strictly negative on that set."
+    },
+    {
+      "id": "10",
+      "op": "Apply",
+      "text": "Test with $u=\\mathbf1_{\\{g\\ge1\\}}$ to get $\\mu\\{g\\ge1\\}=0$, since the left side is nonpositive and the right side is at least this measure."
+    },
+    {
+      "id": "11",
+      "op": "Derive",
+      "text": "Absolute continuity makes the union of these exceptional sets $\\nu$-null as well."
+    },
+    {
+      "id": "12",
+      "op": "Define",
+      "text": "Change $g$ to zero there, so $0\\le g<1$ everywhere."
+    },
+    {
+      "id": "13",
+      "op": "Define",
+      "text": "Set $h=g/(1-g)$."
+    },
+    {
+      "id": "14",
+      "op": "Fix",
+      "text": "Let $E$ be any measurable set."
+    },
+    {
+      "id": "15",
+      "op": "Define",
+      "text": "For $j\\ge1$ put $u_j=\\mathbf1_E\\min\\{j,(1-g)^{-1}\\}$."
+    },
+    {
+      "id": "16",
+      "op": "Derive",
+      "text": "These bounded functions belong to $L^2(\\rho)$ because $\\rho$ is finite."
+    },
+    {
+      "id": "17",
+      "op": "Apply",
+      "text": "Substituting $u_j$ gives $\\int u_j(1-g)\\,d\\nu=\\int u_j g\\,d\\mu$."
+    },
+    {
+      "id": "18",
+      "op": "Apply",
+      "text": "Monotone convergence on both sides gives $\\nu(E)=\\int_E h\\,d\\mu$."
+    },
+    {
+      "id": "19",
+      "op": "Conclude",
+      "text": "Taking $E=X$ proves integrability since $h\\ge0$ and $\\nu(X)<\\infty$."
+    },
+    {
+      "id": "20",
+      "op": "Case",
+      "text": "Now allow $\\mu$ to be $\\sigma$-finite while $\\nu$ stays positive and finite."
+    },
+    {
+      "id": "21",
+      "op": "Choose",
+      "text": "Partition $X$ into disjoint measurable sets $X_j$ of finite $\\mu$-measure by removing earlier members from a countable finite-measure cover."
+    },
+    {
+      "id": "22",
+      "op": "Apply",
+      "text": "On each $X_j$ the finite case gives a nonnegative density $h_j$ for the restricted measures."
+    },
+    {
+      "id": "23",
+      "op": "Define",
+      "text": "Set $h(x)=h_j(x)$ on $X_j$, a measurable definition on a countable partition."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "For every $E$, countable additivity gives $\\int_E h\\,d\\mu=\\sum_j\\nu(E\\cap X_j)=\\nu(E)$."
+    },
+    {
+      "id": "25",
+      "op": "Conclude",
+      "text": "Again $E=X$ gives $h\\in L^1(\\mu)$."
+    },
+    {
+      "id": "26",
+      "op": "Case",
+      "text": "Next let $\\nu$ be a finite signed measure."
+    },
+    {
+      "id": "27",
+      "op": "Apply",
+      "text": "Write $\\nu=\\nu^+-\\nu^-$ using the Jordan decomposition."
+    },
+    {
+      "id": "28",
+      "op": "Derive",
+      "text": "Each part vanishes on a $\\mu$-null set because $\\nu$ vanishes on every measurable subset of that set."
+    },
+    {
+      "id": "29",
+      "op": "Apply",
+      "text": "The positive case gives integrable densities $h^+$ and $h^-$ for the two parts."
+    },
+    {
+      "id": "30",
+      "op": "Conclude",
+      "text": "Their difference is an integrable density for $\\nu$ by linearity."
+    },
+    {
+      "id": "31",
+      "op": "Case",
+      "text": "Finally take the original complex measure $\\nu$."
+    },
+    {
+      "id": "32",
+      "op": "Derive",
+      "text": "Its real and imaginary parts are finite signed measures absolutely continuous with respect to $\\mu$."
+    },
+    {
+      "id": "33",
+      "op": "Apply",
+      "text": "Obtain their respective integrable densities $u$ and $v$ by the signed case."
+    },
+    {
+      "id": "34",
+      "op": "Conclude",
+      "text": "Then $h=u+iv\\in L^1(\\mu)$ satisfies $\\nu(E)=\\int_E h\\,d\\mu$ for all measurable $E$."
+    }
+  ]
+}

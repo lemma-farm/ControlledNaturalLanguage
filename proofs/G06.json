@@ -1,0 +1,152 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent exposition. See Rick Durrett, Probability: Theory and Examples, 5th ed., Theorem 8.5.1, pp. 416–418.",
+  "imports": [
+    "Brownian scaling and independent increments",
+    "Reflection principle for Brownian motion",
+    "Gaussian tail bounds (Mills ratio)",
+    "Both Borel–Cantelli lemmas"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let $B$ be standard Brownian motion started at zero."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "For $t>e$ put $L(t)=\\sqrt{2t\\log\\log t}$."
+    },
+    {
+      "id": "03",
+      "op": "Fix",
+      "text": "For the upper estimate fix a number $a>1$."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "Put $t_n=a^n$, ignoring the finitely many indices with $t_n\\le e$."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "Let $E_n$ be the event that some $t\\in[t_n,t_{n+1}]$ satisfies $B_t>aL(t)$."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "Since $L$ increases, $E_n$ implies $\\sup_{s\\le t_{n+1}}B_s>aL(t_n)$."
+    },
+    {
+      "id": "07",
+      "op": "Apply",
+      "text": "Reflection and Gaussian scaling give $\\Pr(E_n)\\le 2\\Pr(Z>\\sqrt{2a\\log\\log t_n})$ for $Z\\sim N(0,1)$."
+    },
+    {
+      "id": "08",
+      "op": "Apply",
+      "text": "The Gaussian upper tail estimate bounds this by $2e^{-a\\log\\log t_n}=2(n\\log a)^{-a}$."
+    },
+    {
+      "id": "09",
+      "op": "Derive",
+      "text": "The probabilities are summable because $a>1$."
+    },
+    {
+      "id": "10",
+      "op": "Apply",
+      "text": "The first Borel–Cantelli lemma gives $B_t\\le aL(t)$ for all sufficiently large $t$, almost surely."
+    },
+    {
+      "id": "11",
+      "op": "Conclude",
+      "text": "Intersect the probability-one events for $a=1+1/j$ to obtain $\\limsup_{t\\to\\infty} B_t/L(t)\\le1$ almost surely."
+    },
+    {
+      "id": "12",
+      "op": "Apply",
+      "text": "By symmetry the same upper bound for $-B$ gives $\\liminf_{t\\to\\infty} B_t/L(t)\\ge-1$ almost surely."
+    },
+    {
+      "id": "13",
+      "op": "Explain",
+      "text": "For the reverse inequality we use increments over increasingly long disjoint intervals so the large excursions are independent."
+    },
+    {
+      "id": "14",
+      "op": "Fix",
+      "text": "Now fix an integer $q\\ge2$."
+    },
+    {
+      "id": "15",
+      "op": "Define",
+      "text": "Put $s_n=q^n$."
+    },
+    {
+      "id": "16",
+      "op": "Define",
+      "text": "Write $b=1-1/q$, so $s_n-s_{n-1}=b s_n$."
+    },
+    {
+      "id": "17",
+      "op": "Define",
+      "text": "Consider $F_n=\\{B_{s_n}-B_{s_{n-1}}>bL(s_n)\\}$ for $s_n>e$."
+    },
+    {
+      "id": "18",
+      "op": "Derive",
+      "text": "Independent increments make the events $F_n$ mutually independent."
+    },
+    {
+      "id": "19",
+      "op": "Derive",
+      "text": "Standardizing the increment gives $\\Pr(F_n)=\\Pr(Z>\\sqrt{2b\\log\\log s_n})$."
+    },
+    {
+      "id": "20",
+      "op": "Apply",
+      "text": "The lower Gaussian tail bound $\\Pr(Z>x)\\ge c e^{-x^2/2}/x$ for $x\\ge1$ gives $\\Pr(F_n)\\ge c_q n^{-b}/\\sqrt{\\log n}$ eventually, since $\\log s_n=n\\log q$."
+    },
+    {
+      "id": "21",
+      "op": "Derive",
+      "text": "This series diverges since $\\sqrt{\\log n}\\le n^{1-b}$ eventually."
+    },
+    {
+      "id": "22",
+      "op": "Apply",
+      "text": "The second Borel–Cantelli lemma now gives infinitely many $F_n$ almost surely."
+    },
+    {
+      "id": "23",
+      "op": "Fix",
+      "text": "For arbitrary $\\eta>0$ the lower bound already proved gives $B_{s_{n-1}}\\ge -(1+\\eta)L(s_{n-1})$ eventually."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "Since $\\log\\log t$ increases, $L(s_{n-1})/L(s_n)\\le q^{-1/2}$ for large $n$."
+    },
+    {
+      "id": "25",
+      "op": "Derive",
+      "text": "At each sufficiently late occurrence of $F_n$ we therefore have $$\\frac{B_{s_n}}{L(s_n)}>b-\\frac{1+\\eta}{\\sqrt q}.$$"
+    },
+    {
+      "id": "26",
+      "op": "Conclude",
+      "text": "Let $\\eta\\downarrow0$ to obtain a limsup at least $1-1/q-1/\\sqrt q$ almost surely."
+    },
+    {
+      "id": "27",
+      "op": "Conclude",
+      "text": "Intersecting these events over the integers $q\\ge2$ and letting $q\\to\\infty$ gives the lower bound $1$."
+    },
+    {
+      "id": "28",
+      "op": "Conclude",
+      "text": "Thus $\\limsup_{t\\to\\infty} B_t/\\sqrt{2t\\log\\log t}=1$ almost surely."
+    }
+  ]
+}

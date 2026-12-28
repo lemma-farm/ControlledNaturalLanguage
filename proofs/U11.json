@@ -1,0 +1,145 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of Huffman optimality, corresponding to Jeff Erickson, Algorithms, §4.4, Theorem 4.6.",
+  "imports": [
+    "Binary prefix codes as rooted trees",
+    "Induction on alphabet size"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Give each symbol $s$ of a finite nonempty alphabet a weight $w_s\\ge0$."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "For a binary prefix tree $T$ write $d_T(s)$ for the depth of its leaf labeled $s$."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Its cost is $C(T)=\\sum_s w_s d_T(s)$."
+    },
+    {
+      "id": "04",
+      "op": "Explain",
+      "text": "Reading the zero and one edge labels down a root-to-leaf path gives a codeword of length equal to its leaf depth."
+    },
+    {
+      "id": "05",
+      "op": "Derive",
+      "text": "Conversely, inserting all codewords as paths in a tree puts every symbol at a leaf because no codeword prefixes another."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "Suppressing a vertex with only one child shortens the affected codewords and cannot increase the cost."
+    },
+    {
+      "id": "07",
+      "op": "Conclude",
+      "text": "We may minimize over full binary trees, in which every internal vertex has two children."
+    },
+    {
+      "id": "08",
+      "op": "Derive",
+      "text": "Such a tree with $n$ leaves has $n-1$ internal vertices by counting edges, so only finitely many labeled shapes occur and a minimum exists."
+    },
+    {
+      "id": "09",
+      "op": "Induct",
+      "text": "We prove by induction on $n$ that merging any two least-weight symbols at each stage produces a minimum-cost tree."
+    },
+    {
+      "id": "10",
+      "op": "Case",
+      "text": "For $n=1$ the sole leaf is the root and the empty codeword costs zero."
+    },
+    {
+      "id": "11",
+      "op": "Assume",
+      "text": "Suppose $n\\ge2$."
+    },
+    {
+      "id": "12",
+      "op": "Choose",
+      "text": "Select distinct symbols $a,b$ of the two smallest weights, resolving ties arbitrarily."
+    },
+    {
+      "id": "13",
+      "op": "Choose",
+      "text": "Take an optimal full tree $T$."
+    },
+    {
+      "id": "14",
+      "op": "Choose",
+      "text": "Pick a leaf of maximum depth $D$."
+    },
+    {
+      "id": "15",
+      "op": "Derive",
+      "text": "Its sibling must also be a leaf, since an internal sibling would have a descendant deeper than $D$."
+    },
+    {
+      "id": "16",
+      "op": "Define",
+      "text": "Call these sibling positions $u$ and $v$."
+    },
+    {
+      "id": "17",
+      "op": "Derive",
+      "text": "Swapping $a$ with the symbol $s$ at $u$ changes the cost by $$(w_a-w_s)(D-d_T(a))\\le0.$$"
+    },
+    {
+      "id": "18",
+      "op": "Conclude",
+      "text": "The resulting tree is still optimal, with $a$ at $u$."
+    },
+    {
+      "id": "19",
+      "op": "Derive",
+      "text": "Among symbols outside $u$, the weight of $b$ is minimal, so the same exchange at $v$ moves $b$ there without increasing cost."
+    },
+    {
+      "id": "20",
+      "op": "Conclude",
+      "text": "We now have an optimal tree $T_*$ with the chosen pair as siblings."
+    },
+    {
+      "id": "21",
+      "op": "Define",
+      "text": "Replace $a,b$ in the alphabet by a single symbol $z$ of weight $w_z=w_a+w_b$."
+    },
+    {
+      "id": "22",
+      "op": "Define",
+      "text": "Collapse their parent in $T_*$ to a leaf labeled $z$, obtaining a smaller tree $S_*$."
+    },
+    {
+      "id": "23",
+      "op": "Derive",
+      "text": "Since both original leaves were one level deeper than $z$, $C(T_*)=C(S_*)+w_z$."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "Expanding $z$ into $a,b$ in any tree $S$ on the reduced alphabet likewise costs exactly $C(S)+w_z$."
+    },
+    {
+      "id": "25",
+      "op": "Conclude",
+      "text": "Hence $S_*$ minimizes reduced cost, since a cheaper tree would expand into a cheaper competitor for $T_*$."
+    },
+    {
+      "id": "26",
+      "op": "Apply",
+      "text": "By induction the recursive Huffman tree $H$ on the reduced alphabet satisfies $C(H)=C(S_*)$."
+    },
+    {
+      "id": "27",
+      "op": "Conclude",
+      "text": "Expanding $z$ in $H$ gives cost $C(S_*)+w_z=C(T_*)$, proving optimality."
+    }
+  ]
+}

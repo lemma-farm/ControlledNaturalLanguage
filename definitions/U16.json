@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Jug state",
+    "meaning": "For positive integer capacities $a,b$, a state is a pair of integers $(x,y)$ with $0\\le x\\le a$ and $0\\le y\\le b$.",
+    "phrase": "{x} and {y} form a valid state for capacities {a} and {b}.",
+    "lean": "def jugState (a b x y : Nat) : Prop := 0 < a ∧ 0 < b ∧ x ≤ a ∧ y ≤ b"
+  },
+  {
+    "name": "Legal move",
+    "meaning": "A move fills one jug to capacity, empties one jug completely, or pours until the source is empty or the destination is full.",
+    "phrase": "{move} is a legal move from {state}."
+  },
+  {
+    "name": "Transfer volume",
+    "meaning": "Pouring from a jug with $y$ units into a jug with $x$ units and capacity $a$ transfers $\\min(y,a-x)$ units.",
+    "phrase": "Pouring {y} into the jug containing {x} of {a} transfers {t}.",
+    "lean": "def transferVolume (a x y : Nat) : Nat := min y (a - x)"
+  },
+  {
+    "name": "Reachable state",
+    "meaning": "A state is reachable if a finite sequence of legal moves carries $(0,0)$ to it. The sequence may be empty.",
+    "phrase": "{state} is reachable from the empty jugs."
+  },
+  {
+    "name": "Invariant",
+    "meaning": "An invariant is a property true at the initial state and preserved by each legal move.",
+    "phrase": "{P} is invariant under {move}.",
+    "lean": "def isInvariant {S : Type} (step : S → S → Prop) (start : S) (P : S → Prop) : Prop := P start ∧ ∀ x y, P x → step x y → P y"
+  },
+  {
+    "name": "Greatest common divisor",
+    "meaning": "For positive integers $a,b$, the number $d=\\gcd(a,b)$ is the largest positive integer dividing both.",
+    "phrase": "{d} is the greatest common divisor of {a} and {b}."
+  },
+  {
+    "name": "Multiple",
+    "meaning": "An integer $c$ is a multiple of $d$ if $c=kd$ for an integer $k$.",
+    "phrase": "{c} is a multiple of {d}.",
+    "lean": "def isMultiple (c d : Int) : Prop := ∃ k : Int, c = k*d"
+  },
+  {
+    "name": "Congruence",
+    "meaning": "The integers $u,v$ satisfy $u\\equiv v\\pmod a$ if $a$ divides $u-v$.",
+    "phrase": "{u} is congruent to {v} modulo {a}.",
+    "lean": "def congruentInt (u v a : Int) : Prop := a ∣ (u-v)"
+  },
+  {
+    "name": "Round",
+    "meaning": "A round fills the $b$-jug once and pours all its contents into the $a$-jug, emptying the latter whenever it fills, including at the end of the pour.",
+    "phrase": "A round takes target amount {r} to {s} with capacities {a} and {b}.",
+    "lean": "def afterRound (a b r : Nat) : Nat := (r + b) % a"
+  },
+  {
+    "name": "Remainder",
+    "meaning": "For $a>0$, the number $m\\bmod a$ is the unique $r$ in $[0,a)$ congruent to $m$ modulo $a$.",
+    "phrase": "{r} is the remainder of {m} modulo {a}."
+  }
+]

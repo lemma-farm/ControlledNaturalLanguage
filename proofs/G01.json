@@ -1,0 +1,80 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent exposition. See J. S. Milne, Fields and Galois Theory, Theorem 5.14, p. 67.",
+  "imports": [
+    "Multiplicativity of group characters",
+    "Cancellation in a field"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let $G$ be a group and $F$ a field."
+    },
+    {
+      "id": "02",
+      "op": "Choose",
+      "text": "Take distinct homomorphisms $\\chi_1,\\ldots,\\chi_m:G\\to F^\\times$."
+    },
+    {
+      "id": "03",
+      "op": "Assume",
+      "text": "Suppose $a_i\\in F$ satisfy $\\sum_{i=1}^m a_i\\chi_i(x)=0$ for every $x\\in G$."
+    },
+    {
+      "id": "04",
+      "op": "Induct",
+      "text": "We prove that all coefficients vanish by induction on the size of the family."
+    },
+    {
+      "id": "05",
+      "op": "Conclude",
+      "text": "The empty family has no coefficients to check."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "For a singleton, evaluating at the identity gives $a_1=0$ since $\\chi_1(e)=1$."
+    },
+    {
+      "id": "07",
+      "op": "Assume",
+      "text": "For $m\\ge 2$, assume the result for every family of $m-1$ distinct characters."
+    },
+    {
+      "id": "08",
+      "op": "Choose",
+      "text": "Choose $g\\in G$ with $\\chi_m(g)\\ne\\chi_1(g)$, using distinctness."
+    },
+    {
+      "id": "09",
+      "op": "Apply",
+      "text": "Evaluate the relation at $gx$ to get $\\sum_i a_i\\chi_i(g)\\chi_i(x)=0$ for all $x$."
+    },
+    {
+      "id": "10",
+      "op": "Derive",
+      "text": "Subtract $\\chi_m(g)$ times the original relation to obtain $$\\sum_{i=1}^{m-1}a_i\\big(\\chi_i(g)-\\chi_m(g)\\big)\\chi_i(x)=0.$$"
+    },
+    {
+      "id": "11",
+      "op": "Apply",
+      "text": "Independence of the first $m-1$ characters gives $a_i(\\chi_i(g)-\\chi_m(g))=0$ for each $i<m$."
+    },
+    {
+      "id": "12",
+      "op": "Derive",
+      "text": "The factor multiplying $a_1$ is nonzero, so $a_1=0$."
+    },
+    {
+      "id": "13",
+      "op": "Derive",
+      "text": "The initial relation now reads $\\sum_{i=2}^m a_i\\chi_i=0$."
+    },
+    {
+      "id": "14",
+      "op": "Conclude",
+      "text": "Apply the induction hypothesis to this second family of $m-1$ characters to get $a_2=\\cdots=a_m=0$."
+    }
+  ]
+}

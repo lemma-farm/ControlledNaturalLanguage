@@ -1,0 +1,33 @@
+{
+  "real": {
+    "name": "ℝ · Real",
+    "meaning": "The type of real numbers. A binder introduces an element of this type.",
+    "forms": {
+      "Type": "the real numbers",
+      "Binder": "Let {x} be a real number.",
+      "Membership": "{x} is a real number."
+    },
+    "lean": "Real : Type\nnotation \"ℝ\" => Real",
+    "reference": "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Basic/Real/Basic.lean#L35-L40"
+  },
+  "nat": {
+    "name": "ℕ · Nat",
+    "meaning": "The natural numbers, including zero.",
+    "forms": {
+      "Type": "the natural numbers",
+      "Binder": "Let {n} be a natural number."
+    },
+    "lean": "Nat : Type",
+    "reference": "https://lean-lang.org/doc/reference/latest/Basic-Types/Natural-Numbers/"
+  },
+  "int": {
+    "name": "ℤ · Int",
+    "meaning": "The integers, including negative integers, zero and positive integers.",
+    "forms": {
+      "Type": "the integers",
+      "Binder": "Let {m} be an integer."
+    },
+    "lean": "Int : Type",
+    "reference": "https://lean-lang.org/doc/reference/latest/Basic-Types/Integers/"
+  }
+}

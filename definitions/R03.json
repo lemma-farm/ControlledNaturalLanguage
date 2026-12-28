@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Loopless multigraph",
+    "meaning": "A loopless multigraph has vertices and separately identified edges, each joining two distinct vertices. Several edges may join the same pair.",
+    "phrase": "{G} is a loopless multigraph"
+  },
+  {
+    "name": "Incidence",
+    "meaning": "A vertex is incident to an edge if it is one of its endpoints.",
+    "phrase": "{v} is incident to {e}"
+  },
+  {
+    "name": "Degree",
+    "meaning": "The degree of a vertex is the number of incident edges, counting parallel edges separately.",
+    "phrase": "{v} has degree {d} in {G}"
+  },
+  {
+    "name": "Path",
+    "meaning": "A path is a sequence of distinct vertices with a chosen edge joining each consecutive pair. A path of length zero is allowed.",
+    "phrase": "{P} is a path from {u} to {v} in {G}"
+  },
+  {
+    "name": "Connected graph",
+    "meaning": "A nonempty graph is connected if a path joins each pair of vertices.",
+    "phrase": "{G} is connected"
+  },
+  {
+    "name": "Connected component",
+    "meaning": "A component is a maximal connected subgraph. Its vertices are all those reachable from any one of its vertices.",
+    "phrase": "{C} is a connected component of {G}"
+  },
+  {
+    "name": "Bridge",
+    "meaning": "An edge $e$ is a bridge if deleting it while retaining its endpoints increases the number of connected components.",
+    "phrase": "{e} is a bridge of {G}",
+    "lean": "def IsBridgeByCount {E : Type} (count : Nat) (afterDeletion : E → Nat) (e : E) : Prop := count < afterDeletion e"
+  },
+  {
+    "name": "Matching",
+    "meaning": "A matching $F$ is a set of edges such that no two distinct members share a vertex.",
+    "phrase": "{F} is a matching",
+    "lean": "def IsMatching {V E : Type} (incident : V → E → Prop) (F : E → Prop) : Prop := ∀ v e f, F e → F f → incident v e → incident v f → e = f"
+  },
+  {
+    "name": "Perfect matching",
+    "meaning": "A matching is perfect when every vertex belongs to exactly one selected edge.",
+    "phrase": "{F} is a perfect matching",
+    "lean": "def IsPerfectMatching {V E : Type} (incident : V → E → Prop) (F : E → Prop) : Prop := ∀ v, ∃ e, F e ∧ incident v e ∧ ∀ f, F f → incident v f → f = e"
+  },
+  {
+    "name": "Unique perfect matching",
+    "meaning": "A perfect matching $F$ is unique if every perfect matching has exactly the same edges as $F$.",
+    "phrase": "{F} is the unique perfect matching of {G}"
+  },
+  {
+    "name": "Unmatched edges",
+    "meaning": "For a selected matching $F$, its edge complement is $\\overline F=E(G)\\setminus F$.",
+    "phrase": "{e} lies outside the matching {F}"
+  },
+  {
+    "name": "Exposed vertex",
+    "meaning": "A vertex is exposed by a matching if no edge of that matching meets it.",
+    "phrase": "{v} is exposed by {F}",
+    "lean": "def IsExposed {V E : Type} (incident : V → E → Prop) (F : E → Prop) (v : V) : Prop := ∀ e, F e → ¬ incident v e"
+  }
+]

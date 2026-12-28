@@ -1,0 +1,81 @@
+[
+  {
+    "name": "Local inverse",
+    "meaning": "A local inverse of $f$ at $p$ is a map $g:W\\to V$ on open neighborhoods $W$ of $f(p)$ and $V$ of $p$ satisfying $g(f(x))=x$ on $V$ and $f(g(y))=y$ on $W$, with $f(V)=W$.",
+    "phrase": "{g} is a local inverse of {f} at {p}."
+  },
+  {
+    "name": "Derivative",
+    "meaning": "A linear map $A$ is the derivative of $f$ at $x$ if $\\|f(x+h)-f(x)-Ah\\|/\\|h\\|\\to0$ as nonzero $h\\to0$.",
+    "phrase": "{f} has derivative {A} at {x}.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/FDeriv/Defs.html#HasFDerivAt"
+  },
+  {
+    "name": "Continuous differentiability",
+    "meaning": "A function is continuously differentiable on the open set $U$ if its derivative exists throughout $U$ and varies continuously there in the operator norm.",
+    "phrase": "{f} is continuously differentiable on {U}.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/ContDiff/Defs.html#ContDiffOn"
+  },
+  {
+    "name": "Invertible linear map",
+    "meaning": "A linear map $A$ is invertible if there exists a linear map $B$ with $AB=I$ and $BA=I$ on the respective spaces.",
+    "phrase": "{A} is invertible with inverse {B}."
+  },
+  {
+    "name": "Operator norm",
+    "meaning": "The operator norm $\\|A\\|$ is the least $M\\ge0$ such that $\\|Av\\|\\le M\\|v\\|$ for every vector $v$.",
+    "phrase": "{M} is the operator norm of {A}.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Normed/Operator/Basic.html#ContinuousLinearMap.opNorm"
+  },
+  {
+    "name": "Open ball",
+    "meaning": "The open ball $B(x,r)$ consists of points $z$ with $\\|z-x\\|<r$.",
+    "phrase": "{z} belongs to the open ball centered at {x} of radius {r}.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Pseudo/Defs.html#Metric.ball"
+  },
+  {
+    "name": "Closed ball",
+    "meaning": "The closed ball $\\overline B(x,r)$ consists of points $z$ with $\\|z-x\\|\\le r$.",
+    "phrase": "{z} belongs to the closed ball centered at {x} of radius {r}.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Pseudo/Defs.html#Metric.closedBall"
+  },
+  {
+    "name": "Open set",
+    "meaning": "A set $U$ is open if for each $x\\in U$ there is an $r>0$ with $B(x,r)\\subseteq U$.",
+    "phrase": "{U} is open."
+  },
+  {
+    "name": "Convex set",
+    "meaning": "A set $V$ is convex if $(1-t)x+ty\\in V$ whenever $x,y\\in V$ and $0\\le t\\le1$.",
+    "phrase": "{V} is convex."
+  },
+  {
+    "name": "Contraction",
+    "meaning": "A map $\\phi$ on $C$ is a contraction with factor $q$ if $0\\le q<1$ and $\\|\\phi(x)-\\phi(z)\\|\\le q\\|x-z\\|$ for all $x,z\\in C$. The fixed point theorem also requires $\\phi(C)\\subseteq C$.",
+    "phrase": "{phi} is a contraction with factor {q} on {C}.",
+    "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Contracting.html#ContractingWith"
+  },
+  {
+    "name": "Fixed point",
+    "meaning": "A fixed point of $\\phi$ is a point $x$ in its domain with $\\phi(x)=x$.",
+    "phrase": "{x} is a fixed point of {phi}.",
+    "lean": "def IsFixedHere {X : Type} (φ : X → X) (x : X) : Prop := φ x = x"
+  },
+  {
+    "name": "Self-map",
+    "meaning": "A function maps $C$ into itself if $\\phi(x)\\in C$ whenever $x\\in C$.",
+    "phrase": "{phi} maps {C} into itself.",
+    "lean": "def PreservesSet {X : Type} (φ : X → X) (C : Set X) : Prop :=\n  ∀ x ∈ C, φ x ∈ C"
+  },
+  {
+    "name": "Complete metric space",
+    "meaning": "A metric space is complete if every Cauchy sequence in the space converges to a point of the space.",
+    "phrase": "{C} is complete."
+  },
+  {
+    "name": "Injective restriction",
+    "meaning": "The restriction of $f$ to $V$ is injective if $f(u)=f(v)$ implies $u=v$ for all $u,v\\in V$.",
+    "phrase": "{f} is injective on {V}.",
+    "lean": "def InjectiveHere {X Y : Type} (f : X → Y) (V : Set X) : Prop :=\n  ∀ u ∈ V, ∀ v ∈ V, f u = f v → u = v"
+  }
+]

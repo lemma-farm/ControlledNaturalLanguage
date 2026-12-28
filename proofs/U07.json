@@ -1,0 +1,109 @@
+{
+  "kind": "adaptation",
+  "credit": "Adapted from Eric Lehman, F. Thomson Leighton and Albert R. Meyer, Mathematics for Computer Science (6 June 2018), © 2018 the authors. Source and adaptation under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Theorem 5.2.1, pp. 151–153. Selected source wording retained. The scoring rule and the two uses of induction are made explicit, and the calculation is retypeset.",
+  "imports": [
+    "Strong induction on the positive integers"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Explain",
+      "text": "A move splits one stack into two nonempty stacks of sizes $a,b$ and scores $ab$ points. Play ends when every stack has size one."
+    },
+    {
+      "id": "02",
+      "op": "Explain",
+      "text": "The proof is by strong induction."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Let $P(n)$ be the proposition that every way of unstacking $n$ blocks gives a score of $n(n-1)/2$."
+    },
+    {
+      "id": "04",
+      "op": "Case",
+      "text": "Base case. If $n=1$, then there is only one block."
+    },
+    {
+      "id": "05",
+      "op": "Derive",
+      "text": "No moves are possible, and so the total score for the game is $1(1-1)/2=0$."
+    },
+    {
+      "id": "06",
+      "op": "Conclude",
+      "text": "Therefore, $P(1)$ is true."
+    },
+    {
+      "id": "07",
+      "op": "Fix",
+      "text": "For the inductive step, fix $n\\ge1$."
+    },
+    {
+      "id": "08",
+      "op": "Assume",
+      "text": "Suppose that $P(1),\\ldots,P(n)$ are all true."
+    },
+    {
+      "id": "09",
+      "op": "Fix",
+      "text": "Take any play starting with a stack of $n+1$ blocks."
+    },
+    {
+      "id": "10",
+      "op": "Choose",
+      "text": "Let $a$ and $b$ be the sizes of the two stacks produced by its first move."
+    },
+    {
+      "id": "11",
+      "op": "Derive",
+      "text": "Since both stacks are nonempty and $a+b=n+1$, we have $1\\le a,b\\le n$."
+    },
+    {
+      "id": "12",
+      "op": "Derive",
+      "text": "The first move earns $ab$ points."
+    },
+    {
+      "id": "13",
+      "op": "Explain",
+      "text": "Later moves only split stacks. Grouping them by which of the two original substacks they descend from gives two complete games, even if the moves alternate."
+    },
+    {
+      "id": "14",
+      "op": "Apply",
+      "text": "By $P(a)$, unstacking the first substack contributes $a(a-1)/2$ points."
+    },
+    {
+      "id": "15",
+      "op": "Apply",
+      "text": "By $P(b)$, unstacking the second contributes $b(b-1)/2$ points."
+    },
+    {
+      "id": "16",
+      "op": "Derive",
+      "text": "The total score is therefore $$ab+\\frac{a(a-1)}2+\\frac{b(b-1)}2.$$"
+    },
+    {
+      "id": "17",
+      "op": "Rewrite",
+      "text": "Collecting terms gives $\\big((a+b)^2-(a+b)\\big)/2$."
+    },
+    {
+      "id": "18",
+      "op": "Rewrite",
+      "text": "Substituting $a+b=n+1$ gives $(n+1)n/2$."
+    },
+    {
+      "id": "19",
+      "op": "Conclude",
+      "text": "This shows that $P(1),P(2),\\ldots,P(n)$ imply $P(n+1)$."
+    },
+    {
+      "id": "20",
+      "op": "Conclude",
+      "text": "Therefore, the claim is true by strong induction."
+    }
+  ]
+}

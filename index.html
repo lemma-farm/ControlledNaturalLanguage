@@ -1,13 +1,48 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Proof browser · Controlled Natural Language</title>
-<style>body{background:#faf9f5;color:#182f33;max-width:980px;margin:6vh auto;padding:0 5%;font:17px/1.6 system-ui}h1,article{font-family:Georgia,serif} h1{font-size:clamp(28px,5vw,46px);line-height:1.1}article{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ccc;font-size:20px;gap:4%}article:hover{background:#e2efe9}a,b{color:#10675d}small{font-size:14px} @media(max-width:600px){article{display:block}}</style>
-<b>Controlled Natural Language　 /　 U03</b>
-<h1>The intermediate value theorem</h1>
-<p>Let 𝑓 be continuous on [𝑎, 𝑏]. If 𝑦 lies strictly between 𝑓(𝑎) and 𝑓(𝑏), there is a 𝑐 ∈ (𝑎, 𝑏) with 𝑓(𝑐) = 𝑦.</p>
-<article><b>Source proof</b><b>Controlled English</b></article>
-<article><p>If 𝑓(𝑎) &lt; 𝑦 &lt; 𝑓(𝑏), then define 𝑔(𝑥) ≔ 𝑓(𝑥) − 𝑦.</p><p>Assume 𝑓(𝑎) &lt; 𝑦 and 𝑦 &lt; 𝑓(𝑏). Let 𝑔 be the continuous function 𝑥 ↦ 𝑓(𝑥) − 𝑦.</p></article>
-<article><p>Then 𝑔(𝑎) &lt; 0 and 𝑔(𝑏) &gt; 0, and we apply Lemma 3.3.7 to 𝑔 to find 𝑐.</p><p>We have 𝑔(𝑎) &lt; 0 &lt; 𝑔(𝑏). By Lemma 3.3.7 choose 𝑐 ∈ (𝑎, 𝑏) with 𝑔(𝑐) = 0.</p></article>
-<article><p>If 𝑔(𝑐) = 0, then 𝑓(𝑐) = 𝑦.</p><p>Since 𝑓(𝑐) − 𝑦 = 0, conclude 𝑓(𝑐) = 𝑦.</p></article>
-<article><p>Similarly, if 𝑓(𝑎) &gt; 𝑦 &gt; 𝑓(𝑏), then define 𝑔(𝑥) ≔ 𝑦 − 𝑓(𝑥).</p><p>Assume 𝑓(𝑎) &gt; 𝑦 and 𝑦 &gt; 𝑓(𝑏). Let 𝑔 be the continuous function 𝑥 ↦ 𝑦 − 𝑓(𝑥).</p></article>
-<article><p>Again, 𝑔(𝑎) &lt; 0 and 𝑔(𝑏) &gt; 0, and we apply Lemma 3.3.7 to find 𝑐.</p><p>Again 𝑔(𝑎) &lt; 0 &lt; 𝑔(𝑏). By Lemma 3.3.7 choose 𝑐 ∈ (𝑎, 𝑏) with 𝑔(𝑐) = 0.</p></article>
-<article><p>As before, if 𝑔(𝑐) = 0, then 𝑓(𝑐) = 𝑦. □</p><p>Since 𝑦 − 𝑓(𝑐) = 0, conclude 𝑓(𝑐) = 𝑦.</p></article>
-<small>Jiří Lebl, <a href="https://www.jirka.org/ra/realanal.pdf#page=133">Basic Analysis I, v6.3, p. 133</a> © 2009–2026. Retypeset source and controlled English adaptation under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</small></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Controlled Natural Language · Proof reader</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135850'/%3E%3Ctext x='5' y='25' font-size='26' fill='white'%3E%E2%88%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/katex.min.js"></script>
+<script defer src="reader.js"></script>
+</head>
+<body>
+<header>
+<button id="menu" title="Toggle collection" aria-label="Toggle collection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16"/></svg></button>
+<a class="brand" href="#U03"><i>∀</i><span>Controlled Natural Language</span></a>
+<nav><button id="document" aria-pressed="true">Document</button><button id="definitions" aria-pressed="false">Definitions</button></nav>
+<a class="github" href="https://github.com/lemma-farm/ControlledNaturalLanguage" target="_blank" rel="noopener">GitHub ↗</a>
+</header>
+<div id="layout">
+<aside>
+<div class="filters">
+<div class="line"><strong>Collection</strong><small id="count"></small></div>
+<input type="search" id="search" aria-label="Search proofs" placeholder="Search title, author, topic, ID…">
+<div class="line"><select id="level" aria-label="Level"><option value="">All levels</option><option value="U">Undergraduate</option><option value="G">Graduate</option><option value="R">Research</option></select>
+<select id="length" aria-label="Length"><option value="">All lengths</option><option value="short">1–4 pages</option><option value="long">5–10 pages</option></select></div>
+<select id="topic" aria-label="Topic"><option value="">All topics</option></select>
+<div class="line"><label><input id="pilots" type="checkbox"> CNL pilots</label><button id="clear">Reset</button></div>
+</div>
+<div id="results"></div>
+</aside>
+<main>
+<section id="meta"></section>
+<div id="workspace">
+<div id="tools">
+<label><input type="checkbox" id="atoms"> Show atoms</label>
+<span id="status"></span>
+<span class="spacer"></span>
+<button id="prev" title="Previous atom (left arrow)" aria-label="Previous atom">←</button><span id="position"></span><button id="next" title="Next atom (right arrow)" aria-label="Next atom">→</button>
+</div>
+<div id="panes"></div>
+<div id="inspector" hidden></div>
+</div>
+<div id="dictionary" hidden></div>
+</main>
+</div>
+<dialog id="info"><button id="close" aria-label="Close details">×</button><div id="details"></div></dialog>
+</body></html>

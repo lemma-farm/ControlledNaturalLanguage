@@ -1,0 +1,91 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent exposition. See Sheldon Axler, Measure, Integration & Real Analysis, 14 December 2026, 2.85, pp. 63–64.",
+  "imports": [
+    "Measurability of pointwise limits",
+    "Continuity from above for finite measures",
+    "Countable subadditivity"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Assume",
+      "text": "Let $\\mu(X)<\\infty$ and let the measurable real functions $f_k$ converge pointwise on $X$ to $f$."
+    },
+    {
+      "id": "02",
+      "op": "Fix",
+      "text": "Fix an exceptional measure budget $\\varepsilon>0$."
+    },
+    {
+      "id": "03",
+      "op": "Derive",
+      "text": "The limit $f$ is measurable by closure under pointwise limits."
+    },
+    {
+      "id": "04",
+      "op": "Fix",
+      "text": "First hold the accuracy index $j\\ge1$ fixed."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "Define the tail failure set $$B_{j,m}=\\bigcup_{k\\ge m}\\{x:|f_k(x)-f(x)|\\ge 1/j\\}.$$"
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "Each $B_{j,m}$ is measurable as a countable union of measurable sets."
+    },
+    {
+      "id": "07",
+      "op": "Derive",
+      "text": "Discarding the first index in the union gives $B_{j,m+1}\\subseteq B_{j,m}$."
+    },
+    {
+      "id": "08",
+      "op": "Derive",
+      "text": "Pointwise convergence implies $\\bigcap_{m\\ge1} B_{j,m}=\\varnothing$ since each point eventually meets the chosen accuracy."
+    },
+    {
+      "id": "09",
+      "op": "Apply",
+      "text": "Continuity from above gives $\\mu(B_{j,m})\\to0$ because $\\mu(B_{j,1})$ is finite."
+    },
+    {
+      "id": "10",
+      "op": "Choose",
+      "text": "For each $j$ choose $m_j$ with $\\mu(B_{j,m_j})<\\varepsilon 2^{-j-1}$."
+    },
+    {
+      "id": "11",
+      "op": "Define",
+      "text": "Keep the measurable set $E=X\\setminus\\bigcup_{j\\ge1} B_{j,m_j}$."
+    },
+    {
+      "id": "12",
+      "op": "Derive",
+      "text": "Countable subadditivity gives $\\mu(X\\setminus E)\\le\\sum_{j\\ge1}\\varepsilon 2^{-j-1}=\\varepsilon/2<\\varepsilon$."
+    },
+    {
+      "id": "13",
+      "op": "Fix",
+      "text": "Now prescribe an arbitrary tolerance $\\eta>0$ for uniform convergence."
+    },
+    {
+      "id": "14",
+      "op": "Choose",
+      "text": "Choose $j$ with $1/j<\\eta$."
+    },
+    {
+      "id": "15",
+      "op": "Derive",
+      "text": "For every $x\\in E$ and $k\\ge m_j$, exclusion from $B_{j,m_j}$ gives $|f_k(x)-f(x)|<1/j<\\eta$."
+    },
+    {
+      "id": "16",
+      "op": "Conclude",
+      "text": "Since $m_j$ is independent of $x$, the convergence on $E$ is uniform."
+    }
+  ]
+}

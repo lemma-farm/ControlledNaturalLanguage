@@ -1,0 +1,150 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent proof of the dimension theorem for alternating forms in Sheldon Axler, Linear Algebra Done Right, 4th ed., §9B, 9.24–9.37.",
+  "imports": [
+    "Coordinates in a finite basis",
+    "Permutation sign and its change under a transposition"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let $V$ be an $n$-dimensional vector space over $\\mathbb F$."
+    },
+    {
+      "id": "02",
+      "op": "Case",
+      "text": "For $n=0$, a form of degree zero is a scalar by convention, so its space has dimension one."
+    },
+    {
+      "id": "03",
+      "op": "Assume",
+      "text": "Henceforth $n\\ge1$."
+    },
+    {
+      "id": "04",
+      "op": "Choose",
+      "text": "Fix an ordered basis $(e_1,\\ldots,e_n)$ of $V$."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "Denote the vector space of alternating $n$-linear forms by $\\mathcal A$."
+    },
+    {
+      "id": "06",
+      "op": "Define",
+      "text": "Consider the linear map $E:\\mathcal A\\to\\mathbb F$ given by $E(\\alpha)=\\alpha(e_1,\\ldots,e_n)$."
+    },
+    {
+      "id": "07",
+      "op": "Explain",
+      "text": "We first check that this one value determines every other value of the form."
+    },
+    {
+      "id": "08",
+      "op": "Fix",
+      "text": "Take $\\alpha\\in\\mathcal A$."
+    },
+    {
+      "id": "09",
+      "op": "Apply",
+      "text": "Alternation gives zero when the same vector $u+v$ is inserted in two distinct slots."
+    },
+    {
+      "id": "10",
+      "op": "Derive",
+      "text": "Expanding in those slots and discarding the two repeated-vector terms gives $$\\alpha(\\ldots,u,\\ldots,v,\\ldots)=-\\alpha(\\ldots,v,\\ldots,u,\\ldots).$$"
+    },
+    {
+      "id": "11",
+      "op": "Derive",
+      "text": "Decomposing a permutation $\\sigma$ into transpositions therefore gives $\\alpha(e_{\\sigma(1)},\\ldots,e_{\\sigma(n)})=\\operatorname{sgn}(\\sigma)E(\\alpha)$."
+    },
+    {
+      "id": "12",
+      "op": "Fix",
+      "text": "Take arbitrary vectors $v_1,\\ldots,v_n$."
+    },
+    {
+      "id": "13",
+      "op": "Define",
+      "text": "Write $v_j=\\sum_{i=1}^n a_{ij}e_i$."
+    },
+    {
+      "id": "14",
+      "op": "Apply",
+      "text": "By multilinearity, $$\\alpha(v_1,\\ldots,v_n)=\\sum_{i_1,\\ldots,i_n=1}^n\\left(\\prod_{j=1}^n a_{i_j j}\\right)\\alpha(e_{i_1},\\ldots,e_{i_n}).$$"
+    },
+    {
+      "id": "15",
+      "op": "Derive",
+      "text": "Repeated indices contribute zero, so the surviving index tuples are permutations of $1,\\ldots,n$."
+    },
+    {
+      "id": "16",
+      "op": "Derive",
+      "text": "Substituting the permutation rule yields $$\\alpha(v_1,\\ldots,v_n)=E(\\alpha)\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\prod_{j=1}^n a_{\\sigma(j),j}.$$"
+    },
+    {
+      "id": "17",
+      "op": "Conclude",
+      "text": "Thus $E(\\alpha)=0$ implies $\\alpha=0$, proving injectivity and the bound $\\dim\\mathcal A\\le1$."
+    },
+    {
+      "id": "18",
+      "op": "Explain",
+      "text": "We still need an alternating form with nonzero evaluation."
+    },
+    {
+      "id": "19",
+      "op": "Define",
+      "text": "Define $D(v_1,\\ldots,v_n)=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\prod_{j=1}^n a_{\\sigma(j),j}$ using the same basis coordinates."
+    },
+    {
+      "id": "20",
+      "op": "Derive",
+      "text": "Each product uses exactly one linear coordinate function of each argument, so $D$ is multilinear."
+    },
+    {
+      "id": "21",
+      "op": "Assume",
+      "text": "Suppose $v_r=v_s$ for some $r\\ne s$."
+    },
+    {
+      "id": "22",
+      "op": "Define",
+      "text": "Pair each $\\sigma$ with $\\sigma\\circ(r\\,s)$."
+    },
+    {
+      "id": "23",
+      "op": "Derive",
+      "text": "This pairing is an involution without fixed points because $(r\\,s)$ is a nonidentity transposition."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "The two coordinate products agree because columns $r$ and $s$ are identical."
+    },
+    {
+      "id": "25",
+      "op": "Derive",
+      "text": "Their signs are opposite, so each pair contributes zero."
+    },
+    {
+      "id": "26",
+      "op": "Conclude",
+      "text": "Hence $D$ vanishes on repeated arguments and belongs to $\\mathcal A$."
+    },
+    {
+      "id": "27",
+      "op": "Derive",
+      "text": "At $(e_1,\\ldots,e_n)$ the coordinate matrix is the identity, so only the identity permutation contributes and $E(D)=1$."
+    },
+    {
+      "id": "28",
+      "op": "Conclude",
+      "text": "This nonzero form attains the upper bound, giving $\\dim\\mathcal A=1$."
+    }
+  ]
+}

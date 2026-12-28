@@ -1,0 +1,175 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of Gleb Nenashev’s proof of Kotzig’s theorem, with a verbal account of the two-piece construction in Figure 1. The wording and proposed segmentation are editorial.",
+  "imports": [
+    "An edge of a connected graph is a bridge exactly when no cycle contains it.",
+    "Degree sum formula and pigeonhole principle"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Explain",
+      "text": "We work with finite, nonempty, connected loopless multigraphs so that adding a parallel edge is allowed. Distinct parallel edges count as distinct choices in a matching."
+    },
+    {
+      "id": "02",
+      "op": "Assume",
+      "text": "Suppose there is a graph with a unique perfect matching and no bridge belonging to it."
+    },
+    {
+      "id": "03",
+      "op": "Choose",
+      "text": "Choose such a graph $G$ minimizing its number of edges."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "Denote the perfect matching by $F$."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "Write $\\overline F=E(G)\\setminus F$."
+    },
+    {
+      "id": "06",
+      "op": "Case",
+      "text": "First suppose some $a\\in\\overline F$ is a bridge."
+    },
+    {
+      "id": "07",
+      "op": "Choose",
+      "text": "Take a component $C$ of $G-a$."
+    },
+    {
+      "id": "08",
+      "op": "Derive",
+      "text": "The restriction of $F$ covers $C$ perfectly, because $a$ is absent from $F$."
+    },
+    {
+      "id": "09",
+      "op": "Derive",
+      "text": "This matching is unique on $C$, since any alternative extends using $F$ on the other component."
+    },
+    {
+      "id": "10",
+      "op": "Apply",
+      "text": "Minimality supplies a matched bridge of $C$."
+    },
+    {
+      "id": "11",
+      "op": "Contradict",
+      "text": "That edge is also a bridge in $G$, since a cycle leaving $C$ would have to cross $a$ twice."
+    },
+    {
+      "id": "12",
+      "op": "Case",
+      "text": "We may therefore assume that $G$ has no bridges at all."
+    },
+    {
+      "id": "13",
+      "op": "Derive",
+      "text": "Every vertex meets at least one edge of $\\overline F$, since a sole incident edge would be a matched bridge."
+    },
+    {
+      "id": "14",
+      "op": "Derive",
+      "text": "Some vertex meets two or more edges of $\\overline F$; otherwise $\\overline F$ itself would be another perfect matching."
+    },
+    {
+      "id": "15",
+      "op": "Count",
+      "text": "Summing degrees gives $2|\\overline F|>|V(G)|=2|F|$."
+    },
+    {
+      "id": "16",
+      "op": "Fix",
+      "text": "Consider any $a\\in\\overline F$."
+    },
+    {
+      "id": "17",
+      "op": "Derive",
+      "text": "Deleting $a$ leaves a smaller connected graph with the same unique perfect matching."
+    },
+    {
+      "id": "18",
+      "op": "Choose",
+      "text": "By minimality, choose a bridge $b(a)\\in F$ in $G-a$ for each such $a$."
+    },
+    {
+      "id": "19",
+      "op": "Apply",
+      "text": "By pigeonhole, there are distinct $a_1,a_2\\in\\overline F$ with the same image $b$."
+    },
+    {
+      "id": "20",
+      "op": "Derive",
+      "text": "In the connected graph $G-b$, both $a_1$ and $a_2$ are bridges, because deleting either one now disconnects the graph."
+    },
+    {
+      "id": "21",
+      "op": "Count",
+      "text": "Deleting both bridges from $G-b$ produces three components."
+    },
+    {
+      "id": "22",
+      "op": "Derive",
+      "text": "Restoring $b$ leaves exactly two components: it can reduce the count by at most one, and deleting two edges from a bridgeless connected graph gives at most two."
+    },
+    {
+      "id": "23",
+      "op": "Define",
+      "text": "Call these components of $G-\\{a_1,a_2\\}$ the pieces $X,Y$."
+    },
+    {
+      "id": "24",
+      "op": "Reindex",
+      "text": "Write $a_i=x_i y_i$ with $x_i\\in X$ and $y_i\\in Y$, since either edge alone reconnects the pieces."
+    },
+    {
+      "id": "25",
+      "op": "Derive",
+      "text": "Each piece has a unique perfect matching inherited from $F$, as neither crossing edge is matched."
+    },
+    {
+      "id": "26",
+      "op": "Define",
+      "text": "Form $H_X$ from $X$ by adding a distinguished edge $e_X=x_1x_2$ if $x_1\\ne x_2$, omitting a would-be loop."
+    },
+    {
+      "id": "27",
+      "op": "Derive",
+      "text": "No edge of $F$ inside $X$ is a bridge in $H_X$: any detour in $G$ avoiding that edge can replace its excursion through $Y$ by $e_X$, or omit the excursion if its endpoints coincide."
+    },
+    {
+      "id": "28",
+      "op": "Apply",
+      "text": "Since $H_X$ is connected and has fewer edges than $G$, minimality forces another perfect matching $M_X$ in $H_X$."
+    },
+    {
+      "id": "29",
+      "op": "Derive",
+      "text": "Uniqueness inside $X$ forces $e_X$ to exist and belong to $M_X$."
+    },
+    {
+      "id": "30",
+      "op": "Derive",
+      "text": "Removing $e_X$ gives a matching of $X$ missing precisely the distinct vertices $x_1,x_2$."
+    },
+    {
+      "id": "31",
+      "op": "Apply",
+      "text": "Interchanging the pieces gives a matching of $Y$ missing precisely the distinct vertices $y_1,y_2$."
+    },
+    {
+      "id": "32",
+      "op": "Construct",
+      "text": "Unite these two partial matchings and insert $a_1,a_2$ to cover all four exposed vertices."
+    },
+    {
+      "id": "33",
+      "op": "Contradict",
+      "text": "The resulting perfect matching contains edges in $\\overline F$, contrary to uniqueness. This rules out the counterexample."
+    }
+  ]
+}

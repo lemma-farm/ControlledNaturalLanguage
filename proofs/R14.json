@@ -1,0 +1,237 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of Florian K. Richter’s Theorem 1.1 and the matched-set construction in Proposition 2.2. The prime-window estimate is imported. The overlap bound is reorganized by coordinate.",
+  "imports": [
+    "Richter, Lemma 3.4 on pairs of prime-rich windows, using Proposition 3.1 and Stirling’s formula",
+    "Divergence of the harmonic series",
+    "Unique prime factorization",
+    "Cauchy–Schwarz inequality"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Assume",
+      "text": "Normalize the bounded test function so that $|f|\\le1$, extending it to $0$ if necessary."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "For any $|g|\\le1$ let $A_N(g,j)=N^{-1}\\sum_{n\\le N}g(\\Omega(n)+j)$, where $\\Omega$ counts prime factors with multiplicity."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "For a nonempty finite set $B$ of positive integers put $S_B=\\sum_{b\\in B}1/b$."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "Give $b\\in B$ probability $1/(bS_B)$ and write $E_B$ for expectation in this law."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "Put $V_B=E_{b,c\\in B}(\\gcd(b,c)-1)$ for independent draws."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "For uniform $n\\le N$, the second moment of $E_B[b\\mathbf1_{b\\mid n}]-1$ is $V_B+O_B(1/N)$: the cross term for $b,c$ uses $bc/\\operatorname{lcm}(b,c)=\\gcd(b,c)$."
+    },
+    {
+      "id": "07",
+      "op": "Apply",
+      "text": "By Cauchy–Schwarz, inserting the weight $E_B[b\\mathbf1_{b\\mid n}]$ into $A_N(g,j)$ costs at most $\\sqrt{V_B}+o(1)$ as $N\\to\\infty$ with $B$ fixed."
+    },
+    {
+      "id": "08",
+      "op": "Derive",
+      "text": "If every $b\\in B$ has $\\Omega(b)=r$, the weighted result is $E_B A_{\\lfloor N/b\\rfloor}(g,j+r)+o(1)$, by substituting $n=bm$."
+    },
+    {
+      "id": "09",
+      "op": "Choose",
+      "text": "Fix $0<\\eta<1/2$."
+    },
+    {
+      "id": "10",
+      "op": "Explain",
+      "text": "We need two sets with small $V_B$, one of primes and one of products of $k$ primes, paired at nearly equal sizes for every sufficiently large $k$."
+    },
+    {
+      "id": "11",
+      "op": "Choose",
+      "text": "Take $\\epsilon>0$ small enough for Lemma 3.4 and $8^{2\\epsilon}<1+\\eta$."
+    },
+    {
+      "id": "12",
+      "op": "Choose",
+      "text": "Fix any integer $k\\ge 2/\\epsilon^4$."
+    },
+    {
+      "id": "13",
+      "op": "Define",
+      "text": "Write $\\delta=\\epsilon/k$."
+    },
+    {
+      "id": "14",
+      "op": "Apply",
+      "text": "Lemma 3.4 supplies $0<D<1$ such that in every sufficiently large integer band $[n,n+1)$ there are two starts $x<y$ with $\\epsilon^4<y-x<\\epsilon$, each giving at least $D8^n/n$ primes in $(8^x,8^{x+\\delta}]$ or its counterpart at $y$."
+    },
+    {
+      "id": "15",
+      "op": "Define",
+      "text": "Call any start meeting this count in its band good."
+    },
+    {
+      "id": "16",
+      "op": "Choose",
+      "text": "Take $k$ finite sets of large indices $I_i$ with $H_i=\\sum_{n\\in I_i}1/n\\ge M$, where $M$ can be arbitrarily large, so that distinct indices are more than $2k$ apart and distinct tuples have sums more than $2k$ apart."
+    },
+    {
+      "id": "17",
+      "op": "Explain",
+      "text": "To make these choices, take each set from the multiples of an integer larger than $2k$ plus the sum of all earlier maxima. The harmonic series on those multiples diverges, and the last differing coordinate dominates all earlier differences."
+    },
+    {
+      "id": "18",
+      "op": "Choose",
+      "text": "For every index $n$ in the selected sets fix two good starts from the lemma and retain $\\lfloor D8^n/n\\rfloor$ primes in each of their windows."
+    },
+    {
+      "id": "19",
+      "op": "Choose",
+      "text": "Fix one tuple $(n_1,\\ldots,n_k)$, initially using the lower start in every coordinate."
+    },
+    {
+      "id": "20",
+      "op": "Derive",
+      "text": "Switching starts one by one from lower to upper increases their sum by more than $2$ in steps smaller than $\\epsilon$."
+    },
+    {
+      "id": "21",
+      "op": "Choose",
+      "text": "Select a good start $z$ in a full integer band crossed by these sums."
+    },
+    {
+      "id": "22",
+      "op": "Choose",
+      "text": "Stop at the first sum at least $z$, obtaining starts $z_i$ with $z\\le\\sum_i z_i<z+\\epsilon$."
+    },
+    {
+      "id": "23",
+      "op": "Define",
+      "text": "Form the block of all products of one selected prime per coordinate."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "Its size is the product of those counts, since separated bands and unique factorization identify the coordinates."
+    },
+    {
+      "id": "25",
+      "op": "Bound",
+      "text": "Writing $s=\\sum_i n_i$, the size is at most $D^k8^s/\\prod_i n_i\\le D8^s/s$ for sufficiently large indices."
+    },
+    {
+      "id": "26",
+      "op": "Derive",
+      "text": "As $\\lfloor z\\rfloor\\ge s-1$, the good window at $z$ supplies enough primes after increasing the minimum index so that $\\prod_i n_i\\ge 8s$."
+    },
+    {
+      "id": "27",
+      "op": "Choose",
+      "text": "Match the block bijectively to that many primes in the window at $z$."
+    },
+    {
+      "id": "28",
+      "op": "Derive",
+      "text": "Both sides lie in $(8^z,8^{z+2\\epsilon}]$, giving ratios between $1/(1+\\eta)$ and $1+\\eta$."
+    },
+    {
+      "id": "29",
+      "op": "Derive",
+      "text": "Different tuples give disjoint blocks on both sides by the separation of sums, since $s-\\epsilon<z<s+k$."
+    },
+    {
+      "id": "30",
+      "op": "Define",
+      "text": "Let $P$ and $Q$ be the unions of the prime and product blocks, respectively."
+    },
+    {
+      "id": "31",
+      "op": "Bound",
+      "text": "Each coordinate contributes reciprocal mass at least $D/(128n_i)$, since the count is at least half the unrounded count and each prime is below $8^{n_i+2}$."
+    },
+    {
+      "id": "32",
+      "op": "Derive",
+      "text": "Consequently $S_Q\\ge (D/128)^k\\prod_i H_i$ and matching gives $S_P\\ge S_Q/(1+\\eta)$."
+    },
+    {
+      "id": "33",
+      "op": "Bound",
+      "text": "Only equal primes contribute to $V_P$, so $V_P\\le 1/S_P$."
+    },
+    {
+      "id": "34",
+      "op": "Define",
+      "text": "Let $U_i$ be the pool of retained primes in both windows for every $n\\in I_i$."
+    },
+    {
+      "id": "35",
+      "op": "Bound",
+      "text": "Since there are at most $2D8^n/n$ retained primes from the two windows starting in band $n$, all above $8^n$, $S_{U_i}\\le 2D H_i$."
+    },
+    {
+      "id": "36",
+      "op": "Derive",
+      "text": "Because coordinate prime pools are disjoint, $\\gcd(q,q')-1$ expands as a sum over nonempty coordinate subsets $J$, each contributing $\\prod_{i\\in J}(p_i-1)\\mathbf1_{p_i=p'_i}$ for $q=\\prod p_i$ and $q'=\\prod p'_i$."
+    },
+    {
+      "id": "37",
+      "op": "Bound",
+      "text": "Enlarging the reciprocal-weighted numerator to the full Cartesian product of the pools bounds the contribution for $J$ by $\\prod_{i\\in J} S_{U_i}\\prod_{i\\notin J} S_{U_i}^2$, since $(p-1)/p^2\\le1/p$."
+    },
+    {
+      "id": "38",
+      "op": "Bound",
+      "text": "Dividing by $S_Q^2$ and summing gives $V_Q\\ll_{D,k}1/M$."
+    },
+    {
+      "id": "39",
+      "op": "Choose",
+      "text": "Fix $M$ sufficiently large that $V_P,V_Q\\le\\eta$."
+    },
+    {
+      "id": "40",
+      "op": "Apply",
+      "text": "Use the insertion estimate for $Q$ at shift zero and for $P$ at shift $k-1$. Both inner averages now have shift $k$."
+    },
+    {
+      "id": "41",
+      "op": "Bound",
+      "text": "Matched cutoffs differ relatively by $O(\\eta)+o(1)$ and the normalized reciprocal weights differ in total by $O(\\eta)$, so the two mixtures differ by $O(\\eta)+o(1)$."
+    },
+    {
+      "id": "42",
+      "op": "Derive",
+      "text": "Thus $|A_N(g,0)-A_N(g,k-1)|\\le O(\\sqrt\\eta)+o(1)$ for each sufficiently large fixed $k$."
+    },
+    {
+      "id": "43",
+      "op": "Apply",
+      "text": "Compare the inequalities for $k$ and $k+1$ to bound the difference of the shifts $k-1$ and $k$."
+    },
+    {
+      "id": "44",
+      "op": "Choose",
+      "text": "Take $g(t)=f(t-k+1)$ for $t\\ge k-1$ and $g(t)=0$ below that threshold."
+    },
+    {
+      "id": "45",
+      "op": "Conclude",
+      "text": "The resulting difference of shifts zero and one for $f$ tends to zero by first taking the upper limit in $N$ and then letting $\\eta$ decrease to zero."
+    }
+  ]
+}

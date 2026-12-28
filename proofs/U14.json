@@ -1,0 +1,165 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of the max-flow min-cut argument. See Jeff Erickson, Algorithms, §§10.1–10.3.",
+  "imports": [
+    "Extreme value theorem on compact subsets of finite-dimensional Euclidean space",
+    "Existence of a simple path between reachable vertices"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let $G=(V,E)$ be a finite directed network with distinct terminals $s,t$ and finite capacities $c_e\\ge 0$."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "A feasible flow assigns $0\\le f_e\\le c_e$ to each arc, with equal inflow and outflow at every vertex other than $s,t$."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Write $b_f(v)$ for the total outgoing flow at $v$ minus its total incoming flow."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "The flow value is $|f|=b_f(s)$."
+    },
+    {
+      "id": "05",
+      "op": "Fix",
+      "text": "Consider any cut $S\\subseteq V$ with $s\\in S$ and $t\\notin S$."
+    },
+    {
+      "id": "06",
+      "op": "Define",
+      "text": "Write $\\delta^+(S)$ and $\\delta^-(S)$ for the arcs leaving and entering $S$, respectively."
+    },
+    {
+      "id": "07",
+      "op": "Define",
+      "text": "The cut capacity is $C(S)=\\sum_{e\\in\\delta^+(S)}c_e$."
+    },
+    {
+      "id": "08",
+      "op": "Derive",
+      "text": "Conservation gives $\\sum_{v\\in S} b_f(v)=|f|$."
+    },
+    {
+      "id": "09",
+      "op": "Derive",
+      "text": "Each internal arc contributes once with each sign, so $|f|=\\sum_{e\\in\\delta^+(S)} f_e-\\sum_{e\\in\\delta^-(S)} f_e$."
+    },
+    {
+      "id": "10",
+      "op": "Rewrite",
+      "text": "Subtracting from the capacity gives $$C(S)-|f|=\\sum_{e\\in\\delta^+(S)}(c_e-f_e)+\\sum_{e\\in\\delta^-(S)}f_e.$$"
+    },
+    {
+      "id": "11",
+      "op": "Conclude",
+      "text": "The capacity bounds make each summand nonnegative, so every cut bounds every flow from above."
+    },
+    {
+      "id": "12",
+      "op": "Derive",
+      "text": "Equality holds exactly when every outgoing arc is saturated and every incoming arc carries zero flow, since a finite sum of nonnegative terms vanishes exactly when each term vanishes."
+    },
+    {
+      "id": "13",
+      "op": "Observe",
+      "text": "The zero flow is feasible."
+    },
+    {
+      "id": "14",
+      "op": "Derive",
+      "text": "The feasible set is compact because conservation cuts out a closed subset of the bounded box $\\prod_e[0,c_e]$."
+    },
+    {
+      "id": "15",
+      "op": "Choose",
+      "text": "Take a feasible flow $f$ of maximum value by continuity of the linear objective."
+    },
+    {
+      "id": "16",
+      "op": "Define",
+      "text": "For each original arc $e=(u,v)$ with $f_e<c_e$, put a forward residual arc $u\\to v$ of capacity $c_e-f_e$ in a new graph."
+    },
+    {
+      "id": "17",
+      "op": "Define",
+      "text": "For every $e=(u,v)$ with $f_e>0$, also put a backward residual arc $v\\to u$ of capacity $f_e$ in that graph."
+    },
+    {
+      "id": "18",
+      "op": "Explain",
+      "text": "The residual arcs retain their original arc labels, so parallel and opposite arcs cause no ambiguity."
+    },
+    {
+      "id": "19",
+      "op": "Assume",
+      "text": "Suppose the residual graph contains a path from $s$ to $t$."
+    },
+    {
+      "id": "20",
+      "op": "Choose",
+      "text": "Take a simple such path $P$."
+    },
+    {
+      "id": "21",
+      "op": "Define",
+      "text": "Let $\\varepsilon$ be the minimum residual capacity on $P$, which is positive."
+    },
+    {
+      "id": "22",
+      "op": "Define",
+      "text": "Change the flow on each arc used by $P$ by $+\\varepsilon$ for a forward traversal and $-\\varepsilon$ for a backward traversal."
+    },
+    {
+      "id": "23",
+      "op": "Derive",
+      "text": "No flow bound is violated by the definition of $\\varepsilon$ and simplicity of $P$."
+    },
+    {
+      "id": "24",
+      "op": "Derive",
+      "text": "Each internal path vertex has one residual arrival and one departure, so its balance stays unchanged."
+    },
+    {
+      "id": "25",
+      "op": "Derive",
+      "text": "The new balance at $s$ is $|f|+\\varepsilon$, contradicting maximality."
+    },
+    {
+      "id": "26",
+      "op": "Define",
+      "text": "Let $S_*$ be the vertices reachable from $s$ in the residual graph, including $s$ itself."
+    },
+    {
+      "id": "27",
+      "op": "Conclude",
+      "text": "Since $t$ is unreachable, $S_*$ defines a cut."
+    },
+    {
+      "id": "28",
+      "op": "Derive",
+      "text": "Every arc leaving $S_*$ is saturated, since a forward residual arc would reach its other endpoint."
+    },
+    {
+      "id": "29",
+      "op": "Derive",
+      "text": "Every arc entering $S_*$ carries zero flow, since a backward residual arc would reach its tail."
+    },
+    {
+      "id": "30",
+      "op": "Apply",
+      "text": "The equality criterion now gives $C(S_*)=|f|$."
+    },
+    {
+      "id": "31",
+      "op": "Conclude",
+      "text": "The universal upper bound therefore makes $S_*$ a minimum cut and yields $\\max_f|f|=\\min_S C(S)$."
+    }
+  ]
+}

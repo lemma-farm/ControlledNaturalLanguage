@@ -1,0 +1,49 @@
+[
+  {
+    "name": "Power set",
+    "meaning": "The power set $\\mathcal P(A)$ is the set of all subsets of $A$, including $\\varnothing$ and $A$.",
+    "phrase": "{P} is the power set of {A}.",
+    "lean": "def inPowerSet {X : Type} (A S : X → Prop) : Prop := ∀ x, S x → A x"
+  },
+  {
+    "name": "Singleton",
+    "meaning": "The singleton $\\{x\\}$ contains precisely the elements equal to $x$.",
+    "phrase": "{S} is the singleton containing {x}.",
+    "lean": "def singletonOf {A : Type} (x y : A) : Prop := y = x"
+  },
+  {
+    "name": "Injection",
+    "meaning": "A function $f:A\\to B$ is injective if $f(x)=f(y)$ implies $x=y$ for all $x,y\\in A$.",
+    "phrase": "{f} is injective.",
+    "lean": "def isInjection {A B : Type} (f : A → B) : Prop := ∀ x y, f x = f y → x = y"
+  },
+  {
+    "name": "Surjection",
+    "meaning": "A function $f:A\\to B$ is surjective if each $b\\in B$ equals $f(a)$ for some $a\\in A$.",
+    "phrase": "{f} maps {A} onto {B}.",
+    "lean": "def isSurjection {A B : Type} (f : A → B) : Prop := ∀ b, ∃ a, f a = b"
+  },
+  {
+    "name": "Bijection",
+    "meaning": "A function $f:A\\to B$ is bijective if every $b\\in B$ has exactly one preimage in $A$.",
+    "phrase": "{f} is a bijection from {A} to {B}.",
+    "lean": "def isBijection {A B : Type} (f : A → B) : Prop := ∀ b, ∃ a, f a = b ∧ ∀ x, f x = b → x = a"
+  },
+  {
+    "name": "Image",
+    "meaning": "The image $f(S)$ consists of all $b$ for which $f(x)=b$ for some $x\\in S$.",
+    "phrase": "{b} belongs to the image of {S} under {f}.",
+    "lean": "def inImage {A B : Type} (f : A → B) (S : A → Prop) (b : B) : Prop := ∃ x, S x ∧ f x = b"
+  },
+  {
+    "name": "Diagonal subset",
+    "meaning": "Given $f:A\\to\\mathcal P(A)$, its diagonal subset is $D=\\{x\\in A:x\\notin f(x)\\}$.",
+    "phrase": "{D} is the diagonal subset for {f}.",
+    "lean": "def diagonalSubset {A : Type} (f : A → A → Prop) (x : A) : Prop := ¬ f x x"
+  },
+  {
+    "name": "Strict cardinal inequality",
+    "meaning": "The relation $|A|<|B|$ means that an injection $A\\to B$ exists and no bijection $A\\to B$ exists.",
+    "phrase": "{A} has strictly smaller cardinality than {B}."
+  }
+]

@@ -1,0 +1,198 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction in new wording. Reference: Rick Durrett, Probability: Theory and Examples, fifth edition, §8.2, pp. 396–401. The embedding and its moment estimate are used as inputs.",
+  "imports": [
+    "Conditional Skorokhod embedding for martingales (Theorem 8.2.1, with auxiliary randomness)",
+    "Brownian exit-time moment bound (Exercise 7.5.4)",
+    "Orthogonality of martingale differences and the L² maximal inequality",
+    "Uniform continuity of Brownian paths on compact intervals",
+    "Slutsky’s theorem in the continuous-path space"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Take a square-integrable martingale difference array $X_{n,k}$ adapted to $\\mathcal F_{n,k}$ for $1\\le k\\le n$."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "Abbreviate conditional expectation given $\\mathcal F_{n,k-1}$ by $E_{k-1}$ within row $n$."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "Put $V_{n,j}=\\sum_{k\\le j}E_{k-1}X_{n,k}^2$."
+    },
+    {
+      "id": "04",
+      "op": "Assume",
+      "text": "Suppose $V_{n,\\lfloor nt\\rfloor}\\to t$ in probability for every $0\\le t\\le1$."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "Set $L_n(a)=\\sum_{k\\le n}E_{k-1}(X_{n,k}^2\\mathbf1_{\\{|X_{n,k}|>a\\}})$."
+    },
+    {
+      "id": "06",
+      "op": "Assume",
+      "text": "Assume $L_n(a)\\to0$ in probability for each $a>0$."
+    },
+    {
+      "id": "07",
+      "op": "Define",
+      "text": "Let $S_n$ interpolate the partial sums linearly at times $k/n$, starting from zero."
+    },
+    {
+      "id": "08",
+      "op": "Case",
+      "text": "First suppose $|X_{n,k}|\\le b_n$ for deterministic $b_n\\downarrow0$."
+    },
+    {
+      "id": "09",
+      "op": "Stop",
+      "text": "Replace each increment by $X_{n,k}\\mathbf1_{\\{V_{n,k-1}\\le2\\}}$, a predictable truncation."
+    },
+    {
+      "id": "10",
+      "op": "Derive",
+      "text": "The stopped row differs with probability at most $\\Pr(V_{n,n}>2)\\to0$."
+    },
+    {
+      "id": "11",
+      "op": "Bound",
+      "text": "Its final conditional variance is at most $2+b_n^2$ because the last retained increment contributes at most $b_n^2$."
+    },
+    {
+      "id": "12",
+      "op": "Apply",
+      "text": "Use the conditional embedding to realize the stopped sums as $B_n(T_{n,j})$ for increasing random times starting at zero."
+    },
+    {
+      "id": "13",
+      "op": "Define",
+      "text": "Write $d_k=T_{n,k}-T_{n,k-1}$, with $E^*_{k-1}$ conditioning on the embedded past, including the relevant filtration data."
+    },
+    {
+      "id": "14",
+      "op": "Derive",
+      "text": "The embedding gives $E^*_{k-1}d_k=E_{k-1}X_{n,k}^2$ in the coupled stopped row."
+    },
+    {
+      "id": "15",
+      "op": "Bound",
+      "text": "The exit-time bound gives $E^*_{k-1}d_k^2\\le C E_{k-1}X_{n,k}^4\\le C b_n^2 E_{k-1}X_{n,k}^2$."
+    },
+    {
+      "id": "16",
+      "op": "Derive",
+      "text": "By orthogonality the terminal second moment of $T_{n,j}-V_{n,j}$ is at most $Cb_n^2(2+b_n^2)$."
+    },
+    {
+      "id": "17",
+      "op": "Apply",
+      "text": "The maximal inequality now gives $\\max_{j\\le n}|T_{n,j}-V_{n,j}|\\to0$ in probability."
+    },
+    {
+      "id": "18",
+      "op": "Derive",
+      "text": "Monotonicity sandwiches $V_{n,\\lfloor nt\\rfloor}$ between its values on any fixed finite mesh, giving uniform convergence in probability to $t$ as the mesh shrinks."
+    },
+    {
+      "id": "19",
+      "op": "Conclude",
+      "text": "Thus $\\max_j|T_{n,j}-j/n|\\to0$ in probability."
+    },
+    {
+      "id": "20",
+      "op": "Derive",
+      "text": "The Brownian modulus of continuity on $[0,2]$ bounds the interpolation error by the oscillation at that maximum time error plus $1/n$, on the event $T_{n,n}\\le2$."
+    },
+    {
+      "id": "21",
+      "op": "Conclude",
+      "text": "The interpolated process therefore converges in law in $C[0,1]$ to standard Brownian motion in the bounded case."
+    },
+    {
+      "id": "22",
+      "op": "Case",
+      "text": "Return to the unrestricted array."
+    },
+    {
+      "id": "23",
+      "op": "Choose",
+      "text": "By a diagonal choice take $a_n\\downarrow0$ so slowly that $L_n(a_n)/a_n^2\\to0$ in probability; use $a_n=1/r$ once $\\Pr(r^2L_n(1/r)>1/r)<1/r$ persists for all later rows."
+    },
+    {
+      "id": "24",
+      "op": "Define",
+      "text": "Write $R_k=X_{n,k}\\mathbf1_{\\{|X_{n,k}|>a_n\\}}$."
+    },
+    {
+      "id": "25",
+      "op": "Define",
+      "text": "Set $Y_k=X_{n,k}-R_k+E_{k-1}R_k$."
+    },
+    {
+      "id": "26",
+      "op": "Derive",
+      "text": "These are centered conditional on the past and are bounded by $2a_n$, since they are centered versions of the retained small increments."
+    },
+    {
+      "id": "27",
+      "op": "Bound",
+      "text": "The variance lost at each step is $E_{k-1}R_k^2+(E_{k-1}R_k)^2\\le2E_{k-1}R_k^2$."
+    },
+    {
+      "id": "28",
+      "op": "Apply",
+      "text": "The bounded case applies to $Y$ because its variance clock differs uniformly from $V$ by at most $2L_n(a_n)$."
+    },
+    {
+      "id": "29",
+      "op": "Bound",
+      "text": "The accumulated absolute centering error is at most $L_n(a_n)/a_n$, hence tends to zero in probability."
+    },
+    {
+      "id": "30",
+      "op": "Define",
+      "text": "Let $q_k=E_{k-1}\\mathbf1_{\\{R_k\\ne0\\}}$ and $Q_j=\\sum_{k\\le j}q_k$."
+    },
+    {
+      "id": "31",
+      "op": "Bound",
+      "text": "Conditional Markov gives $Q_n\\le L_n(a_n)/a_n^2$."
+    },
+    {
+      "id": "32",
+      "op": "Fix",
+      "text": "Fix $\\delta>0$."
+    },
+    {
+      "id": "33",
+      "op": "Bound",
+      "text": "The chance of a discarded jump is at most $\\Pr(Q_n>\\delta)+\\sum_k E[\\mathbf1_{\\{Q_k\\le\\delta\\}}\\mathbf1_{\\{R_k\\ne0\\}}]$."
+    },
+    {
+      "id": "34",
+      "op": "Derive",
+      "text": "Predictability makes the sum equal to $E\\sum_k\\mathbf1_{\\{Q_k\\le\\delta\\}}q_k\\le\\delta$."
+    },
+    {
+      "id": "35",
+      "op": "Conclude",
+      "text": "Taking the upper limit and then $\\delta\\downarrow0$ shows that discarded jumps occur with vanishing probability."
+    },
+    {
+      "id": "36",
+      "op": "Derive",
+      "text": "Outside that event the uniform distance between the two interpolations is bounded by the accumulated centering error."
+    },
+    {
+      "id": "37",
+      "op": "Conclude",
+      "text": "Slutsky’s theorem transfers the Brownian limit from the interpolated $Y$ sums to $S_n$."
+    }
+  ]
+}

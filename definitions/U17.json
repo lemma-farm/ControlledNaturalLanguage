@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Intermediate field",
+    "meaning": "A field $K$ is intermediate in $E/F$ if $F\\subseteq K\\subseteq E$ with the inherited operations.",
+    "phrase": "{K} is intermediate in {E} over {F}."
+  },
+  {
+    "name": "Extension degree",
+    "meaning": "The degree $[E:K]$ is the dimension of $E$ as a vector space over $K$. An extension is finite when its degree is finite.",
+    "phrase": "{E} has degree {n} over {K}."
+  },
+  {
+    "name": "Normal extension",
+    "meaning": "An algebraic extension $K/F$ is normal if every irreducible polynomial over $F$ with a root in $K$ splits into linear factors over $K$.",
+    "phrase": "{K} is normal over {F}."
+  },
+  {
+    "name": "Separable extension",
+    "meaning": "An algebraic extension is separable if the minimal polynomial of every element has distinct roots in an algebraic closure.",
+    "phrase": "{E} is separable over {K}."
+  },
+  {
+    "name": "Perfect field",
+    "meaning": "A field is perfect if all its algebraic extensions are separable.",
+    "phrase": "{F} is perfect."
+  },
+  {
+    "name": "Field embedding",
+    "meaning": "An $F$-embedding is an injective field homomorphism that fixes every element of $F$.",
+    "phrase": "{σ} embeds {K} into {L} over {F}."
+  },
+  {
+    "name": "Galois group",
+    "meaning": "The group $\\operatorname{Aut}_F(E)$ consists of all field automorphisms of $E$ that fix $F$ pointwise, with composition as the group law.",
+    "phrase": "{G} is the Galois group of {E} over {F}."
+  },
+  {
+    "name": "Pointwise stabilizer",
+    "meaning": "For $K$ intermediate, $H_K$ consists of the members of $G$ satisfying $\\sigma(x)=x$ for every $x\\in K$.",
+    "phrase": "{σ} fixes {K} pointwise.",
+    "lean": "def fixesPointwise {E : Type} (K : E → Prop) (σ : E → E) : Prop := ∀ x, K x → σ x = x"
+  },
+  {
+    "name": "Fixed field",
+    "meaning": "For $H\\le G$, the field $E^H$ consists of all $x\\in E$ fixed by each $\\sigma\\in H$.",
+    "phrase": "{x} belongs to the fixed field of {H}.",
+    "lean": "def fixedByAll {E : Type} (H : (E → E) → Prop) (x : E) : Prop := ∀ σ, H σ → σ x = x"
+  },
+  {
+    "name": "Linear independence",
+    "meaning": "The elements $x_1,\\ldots,x_n$ are linearly independent over $L$ when a relation $\\sum_j a_jx_j=0$ with $a_j\\in L$ forces every $a_j=0$.",
+    "phrase": "{xs} are linearly independent over {L}."
+  },
+  {
+    "name": "Support",
+    "meaning": "The support of $a=(a_j)_j$ is the set of indices $j$ for which $a_j\\ne0$.",
+    "phrase": "{j} belongs to the support of {a}.",
+    "lean": "def inSupport {I E : Type} [Zero E] (a : I → E) (j : I) : Prop := a j ≠ 0"
+  },
+  {
+    "name": "Order-reversing correspondence",
+    "meaning": "A bijection between ordered collections reverses order in both directions if $K\\subseteq M$ holds exactly when $H_M\\subseteq H_K$.",
+    "phrase": "{map} reverses inclusion between {fields} and {subgroups}."
+  },
+  {
+    "name": "Subgroup index",
+    "meaning": "The index $[G:H]$ counts the left cosets of $H$ in $G$. For finite $G$ it equals $|G|/|H|$.",
+    "phrase": "{H} has index {n} in {G}."
+  },
+  {
+    "name": "Normal subgroup",
+    "meaning": "A subgroup $H$ is normal in $G$ if $\\sigma H\\sigma^{-1}=H$ for all $\\sigma\\in G$.",
+    "phrase": "{H} is a normal subgroup of {G}."
+  },
+  {
+    "name": "Restriction",
+    "meaning": "The restriction $\\sigma|_K$ sends each $x\\in K$ to $\\sigma(x)$. It is an automorphism of $K$ when $\\sigma$ is an automorphism of $E$ with $\\sigma(K)=K$.",
+    "phrase": "{τ} is the restriction of {σ} to {K}."
+  },
+  {
+    "name": "Kernel",
+    "meaning": "The kernel of a group homomorphism $\\rho$ consists of elements mapped to the identity of the target group.",
+    "phrase": "{H} is the kernel of {ρ}."
+  },
+  {
+    "name": "Quotient group",
+    "meaning": "For a normal subgroup $H$, the quotient $G/H$ is the group of cosets under $(gH)(kH)=(gk)H$.",
+    "phrase": "{Q} is the quotient of {G} by {H}."
+  }
+]

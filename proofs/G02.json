@@ -1,0 +1,95 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent exposition. See Sheldon Axler, Measure, Integration & Real Analysis, 14 December 2026, 2.89, p. 65.",
+  "imports": [
+    "Borel composition of measurable functions",
+    "Elementary properties of the floor function"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Fix",
+      "text": "Let $f:X\\to[-\\infty,\\infty]$ be measurable."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "Write $s(x)=1$ if $f(x)\\ge0$ and $s(x)=-1$ otherwise."
+    },
+    {
+      "id": "03",
+      "op": "Define",
+      "text": "For each positive integer $k$, truncate the magnitude by $u_k(x)=\\min\\{|f(x)|,k\\}$."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "Round toward zero by putting $f_k(x)=s(x)2^{-k}\\lfloor 2^k u_k(x)\\rfloor$."
+    },
+    {
+      "id": "05",
+      "op": "Derive",
+      "text": "The two sign regions are measurable because $f$ is measurable."
+    },
+    {
+      "id": "06",
+      "op": "Derive",
+      "text": "The operations on the magnitude are Borel measurable, so each $f_k$ is measurable."
+    },
+    {
+      "id": "07",
+      "op": "Derive",
+      "text": "Every value of $f_k$ lies in the finite set $\\{j2^{-k}:j\\in\\mathbb Z,\\ |j|\\le k2^k\\}$, proving simplicity."
+    },
+    {
+      "id": "08",
+      "op": "Derive",
+      "text": "By rounding down the magnitude, $|f_k(x)|\\le u_k(x)\\le |f(x)|$."
+    },
+    {
+      "id": "09",
+      "op": "Explain",
+      "text": "The quantity $|f_k(x)|$ is the largest multiple of $2^{-k}$ in $[0,u_k(x)]$."
+    },
+    {
+      "id": "10",
+      "op": "Derive",
+      "text": "That multiple remains admissible at stage $k+1$ because the mesh halves and the cutoff increases."
+    },
+    {
+      "id": "11",
+      "op": "Conclude",
+      "text": "Thus $|f_k(x)|\\le |f_{k+1}(x)|$ everywhere."
+    },
+    {
+      "id": "12",
+      "op": "Derive",
+      "text": "Whenever $|f(x)|\\le k$, the floor inequality gives $|f_k(x)-f(x)|<2^{-k}$."
+    },
+    {
+      "id": "13",
+      "op": "Conclude",
+      "text": "At every point where $f(x)$ is finite, this estimate holds eventually and proves convergence."
+    },
+    {
+      "id": "14",
+      "op": "Derive",
+      "text": "Where $f(x)=\\pm\\infty$, the formula gives $f_k(x)=\\pm k$ with the matching sign."
+    },
+    {
+      "id": "15",
+      "op": "Conclude",
+      "text": "Hence $f_k\\to f$ pointwise in the extended reals."
+    },
+    {
+      "id": "16",
+      "op": "Assume",
+      "text": "Finally suppose $|f(x)|\\le M$ for every $x$."
+    },
+    {
+      "id": "17",
+      "op": "Conclude",
+      "text": "For every integer $k\\ge M$, the bound $|f_k(x)-f(x)|<2^{-k}$ holds throughout $X$, proving uniform convergence."
+    }
+  ]
+}

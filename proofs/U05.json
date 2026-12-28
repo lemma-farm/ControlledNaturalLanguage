@@ -1,0 +1,120 @@
+{
+  "kind": "reconstruction",
+  "credit": "Independent reconstruction of the Cantor–Bernstein–Schröder theorem. Compare Richard Hammack, Book of Proof, 3rd ed., Theorem 14.10.",
+  "imports": [
+    "An injection is invertible onto its image",
+    "Recursion on the natural numbers"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "op": "Assume",
+      "text": "Suppose $f:A\\to B$ and $g:B\\to A$ are injective."
+    },
+    {
+      "id": "02",
+      "op": "Define",
+      "text": "Write $j:g(B)\\to B$ for the inverse of $g$ with codomain restricted to $g(B)$."
+    },
+    {
+      "id": "03",
+      "op": "Explain",
+      "text": "A point outside $g(B)$ cannot be sent back by $j$, so we must use $f$ there."
+    },
+    {
+      "id": "04",
+      "op": "Define",
+      "text": "Start with $A_0=A\\setminus g(B)$."
+    },
+    {
+      "id": "05",
+      "op": "Define",
+      "text": "Set $A_{n+1}=g(f(A_n))$ for each $n\\ge0$."
+    },
+    {
+      "id": "06",
+      "op": "Define",
+      "text": "Put $C=\\bigcup_{n\\ge0}A_n$."
+    },
+    {
+      "id": "07",
+      "op": "Derive",
+      "text": "Since $A_0\\subseteq C$, every point of $A\\setminus C$ belongs to the domain of $j$."
+    },
+    {
+      "id": "08",
+      "op": "Define",
+      "text": "Define $h:A\\to B$ by $$h(x)=\\begin{cases}f(x)&x\\in C,\\\\ j(x)&x\\notin C.\\end{cases}$$"
+    },
+    {
+      "id": "09",
+      "op": "Derive",
+      "text": "Both restrictions of $h$ are injective because $f$ and $j$ are injective."
+    },
+    {
+      "id": "10",
+      "op": "Assume",
+      "text": "For a collision across the two pieces, suppose $x\\in C$, $y\\notin C$ and $f(x)=j(y)$."
+    },
+    {
+      "id": "11",
+      "op": "Choose",
+      "text": "Choose $n$ such that $x\\in A_n$."
+    },
+    {
+      "id": "12",
+      "op": "Derive",
+      "text": "Applying $g$ gives $y=g(f(x))\\in A_{n+1}\\subseteq C$, a contradiction."
+    },
+    {
+      "id": "13",
+      "op": "Conclude",
+      "text": "Thus $h$ is injective on all of $A$."
+    },
+    {
+      "id": "14",
+      "op": "Fix",
+      "text": "To check surjectivity, take $b\\in B$."
+    },
+    {
+      "id": "15",
+      "op": "Case",
+      "text": "If $g(b)\\notin C$, then $h(g(b))=j(g(b))=b$."
+    },
+    {
+      "id": "16",
+      "op": "Case",
+      "text": "Now suppose $g(b)\\in C$."
+    },
+    {
+      "id": "17",
+      "op": "Derive",
+      "text": "Since $g(b)\\in g(B)$, it cannot belong to $A_0$."
+    },
+    {
+      "id": "18",
+      "op": "Choose",
+      "text": "Consequently $g(b)\\in A_{n+1}$ for some $n\\ge0$."
+    },
+    {
+      "id": "19",
+      "op": "Choose",
+      "text": "By the recursion there is an $x\\in A_n$ with $g(f(x))=g(b)$."
+    },
+    {
+      "id": "20",
+      "op": "Derive",
+      "text": "Injectivity of $g$ gives $f(x)=b$."
+    },
+    {
+      "id": "21",
+      "op": "Derive",
+      "text": "As $x\\in C$, we have $h(x)=b$."
+    },
+    {
+      "id": "22",
+      "op": "Conclude",
+      "text": "Both cases supply a preimage, so $h$ is a bijection."
+    }
+  ]
+}
