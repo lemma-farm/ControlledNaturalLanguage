@@ -1,0 +1,40 @@
+{
+  "stages": {
+    "development": {
+      "documents": 17,
+      "bothCompiled": 17,
+      "readings": 34,
+      "compiled": 34,
+      "goals": 2725,
+      "closed": 0
+    },
+    "validation": {
+      "documents": 17,
+      "bothCompiled": 17,
+      "readings": 34,
+      "compiled": 34,
+      "goals": 3195,
+      "closed": 0
+    },
+    "test-repaired": {
+      "documents": 16,
+      "bothCompiled": 16,
+      "readings": 32,
+      "compiled": 32,
+      "goals": 2955,
+      "closed": 0
+    }
+  },
+  "documents": 50,
+  "readings": 100,
+  "open": 8875,
+  "closed": 0,
+  "disclosedCaveats": 51,
+  "documentsWithCaveats": 22,
+  "publicPairs": 11,
+  "rows": 10004,
+  "titles": 6,
+  "direct": 9470,
+  "continuations": 528,
+  "scopeEnds": 684
+}

@@ -25,3 +25,71 @@ The private reader uses `node evaluation/pack.cjs U01` to prepare an offline edi
 ## Mathematical review
 
 The recorded obligations include disputed claims in the source. In R07, over the field of seven elements, the map sending (x,y,z) to (x,y+z) is surjective. Take the first set to be {0} and the remaining two to be {0,1,2,3,4}. Their minimum and maximum sizes sum to 6. The kernel support consists of the last two coordinates. The image has 7 distinct elements, while the proposed lower bound gives 25 − 16 = 9. Run `node evaluation/check-counterexample.cjs` to enumerate the 25 inputs and the kernel. The source assertion is retained as a disputed goal. The expansion identifies the issue when restricting the global size condition to the support.
+
+## Exact source and presentation
+
+[Open the translator](https://lemma-farm.github.io/ControlledNaturalLanguage/evaluation/translate.html) or select **Executable CNL** or **Expanded executable CNL** in the reader. Both panes support the complete document. Select **Human Lean** opposite it. **Save .cnl** writes exactly the visible source with its terminal newline. **Copy** includes all setup lines. **Recompile** parses those characters and compares the output with the recorded Lean bytes. It runs JavaScript in the browser. Actual Lean checking is a separate build.
+
+**Typeset** is a presentation of that same syntax tree. The renderer uses KaTeX for supported mathematical expressions and keeps other terms in their source notation. Hover to inspect an original sentence. **Show source** restores the original text. Download and recompile always use the source. **Editorial English** is the earlier reading and has its own parser and scores. The author text is separate again.
+
+The [rules](translate.html#guide) cover typed binders, propositions, implications, existential witnesses, definitions, conditional branches and nested subproofs. A named assertion can be cited by later mathematical expressions. Imported results that still require proof are stated as obligations. A prose explanation emits one inert literal. A title has no proof command. A true continuation shares its parent's output. A scope ending changes indentation without generating a command. An omitted terminal conclusion is supplied by the grammar. None of these operations looks up the author, example number or an expected answer. The compiler does not reconstruct the original prose from Lean.
+
+## Results and provenance
+
+The original-text track produced zero full pairs on each fold. The validation run generated both U03 programs, one with all operations emitted. The held-out automatic run generated zero of 32 programs. The typed track began with independently authored terms and binders. On the first test, all 32 typed inputs generated Lean and 18 readings in nine pairs passed both checks. The unchanged nine are U08, U02, G15, G03, G06, R11, R03, R10 and R05. Their original evidence is retained by digest. Duplicate reruns are unnecessary for credit.
+
+| Repaired document | First error or rejection | Change to the typed input |
+| --- | --- | --- |
+| U11 | String literal in data outside the input gate | Preserve the text as Unicode scalar values and map them to characters. |
+| U12 | Missing finite enumeration of a set of orbits | Convert using the explicit finiteness proof. |
+| U14 | Undecidable membership test | Compute the predecessor first, then test membership in the original side. |
+| U16 | Natural pair compared with integer pair | Coerce both coordinates. |
+| G11 | Ambiguous ambient measurable space | Specify the ambient instances of the conditional expectations and probabilities. |
+| G13 | Product in a possibly noncommutative group and a range instance | Specify ordering, commutation obligations and the underlying function range. |
+| R14 | Unfinished sufficiency blocks | Write reduction implications and a scoped even-number argument. |
+
+Frozen revisions are recorded in [freeze-validation.json](freeze-validation.json) and [freeze-test.json](freeze-test.json). The original test score is at commit `dc97c32`. The first typed score is at `269fe34`. The [final comparison](results/test-repaired.json) identifies identical first submissions separately. The [complete audit](results/verified.json) counts 100 checked readings with 8,875 residual goals and no closed proofs. There are 51 recorded modeling caveats across 22 documents. Formal adequacy still requires mathematical review. A checked program can faithfully record a false claim.
+
+## Repeat the checks
+
+These are the sequence commands used at the time of measurement. The freeze and first-score commands refuse to overwrite the archived outputs. Use the recorded revisions and a fresh authorized checkout to reproduce the historical stages. Source and annotation inputs for protected works are private.
+
+~~~sh
+node evaluation/freeze.cjs
+node evaluation/original.cjs development
+node evaluation/audit.cjs development
+node evaluation/freeze-stage.cjs validation
+node evaluation/original.cjs validation
+node evaluation/audit.cjs validation
+node evaluation/freeze-stage.cjs test
+node evaluation/original.cjs test
+node evaluation/blind.cjs U02 G03
+# Likewise once for each remaining sealed submission.
+node evaluation/collect.cjs test-first
+~~~
+
+For an authorized local copy, regenerate the final programs and run the offline consistency checks from the repository root. Consult [the local reader guide](../scripts/private-reader.md) to start the loopback server first. Browser checks require Playwright and its Chromium binary. The local verification script reads the saved remote logs. It does not invoke Lean.
+
+~~~sh
+node evaluation/test.cjs
+node evaluation/bundle.cjs --check
+node evaluation/check-counterexample.cjs
+for stage in development validation test-repaired; do
+  group=${stage%-repaired}
+  ids=$(node -p "require('./evaluation/split.json').$group.join(' ')")
+  node evaluation/build.cjs --stage="$stage" $ids
+  node evaluation/pack.cjs --stage="$stage" $ids
+  node evaluation/check-displayed.cjs --stage="$stage" --json
+  node evaluation/check-displayed.cjs --stage="$stage" --url=http://127.0.0.1:4187/ --local --json
+done
+node evaluation/finalize.cjs
+node evaluation/verify.cjs
+~~~
+
+The [ordinary](lean/README.md) and [cached](lean/fast/README.md) build instructions describe the pinned remote environment. The actual corpus command below runs in the authorized HumanProof package. Set `D` to a new run directory containing the generated files in one subdirectory per example and `runner` to the freshly built directory containing the cached GapCheck module and runner. A batch size of one checks each file in its own Lean process. The development, validation and repair runs also used groups of two with fresh command state. First typed tests used one. Infrastructure failures were retried on identical program bytes.
+
+~~~sh
+lake env python3 "$runner/run.py" --timeout 1500 --batch-size 1 --output "$D/reports" "$D"/*/*.lean
+~~~
+
+Every credited record gives the run and directory under the private checks folder. The report retains the original target, local context, origin, source range and ordered display for every goal. The companion adds one import and replaces the theorem header with the recording command. It makes no declaration from an open proof. The public editions include a compact goal list and the exact companion source. The raw private logs stay with the authorized sources.

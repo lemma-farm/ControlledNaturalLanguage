@@ -10,6 +10,7 @@
 <p>The split assigns whole proofs to development, validation and test. Both the base and expanded reading must pass. Earlier work examined all 50 sources and included dedicated Bolzano and Picard experiments. Only changes made after the split are prospective.</p>
 <p><a href="split.json">Fixed assignments</a> · <a href="freeze.cjs">Reproduce the shuffle</a> · <a href="https://github.com/lemma-farm/ControlledNaturalLanguage/blob/main/evaluation/protocol.md">Scoring protocol</a></p>
 <section><h2>Results by fold</h2>
+<p><strong>50 of 50 typed pairs compile with registered gaps.</strong> All 100 source files regenerated the exact checked Lean in both browser pane orders. There are 8,875 open obligations and no completed proofs. Review the 51 model caveats across 22 documents in the reader. <a href="results/verified.json">Combined evidence</a> · <a href="https://github.com/lemma-farm/ControlledNaturalLanguage/blob/main/evaluation/README.md">Commands and repairs</a></p>
 <p>Automatic generation uses existing controlled English. A second track adds manually authored terms and binders in a standalone controlled file. A successful build on that track measures the compiler and those annotations together.</p>
 <div id="results"></div>
 <p><small>An open draft may report only unsolved goals. Each companion build registers the remaining goals, checks their contexts against the draft and creates no theorem from the gaps. A proof counts as closed only if the original declaration also succeeds with no obligations.</small></p></section>

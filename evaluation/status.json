@@ -277,7 +277,7 @@
   {
     "label": "Test",
     "count": 16,
-    "summary": "Before typed annotation, 0 of 32 readings generated code. 0 emitted every operation. 0 of 16 documents met that condition in both readings. On the first typed attempt, 9 of 16 scored pairs passed both checks (18 readings). After test remediation, 14 of 16 pairs have matching native and companion checks. The 28 checked readings have 2,563 open goals in total. 0 proofs closed.",
+    "summary": "Before typed annotation, 0 of 32 readings generated code. 0 emitted every operation. 0 of 16 documents met that condition in both readings. On the first typed attempt, 9 of 16 scored pairs passed both checks (18 readings). After test remediation, 16 of 16 pairs have matching native and companion checks. The 32 checked readings have 2,955 open goals in total. 0 proofs closed.",
     "files": [
       [
         "Original readings",
@@ -292,6 +292,10 @@
         "results/test-repaired-inputs.json"
       ],
       [
+        "Displayed and downloaded input audit",
+        "results/test-repaired-display.json"
+      ],
+      [
         "First typed test",
         "results/test-first.json"
       ],
@@ -300,6 +304,28 @@
         "results/test-repaired.json"
       ]
     ],
+    "forward": {
+      "documents": 16,
+      "readings": 32,
+      "panePairs": 64,
+      "downloads": 64,
+      "recompilations": 128,
+      "syntaxNodes": 5617,
+      "preludeNodes": 948,
+      "bodyNodes": 4669,
+      "emittingNodes": 5329,
+      "nonEmittingNodes": 288,
+      "endNodes": 288,
+      "emittedRanges": 5333,
+      "whenNodes": 4,
+      "hintNodes": 248,
+      "framingLines": 128,
+      "contextLines": 154,
+      "rows": 3254,
+      "titles": 2,
+      "continuations": 154,
+      "directRows": 3098
+    },
     "first": [
       {
         "id": "U08",
@@ -422,7 +448,9 @@
         "public": true
       },
       {
-        "id": "U11"
+        "id": "U11",
+        "base": 71,
+        "expanded": 86
       },
       {
         "id": "U14",
@@ -442,7 +470,9 @@
         "expanded": 40
       },
       {
-        "id": "U12"
+        "id": "U12",
+        "base": 106,
+        "expanded": 129
       },
       {
         "id": "G13",

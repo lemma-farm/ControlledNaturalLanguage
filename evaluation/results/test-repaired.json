@@ -2,10 +2,10 @@
   "stage": "test-repaired",
   "totals": {
     "documents": 16,
-    "bothCompiled": 14,
+    "bothCompiled": 16,
     "readings": 32,
-    "compiled": 28,
-    "goals": 2563,
+    "compiled": 32,
+    "goals": 2955,
     "closed": 0
   },
   "documents": {
@@ -39,7 +39,34 @@
         "unchangedFirstPass": true
       }
     },
-    "U11": {},
+    "U11": {
+      "base": {
+        "sha256": "5bb8ef76971a016ecf7a07442cb9a95c12bcec2b9c07c12c0f73012b364345d7",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 71,
+        "originSpans": 71,
+        "goalDisplaySha256": "e2536be11f415cdd9c19695cb3c34a093113ceba074308f00cf0a479bce046da",
+        "run": "post03",
+        "directory": "0002-base"
+      },
+      "expanded": {
+        "sha256": "cdf927af532abcb41f47661be7edc0bd33f351dc4024c81d41d74383ccbbc3c3",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 86,
+        "originSpans": 86,
+        "goalDisplaySha256": "c90ab07a553bd6b8cf108235b5664138d157bf273d8c3b684e5575f24125c99c",
+        "run": "post03",
+        "directory": "0003-expanded"
+      }
+    },
     "U14": {
       "base": {
         "sha256": "faff833fcc0958b5c358bc54b68a3c08347ec3be76775320316ad0a7c8b9f24e",
@@ -126,7 +153,34 @@
         "unchangedFirstPass": true
       }
     },
-    "U12": {},
+    "U12": {
+      "base": {
+        "sha256": "289ed4479feeb385a5369fa341f091a0886c6f270b8e21882fae77bb57edea33",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 106,
+        "originSpans": 106,
+        "goalDisplaySha256": "c3aaf5ff31b71bd45d4e74210bcab498e689c998a7043199258f6f2404fc0025",
+        "run": "post03",
+        "directory": "0004-base"
+      },
+      "expanded": {
+        "sha256": "569b34ca6c6570efe58b17d600cc39386f548cb47746c2ad7d05406b46da14c3",
+        "native": "open",
+        "compiled": true,
+        "draftExit": 1,
+        "companionExit": 0,
+        "mode": "fresh-command-state",
+        "goals": 129,
+        "originSpans": 129,
+        "goalDisplaySha256": "1367428bb48987262d2cd5ef69d6a42f53002c8f84c7d233565c4be6cbf69867",
+        "run": "post03",
+        "directory": "0005-expanded"
+      }
+    },
     "G13": {
       "base": {
         "sha256": "f438306eae42c9904b4b5ecc5d36fcfbd116dd24bcc3ab86543bd29c60e40330",
