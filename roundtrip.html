@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bolzano’s theorem · English and Lean</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c6157'/%3E%3Ctext x='5' y='25' font-size='26' fill='white'%3E%E2%88%80%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/katex.min.css">
+  <link rel="stylesheet" href="roundtrip.css">
+  <script defer src="vendor/katex.min.js"></script>
+  <script defer src="roundtrip.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html#U03"><i aria-hidden="true">∀</i><span>Controlled Natural Language</span></a>
+    <nav aria-label="Related pages">
+      <a id="reader" href="index.html#U03">← Proof reader</a>
+      <a id="origin" class="spec" target="_blank" rel="noopener">Source ↗</a>
+      <a class="spec" href="controlled-english.html#implementation">Syntax &amp; limits</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="title"><span class="tag">U03</span><h1>Bolzano’s intermediate value theorem</h1></div>
+      <p>Select a clause or a Lean line to follow its links. <span id="score"></span> The Lean draft still has open obligations.</p>
+    </div>
+    <div id="loading" role="status">Loading the clause map and Lean file…</div>
+    <noscript>Enable JavaScript to read the linked clauses and code.</noscript>
+    <div id="app" hidden>
+      <div class="tools">
+        <label><input id="extras" type="checkbox" checked> Editorial insertions <span id="extra-count"></span></label>
+        <span class="spacer"></span>
+        <a id="copy" href="#U03" title="Copy a link to this selection">Copy link</a>
+        <div class="pager" role="group" aria-label="Navigate clauses">
+          <button type="button" id="prev" aria-label="Previous clause" title="Previous clause">←</button>
+          <span id="position"></span>
+          <button type="button" id="next" aria-label="Next clause" title="Next clause">→</button>
+        </div>
+      </div>
+      <div class="workspace">
+        <section class="english" aria-label="Linked English clauses">
+          <div class="head columns"><span>Natural language</span><span>Controlled English</span></div>
+          <div class="scroll" id="rows" tabindex="0" aria-label="Clause list"></div>
+        </section>
+        <section class="lean" aria-label="Generated Lean code">
+          <div class="head codehead">
+            <h2>Lean <span class="draft">Draft</span></h2>
+            <label><input type="checkbox" id="wrap" checked> Wrap</label>
+            <a href="experiments/Bolzano.lean" id="raw">Bolzano.lean ↗</a>
+          </div>
+          <div class="scroll wrap" id="code" tabindex="0" aria-label="Lean file with selectable line numbers"></div>
+        </section>
+      </div>
+      <section id="details" tabindex="0" aria-label="Correspondence details"></section>
+      <div role="status" id="announce" class="sr"></div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1219 @@
+{
+  "format": 1,
+  "fingerprint": "cf2d03f9604e0a92e93533612354afd52a838651ae40f833c4a3d59bb5537959",
+  "projections": [
+    {
+      "section": "name",
+      "parts": [
+        "Bolzano’s intermediate value theorem"
+      ]
+    },
+    {
+      "section": "statement",
+      "parts": [
+        "Let $",
+        {
+          "slot": 17,
+          "role": "name"
+        },
+        "\\colon [",
+        {
+          "slot": 63,
+          "role": "name"
+        },
+        ",",
+        {
+          "slot": 65,
+          "role": "name"
+        },
+        "]\\to",
+        {
+          "slot": 14,
+          "role": "notation",
+          "notation": "\\mathbb R"
+        },
+        "$"
+      ]
+    },
+    {
+      "section": "statement",
+      "parts": [
+        "be a continuous function."
+      ]
+    },
+    {
+      "section": "statement",
+      "parts": [
+        "Suppose $",
+        {
+          "slot": 27,
+          "role": "name"
+        },
+        "\\in",
+        {
+          "slot": 28,
+          "role": "notation",
+          "notation": "\\mathbb R"
+        },
+        "$"
+      ]
+    },
+    {
+      "section": "statement",
+      "parts": [
+        "satisfies either $",
+        {
+          "slot": 30,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 31,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 32,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 33,
+          "role": "name"
+        },
+        "",
+        {
+          "slot": 35,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 36,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 37,
+          "role": "name"
+        },
+        ")$"
+      ]
+    },
+    {
+      "section": "statement",
+      "parts": [
+        "or $",
+        {
+          "slot": 38,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 39,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 40,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 41,
+          "role": "name"
+        },
+        "",
+        {
+          "slot": 43,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 44,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 45,
+          "role": "name"
+        },
+        ")$."
+      ]
+    },
+    {
+      "section": "statement",
+      "parts": [
+        "Then there exists a $",
+        {
+          "slot": 46,
+          "role": "name"
+        },
+        "",
+        {
+          "slot": 49,
+          "role": "notation",
+          "notation": "\\in"
+        },
+        "(",
+        {
+          "slot": 52,
+          "role": "name"
+        },
+        ",",
+        {
+          "slot": 53,
+          "role": "name"
+        },
+        ")$"
+      ]
+    },
+    {
+      "section": "statement",
+      "parts": [
+        "such that $",
+        {
+          "slot": 54,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 55,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 56,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 57,
+          "role": "name"
+        },
+        "$."
+      ]
+    },
+    {
+      "section": "commentary",
+      "parts": [
+        "This theorem says that a continuous function on a closed interval takes all the values between its endpoint values."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "If $",
+        {
+          "slot": 30,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 31,
+          "role": "name"
+        },
+        ") ",
+        {
+          "slot": 32,
+          "role": "operator"
+        },
+        " ",
+        {
+          "slot": 33,
+          "role": "name"
+        },
+        " ",
+        {
+          "slot": 35,
+          "role": "operator"
+        },
+        " ",
+        {
+          "slot": 36,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 37,
+          "role": "name"
+        },
+        ")$,"
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "then define $",
+        {
+          "slot": 78,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 83,
+          "role": "name"
+        },
+        ") ",
+        {
+          "slot": 81,
+          "role": "notation",
+          "notation": "\\coloneqq"
+        },
+        " ",
+        {
+          "slot": 85,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 86,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 87,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 88,
+          "role": "name"
+        },
+        "$."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "Then $",
+        {
+          "slot": 91,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 92,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 93,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 94,
+          "role": "number"
+        },
+        "$"
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "and $",
+        {
+          "slot": 97,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 98,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 99,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 100,
+          "role": "number"
+        },
+        "$,"
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "and we apply Lemma 3.3.7 to $",
+        {
+          "slot": 171,
+          "role": "name"
+        },
+        "$ to find $",
+        {
+          "slot": 160,
+          "role": "name"
+        },
+        "$."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "For this application, $",
+        {
+          "slot": 104,
+          "role": "name"
+        },
+        "$ is continuous on $[",
+        {
+          "slot": 107,
+          "role": "name"
+        },
+        ",",
+        {
+          "slot": 108,
+          "role": "name"
+        },
+        "]$ by hypothesis."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "The constant function $",
+        {
+          "slot": 113,
+          "role": "name"
+        },
+        "",
+        {
+          "slot": 115,
+          "role": "notation",
+          "notation": "\\mapsto"
+        },
+        " ",
+        {
+          "slot": 116,
+          "role": "name"
+        },
+        "$ is also continuous on this interval."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "The difference of the first function and the second is continuous, so $",
+        {
+          "slot": 124,
+          "role": "name"
+        },
+        "$ is continuous on $[",
+        {
+          "slot": 127,
+          "role": "name"
+        },
+        ",",
+        {
+          "slot": 128,
+          "role": "name"
+        },
+        "]$."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "By the inequalities in this case, $",
+        {
+          "slot": 131,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 132,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 133,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 134,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 135,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 136,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 137,
+          "role": "name"
+        },
+        "",
+        {
+          "slot": 142,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 143,
+          "role": "number"
+        },
+        "$ and $",
+        {
+          "slot": 131,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 147,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 148,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 149,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 150,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 151,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 152,
+          "role": "name"
+        },
+        "",
+        {
+          "slot": 157,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 158,
+          "role": "number"
+        },
+        "$."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "Since $",
+        {
+          "slot": 171,
+          "role": "name"
+        },
+        "$ is continuous and has the stated endpoint signs, Lemma 3.3.7 gives $",
+        {
+          "slot": 160,
+          "role": "name"
+        },
+        "",
+        {
+          "slot": 166,
+          "role": "notation",
+          "notation": "\\in"
+        },
+        "(",
+        {
+          "slot": 169,
+          "role": "name"
+        },
+        ",",
+        {
+          "slot": 170,
+          "role": "name"
+        },
+        ")$ such that $",
+        {
+          "slot": 171,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 172,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 173,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 174,
+          "role": "number"
+        },
+        "$."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "If $",
+        {
+          "slot": 177,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 178,
+          "role": "name"
+        },
+        ") ",
+        {
+          "slot": 179,
+          "role": "operator"
+        },
+        " ",
+        {
+          "slot": 180,
+          "role": "number"
+        },
+        "$, then $",
+        {
+          "slot": 181,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 182,
+          "role": "name"
+        },
+        ") ",
+        {
+          "slot": 183,
+          "role": "operator"
+        },
+        " ",
+        {
+          "slot": 184,
+          "role": "name"
+        },
+        "$."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "At this point $",
+        {
+          "slot": 187,
+          "role": "number"
+        },
+        "",
+        {
+          "slot": 188,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 189,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 190,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 193,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 194,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 195,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 196,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 197,
+          "role": "name"
+        },
+        "$, so adding $",
+        {
+          "slot": 197,
+          "role": "name"
+        },
+        "$ yields $",
+        {
+          "slot": 197,
+          "role": "name"
+        },
+        "",
+        {
+          "slot": 201,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 202,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 203,
+          "role": "name"
+        },
+        ")$."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "By symmetry $",
+        {
+          "slot": 206,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 207,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 208,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 209,
+          "role": "name"
+        },
+        "$, and this $",
+        {
+          "slot": 207,
+          "role": "name"
+        },
+        "$ belongs to the required open interval."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "Similarly, if $",
+        {
+          "slot": 38,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 39,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 40,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 41,
+          "role": "name"
+        },
+        "",
+        {
+          "slot": 43,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 44,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 45,
+          "role": "name"
+        },
+        ")$,"
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "then define $",
+        {
+          "slot": 220,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 225,
+          "role": "name"
+        },
+        ") ",
+        {
+          "slot": 223,
+          "role": "notation",
+          "notation": "\\coloneqq"
+        },
+        " ",
+        {
+          "slot": 227,
+          "role": "name"
+        },
+        "",
+        {
+          "slot": 228,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 229,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 230,
+          "role": "name"
+        },
+        ")$."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "Again, $",
+        {
+          "slot": 233,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 234,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 235,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 236,
+          "role": "number"
+        },
+        "$"
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "and $",
+        {
+          "slot": 239,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 240,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 241,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 242,
+          "role": "number"
+        },
+        "$,"
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "and we apply Lemma 3.3.7 to find $",
+        {
+          "slot": 302,
+          "role": "name"
+        },
+        "$."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "Here $",
+        {
+          "slot": 247,
+          "role": "name"
+        },
+        "",
+        {
+          "slot": 249,
+          "role": "notation",
+          "notation": "\\mapsto"
+        },
+        " ",
+        {
+          "slot": 250,
+          "role": "name"
+        },
+        "$ is a continuous constant function on $[",
+        {
+          "slot": 253,
+          "role": "name"
+        },
+        ",",
+        {
+          "slot": 254,
+          "role": "name"
+        },
+        "]$, and $",
+        {
+          "slot": 258,
+          "role": "name"
+        },
+        "$ is continuous there by hypothesis."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "Subtracting $",
+        {
+          "slot": 17,
+          "role": "name"
+        },
+        "$ from the constant function again gives a continuous function $",
+        {
+          "slot": 266,
+          "role": "name"
+        },
+        "$ on $[",
+        {
+          "slot": 269,
+          "role": "name"
+        },
+        ",",
+        {
+          "slot": 270,
+          "role": "name"
+        },
+        "]$."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "With the subtraction reversed, the inequalities in this case give $",
+        {
+          "slot": 273,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 274,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 275,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 276,
+          "role": "name"
+        },
+        "",
+        {
+          "slot": 277,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 278,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 279,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 284,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 285,
+          "role": "number"
+        },
+        "$ and $",
+        {
+          "slot": 273,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 289,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 290,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 291,
+          "role": "name"
+        },
+        "",
+        {
+          "slot": 292,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 293,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 294,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 299,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 300,
+          "role": "number"
+        },
+        "$."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "Continuity and these endpoint signs satisfy the hypotheses of Lemma 3.3.7, so we obtain $",
+        {
+          "slot": 302,
+          "role": "name"
+        },
+        "",
+        {
+          "slot": 308,
+          "role": "notation",
+          "notation": "\\in"
+        },
+        "(",
+        {
+          "slot": 311,
+          "role": "name"
+        },
+        ",",
+        {
+          "slot": 312,
+          "role": "name"
+        },
+        ")$ with $",
+        {
+          "slot": 313,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 314,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 315,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 316,
+          "role": "number"
+        },
+        "$."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "As before, if $",
+        {
+          "slot": 319,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 320,
+          "role": "name"
+        },
+        ") ",
+        {
+          "slot": 321,
+          "role": "operator"
+        },
+        " ",
+        {
+          "slot": 322,
+          "role": "number"
+        },
+        "$, then $",
+        {
+          "slot": 323,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 324,
+          "role": "name"
+        },
+        ") ",
+        {
+          "slot": 325,
+          "role": "operator"
+        },
+        " ",
+        {
+          "slot": 326,
+          "role": "name"
+        },
+        "$."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "For the chosen $",
+        {
+          "slot": 332,
+          "role": "name"
+        },
+        "$, $",
+        {
+          "slot": 329,
+          "role": "number"
+        },
+        "",
+        {
+          "slot": 330,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 331,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 332,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 335,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 336,
+          "role": "name"
+        },
+        "",
+        {
+          "slot": 337,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 338,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 339,
+          "role": "name"
+        },
+        ")$, and adding $",
+        {
+          "slot": 338,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 339,
+          "role": "name"
+        },
+        ")$ to both sides yields $",
+        {
+          "slot": 338,
+          "role": "name"
+        },
+        "(",
+        {
+          "slot": 339,
+          "role": "name"
+        },
+        ")",
+        {
+          "slot": 344,
+          "role": "operator"
+        },
+        "",
+        {
+          "slot": 345,
+          "role": "name"
+        },
+        "$."
+      ]
+    },
+    {
+      "section": "body",
+      "parts": [
+        "In each case this point lies in $(",
+        {
+          "slot": 31,
+          "role": "name"
+        },
+        ",",
+        {
+          "slot": 37,
+          "role": "name"
+        },
+        ")$, and these cases cover both alternatives in the hypothesis."
+      ]
+    }
+  ]
+}

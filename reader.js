@@ -2,12 +2,43 @@
 const $ = id => document.getElementById(id);
 const levels = {U:'Undergraduate', G:'Graduate', R:'Research'};
 const kinds = {source:'Source text', reconstruction:'Independent reconstruction', adaptation:'Adaptation', sketch:'Proof sketch'};
-const modes=Alignment.modes;
+const modes={...Alignment.modes,lean:{title:'Human Lean',field:'lean',expanded:true}};
+let leanReading=null;
+const isLean=i=>views[i]==='lean';
+function permalink(atom){
+  const u=new URL(location.href);
+  u.searchParams.set('left',views[0]);u.searchParams.set('right',views[1]);
+  u.hash=entry.id+(atom?'.'+atom:'');
+  return u.href;
+}
+function rememberView(){
+  history.replaceState(null,'',permalink(proof.steps[selected]?.id));
+}
+function ensureLean(){
+  if(leanReading)return;
+  if(entry.id!=='U03'){
+    leanReading={status:'unavailable',reason:LeanPane.unavailable};return;
+  }
+  const doc=proof,pending=leanReading={status:'loading'};
+  LeanPane.load(doc,offline).then(result=>{
+    if(proof!==doc||leanReading!==pending)return;
+    const source=views.findIndex(v=>v!=='lean');
+    const anchor=source<0?null:anchorAt(source);
+    leanReading=result;
+    for(const i of [0,1])if(isLean(i))pane(i);
+    highlight();
+    for(const i of [0,1])if(isLean(i)){
+      if(anchor)scrollToAnchor(i,anchor);
+      if(selected>=0)reveal(i,selected);
+    }
+  });
+}
 let transcriptions = [],localIndex={},sources={},localRecord=false;
-const privateMode=new URLSearchParams(location.search).has('local')&&['127.0.0.1','localhost','[::1]'].includes(location.hostname);
+const offline=location.protocol==='file:'&&!!globalThis.localRecords;
+const privateMode=offline||new URLSearchParams(location.search).has('local')&&['127.0.0.1','localhost','[::1]'].includes(location.hostname);
 const fallbackMode=new URLSearchParams(location.search).has('fallback');
 
-let hoveredPart=null;
+let hoveredPart=null,sharedHover=[];
 let catalog, vocab, entry, proof, defs, selected=-1, hover=-1, request=0;
 const views = ['text','cnl'];
 const params=new URLSearchParams(location.search);
@@ -16,6 +47,10 @@ for(const [i,name] of ['left','right'].entries()){
 }
 const escapeHTML = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const json = async path => {
+  if(offline){
+    if(!Object.hasOwn(globalThis.localRecords,path))throw Error('Missing local record '+path);
+    return globalThis.localRecords[path];
+  }
   const response = await fetch(path+'?v=8');
   if (!response.ok) throw new Error(path+' · '+response.status);
   return response.json();
@@ -73,31 +108,47 @@ function meta(){
   }
   if(x.id==='U03'||x.id==='U08'){
     const base='https://github.com/lemma-farm/ControlledNaturalLanguage/blob/main/experiments/';
-    const links=x.id==='U03'?[['Sign.lean','Sign · checked'],['Deferred.lean','Generated · 24 open'],['translate.cjs','Translator'],['U03Auto.lean','Pilot · 3 open'],['SignControl.lean','Pilot sign'],['U03Deferred.lean','13 deferred']]:[['CalcU08.lean','Picard calculation · structure only']];
+    const links=x.id==='U03'?[['Bolzano.lean','Bolzano · open goals'],['Sign.lean','Sign · checked'],['Deferred.lean','Generated · 24 open'],['translate.cjs','Translator'],['U03Auto.lean','Pilot · 3 open'],['SignControl.lean','Pilot sign'],['U03Deferred.lean','13 deferred']]:[['CalcU08.lean','Picard calculation · structure only']];
     const el=document.createElement('div');el.className='lean-links';
-    el.innerHTML='<b>Lean</b>'+[...links,['README.md','Reproduce checks']].map(([f,label])=>ext(base+f,label)).join('');
+    el.innerHTML='<b>Human Lean</b>'+(x.id==='U03'?'<a href="roundtrip.html" class="roundtrip">Round trip ↗</a>':'')+[...links,['README.md','Reproduce checks']].map(([f,label])=>ext(base+f,label)).join('');
     $('meta').append(el);
   }
   $('about').onclick=()=>$('info').showModal();
   $('details').innerHTML='<h2>'+x.id+' · '+escapeHTML(x.title)+'</h2><p>'+escapeHTML(x.author+' · '+x.source)+'</p><p>'+escapeHTML(pageLabel(x)+' · '+x.section)+'</p><p>'+ext(x.url,'Original PDF')+(proof.tex?'　'+ext(proof.tex,'Author’s TeX'):'')+'</p><h3>Statement</h3><p>'+typeset(x.statement)+'</p><h3>What to tag</h3><p>'+escapeHTML(x.tag)+'</p><h3>'+kinds[proof.kind]+'</h3><p>'+escapeHTML(proof.credit).replace(/https:\/\/creativecommons.org\/licenses\/[\w./-]+/g,url=>ext(url,'License'))+'</p><h3>Imported results and prerequisites</h3><ul>'+proof.imports.map(t=>'<li>'+typeset(t)+'</li>').join('')+'</ul><p class="fine">Lengths count inclusive printed pages, including supporting results. Controlled English is manually aligned. Expanded views add editorial reasoning in green. The grammar covers a subset of the corpus. Dotted underlines identify draft clauses. Only linked Lean examples have separate test results.</p>';
   document.title=x.id+' · '+x.title+' — Controlled Natural Language';
 }
-const expanded=i=>Boolean(modes[views[i]].expanded);
+const expanded=i=>isLean(i)?entry.id==='U03':Boolean(modes[views[i]].expanded);
 const visibleSteps=()=>Alignment.project(proof,expanded(0)||expanded(1)?'expanded':'text');
-const corresponding=(i,k)=>Alignment.counterpart(proof,k,views[i]);
+const corresponding=(i,k)=>isLean(i)?k:Alignment.counterpart(proof,k,views[i]);
 const units=i=>[...$('paper'+i).querySelectorAll('.unit')];
-const item=(i,k)=>$('paper'+i).querySelector('[data-i="'+corresponding(i,k)+'"]');
+function item(i,k){
+  const paper=$('paper'+i);
+  if(!isLean(i))return paper.querySelector('[data-i="'+corresponding(i,k)+'"]');
+  // A branch guard can occur both in the theorem and at the branch itself.
+  // Prefer a clause's own command to a shared occurrence in the declaration.
+  return paper.querySelector('[data-indices="'+k+'"]')||
+    paper.querySelector('[data-i="'+k+'"]')||paper.querySelector('[data-indices~="'+k+'"]');
+}
 
 function pane(i){
   const mode=modes[views[i]], key=mode.field;
+  if(isLean(i))ensureLean();
   const stats=mode.field==='cnl'?ParsePanel.stats(views[i]):null;
-  const label=stats?stats.drafts?stats.drafts+' drafts / '+stats.total:stats.total+' parsed · '+stats.holes+' with holes':localRecord?'Local author text':kinds[proof.kind];
+  const label=isLean(i)?(leanReading.status==='ready'?LeanPane.label:leanReading.status==='loading'?'Checking alignment…':'No aligned code'):stats?stats.drafts?stats.drafts+' drafts / '+stats.total:stats.total+' parsed · '+stats.holes+' with holes':localRecord?'Local author text':kinds[proof.kind];
   const options=Object.entries(modes).map(([k,m])=>
     '<option value="'+k+'" '+(k===views[i]?'selected':'')+'>'+m.title+(m.field==='cnl'&&ParsePanel.stats(k).drafts?' · draft':'')+'</option>').join('');
   const side=i?'Right':'Left';
-  const note=mode.expanded?'<span class="legend">+'+proof.insertions.length+' insertions</span>':'';
+  const note=mode.expanded&&!isLean(i)?'<span class="legend">+'+proof.insertions.length+' insertions</span>':'';
   $('pane'+i).innerHTML='<div class="panehead"><select aria-label="'+side+' representation" id="view'+i+'">'+options+'</select><small>'+label+note+'</small></div><div class="paper" tabindex="0" id="paper'+i+'" aria-label="'+side+' proof"></div>';
   const paper=$('paper'+i);
+  if(isLean(i)){
+    LeanPane.render(paper,leanReading,entry.id);
+    if(leanReading.status==='ready'){
+      const bar=document.createElement('div');bar.className='lean-key';bar.id='lean-key'+i;
+      bar.textContent=LeanPane.describe(leanReading);paper.before(bar);
+    }
+  }else renderProse();
+  function renderProse(){
   function unit(s){
     const syntax=ParsePanel.result(s,views[i]);
     const kind=(s.after?' addition':'')+(syntax?.status==='unsupported'?' draft':'');
@@ -126,17 +177,28 @@ function pane(i){
   const claim='<div class="theorem"><p>'+title+' '+paragraphs(section('statement'))+'</p>'+(explanation?'<p class="note">'+explanation+'</p>':'')+'</div>';
   const evidence='<div class="proof"><p>'+(proof.proofPrefix===false||proof.flow||proof.statementPosition==='afterProof'?'':'<i>Proof.</i> ')+paragraphs(section('body'))+(proof.flow||proof.statementPosition==='afterProof'?'':'<span class="qed">□</span>')+'</p></div>';
   paper.innerHTML='<article>'+intro('prelude')+(proof.statementPosition==='afterProof'?evidence+claim:claim+evidence)+intro('postlude')+'</article>';
+  }
   $('view'+i).onchange=e=>switchView(i,e.target.value);
   paper.onpointerover=e=>{
     const el=e.target.closest('.unit');
-    const k=el?Number(el.dataset.i):-1;
+    const owners=el?.dataset.indices?.split(' ').map(Number)||[];
+    const k=owners.includes(selected)?selected:el?Number(el.dataset.i):-1;
     const part=e.target.closest('[data-part]')?.dataset.part??null;
-    if(k!==hover||hoveredPart!==part){hover=k;hoveredPart=part;highlight();}
+    if(k!==hover||hoveredPart!==part||sharedHover.join()!==owners.join()){
+      hover=k;hoveredPart=part;sharedHover=owners;highlight();
+      if(k>=0&&views.includes('lean')&&leanReading?.status==='ready')reveal(1-i,k);
+    }
+    if(isLean(i)&&e.target.closest('.lean-scaffold')){
+      $('lean-key'+i).textContent='Generated scaffolding · no aligned clause';
+    }
   };
-  paper.onpointerleave=()=>{hover=-1;highlight()};
+  paper.onpointerleave=()=>{hover=-1;sharedHover=[];highlight()};
   paper.onclick=e=>{
     const el=e.target.closest('.unit');
-    if(el&&!window.getSelection().toString())selectAtom(Number(el.dataset.i));
+    if(!el||window.getSelection().toString())return;
+    const owners=el.dataset.indices?.split(' ').map(Number)||[Number(el.dataset.i)];
+    const j=owners.indexOf(selected);
+    selectAtom(owners[(j+1)%owners.length]);
   };
   paper.onscroll=()=>sync(i);
 }
@@ -146,7 +208,24 @@ const ymax=p=>Math.max(0,p.scrollHeight-p.clientHeight);
 function anchors(i,all=false){
   const p=$('paper'+i),top=p.getBoundingClientRect().top;
   const rows=[{j:-1,y:0}];
-  for(const el of units(i)){
+  // Mapped code can repeat a clause or emit an insertion before its parent.
+  // Traverse document order and use a single monotone knot per shared address.
+  if(views.includes('lean')&&leanReading?.status==='ready'){
+    const elements=new Map();
+    for(const el of units(i)){
+      for(const token of (el.dataset.indices||el.dataset.i).split(' ')){
+        if(!elements.has(+token)||el.dataset.indices===token&&elements.get(+token).dataset.indices!==token)
+          elements.set(+token,el);
+      }
+    }
+    for(const step of proof.steps){
+      const el=elements.get(step.index);
+      if(!el||(!all&&(!leanReading.byId.get(step.id)?.ranges.length||
+          step.after&&!(expanded(0)&&expanded(1)))))continue;
+      const y=el.getBoundingClientRect().top-top+p.scrollTop-p.clientHeight*.18;
+      rows.push({j:step.index,y:Math.min(ymax(p),Math.max(rows.at(-1).y,y))});
+    }
+  }else for(const el of units(i)){
     if(el.dataset.after&&!all&&!(expanded(0)&&expanded(1)))continue;
     const y=el.getBoundingClientRect().top-top+p.scrollTop-p.clientHeight*.18;
     rows.push({j:Number(el.dataset.i),y:Math.min(ymax(p),Math.max(rows.at(-1).y,y))});
@@ -169,23 +248,26 @@ function scrollToAnchor(i,anchor,exact=false){
   if(j>=0&&j<proof.steps.length)j=corresponding(i,j);
   let k=rows.findIndex(r=>r.j===j);
   if(k<0&&proof.steps[j])k=rows.findIndex(r=>r.j===proof.steps[j].anchor);
+  if(k<0&&views.includes('lean'))k=rows.findIndex(r=>r.j>j);
   if(k<0)return;
   p.scrollTop=rows[k].y+t*((rows[k+1]?.y??rows[k].y)-rows[k].y);
   p.ignoreAt=p.scrollTop;
 }
 function sync(i){
+  if(views.includes('lean')&&leanReading?.status!=='ready')return;
   const p=$('paper'+i);
   if(Math.abs(p.scrollTop-p.ignoreAt)<1||!p.clientHeight)return;
   p.ignoreAt=undefined;
   scrollToAnchor(1-i,anchorAt(i));
 }
 function switchView(i,key){
-  const pos=anchorAt(i);
-  views[i]=key;hover=-1;
+  const pos=anchorAt(isLean(i)&&leanReading?.status!=='ready'?1-i:i);
+  views[i]=key;hover=-1;hoveredPart=null;
   if(selected>=0&&!expanded(0)&&!expanded(1)&&proof.steps[selected].after){
     selected=proof.steps[selected].anchor;
     history.replaceState(null,'','#'+entry.id+'.'+proof.steps[selected].id);
   }
+  rememberView();
   pane(i);highlight();scrollToAnchor(i,pos);
   if(selected>=0)reveal(i,selected);
 }
@@ -197,18 +279,37 @@ function highlight(){
     const target=corresponding(i,k);
     const match=proof.steps[target];
     const chosen=corresponding(i,selected);
+    const key=$('lean-key'+i);
+    if(key){
+      const peers=hover>=0?sharedHover:[];
+      key.textContent=LeanPane.describe(leanReading,s)+(peers.length>1?' · Shared with '+
+        peers.filter(n=>n!==k).map(n=>proof.steps[n].id).join(', ')+' · Click to cycle':'');
+      key.title=key.textContent;
+    }
     for(const el of units(i)){
+      if(isLean(i)){
+        const owners=el.dataset.indices.split(' ').map(j=>proof.steps[Number(j)]);
+        const atomic=mark||!!s?.after||!!match?.id.startsWith('T');
+        const direct=owners.some(o=>o.index===target);
+        const same=!!match&&owners.some(o=>(o.sentence||o.id)===(match.sentence||match.id));
+        el.classList.toggle('context',!mark&&atomic&&same&&!direct&&!s?.after);
+        el.classList.toggle('active',atomic?direct:same);
+        el.classList.toggle('chosen',mark&&owners.some(o=>o.index===chosen));
+        el.classList.toggle('related',!!s&&!s.after&&!expanded(1-i)&&owners.some(o=>o.after===s.id));
+        continue;
+      }
       const index=Number(el.dataset.i),unit=proof.steps[index];
       const same=!!match&&el.dataset.sentence===(match.sentence||match.id);
       const atomic=mark||!!s?.after||!!match?.id.startsWith('T');
       el.classList.toggle('context',!mark&&atomic&&same&&index!==target&&!s?.after);
-      const partial=!mark&&hover>=0&&hoveredPart!==null&&index===target;
+      const partial=!mark&&hover>=0&&hoveredPart!==null&&index===target&&!!el.querySelector('[data-part]');
       el.classList.toggle('active',!partial&&(atomic?index===target:same));
       for(const part of el.querySelectorAll('[data-part]')){
         part.classList.toggle('active',partial&&part.dataset.part===hoveredPart);
       }
       el.classList.toggle('chosen',index===chosen&&mark);
       el.classList.toggle('related',!!s&&!s.after&&unit.after===s.id&&!expanded(1-i));
+      el.classList.toggle('co-owner',hover>=0&&sharedHover.length>1&&index!==target&&sharedHover.includes(index));
     }
   }
   const shown=visibleSteps(),pos=shown.indexOf(s);
@@ -223,7 +324,7 @@ function highlight(){
   const links=proof.byParent.get(active.id)||[];
   const context=active.after?'Insertion after <a href="#'+entry.id+'.'+active.after+'">'+entry.id+'.'+active.after+'</a>':/^[NTE]/.test(active.id)?'Statement':'Proof · S'+(active.sentence||active.id);
   const expansion=links.length?'<div class="hint"><b>Inspect insertions</b> '+links.map(t=>'<a href="#'+entry.id+'.'+t.id+'">'+t.id+' '+escapeHTML(t.op)+'</a>').join(' · ')+'</div>':active.expansion?'<div class="hint"><b>Optional expansion</b> '+typeset(active.expansion)+'</div>':'';
-  $('inspector').innerHTML='<div class="inspecthead"><b>'+id+'</b><strong>'+escapeHTML(active.op)+'</strong><span>'+context+'</span>'+ParsePanel.status(active,expanded(0)||expanded(1))+(active.page?' <span>PDF '+escapeHTML(active.pdfPage||active.page)+'</span>':'')+'<span class="spacer"></span><a href="#'+id+'">Permalink</a></div><div class="parallel"><div><small>'+(active.after?'Editorial insertion':kinds[proof.kind])+'</small>'+typeset(active.text)+'</div><div><small>'+(ParsePanel.result(active,expanded(0)||expanded(1)?'expandedCnl':'cnl')?.status==='unsupported'?'Draft · unsupported':'Controlled English')+'</small>'+typeset(active.cnl)+'</div></div>'+hint+expansion;
+  $('inspector').innerHTML='<div class="inspecthead"><b>'+id+'</b><strong>'+escapeHTML(active.op)+'</strong><span>'+context+'</span>'+ParsePanel.status(active,expanded(0)||expanded(1))+(active.page?' <span>PDF '+escapeHTML(active.pdfPage||active.page)+'</span>':'')+'<span class="spacer"></span><a href="'+escapeHTML(permalink(active.id))+'">Permalink</a></div><div class="parallel"><div><small>'+(active.after?'Editorial insertion':kinds[proof.kind])+'</small>'+typeset(active.text)+'</div><div><small>'+(ParsePanel.result(active,expanded(0)||expanded(1)?'expandedCnl':'cnl')?.status==='unsupported'?'Draft · unsupported':'Controlled English')+'</small>'+typeset(active.cnl)+'</div></div>'+hint+expansion;
 }
 function showAtoms(on){
   $('atoms').checked=on;
@@ -232,19 +333,24 @@ function showAtoms(on){
     const j=anchorAt(0).j;
     selected=Math.max(0,Math.min(j,proof.steps.length-1));
   }
-  if(!on){selected=-1;hover=-1;history.replaceState(null,'','#'+entry.id);}
+  if(!on){selected=-1;hover=-1;rememberView();}
   highlight();
 }
 function reveal(i,k){
   const el=item(i,k);if(!el)return;
   const p=$('paper'+i),box=p.getBoundingClientRect(),r=el.getBoundingClientRect();
-  if(r.top<box.top||r.bottom>box.bottom)scrollToAnchor(i,{j:k,t:0},true);
+  if(r.top<box.top||r.bottom>box.bottom){
+    if(isLean(i)){
+      p.scrollTop+=r.top-box.top-p.clientHeight*.18;
+      p.ignoreAt=p.scrollTop;
+    }else scrollToAnchor(i,{j:k,t:0},true);
+  }
 }
 function selectAtom(k,move=true){
   if(!proof.steps[k])return;
-  hover=-1;selected=k;
+  hover=-1;sharedHover=[];selected=k;
   showAtoms(true);
-  history.replaceState(null,'','#'+entry.id+'.'+proof.steps[k].id);
+  rememberView();
   if(move){reveal(0,k);reveal(1,k);}
 }
 function advance(direction){
@@ -282,7 +388,7 @@ async function route(){
     const directory=privateFile?'.local/proofs/':fallbackMode&&x.archivedFallback?'fallbacks/':'proofs/';
     const data=await Promise.all([json(directory+x.id+'.json'),json('definitions/'+x.id+'.json')]);
     if(current!==request)return;
-    entry=x;localRecord=privateFile;proof=Alignment.prepare(data[0]);defs=data[1];hover=selected=-1;
+    entry=x;localRecord=privateFile;leanReading=null;proof=Alignment.prepare(data[0]);defs=data[1];hover=selected=-1;
     ParsePanel.load(proof,defs,vocab);
     meta();list();dictionary();
     $('panes').innerHTML='<section id="pane0" class="pane"></section><section id="pane1" class="pane"></section>';
@@ -293,7 +399,9 @@ async function route(){
   if(k>=0){
     toggle(false);
     if(proof.steps[k].after&&!expanded(0)&&!expanded(1)){
-      views[0]='expanded';views[1]='expandedCnl';pane(0);pane(1);
+      if(!isLean(0))views[0]='expanded';
+      if(!isLean(1))views[1]='expandedCnl';
+      pane(0);pane(1);
     }
     selectAtom(k);document.fonts.ready.then(()=>{if(current===request){reveal(0,k);reveal(1,k)}});}
   else{selected=hover=-1;showAtoms($('atoms').checked);}
@@ -312,6 +420,11 @@ async function start(){
   $('results').onclick=e=>{if(e.target.closest('a')&&innerWidth<=1000)document.body.classList.remove('compact')};
   $('document').onclick=()=>toggle(false);$('definitions').onclick=()=>toggle(true);
   $('atoms').onchange=e=>showAtoms(e.target.checked);
+  window.addEventListener('resize',()=>{
+    if(proof&&views.includes('lean')&&selected>=0&&!$('workspace').hidden){
+      reveal(0,selected);reveal(1,selected);
+    }
+  });
   $('prev').onclick=()=>advance(-1);$('next').onclick=()=>advance(1);
   document.onkeydown=e=>{
     if($('parser-dialog').open||$('info').open||$('workspace').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.altKey||e.ctrlKey)return;

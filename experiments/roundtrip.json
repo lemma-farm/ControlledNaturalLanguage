@@ -1,0 +1,1659 @@
+{
+  "version": "0.2.0",
+  "lean": "Bolzano.lean",
+  "code": "import HumanProof\nopen scoped HumanProof\nset_option humanProof.auto false\nset_option maxHeartbeats 1500000\nexample (a : ℝ) (b : ℝ) (f : ℝ → ℝ) (cnl1 : (ContinuousOn f (Set.Icc a b))) (y : ℝ) (cnl2 : (((f a) < y ∧ y < (f b)) ∨ ((f a) > y ∧ y > (f b)))) : (∃ c : ℝ, (c ∈ (Set.Ioo a b)) ∧ ((f c) = y)) := by\n  declarative\n    have cnl3 : a ≤ b -- interval convention left open\n    rcases cnl2 with cnl4 | cnl5\n    ·\n      let g : ℝ → ℝ := fun x => ((f x) - y)\n      have cnl6 : ((g a) < 0)\n      have cnl7 : ((g b) > 0)\n      have cnl8 : (ContinuousOn f (Set.Icc a b))\n      have cnl9 : (ContinuousOn (fun x : ℝ => y) (Set.Icc a b))\n      have cnl10 : (ContinuousOn g (Set.Icc a b))\n      have cnl11 : ((g a) = ((f a) - y) ∧ ((f a) - y) < 0)\n      have cnl12 : ((g b) = ((f b) - y) ∧ ((f b) - y) > 0)\n      choose ⟨c, cnl13, cnl14⟩ : (∃ c : ℝ, (c ∈ (Set.Ioo a b)) ∧ ((g c) = 0))\n      have cnl15 : (((g c) = 0) → ((f c) = y))\n      have cnl16 : (0 = (g c) ∧ (g c) = ((f c) - y))\n      have cnl17 : (y = (f c))\n      have cnl18 : ((f c) = y)\n      have cnl19 : (c ∈ (Set.Ioo a b))\n      conclude\n    ·\n      let g : ℝ → ℝ := fun x => (y - (f x))\n      have cnl20 : ((g a) < 0)\n      have cnl21 : ((g b) > 0)\n      have cnl22 : (ContinuousOn (fun x : ℝ => y) (Set.Icc a b))\n      have cnl23 : (ContinuousOn f (Set.Icc a b))\n      have cnl24 : (ContinuousOn g (Set.Icc a b))\n      have cnl25 : ((g a) = (y - (f a)) ∧ (y - (f a)) < 0)\n      have cnl26 : ((g b) = (y - (f b)) ∧ (y - (f b)) > 0)\n      choose ⟨c, cnl27, cnl28⟩ : (∃ c : ℝ, (c ∈ (Set.Ioo a b)) ∧ ((g c) = 0))\n      have cnl29 : (((g c) = 0) → ((f c) = y))\n      have cnl30 : (0 = (g c) ∧ (g c) = (y - (f c)))\n      have cnl31 : ((f c) = y)\n      conclude\n",
+  "rows": [
+    {
+      "id": "N",
+      "section": "name",
+      "text": "Bolzano’s intermediate value theorem",
+      "cnl": "Bolzano’s intermediate value theorem",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 0,
+          "end": 36
+        },
+        "cnl": {
+          "start": 0,
+          "end": 36
+        },
+        "expanded": {
+          "start": 0,
+          "end": 36
+        },
+        "expandedCnl": {
+          "start": 0,
+          "end": 36
+        }
+      },
+      "lines": [],
+      "ranges": [],
+      "actions": [
+        "Theorem name retained as presentation metadata."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "T01",
+      "section": "statement",
+      "sentence": "H1",
+      "text": "Let $f \\colon [a,b] \\to \\mathbb R$",
+      "cnl": "Let $f\\colon [a,b]\\to\\mathbb R$",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 37,
+          "end": 71
+        },
+        "cnl": {
+          "start": 37,
+          "end": 68
+        },
+        "expanded": {
+          "start": 37,
+          "end": 71
+        },
+        "expandedCnl": {
+          "start": 37,
+          "end": 68
+        }
+      },
+      "lines": [
+        5,
+        7
+      ],
+      "ranges": [
+        {
+          "start": 115,
+          "end": 122,
+          "line": 5
+        },
+        {
+          "start": 123,
+          "end": 130,
+          "line": 5
+        },
+        {
+          "start": 131,
+          "end": 142,
+          "line": 5
+        },
+        {
+          "line": 7,
+          "start": 323,
+          "end": 373
+        }
+      ],
+      "actions": [
+        "Total real function with interval endpoints bound as parameters. Domain retained for continuity.",
+        "Extra modeling obligation for the declared interval, not a hypothesis."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "T02",
+      "section": "statement",
+      "sentence": "H1",
+      "text": "be a continuous function.",
+      "cnl": "be a continuous function.",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 72,
+          "end": 97
+        },
+        "cnl": {
+          "start": 69,
+          "end": 94
+        },
+        "expanded": {
+          "start": 72,
+          "end": 97
+        },
+        "expandedCnl": {
+          "start": 69,
+          "end": 94
+        }
+      },
+      "lines": [
+        5
+      ],
+      "ranges": [
+        {
+          "start": 143,
+          "end": 182,
+          "line": 5
+        }
+      ],
+      "actions": [
+        "Explicit theorem hypothesis."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "T03",
+      "section": "statement",
+      "sentence": "H2",
+      "text": "Suppose $y \\in \\mathbb R$",
+      "cnl": "Suppose $y\\in\\mathbb R$",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 98,
+          "end": 123
+        },
+        "cnl": {
+          "start": 95,
+          "end": 118
+        },
+        "expanded": {
+          "start": 98,
+          "end": 123
+        },
+        "expandedCnl": {
+          "start": 95,
+          "end": 118
+        }
+      },
+      "lines": [
+        5
+      ],
+      "ranges": [
+        {
+          "start": 183,
+          "end": 190,
+          "line": 5
+        }
+      ],
+      "actions": [
+        "Real parameter."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "T04",
+      "section": "statement",
+      "sentence": "H2",
+      "text": "is such that $f(a) < y < f(b)$",
+      "cnl": "satisfies either $f(a)<y<f(b)$",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 124,
+          "end": 154
+        },
+        "cnl": {
+          "start": 119,
+          "end": 149
+        },
+        "expanded": {
+          "start": 124,
+          "end": 154
+        },
+        "expandedCnl": {
+          "start": 119,
+          "end": 149
+        }
+      },
+      "lines": [
+        5
+      ],
+      "ranges": [
+        {
+          "start": 200,
+          "end": 223,
+          "line": 5
+        }
+      ],
+      "actions": [
+        "Joined with the following statement fragment."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "T05",
+      "section": "statement",
+      "sentence": "H2",
+      "text": "or $f(a) > y > f(b)$.",
+      "cnl": "or $f(a)>y>f(b)$.",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 155,
+          "end": 176
+        },
+        "cnl": {
+          "start": 150,
+          "end": 167
+        },
+        "expanded": {
+          "start": 155,
+          "end": 176
+        },
+        "expandedCnl": {
+          "start": 150,
+          "end": 167
+        }
+      },
+      "lines": [
+        5
+      ],
+      "ranges": [
+        {
+          "start": 226,
+          "end": 249,
+          "line": 5
+        }
+      ],
+      "actions": [
+        "Continues an earlier fragment in the same statement.",
+        "Explicit theorem hypothesis."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "T06",
+      "section": "statement",
+      "sentence": "H3",
+      "text": "Then there exists a $c \\in (a,b)$",
+      "cnl": "Then there exists a $c\\in(a,b)$",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 177,
+          "end": 210
+        },
+        "cnl": {
+          "start": 168,
+          "end": 199
+        },
+        "expanded": {
+          "start": 177,
+          "end": 210
+        },
+        "expandedCnl": {
+          "start": 168,
+          "end": 199
+        }
+      },
+      "lines": [
+        5
+      ],
+      "ranges": [
+        {
+          "start": 254,
+          "end": 283,
+          "line": 5
+        }
+      ],
+      "actions": [
+        "Joined with the following statement fragment."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "T07",
+      "section": "statement",
+      "sentence": "H3",
+      "text": "such that $f(c) = y$.",
+      "cnl": "such that $f(c)=y$.",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 211,
+          "end": 232
+        },
+        "cnl": {
+          "start": 200,
+          "end": 219
+        },
+        "expanded": {
+          "start": 211,
+          "end": 232
+        },
+        "expandedCnl": {
+          "start": 200,
+          "end": 219
+        }
+      },
+      "lines": [
+        5
+      ],
+      "ranges": [
+        {
+          "start": 286,
+          "end": 297,
+          "line": 5
+        }
+      ],
+      "actions": [
+        "Continues an earlier fragment in the same statement.",
+        "Theorem target."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "E01",
+      "section": "commentary",
+      "text": "The theorem says that a continuous function on a closed interval achieves all the values between the values at the endpoints.",
+      "cnl": "This theorem says that a continuous function on a closed interval takes all the values between its endpoint values.",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 233,
+          "end": 358
+        },
+        "cnl": {
+          "start": 220,
+          "end": 335
+        },
+        "expanded": {
+          "start": 233,
+          "end": 358
+        },
+        "expandedCnl": {
+          "start": 220,
+          "end": 335
+        }
+      },
+      "lines": [],
+      "ranges": [],
+      "actions": [
+        "Expository restatement of the theorem, with no separate assertion."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "01",
+      "section": "body",
+      "sentence": "01",
+      "text": "If $f(a) < y < f(b)$,",
+      "cnl": "If $f(a) < y < f(b)$,",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 359,
+          "end": 380
+        },
+        "cnl": {
+          "start": 336,
+          "end": 357
+        },
+        "expanded": {
+          "start": 359,
+          "end": 380
+        },
+        "expandedCnl": {
+          "start": 336,
+          "end": 357
+        }
+      },
+      "lines": [
+        5,
+        8,
+        9
+      ],
+      "ranges": [
+        {
+          "start": 200,
+          "end": 223,
+          "line": 5
+        },
+        {
+          "line": 8,
+          "start": 378,
+          "end": 406
+        },
+        {
+          "line": 9,
+          "start": 411,
+          "end": 412
+        }
+      ],
+      "actions": [
+        "Case cnl4 uses the matching disjunct and opens a fresh branch."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "02",
+      "section": "body",
+      "sentence": "01",
+      "text": "then define $g(x) \\coloneqq f(x)-y$.",
+      "cnl": "then define $g(x) \\coloneqq f(x)-y$.",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 381,
+          "end": 417
+        },
+        "cnl": {
+          "start": 358,
+          "end": 394
+        },
+        "expanded": {
+          "start": 381,
+          "end": 417
+        },
+        "expandedCnl": {
+          "start": 358,
+          "end": 394
+        }
+      },
+      "lines": [
+        10
+      ],
+      "ranges": [
+        {
+          "line": 10,
+          "start": 419,
+          "end": 456
+        }
+      ],
+      "actions": [
+        "Local function definition."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "03",
+      "section": "body",
+      "sentence": "02",
+      "text": "Then $g(a) < 0$",
+      "cnl": "Then $g(a)<0$",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 418,
+          "end": 433
+        },
+        "cnl": {
+          "start": 395,
+          "end": 408
+        },
+        "expanded": {
+          "start": 418,
+          "end": 433
+        },
+        "expandedCnl": {
+          "start": 395,
+          "end": 408
+        }
+      },
+      "lines": [
+        11
+      ],
+      "ranges": [
+        {
+          "line": 11,
+          "start": 463,
+          "end": 486
+        }
+      ],
+      "actions": [
+        "Open obligation cnl6."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "04",
+      "section": "body",
+      "sentence": "02",
+      "text": "and $g(b) > 0$,",
+      "cnl": "and $g(b)>0$,",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 434,
+          "end": 449
+        },
+        "cnl": {
+          "start": 409,
+          "end": 422
+        },
+        "expanded": {
+          "start": 434,
+          "end": 449
+        },
+        "expandedCnl": {
+          "start": 409,
+          "end": 422
+        }
+      },
+      "lines": [
+        12
+      ],
+      "ranges": [
+        {
+          "line": 12,
+          "start": 493,
+          "end": 516
+        }
+      ],
+      "actions": [
+        "Open obligation cnl7."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "05",
+      "section": "body",
+      "sentence": "02",
+      "text": "and we apply Lemma 3.3.7 to $g$ to find $c$.",
+      "cnl": "and we apply Lemma 3.3.7 to $g$ to find $c$.",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 450,
+          "end": 494
+        },
+        "cnl": {
+          "start": 423,
+          "end": 467
+        },
+        "expanded": {
+          "start": 450,
+          "end": 494
+        },
+        "expandedCnl": {
+          "start": 423,
+          "end": 467
+        }
+      },
+      "lines": [
+        18
+      ],
+      "ranges": [
+        {
+          "line": 18,
+          "start": 804,
+          "end": 875
+        }
+      ],
+      "actions": [
+        "Optional search hint only. No assumption, obligation or lemma application.",
+        "Proposed application argument retained without applying the cited result.",
+        "A later explicit choice supplies the property in this branch. No separate lemma application."
+      ],
+      "holes": [
+        "witnessProperty"
+      ],
+      "hints": [
+        {
+          "kind": "Hint",
+          "role": "advisory",
+          "placement": "citation",
+          "start": 13,
+          "end": 24,
+          "wording": "Lemma 3.3.7",
+          "atom": 13,
+          "payload": {
+            "raw": "Lemma 3.3.7",
+            "origin": {
+              "atom": 13,
+              "start": 13,
+              "end": 24
+            },
+            "scope": [
+              9
+            ],
+            "kind": "DeclarationRef",
+            "resolution": "unresolved",
+            "label": "Lemma 3.3.7"
+          }
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "X01",
+      "section": "body",
+      "after": "05",
+      "text": "To justify this application, recall that $f$ is continuous on $[a,b]$ by hypothesis.",
+      "cnl": "For this application, $f$ is continuous on $[a,b]$ by hypothesis.",
+      "page": 133,
+      "spans": {
+        "expanded": {
+          "start": 495,
+          "end": 579
+        },
+        "expandedCnl": {
+          "start": 468,
+          "end": 533
+        }
+      },
+      "lines": [
+        13
+      ],
+      "ranges": [
+        {
+          "line": 13,
+          "start": 523,
+          "end": 565
+        }
+      ],
+      "actions": [
+        "Optional search hint only. No assumption, obligation or lemma application.",
+        "Open obligation cnl8."
+      ],
+      "holes": [],
+      "hints": [
+        {
+          "kind": "Hint",
+          "role": "advisory",
+          "placement": "suffix",
+          "start": 51,
+          "end": 64,
+          "wording": "by hypothesis",
+          "atom": 14,
+          "payload": {
+            "raw": "by hypothesis",
+            "origin": {
+              "atom": 14,
+              "start": 51,
+              "end": 64
+            },
+            "scope": [
+              9
+            ],
+            "kind": "Unresolved",
+            "resolution": "unresolved"
+          }
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "X02",
+      "section": "body",
+      "after": "05",
+      "text": "The constant function $x\\mapsto y$ is continuous there as well.",
+      "cnl": "The constant function $x\\mapsto y$ is also continuous on this interval.",
+      "page": 133,
+      "spans": {
+        "expanded": {
+          "start": 580,
+          "end": 643
+        },
+        "expandedCnl": {
+          "start": 534,
+          "end": 605
+        }
+      },
+      "lines": [
+        14
+      ],
+      "ranges": [
+        {
+          "line": 14,
+          "start": 572,
+          "end": 629
+        }
+      ],
+      "actions": [
+        "Constant-function classification retained with its lambda, not a second assertion.",
+        "Unique explicit continuity interval in the current branch.",
+        "Open obligation cnl9."
+      ],
+      "holes": [
+        "domain"
+      ],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "X03",
+      "section": "body",
+      "after": "05",
+      "text": "Subtracting the latter from the former preserves continuity, so $g$ is continuous on $[a,b]$.",
+      "cnl": "The difference of the first function and the second is continuous, so $g$ is continuous on $[a,b]$.",
+      "page": 133,
+      "spans": {
+        "expanded": {
+          "start": 644,
+          "end": 737
+        },
+        "expandedCnl": {
+          "start": 606,
+          "end": 705
+        }
+      },
+      "lines": [
+        15
+      ],
+      "ranges": [
+        {
+          "line": 15,
+          "start": 636,
+          "end": 679
+        }
+      ],
+      "actions": [
+        "Stated reason retained as a premise reference, without assuming or proving it.",
+        "Open obligation cnl10."
+      ],
+      "holes": [
+        "minuend",
+        "subtrahend"
+      ],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "X04",
+      "section": "body",
+      "after": "05",
+      "text": "Indeed, $g(a)=f(a)-y<0$ and $g(b)=f(b)-y>0$ follow from the two inequalities of this case.",
+      "cnl": "By the inequalities in this case, $g(a)=f(a)-y<0$ and $g(b)=f(b)-y>0$.",
+      "page": 133,
+      "spans": {
+        "expanded": {
+          "start": 738,
+          "end": 828
+        },
+        "expandedCnl": {
+          "start": 706,
+          "end": 776
+        }
+      },
+      "lines": [
+        16,
+        17
+      ],
+      "ranges": [
+        {
+          "line": 16,
+          "start": 686,
+          "end": 738
+        },
+        {
+          "line": 17,
+          "start": 745,
+          "end": 797
+        }
+      ],
+      "actions": [
+        "Optional search hint only. No assumption, obligation or lemma application.",
+        "Open obligation cnl11.",
+        "Open obligation cnl12."
+      ],
+      "holes": [],
+      "hints": [
+        {
+          "kind": "Hint",
+          "role": "advisory",
+          "placement": "prefix",
+          "start": 0,
+          "end": 32,
+          "wording": "By the inequalities in this case",
+          "atom": 17,
+          "payload": {
+            "raw": "By the inequalities in this case",
+            "origin": {
+              "atom": 17,
+              "start": 0,
+              "end": 32
+            },
+            "scope": [
+              9
+            ],
+            "kind": "Unresolved",
+            "resolution": "unresolved"
+          }
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "X05",
+      "section": "body",
+      "after": "05",
+      "text": "With continuity of $g$ and these two signs established, Lemma 3.3.7 supplies $c\\in(a,b)$ with $g(c)=0$.",
+      "cnl": "Since $g$ is continuous and has the stated endpoint signs, Lemma 3.3.7 gives $c\\in(a,b)$ such that $g(c)=0$.",
+      "page": 133,
+      "spans": {
+        "expanded": {
+          "start": 829,
+          "end": 932
+        },
+        "expandedCnl": {
+          "start": 777,
+          "end": 885
+        }
+      },
+      "lines": [
+        18
+      ],
+      "ranges": [
+        {
+          "line": 18,
+          "start": 804,
+          "end": 875
+        }
+      ],
+      "actions": [
+        "Optional search hint only. No assumption, obligation or lemma application.",
+        "Reason attached to the choice. No premise or applicability is introduced as a fact.",
+        "Reason attached to the choice. No premise or applicability is introduced as a fact.",
+        "Open existence obligation and scoped witness."
+      ],
+      "holes": [
+        "domain",
+        "signs"
+      ],
+      "hints": [
+        {
+          "kind": "Hint",
+          "role": "advisory",
+          "placement": "citation",
+          "start": 59,
+          "end": 70,
+          "wording": "Lemma 3.3.7",
+          "atom": 18,
+          "payload": {
+            "raw": "Lemma 3.3.7",
+            "origin": {
+              "atom": 18,
+              "start": 59,
+              "end": 70
+            },
+            "scope": [
+              9
+            ],
+            "kind": "DeclarationRef",
+            "resolution": "unresolved",
+            "label": "Lemma 3.3.7"
+          }
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "06",
+      "section": "body",
+      "sentence": "03",
+      "text": "If $g(c) = 0$, then $f(c) = y$.",
+      "cnl": "If $g(c) = 0$, then $f(c) = y$.",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 495,
+          "end": 526
+        },
+        "cnl": {
+          "start": 468,
+          "end": 499
+        },
+        "expanded": {
+          "start": 933,
+          "end": 964
+        },
+        "expandedCnl": {
+          "start": 886,
+          "end": 917
+        }
+      },
+      "lines": [
+        19
+      ],
+      "ranges": [
+        {
+          "line": 19,
+          "start": 882,
+          "end": 922
+        }
+      ],
+      "actions": [
+        "Open obligation cnl15."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "X06",
+      "section": "body",
+      "after": "06",
+      "text": "For the point just obtained, $0=g(c)=f(c)-y$, and adding $y$ gives $y=f(c)$.",
+      "cnl": "At this point $0=g(c)=f(c)-y$, so adding $y$ yields $y=f(c)$.",
+      "page": 133,
+      "spans": {
+        "expanded": {
+          "start": 965,
+          "end": 1041
+        },
+        "expandedCnl": {
+          "start": 918,
+          "end": 979
+        }
+      },
+      "lines": [
+        20,
+        21
+      ],
+      "ranges": [
+        {
+          "line": 20,
+          "start": 929,
+          "end": 975
+        },
+        {
+          "line": 21,
+          "start": 982,
+          "end": 1006
+        }
+      ],
+      "actions": [
+        "Context of the transformation, not an additional binder.",
+        "Open obligation cnl16.",
+        "Transformation operation and operand retained. No rewrite tactic is run.",
+        "Open obligation cnl17."
+      ],
+      "holes": [
+        "point"
+      ],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "X07",
+      "section": "body",
+      "after": "06",
+      "text": "Thus $f(c)=y$ by symmetry, and the same $c$ lies in the required open interval.",
+      "cnl": "By symmetry $f(c)=y$, and this $c$ belongs to the required open interval.",
+      "page": 133,
+      "spans": {
+        "expanded": {
+          "start": 1042,
+          "end": 1121
+        },
+        "expandedCnl": {
+          "start": 980,
+          "end": 1053
+        }
+      },
+      "lines": [
+        22,
+        23
+      ],
+      "ranges": [
+        {
+          "line": 22,
+          "start": 1013,
+          "end": 1037
+        },
+        {
+          "line": 23,
+          "start": 1044,
+          "end": 1076
+        }
+      ],
+      "actions": [
+        "Optional search hint only. No assumption, obligation or lemma application.",
+        "Open obligation cnl18.",
+        "The chosen witness and theorem target specify the same open interval.",
+        "Open obligation cnl19."
+      ],
+      "holes": [
+        "domain"
+      ],
+      "hints": [
+        {
+          "kind": "Hint",
+          "role": "advisory",
+          "placement": "prefix",
+          "start": 0,
+          "end": 11,
+          "wording": "By symmetry",
+          "atom": 21,
+          "payload": {
+            "raw": "By symmetry",
+            "origin": {
+              "atom": 21,
+              "start": 0,
+              "end": 11
+            },
+            "scope": [
+              9
+            ],
+            "kind": "Unresolved",
+            "resolution": "unresolved"
+          }
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "07",
+      "section": "body",
+      "sentence": "04",
+      "text": "Similarly, if $f(a) > y > f(b)$,",
+      "cnl": "Similarly, if $f(a)>y>f(b)$,",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 528,
+          "end": 560
+        },
+        "cnl": {
+          "start": 501,
+          "end": 529
+        },
+        "expanded": {
+          "start": 1123,
+          "end": 1155
+        },
+        "expandedCnl": {
+          "start": 1055,
+          "end": 1083
+        }
+      },
+      "lines": [
+        5,
+        8,
+        25
+      ],
+      "ranges": [
+        {
+          "start": 226,
+          "end": 249,
+          "line": 5
+        },
+        {
+          "line": 8,
+          "start": 378,
+          "end": 406
+        },
+        {
+          "line": 25,
+          "start": 1096,
+          "end": 1097
+        }
+      ],
+      "actions": [
+        "Case cnl5 uses the matching disjunct and opens a fresh branch."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "08",
+      "section": "body",
+      "sentence": "04",
+      "text": "then define $g(x) \\coloneqq y-f(x)$.",
+      "cnl": "then define $g(x) \\coloneqq y-f(x)$.",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 561,
+          "end": 597
+        },
+        "cnl": {
+          "start": 530,
+          "end": 566
+        },
+        "expanded": {
+          "start": 1156,
+          "end": 1192
+        },
+        "expandedCnl": {
+          "start": 1084,
+          "end": 1120
+        }
+      },
+      "lines": [
+        26
+      ],
+      "ranges": [
+        {
+          "line": 26,
+          "start": 1104,
+          "end": 1141
+        }
+      ],
+      "actions": [
+        "Local function definition."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "09",
+      "section": "body",
+      "sentence": "05",
+      "text": "Again, $g(a) < 0$",
+      "cnl": "Again, $g(a)<0$",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 598,
+          "end": 615
+        },
+        "cnl": {
+          "start": 567,
+          "end": 582
+        },
+        "expanded": {
+          "start": 1193,
+          "end": 1210
+        },
+        "expandedCnl": {
+          "start": 1121,
+          "end": 1136
+        }
+      },
+      "lines": [
+        27
+      ],
+      "ranges": [
+        {
+          "line": 27,
+          "start": 1148,
+          "end": 1172
+        }
+      ],
+      "actions": [
+        "Open obligation cnl20."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "10",
+      "section": "body",
+      "sentence": "05",
+      "text": "and $g(b) > 0$,",
+      "cnl": "and $g(b)>0$,",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 616,
+          "end": 631
+        },
+        "cnl": {
+          "start": 583,
+          "end": 596
+        },
+        "expanded": {
+          "start": 1211,
+          "end": 1226
+        },
+        "expandedCnl": {
+          "start": 1137,
+          "end": 1150
+        }
+      },
+      "lines": [
+        28
+      ],
+      "ranges": [
+        {
+          "line": 28,
+          "start": 1179,
+          "end": 1203
+        }
+      ],
+      "actions": [
+        "Open obligation cnl21."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "11",
+      "section": "body",
+      "sentence": "05",
+      "text": "and we apply Lemma 3.3.7 to find $c$.",
+      "cnl": "and we apply Lemma 3.3.7 to find $c$.",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 632,
+          "end": 669
+        },
+        "cnl": {
+          "start": 597,
+          "end": 634
+        },
+        "expanded": {
+          "start": 1227,
+          "end": 1264
+        },
+        "expandedCnl": {
+          "start": 1151,
+          "end": 1188
+        }
+      },
+      "lines": [
+        34
+      ],
+      "ranges": [
+        {
+          "line": 34,
+          "start": 1493,
+          "end": 1564
+        }
+      ],
+      "actions": [
+        "Optional search hint only. No assumption, obligation or lemma application.",
+        "Proposed application argument retained without applying the cited result.",
+        "A later explicit choice supplies the property in this branch. No separate lemma application."
+      ],
+      "holes": [
+        "argument",
+        "witnessProperty"
+      ],
+      "hints": [
+        {
+          "kind": "Hint",
+          "role": "advisory",
+          "placement": "citation",
+          "start": 13,
+          "end": 24,
+          "wording": "Lemma 3.3.7",
+          "atom": 26,
+          "payload": {
+            "raw": "Lemma 3.3.7",
+            "origin": {
+              "atom": 26,
+              "start": 13,
+              "end": 24
+            },
+            "scope": [
+              22
+            ],
+            "kind": "DeclarationRef",
+            "resolution": "unresolved",
+            "label": "Lemma 3.3.7"
+          }
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "X08",
+      "section": "body",
+      "after": "11",
+      "text": "In this case the constant function $x\\mapsto y$ is continuous on $[a,b]$, and $f$ is continuous there by hypothesis.",
+      "cnl": "Here $x\\mapsto y$ is a continuous constant function on $[a,b]$, and $f$ is continuous there by hypothesis.",
+      "page": 133,
+      "spans": {
+        "expanded": {
+          "start": 1265,
+          "end": 1381
+        },
+        "expandedCnl": {
+          "start": 1189,
+          "end": 1295
+        }
+      },
+      "lines": [
+        29,
+        30
+      ],
+      "ranges": [
+        {
+          "line": 29,
+          "start": 1210,
+          "end": 1268
+        },
+        {
+          "line": 30,
+          "start": 1275,
+          "end": 1318
+        }
+      ],
+      "actions": [
+        "Optional search hint only. No assumption, obligation or lemma application.",
+        "Open obligation cnl22.",
+        "Unique explicit continuity interval in the current branch.",
+        "Open obligation cnl23."
+      ],
+      "holes": [
+        "domain"
+      ],
+      "hints": [
+        {
+          "kind": "Hint",
+          "role": "advisory",
+          "placement": "suffix",
+          "start": 92,
+          "end": 105,
+          "wording": "by hypothesis",
+          "atom": 27,
+          "payload": {
+            "raw": "by hypothesis",
+            "origin": {
+              "atom": 27,
+              "start": 92,
+              "end": 105
+            },
+            "scope": [
+              22
+            ],
+            "kind": "Unresolved",
+            "resolution": "unresolved"
+          }
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "X09",
+      "section": "body",
+      "after": "11",
+      "text": "This time we subtract $f$ from the constant function, so their difference $g$ is again continuous on $[a,b]$.",
+      "cnl": "Subtracting $f$ from the constant function again gives a continuous function $g$ on $[a,b]$.",
+      "page": 133,
+      "spans": {
+        "expanded": {
+          "start": 1382,
+          "end": 1491
+        },
+        "expandedCnl": {
+          "start": 1296,
+          "end": 1388
+        }
+      },
+      "lines": [
+        31
+      ],
+      "ranges": [
+        {
+          "line": 31,
+          "start": 1325,
+          "end": 1368
+        }
+      ],
+      "actions": [
+        "First term of the stated subtraction reason.",
+        "Second term of the stated subtraction reason.",
+        "Open obligation cnl24."
+      ],
+      "holes": [
+        "minuend"
+      ],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "X10",
+      "section": "body",
+      "after": "11",
+      "text": "Reversing the subtraction gives $g(a)=y-f(a)<0$ and $g(b)=y-f(b)>0$ in this case.",
+      "cnl": "With the subtraction reversed, the inequalities in this case give $g(a)=y-f(a)<0$ and $g(b)=y-f(b)>0$.",
+      "page": 133,
+      "spans": {
+        "expanded": {
+          "start": 1492,
+          "end": 1573
+        },
+        "expandedCnl": {
+          "start": 1389,
+          "end": 1491
+        }
+      },
+      "lines": [
+        32,
+        33
+      ],
+      "ranges": [
+        {
+          "line": 32,
+          "start": 1375,
+          "end": 1427
+        },
+        {
+          "line": 33,
+          "start": 1434,
+          "end": 1486
+        }
+      ],
+      "actions": [
+        "Stated reason retained as a premise reference, without assuming or proving it.",
+        "Open obligation cnl25.",
+        "Open obligation cnl26."
+      ],
+      "holes": [
+        "casePremises"
+      ],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "X11",
+      "section": "body",
+      "after": "11",
+      "text": "These are exactly the signs needed along with continuity in Lemma 3.3.7, which gives $c\\in(a,b)$ and $g(c)=0$.",
+      "cnl": "Continuity and these endpoint signs satisfy the hypotheses of Lemma 3.3.7, so we obtain $c\\in(a,b)$ with $g(c)=0$.",
+      "page": 133,
+      "spans": {
+        "expanded": {
+          "start": 1574,
+          "end": 1684
+        },
+        "expandedCnl": {
+          "start": 1492,
+          "end": 1606
+        }
+      },
+      "lines": [
+        34
+      ],
+      "ranges": [
+        {
+          "line": 34,
+          "start": 1493,
+          "end": 1564
+        }
+      ],
+      "actions": [
+        "Optional search hint only. No assumption, obligation or lemma application.",
+        "Reason attached to the choice. No premise or applicability is introduced as a fact.",
+        "Open existence obligation and scoped witness."
+      ],
+      "holes": [
+        "continuity",
+        "signs"
+      ],
+      "hints": [
+        {
+          "kind": "Hint",
+          "role": "advisory",
+          "placement": "citation",
+          "start": 62,
+          "end": 73,
+          "wording": "Lemma 3.3.7",
+          "atom": 30,
+          "payload": {
+            "raw": "Lemma 3.3.7",
+            "origin": {
+              "atom": 30,
+              "start": 62,
+              "end": 73
+            },
+            "scope": [
+              22
+            ],
+            "kind": "DeclarationRef",
+            "resolution": "unresolved",
+            "label": "Lemma 3.3.7"
+          }
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "12",
+      "section": "body",
+      "sentence": "06",
+      "text": "As before, if $g(c) = 0$, then $f(c) = y$.",
+      "cnl": "As before, if $g(c) = 0$, then $f(c) = y$.",
+      "page": 133,
+      "spans": {
+        "text": {
+          "start": 670,
+          "end": 712
+        },
+        "cnl": {
+          "start": 635,
+          "end": 677
+        },
+        "expanded": {
+          "start": 1685,
+          "end": 1727
+        },
+        "expandedCnl": {
+          "start": 1607,
+          "end": 1649
+        }
+      },
+      "lines": [
+        35
+      ],
+      "ranges": [
+        {
+          "line": 35,
+          "start": 1571,
+          "end": 1611
+        }
+      ],
+      "actions": [
+        "Open obligation cnl29."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "X12",
+      "section": "body",
+      "after": "12",
+      "text": "For this choice of $c$ we have $0=g(c)=y-f(c)$, so adding $f(c)$ to both sides gives $f(c)=y$.",
+      "cnl": "For the chosen $c$, $0=g(c)=y-f(c)$, and adding $f(c)$ to both sides yields $f(c)=y$.",
+      "page": 133,
+      "spans": {
+        "expanded": {
+          "start": 1728,
+          "end": 1822
+        },
+        "expandedCnl": {
+          "start": 1650,
+          "end": 1735
+        }
+      },
+      "lines": [
+        36,
+        37
+      ],
+      "ranges": [
+        {
+          "line": 36,
+          "start": 1618,
+          "end": 1664
+        },
+        {
+          "line": 37,
+          "start": 1671,
+          "end": 1695
+        }
+      ],
+      "actions": [
+        "Context of the transformation, not an additional binder.",
+        "Open obligation cnl30.",
+        "Transformation operation and operand retained. No rewrite tactic is run.",
+        "Open obligation cnl31."
+      ],
+      "holes": [],
+      "hints": [],
+      "verified": true
+    },
+    {
+      "id": "X13",
+      "section": "body",
+      "after": "12",
+      "text": "The point belongs to $(a,b)$ in either case, and the two cases exhaust the alternatives in the hypothesis.",
+      "cnl": "In each case this point lies in $(a,b)$, and these cases cover both alternatives in the hypothesis.",
+      "page": 133,
+      "spans": {
+        "expanded": {
+          "start": 1823,
+          "end": 1929
+        },
+        "expandedCnl": {
+          "start": 1736,
+          "end": 1835
+        }
+      },
+      "lines": [
+        5
+      ],
+      "ranges": [
+        {
+          "start": 264,
+          "end": 283,
+          "line": 5
+        },
+        {
+          "start": 200,
+          "end": 223,
+          "line": 5
+        },
+        {
+          "start": 226,
+          "end": 249,
+          "line": 5
+        }
+      ],
+      "actions": [
+        "Cross-case point reference retained. Each case has a matching witness domain, but no point is selected across branches.",
+        "Exhaustiveness refers to the matched disjunction and case split. No new assumption."
+      ],
+      "holes": [
+        "point"
+      ],
+      "hints": [],
+      "verified": true
+    }
+  ],
+  "streams": {
+    "text": "Bolzano’s intermediate value theorem Let $f \\colon [a,b] \\to \\mathbb R$ be a continuous function. Suppose $y \\in \\mathbb R$ is such that $f(a) < y < f(b)$ or $f(a) > y > f(b)$. Then there exists a $c \\in (a,b)$ such that $f(c) = y$. The theorem says that a continuous function on a closed interval achieves all the values between the values at the endpoints. If $f(a) < y < f(b)$, then define $g(x) \\coloneqq f(x)-y$. Then $g(a) < 0$ and $g(b) > 0$, and we apply Lemma 3.3.7 to $g$ to find $c$. If $g(c) = 0$, then $f(c) = y$.\n\nSimilarly, if $f(a) > y > f(b)$, then define $g(x) \\coloneqq y-f(x)$. Again, $g(a) < 0$ and $g(b) > 0$, and we apply Lemma 3.3.7 to find $c$. As before, if $g(c) = 0$, then $f(c) = y$.",
+    "cnl": "Bolzano’s intermediate value theorem Let $f\\colon [a,b]\\to\\mathbb R$ be a continuous function. Suppose $y\\in\\mathbb R$ satisfies either $f(a)<y<f(b)$ or $f(a)>y>f(b)$. Then there exists a $c\\in(a,b)$ such that $f(c)=y$. This theorem says that a continuous function on a closed interval takes all the values between its endpoint values. If $f(a) < y < f(b)$, then define $g(x) \\coloneqq f(x)-y$. Then $g(a)<0$ and $g(b)>0$, and we apply Lemma 3.3.7 to $g$ to find $c$. If $g(c) = 0$, then $f(c) = y$.\n\nSimilarly, if $f(a)>y>f(b)$, then define $g(x) \\coloneqq y-f(x)$. Again, $g(a)<0$ and $g(b)>0$, and we apply Lemma 3.3.7 to find $c$. As before, if $g(c) = 0$, then $f(c) = y$.",
+    "expanded": "Bolzano’s intermediate value theorem Let $f \\colon [a,b] \\to \\mathbb R$ be a continuous function. Suppose $y \\in \\mathbb R$ is such that $f(a) < y < f(b)$ or $f(a) > y > f(b)$. Then there exists a $c \\in (a,b)$ such that $f(c) = y$. The theorem says that a continuous function on a closed interval achieves all the values between the values at the endpoints. If $f(a) < y < f(b)$, then define $g(x) \\coloneqq f(x)-y$. Then $g(a) < 0$ and $g(b) > 0$, and we apply Lemma 3.3.7 to $g$ to find $c$. To justify this application, recall that $f$ is continuous on $[a,b]$ by hypothesis. The constant function $x\\mapsto y$ is continuous there as well. Subtracting the latter from the former preserves continuity, so $g$ is continuous on $[a,b]$. Indeed, $g(a)=f(a)-y<0$ and $g(b)=f(b)-y>0$ follow from the two inequalities of this case. With continuity of $g$ and these two signs established, Lemma 3.3.7 supplies $c\\in(a,b)$ with $g(c)=0$. If $g(c) = 0$, then $f(c) = y$. For the point just obtained, $0=g(c)=f(c)-y$, and adding $y$ gives $y=f(c)$. Thus $f(c)=y$ by symmetry, and the same $c$ lies in the required open interval.\n\nSimilarly, if $f(a) > y > f(b)$, then define $g(x) \\coloneqq y-f(x)$. Again, $g(a) < 0$ and $g(b) > 0$, and we apply Lemma 3.3.7 to find $c$. In this case the constant function $x\\mapsto y$ is continuous on $[a,b]$, and $f$ is continuous there by hypothesis. This time we subtract $f$ from the constant function, so their difference $g$ is again continuous on $[a,b]$. Reversing the subtraction gives $g(a)=y-f(a)<0$ and $g(b)=y-f(b)>0$ in this case. These are exactly the signs needed along with continuity in Lemma 3.3.7, which gives $c\\in(a,b)$ and $g(c)=0$. As before, if $g(c) = 0$, then $f(c) = y$. For this choice of $c$ we have $0=g(c)=y-f(c)$, so adding $f(c)$ to both sides gives $f(c)=y$. The point belongs to $(a,b)$ in either case, and the two cases exhaust the alternatives in the hypothesis.",
+    "expandedCnl": "Bolzano’s intermediate value theorem Let $f\\colon [a,b]\\to\\mathbb R$ be a continuous function. Suppose $y\\in\\mathbb R$ satisfies either $f(a)<y<f(b)$ or $f(a)>y>f(b)$. Then there exists a $c\\in(a,b)$ such that $f(c)=y$. This theorem says that a continuous function on a closed interval takes all the values between its endpoint values. If $f(a) < y < f(b)$, then define $g(x) \\coloneqq f(x)-y$. Then $g(a)<0$ and $g(b)>0$, and we apply Lemma 3.3.7 to $g$ to find $c$. For this application, $f$ is continuous on $[a,b]$ by hypothesis. The constant function $x\\mapsto y$ is also continuous on this interval. The difference of the first function and the second is continuous, so $g$ is continuous on $[a,b]$. By the inequalities in this case, $g(a)=f(a)-y<0$ and $g(b)=f(b)-y>0$. Since $g$ is continuous and has the stated endpoint signs, Lemma 3.3.7 gives $c\\in(a,b)$ such that $g(c)=0$. If $g(c) = 0$, then $f(c) = y$. At this point $0=g(c)=f(c)-y$, so adding $y$ yields $y=f(c)$. By symmetry $f(c)=y$, and this $c$ belongs to the required open interval.\n\nSimilarly, if $f(a)>y>f(b)$, then define $g(x) \\coloneqq y-f(x)$. Again, $g(a)<0$ and $g(b)>0$, and we apply Lemma 3.3.7 to find $c$. Here $x\\mapsto y$ is a continuous constant function on $[a,b]$, and $f$ is continuous there by hypothesis. Subtracting $f$ from the constant function again gives a continuous function $g$ on $[a,b]$. With the subtraction reversed, the inequalities in this case give $g(a)=y-f(a)<0$ and $g(b)=y-f(b)>0$. Continuity and these endpoint signs satisfy the hypotheses of Lemma 3.3.7, so we obtain $c\\in(a,b)$ with $g(c)=0$. As before, if $g(c) = 0$, then $f(c) = y$. For the chosen $c$, $0=g(c)=y-f(c)$, and adding $f(c)$ to both sides yields $f(c)=y$. In each case this point lies in $(a,b)$, and these cases cover both alternatives in the hypothesis."
+  },
+  "source": "https://github.com/jirilebl/ra/blob/master/ch-contfunc.tex#L1666-L1688",
+  "basis": "expandedCnl",
+  "fingerprint": "cf2d03f9604e0a92e93533612354afd52a838651ae40f833c4a3d59bb5537959"
+}

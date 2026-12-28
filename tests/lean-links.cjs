@@ -6,11 +6,13 @@ const site=process.argv[2]||'http://127.0.0.1:4173/';
  try{
   const p=await browser.newPage();p.setDefaultTimeout(40000);
   const seen=new Set(),base='https://github.com/lemma-farm/ControlledNaturalLanguage/blob/main/experiments/';
-  for(const [id,names] of [['U03.03',['Sign.lean','Deferred.lean','translate.cjs','U03Auto.lean','SignControl.lean','U03Deferred.lean','README.md']],['U08.55',['CalcU08.lean','README.md']]]){
+  for(const [id,names] of [['U03.03',['Bolzano.lean','Sign.lean','Deferred.lean','translate.cjs','U03Auto.lean','SignControl.lean','U03Deferred.lean','README.md']],['U08.55',['CalcU08.lean','README.md']]]){
    await p.goto(site+'?lean='+Date.now()+'#'+id);
    await p.waitForSelector('.lean-links a');
    const links=await p.locator('.lean-links a').evaluateAll(as=>as.map(a=>a.href));
-   assert.deepEqual(links,names.map(name=>base+name));
+   const expected=names.map(name=>base+name);
+   if(id.startsWith('U03'))expected.unshift(new URL('roundtrip.html',p.url()).href);
+   assert.deepEqual(links,expected);
    for(const name of names)seen.add(name);
   }
   if(site.startsWith('https:'))await Promise.all([...seen].map(async name=>{

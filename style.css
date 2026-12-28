@@ -35,3 +35,17 @@ dialog{max-width:min(580px,94vw);padding:28px;border:none;border-radius:12px;bac
 #pdf-file{max-width:190px;margin-left:10px}#leave-source{font-size:23px}.picker,.source a{color:var(--pine)}
 #facsimile .line{display:flex;gap:6px;flex-wrap:wrap}
 .lean-links{display:flex;align-items:center;gap:6px 15px;flex-wrap:wrap;font:12px/1.35 system-ui;color:var(--pine);margin-top:7px}.lean-links a{color:var(--pine);text-decoration:underline;text-underline-offset:3px}
+/* Human Lean uses actual file offsets. Line numbers and labels stay outside the code. */
+.lean-paper{background:#f8faf8;padding:0;min-height:0;scroll-padding-top:12px}
+.lean-key{padding:7px 18px;font:11.5px/1.35 system-ui;color:#456560;background:#edf4ef;border-bottom:1px solid var(--rule);flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lean-source{margin:0;padding:16px 16px 5vh 3.8em;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;background:transparent;color:var(--ink);font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-ligatures:none}
+.lean-source code{font:inherit}
+.lean-line{display:inline;position:relative}
+.lean-line::before{content:attr(data-line);position:absolute;right:calc(100% + 1em);width:2.5em;text-align:right;font-size:.88em;color:#72837f;user-select:none;pointer-events:none}
+.lean-line:has(.active)::before,.lean-line:has(.chosen)::before{color:#8e5508;font-weight:700}
+.lean-scaffold{color:#667773}.lean-range{cursor:pointer;color:#143f3a}
+.lean-paper .lean-empty{max-width:34em;margin:0 auto;padding:32px 26px;font:14px/1.55 system-ui}
+.lean-paper .lean-empty p{margin:10px 0 16px}.lean-empty a{font-weight:600}
+@media(max-width:700px){.lean-key{font-size:10px;padding:4px 12px}.lean-source{padding:10px 12px 24px 3.2em;font-size:12px}.lean-paper .lean-empty{padding:15px 18px}.lean-paper .lean-empty h3{font-size:19px}}
+
+.paper .unit.co-owner:not(.active){outline:1px dashed #aa7722;outline-offset:1px}

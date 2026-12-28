@@ -47,7 +47,7 @@ const local=process.argv.includes('--local');
       const ensure=(ok,msg)=>{if(!ok)throw Error(entry.id+' '+msg);};
       const read=i=>units(i).map(el=>[el.dataset.atom,el.innerHTML]);
       for(const i of [0,1]){
-        ensure([...$('view'+i).options].map(o=>o.value).join()===keys.join(),'menu');
+        ensure([...$('view'+i).options].map(o=>o.value).join()===[...keys,'lean'].join(),'menu');
         const base={};
         for(const key of keys){
           switchView(i,key);

@@ -4,55 +4,596 @@
       "position": 1,
       "kind": "Fix",
       "section": "statement",
+      "source": "Suppose $p\\in\\mathbb R$.",
+      "syntax": {
+        "kind": "Fix",
+        "type": "Prop",
+        "args": [
+          {
+            "kind": "Relation",
+            "type": "Prop",
+            "start": 9,
+            "end": 22,
+            "op": "∈",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 9,
+                "end": 10,
+                "name": "p"
+              },
+              {
+                "kind": "Set",
+                "type": "Set Real",
+                "start": 13,
+                "end": 22,
+                "name": "ℝ"
+              }
+            ]
+          }
+        ],
+        "start": 0,
+        "end": 24,
+        "name": "p",
+        "bindingType": "Real",
+        "hints": [],
+        "holes": []
+      },
       "holes": [],
+      "references": [],
       "advisory": [],
       "actions": [
-        "parameter"
+        "Real parameter."
+      ],
+      "lines": [
+        5
+      ],
+      "scope": [],
+      "operations": [
+        {
+          "role": "parameter",
+          "mode": "emitted",
+          "reason": "Real parameter.",
+          "lines": [
+            5
+          ]
+        }
       ]
     },
     {
       "position": 2,
       "kind": "Fix",
       "section": "statement",
+      "source": "Suppose $q\\in\\mathbb R$.",
+      "syntax": {
+        "kind": "Fix",
+        "type": "Prop",
+        "args": [
+          {
+            "kind": "Relation",
+            "type": "Prop",
+            "start": 9,
+            "end": 22,
+            "op": "∈",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 9,
+                "end": 10,
+                "name": "q"
+              },
+              {
+                "kind": "Set",
+                "type": "Set Real",
+                "start": 13,
+                "end": 22,
+                "name": "ℝ"
+              }
+            ]
+          }
+        ],
+        "start": 0,
+        "end": 24,
+        "name": "q",
+        "bindingType": "Real",
+        "hints": [],
+        "holes": []
+      },
       "holes": [],
+      "references": [],
       "advisory": [],
       "actions": [
-        "parameter"
+        "Real parameter."
+      ],
+      "lines": [
+        5
+      ],
+      "scope": [],
+      "operations": [
+        {
+          "role": "parameter",
+          "mode": "emitted",
+          "reason": "Real parameter.",
+          "lines": [
+            5
+          ]
+        }
       ]
     },
     {
       "position": 3,
       "kind": "Assume",
       "section": "statement",
+      "source": "Assume $p<q$.",
+      "syntax": {
+        "kind": "Assume",
+        "type": "Prop",
+        "args": [
+          {
+            "kind": "Relation",
+            "type": "Prop",
+            "start": 8,
+            "end": 11,
+            "op": "<",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 8,
+                "end": 9,
+                "name": "p"
+              },
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 10,
+                "end": 11,
+                "name": "q"
+              }
+            ]
+          }
+        ],
+        "start": 0,
+        "end": 13,
+        "hints": [],
+        "holes": []
+      },
       "holes": [],
+      "references": [],
       "advisory": [],
       "actions": [
-        "hypothesis"
+        "Explicit theorem hypothesis."
+      ],
+      "lines": [
+        5
+      ],
+      "scope": [],
+      "operations": [
+        {
+          "role": "hypothesis",
+          "mode": "emitted",
+          "reason": "Explicit theorem hypothesis.",
+          "lines": [
+            5
+          ]
+        }
       ]
     },
     {
       "position": 4,
       "kind": "Assert",
       "section": "statement",
+      "source": "Then $p-q<0$.",
+      "syntax": {
+        "kind": "Assert",
+        "type": "Prop",
+        "args": [
+          {
+            "kind": "Relation",
+            "type": "Prop",
+            "start": 6,
+            "end": 11,
+            "op": "<",
+            "args": [
+              {
+                "kind": "Binary",
+                "type": "Real",
+                "start": 6,
+                "end": 9,
+                "op": "-",
+                "args": [
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 6,
+                    "end": 7,
+                    "name": "p"
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 8,
+                    "end": 9,
+                    "name": "q"
+                  }
+                ]
+              },
+              {
+                "kind": "Number",
+                "type": "Nat",
+                "start": 10,
+                "end": 11,
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "start": 0,
+        "end": 13,
+        "hints": [],
+        "holes": [],
+        "calc": {
+          "kind": "Have",
+          "type": "Prop",
+          "origin": "Calc",
+          "id": "calc.4",
+          "edges": [
+            {
+              "op": "<",
+              "left": {
+                "kind": "Binary",
+                "type": "Real",
+                "start": 6,
+                "end": 9,
+                "op": "-",
+                "args": [
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 6,
+                    "end": 7,
+                    "name": "p"
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 8,
+                    "end": 9,
+                    "name": "q"
+                  }
+                ]
+              },
+              "right": {
+                "kind": "Number",
+                "type": "Nat",
+                "start": 10,
+                "end": 11,
+                "value": "0"
+              },
+              "span": {
+                "atom": 4,
+                "start": 6,
+                "end": 11
+              },
+              "operatorSpan": {
+                "atom": 4,
+                "start": 9,
+                "end": 10
+              },
+              "hints": [],
+              "leftSpan": {
+                "atom": 4,
+                "start": 6,
+                "end": 9
+              },
+              "rightSpan": {
+                "atom": 4,
+                "start": 10,
+                "end": 11
+              },
+              "obligation": {
+                "kind": "ProofObligation",
+                "status": "open",
+                "goal": {
+                  "kind": "Relation",
+                  "type": "Prop",
+                  "op": "<",
+                  "args": [
+                    {
+                      "kind": "Binary",
+                      "type": "Real",
+                      "op": "-",
+                      "args": [
+                        {
+                          "kind": "Variable",
+                          "type": "Real",
+                          "name": "p"
+                        },
+                        {
+                          "kind": "Variable",
+                          "type": "Real",
+                          "name": "q"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Number",
+                      "type": "Nat",
+                      "value": "0"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "conclusion": {
+            "kind": "Relation",
+            "type": "Prop",
+            "op": "<",
+            "args": [
+              {
+                "kind": "Binary",
+                "type": "Real",
+                "op": "-",
+                "args": [
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "name": "p"
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "name": "q"
+                  }
+                ]
+              },
+              {
+                "kind": "Number",
+                "type": "Nat",
+                "value": "0"
+              }
+            ]
+          },
+          "requirements": [],
+          "status": "open",
+          "comparisonType": "Real",
+          "scope": []
+        }
+      },
       "holes": [],
+      "references": [],
       "advisory": [],
       "actions": [
-        "theorem target"
+        "Theorem target."
+      ],
+      "lines": [
+        5
+      ],
+      "scope": [],
+      "operations": [
+        {
+          "role": "target",
+          "mode": "emitted",
+          "reason": "Theorem target.",
+          "lines": [
+            5
+          ]
+        }
       ]
     },
     {
       "position": 5,
       "kind": "Assert",
       "section": "body",
+      "source": "Then $p-q<0$.",
+      "syntax": {
+        "kind": "Assert",
+        "type": "Prop",
+        "args": [
+          {
+            "kind": "Relation",
+            "type": "Prop",
+            "start": 6,
+            "end": 11,
+            "op": "<",
+            "args": [
+              {
+                "kind": "Binary",
+                "type": "Real",
+                "start": 6,
+                "end": 9,
+                "op": "-",
+                "args": [
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 6,
+                    "end": 7,
+                    "name": "p"
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 8,
+                    "end": 9,
+                    "name": "q"
+                  }
+                ]
+              },
+              {
+                "kind": "Number",
+                "type": "Nat",
+                "start": 10,
+                "end": 11,
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "start": 0,
+        "end": 13,
+        "hints": [],
+        "holes": [],
+        "calc": {
+          "kind": "Have",
+          "type": "Prop",
+          "origin": "Calc",
+          "id": "calc.5",
+          "edges": [
+            {
+              "op": "<",
+              "left": {
+                "kind": "Binary",
+                "type": "Real",
+                "start": 6,
+                "end": 9,
+                "op": "-",
+                "args": [
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 6,
+                    "end": 7,
+                    "name": "p"
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "start": 8,
+                    "end": 9,
+                    "name": "q"
+                  }
+                ]
+              },
+              "right": {
+                "kind": "Number",
+                "type": "Nat",
+                "start": 10,
+                "end": 11,
+                "value": "0"
+              },
+              "span": {
+                "atom": 5,
+                "start": 6,
+                "end": 11
+              },
+              "operatorSpan": {
+                "atom": 5,
+                "start": 9,
+                "end": 10
+              },
+              "hints": [],
+              "leftSpan": {
+                "atom": 5,
+                "start": 6,
+                "end": 9
+              },
+              "rightSpan": {
+                "atom": 5,
+                "start": 10,
+                "end": 11
+              },
+              "obligation": {
+                "kind": "ProofObligation",
+                "status": "open",
+                "goal": {
+                  "kind": "Relation",
+                  "type": "Prop",
+                  "op": "<",
+                  "args": [
+                    {
+                      "kind": "Binary",
+                      "type": "Real",
+                      "op": "-",
+                      "args": [
+                        {
+                          "kind": "Variable",
+                          "type": "Real",
+                          "name": "p"
+                        },
+                        {
+                          "kind": "Variable",
+                          "type": "Real",
+                          "name": "q"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "Number",
+                      "type": "Nat",
+                      "value": "0"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "conclusion": {
+            "kind": "Relation",
+            "type": "Prop",
+            "op": "<",
+            "args": [
+              {
+                "kind": "Binary",
+                "type": "Real",
+                "op": "-",
+                "args": [
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "name": "p"
+                  },
+                  {
+                    "kind": "Variable",
+                    "type": "Real",
+                    "name": "q"
+                  }
+                ]
+              },
+              {
+                "kind": "Number",
+                "type": "Nat",
+                "value": "0"
+              }
+            ]
+          },
+          "requirements": [],
+          "status": "open",
+          "comparisonType": "Real",
+          "scope": []
+        }
+      },
       "holes": [],
+      "references": [],
       "advisory": [],
       "actions": [
-        "obligation cnl2"
+        "Open obligation cnl2."
+      ],
+      "lines": [
+        7
+      ],
+      "scope": [],
+      "operations": [
+        {
+          "role": "claim",
+          "mode": "emitted",
+          "reason": "Open obligation cnl2.",
+          "lines": [
+            7
+          ],
+          "proposition": "((p - q) < 0)"
+        }
       ]
     }
   ],
   "model": {
     "domain": "total real functions, continuity restricted to declared intervals",
-    "openIntervalConventions": []
+    "openIntervalConventions": [],
+    "base": false,
+    "contextual": false,
+    "traceConvention": "Positions and Lean lines start at 1. Metadata links identify context only. Source text and complete parser syntax are retained, including all unresolved terms and cited reasons."
   }
 }

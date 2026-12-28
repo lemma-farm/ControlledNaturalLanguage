@@ -4,57 +4,701 @@
       "position": 1,
       "kind": "Fix",
       "section": "statement",
+      "source": "Suppose $a\\in\\mathbb R$.",
+      "syntax": {
+        "kind": "Fix",
+        "type": "Prop",
+        "args": [
+          {
+            "kind": "Relation",
+            "type": "Prop",
+            "start": 9,
+            "end": 22,
+            "op": "∈",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 9,
+                "end": 10,
+                "name": "a"
+              },
+              {
+                "kind": "Set",
+                "type": "Set Real",
+                "start": 13,
+                "end": 22,
+                "name": "ℝ"
+              }
+            ]
+          }
+        ],
+        "start": 0,
+        "end": 24,
+        "name": "a",
+        "bindingType": "Real",
+        "hints": [],
+        "holes": []
+      },
       "holes": [],
+      "references": [],
       "advisory": [],
       "actions": [
-        "parameter"
+        "Real parameter."
+      ],
+      "lines": [
+        5
+      ],
+      "scope": [],
+      "operations": [
+        {
+          "role": "parameter",
+          "mode": "emitted",
+          "reason": "Real parameter.",
+          "lines": [
+            5
+          ]
+        }
       ]
     },
     {
       "position": 2,
       "kind": "Fix",
       "section": "statement",
+      "source": "Suppose $b\\in\\mathbb R$.",
+      "syntax": {
+        "kind": "Fix",
+        "type": "Prop",
+        "args": [
+          {
+            "kind": "Relation",
+            "type": "Prop",
+            "start": 9,
+            "end": 22,
+            "op": "∈",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 9,
+                "end": 10,
+                "name": "b"
+              },
+              {
+                "kind": "Set",
+                "type": "Set Real",
+                "start": 13,
+                "end": 22,
+                "name": "ℝ"
+              }
+            ]
+          }
+        ],
+        "start": 0,
+        "end": 24,
+        "name": "b",
+        "bindingType": "Real",
+        "hints": [],
+        "holes": []
+      },
       "holes": [],
+      "references": [],
       "advisory": [],
       "actions": [
-        "parameter"
+        "Real parameter."
+      ],
+      "lines": [
+        5
+      ],
+      "scope": [],
+      "operations": [
+        {
+          "role": "parameter",
+          "mode": "emitted",
+          "reason": "Real parameter.",
+          "lines": [
+            5
+          ]
+        }
       ]
     },
     {
       "position": 3,
       "kind": "Fix",
       "section": "statement",
+      "source": "Suppose $c\\in\\mathbb R$.",
+      "syntax": {
+        "kind": "Fix",
+        "type": "Prop",
+        "args": [
+          {
+            "kind": "Relation",
+            "type": "Prop",
+            "start": 9,
+            "end": 22,
+            "op": "∈",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 9,
+                "end": 10,
+                "name": "c"
+              },
+              {
+                "kind": "Set",
+                "type": "Set Real",
+                "start": 13,
+                "end": 22,
+                "name": "ℝ"
+              }
+            ]
+          }
+        ],
+        "start": 0,
+        "end": 24,
+        "name": "c",
+        "bindingType": "Real",
+        "hints": [],
+        "holes": []
+      },
       "holes": [],
+      "references": [],
       "advisory": [],
       "actions": [
-        "parameter"
+        "Real parameter."
+      ],
+      "lines": [
+        5
+      ],
+      "scope": [],
+      "operations": [
+        {
+          "role": "parameter",
+          "mode": "emitted",
+          "reason": "Real parameter.",
+          "lines": [
+            5
+          ]
+        }
       ]
     },
     {
       "position": 4,
       "kind": "Fix",
       "section": "statement",
+      "source": "Suppose $d\\in\\mathbb R$.",
+      "syntax": {
+        "kind": "Fix",
+        "type": "Prop",
+        "args": [
+          {
+            "kind": "Relation",
+            "type": "Prop",
+            "start": 9,
+            "end": 22,
+            "op": "∈",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 9,
+                "end": 10,
+                "name": "d"
+              },
+              {
+                "kind": "Set",
+                "type": "Set Real",
+                "start": 13,
+                "end": 22,
+                "name": "ℝ"
+              }
+            ]
+          }
+        ],
+        "start": 0,
+        "end": 24,
+        "name": "d",
+        "bindingType": "Real",
+        "hints": [],
+        "holes": []
+      },
       "holes": [],
+      "references": [],
       "advisory": [],
       "actions": [
-        "parameter"
+        "Real parameter."
+      ],
+      "lines": [
+        5
+      ],
+      "scope": [],
+      "operations": [
+        {
+          "role": "parameter",
+          "mode": "emitted",
+          "reason": "Real parameter.",
+          "lines": [
+            5
+          ]
+        }
       ]
     },
     {
       "position": 5,
       "kind": "Assert",
       "section": "statement",
+      "source": "Then $d=a$.",
+      "syntax": {
+        "kind": "Assert",
+        "type": "Prop",
+        "args": [
+          {
+            "kind": "Relation",
+            "type": "Prop",
+            "start": 6,
+            "end": 9,
+            "op": "=",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 6,
+                "end": 7,
+                "name": "d"
+              },
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 8,
+                "end": 9,
+                "name": "a"
+              }
+            ]
+          }
+        ],
+        "start": 0,
+        "end": 11,
+        "hints": [],
+        "holes": [],
+        "calc": {
+          "kind": "Have",
+          "type": "Prop",
+          "origin": "Calc",
+          "id": "calc.5",
+          "edges": [
+            {
+              "op": "=",
+              "left": {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 6,
+                "end": 7,
+                "name": "d"
+              },
+              "right": {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 8,
+                "end": 9,
+                "name": "a"
+              },
+              "span": {
+                "atom": 5,
+                "start": 6,
+                "end": 9
+              },
+              "operatorSpan": {
+                "atom": 5,
+                "start": 7,
+                "end": 8
+              },
+              "hints": [],
+              "leftSpan": {
+                "atom": 5,
+                "start": 6,
+                "end": 7
+              },
+              "rightSpan": {
+                "atom": 5,
+                "start": 8,
+                "end": 9
+              },
+              "obligation": {
+                "kind": "ProofObligation",
+                "status": "open",
+                "goal": {
+                  "kind": "Relation",
+                  "type": "Prop",
+                  "op": "=",
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "name": "d"
+                    },
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "name": "a"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "conclusion": {
+            "kind": "Relation",
+            "type": "Prop",
+            "op": "=",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "name": "d"
+              },
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "name": "a"
+              }
+            ]
+          },
+          "requirements": [],
+          "status": "open",
+          "comparisonType": "Real",
+          "scope": []
+        }
+      },
       "holes": [],
+      "references": [],
       "advisory": [],
       "actions": [
-        "theorem target"
+        "Theorem target."
+      ],
+      "lines": [
+        5
+      ],
+      "scope": [],
+      "operations": [
+        {
+          "role": "target",
+          "mode": "emitted",
+          "reason": "Theorem target.",
+          "lines": [
+            5
+          ]
+        }
       ]
     },
     {
       "position": 6,
       "kind": "Assert",
       "section": "body",
+      "source": "$$a=b\\le c<d$$ (by a proposed estimate).",
+      "syntax": {
+        "kind": "Assert",
+        "type": "Prop",
+        "args": [
+          {
+            "kind": "Chain",
+            "type": "Prop",
+            "start": 2,
+            "end": 12,
+            "ops": [
+              "=",
+              "≤",
+              "<"
+            ],
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 2,
+                "end": 3,
+                "name": "a"
+              },
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 4,
+                "end": 5,
+                "name": "b"
+              },
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 9,
+                "end": 10,
+                "name": "c"
+              },
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 11,
+                "end": 12,
+                "name": "d"
+              }
+            ]
+          }
+        ],
+        "start": 0,
+        "end": 40,
+        "hints": [
+          {
+            "kind": "Hint",
+            "role": "advisory",
+            "placement": "suffix",
+            "start": 15,
+            "end": 39,
+            "wording": "(by a proposed estimate)",
+            "display": "(by a proposed estimate)",
+            "atom": 6,
+            "payload": {
+              "raw": "(by a proposed estimate)",
+              "origin": {
+                "atom": 6,
+                "start": 15,
+                "end": 39
+              },
+              "scope": [],
+              "kind": "Unresolved",
+              "resolution": "unresolved"
+            }
+          }
+        ],
+        "holes": [],
+        "calc": {
+          "kind": "Have",
+          "type": "Prop",
+          "origin": "Calc",
+          "id": "calc.6",
+          "edges": [
+            {
+              "op": "=",
+              "left": {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 2,
+                "end": 3,
+                "name": "a"
+              },
+              "right": {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 4,
+                "end": 5,
+                "name": "b"
+              },
+              "span": {
+                "atom": 6,
+                "start": 2,
+                "end": 5
+              },
+              "operatorSpan": {
+                "atom": 6,
+                "start": 3,
+                "end": 4
+              },
+              "hints": [],
+              "leftSpan": {
+                "atom": 6,
+                "start": 2,
+                "end": 3
+              },
+              "rightSpan": {
+                "atom": 6,
+                "start": 4,
+                "end": 5
+              },
+              "obligation": {
+                "kind": "ProofObligation",
+                "status": "open",
+                "goal": {
+                  "kind": "Relation",
+                  "type": "Prop",
+                  "op": "=",
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "name": "a"
+                    },
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "name": "b"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "op": "≤",
+              "left": {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 4,
+                "end": 5,
+                "name": "b"
+              },
+              "right": {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 9,
+                "end": 10,
+                "name": "c"
+              },
+              "span": {
+                "atom": 6,
+                "start": 4,
+                "end": 10
+              },
+              "operatorSpan": {
+                "atom": 6,
+                "start": 5,
+                "end": 8
+              },
+              "hints": [],
+              "leftSpan": {
+                "atom": 6,
+                "start": 4,
+                "end": 5
+              },
+              "rightSpan": {
+                "atom": 6,
+                "start": 9,
+                "end": 10
+              },
+              "obligation": {
+                "kind": "ProofObligation",
+                "status": "open",
+                "goal": {
+                  "kind": "Relation",
+                  "type": "Prop",
+                  "op": "≤",
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "name": "b"
+                    },
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "name": "c"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "op": "<",
+              "left": {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 9,
+                "end": 10,
+                "name": "c"
+              },
+              "right": {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 11,
+                "end": 12,
+                "name": "d"
+              },
+              "span": {
+                "atom": 6,
+                "start": 9,
+                "end": 12
+              },
+              "operatorSpan": {
+                "atom": 6,
+                "start": 10,
+                "end": 11
+              },
+              "hints": [
+                {
+                  "kind": "Hint",
+                  "role": "advisory",
+                  "placement": "suffix",
+                  "start": 15,
+                  "end": 39,
+                  "wording": "(by a proposed estimate)",
+                  "display": "(by a proposed estimate)",
+                  "atom": 6,
+                  "payload": {
+                    "raw": "(by a proposed estimate)",
+                    "origin": {
+                      "atom": 6,
+                      "start": 15,
+                      "end": 39
+                    },
+                    "scope": [],
+                    "kind": "Unresolved",
+                    "resolution": "unresolved"
+                  }
+                }
+              ],
+              "leftSpan": {
+                "atom": 6,
+                "start": 9,
+                "end": 10
+              },
+              "rightSpan": {
+                "atom": 6,
+                "start": 11,
+                "end": 12
+              },
+              "obligation": {
+                "kind": "ProofObligation",
+                "status": "open",
+                "goal": {
+                  "kind": "Relation",
+                  "type": "Prop",
+                  "op": "<",
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "name": "c"
+                    },
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "name": "d"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "conclusion": {
+            "kind": "Relation",
+            "type": "Prop",
+            "op": "<",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "name": "a"
+              },
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "name": "d"
+              }
+            ]
+          },
+          "requirements": [],
+          "status": "open",
+          "comparisonType": "Real",
+          "scope": []
+        }
+      },
       "holes": [],
+      "references": [],
       "advisory": [
         {
           "raw": "(by a proposed estimate)",
@@ -69,12 +713,43 @@
         }
       ],
       "actions": [
-        "calculation with 3 links"
+        "Optional search hint only. No assumption, obligation or lemma application.",
+        "Calculation with 3 open links."
+      ],
+      "lines": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "scope": [],
+      "operations": [
+        {
+          "role": "hints[0]",
+          "mode": "metadata",
+          "reason": "Optional search hint only. No assumption, obligation or lemma application.",
+          "lines": [],
+          "wording": "(by a proposed estimate)"
+        },
+        {
+          "role": "calc",
+          "mode": "emitted",
+          "reason": "Calculation with 3 open links.",
+          "lines": [
+            7,
+            8,
+            9,
+            10
+          ]
+        }
       ]
     }
   ],
   "model": {
     "domain": "total real functions, continuity restricted to declared intervals",
-    "openIntervalConventions": []
+    "openIntervalConventions": [],
+    "base": false,
+    "contextual": false,
+    "traceConvention": "Positions and Lean lines start at 1. Metadata links identify context only. Source text and complete parser syntax are retained, including all unresolved terms and cited reasons."
   }
 }

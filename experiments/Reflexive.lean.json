@@ -4,35 +4,364 @@
       "position": 1,
       "kind": "Fix",
       "section": "statement",
+      "source": "Suppose $z\\in\\mathbb R$.",
+      "syntax": {
+        "kind": "Fix",
+        "type": "Prop",
+        "args": [
+          {
+            "kind": "Relation",
+            "type": "Prop",
+            "start": 9,
+            "end": 22,
+            "op": "∈",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 9,
+                "end": 10,
+                "name": "z"
+              },
+              {
+                "kind": "Set",
+                "type": "Set Real",
+                "start": 13,
+                "end": 22,
+                "name": "ℝ"
+              }
+            ]
+          }
+        ],
+        "start": 0,
+        "end": 24,
+        "name": "z",
+        "bindingType": "Real",
+        "hints": [],
+        "holes": []
+      },
       "holes": [],
+      "references": [],
       "advisory": [],
       "actions": [
-        "parameter"
+        "Real parameter."
+      ],
+      "lines": [
+        5
+      ],
+      "scope": [],
+      "operations": [
+        {
+          "role": "parameter",
+          "mode": "emitted",
+          "reason": "Real parameter.",
+          "lines": [
+            5
+          ]
+        }
       ]
     },
     {
       "position": 2,
       "kind": "Assert",
       "section": "statement",
+      "source": "Then $z=z$.",
+      "syntax": {
+        "kind": "Assert",
+        "type": "Prop",
+        "args": [
+          {
+            "kind": "Relation",
+            "type": "Prop",
+            "start": 6,
+            "end": 9,
+            "op": "=",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 6,
+                "end": 7,
+                "name": "z"
+              },
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 8,
+                "end": 9,
+                "name": "z"
+              }
+            ]
+          }
+        ],
+        "start": 0,
+        "end": 11,
+        "hints": [],
+        "holes": [],
+        "calc": {
+          "kind": "Have",
+          "type": "Prop",
+          "origin": "Calc",
+          "id": "calc.2",
+          "edges": [
+            {
+              "op": "=",
+              "left": {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 6,
+                "end": 7,
+                "name": "z"
+              },
+              "right": {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 8,
+                "end": 9,
+                "name": "z"
+              },
+              "span": {
+                "atom": 2,
+                "start": 6,
+                "end": 9
+              },
+              "operatorSpan": {
+                "atom": 2,
+                "start": 7,
+                "end": 8
+              },
+              "hints": [],
+              "leftSpan": {
+                "atom": 2,
+                "start": 6,
+                "end": 7
+              },
+              "rightSpan": {
+                "atom": 2,
+                "start": 8,
+                "end": 9
+              },
+              "obligation": {
+                "kind": "ProofObligation",
+                "status": "open",
+                "goal": {
+                  "kind": "Relation",
+                  "type": "Prop",
+                  "op": "=",
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "name": "z"
+                    },
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "name": "z"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "conclusion": {
+            "kind": "Relation",
+            "type": "Prop",
+            "op": "=",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "name": "z"
+              },
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "name": "z"
+              }
+            ]
+          },
+          "requirements": [],
+          "status": "open",
+          "comparisonType": "Real",
+          "scope": []
+        }
+      },
       "holes": [],
+      "references": [],
       "advisory": [],
       "actions": [
-        "theorem target"
+        "Theorem target."
+      ],
+      "lines": [
+        5
+      ],
+      "scope": [],
+      "operations": [
+        {
+          "role": "target",
+          "mode": "emitted",
+          "reason": "Theorem target.",
+          "lines": [
+            5
+          ]
+        }
       ]
     },
     {
       "position": 3,
       "kind": "Assert",
       "section": "body",
+      "source": "Then $z=z$.",
+      "syntax": {
+        "kind": "Assert",
+        "type": "Prop",
+        "args": [
+          {
+            "kind": "Relation",
+            "type": "Prop",
+            "start": 6,
+            "end": 9,
+            "op": "=",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 6,
+                "end": 7,
+                "name": "z"
+              },
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 8,
+                "end": 9,
+                "name": "z"
+              }
+            ]
+          }
+        ],
+        "start": 0,
+        "end": 11,
+        "hints": [],
+        "holes": [],
+        "calc": {
+          "kind": "Have",
+          "type": "Prop",
+          "origin": "Calc",
+          "id": "calc.3",
+          "edges": [
+            {
+              "op": "=",
+              "left": {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 6,
+                "end": 7,
+                "name": "z"
+              },
+              "right": {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 8,
+                "end": 9,
+                "name": "z"
+              },
+              "span": {
+                "atom": 3,
+                "start": 6,
+                "end": 9
+              },
+              "operatorSpan": {
+                "atom": 3,
+                "start": 7,
+                "end": 8
+              },
+              "hints": [],
+              "leftSpan": {
+                "atom": 3,
+                "start": 6,
+                "end": 7
+              },
+              "rightSpan": {
+                "atom": 3,
+                "start": 8,
+                "end": 9
+              },
+              "obligation": {
+                "kind": "ProofObligation",
+                "status": "open",
+                "goal": {
+                  "kind": "Relation",
+                  "type": "Prop",
+                  "op": "=",
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "name": "z"
+                    },
+                    {
+                      "kind": "Variable",
+                      "type": "Real",
+                      "name": "z"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "conclusion": {
+            "kind": "Relation",
+            "type": "Prop",
+            "op": "=",
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "name": "z"
+              },
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "name": "z"
+              }
+            ]
+          },
+          "requirements": [],
+          "status": "open",
+          "comparisonType": "Real",
+          "scope": []
+        }
+      },
       "holes": [],
+      "references": [],
       "advisory": [],
       "actions": [
-        "obligation cnl1"
+        "Open obligation cnl1."
+      ],
+      "lines": [
+        7
+      ],
+      "scope": [],
+      "operations": [
+        {
+          "role": "claim",
+          "mode": "emitted",
+          "reason": "Open obligation cnl1.",
+          "lines": [
+            7
+          ],
+          "proposition": "(z = z)"
+        }
       ]
     }
   ],
   "model": {
     "domain": "total real functions, continuity restricted to declared intervals",
-    "openIntervalConventions": []
+    "openIntervalConventions": [],
+    "base": false,
+    "contextual": false,
+    "traceConvention": "Positions and Lean lines start at 1. Metadata links identify context only. Source text and complete parser syntax are retained, including all unresolved terms and cited reasons."
   }
 }
