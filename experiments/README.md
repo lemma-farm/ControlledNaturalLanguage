@@ -2,6 +2,10 @@
 
 These examples were tested on Linux using the [real reader input](../proofs/U03.json) and the [browser parser](../parser/corpus.js). A generated draft can elaborate with unsolved goals. The results below distinguish checked examples from draft obligations.
 
+## Current reader examples
+
+[Human Lean and its two English projections](roundtrip.md) covers the complete expanded Bolzano reading with 27 open goals, including the [native scope and goal extraction](Bolzano-surface.md). The [typed Picard calculation](picard/README.md) has 24 open goals. The [optional grammar extension](extension/README.md) has separate checked examples.
+
 ## Run the translator
 
 [Sign input](Sign.json) → [generated sign example](Sign.lean) · [Expanded Bolzano input](../proofs/U03.json) → [generated draft](Deferred.lean) · [operation trace](Deferred.lean.json) · [Lean outcomes](checked.json)
@@ -47,7 +51,7 @@ The first Bolzano pilot used an adapter that selected a subset of the expanded r
 
 The original compressed choices leave their properties implicit. The expanded [first](https://lemma-farm.github.io/ControlledNaturalLanguage/#U03.X05) and [second](https://lemma-farm.github.io/ControlledNaturalLanguage/#U03.X11) choices supply these properties. No proof of the cited lemma is inserted. Automation leaves the ordering of a and b open, together with a zero in the open interval for each of the two definitions of g. Later deductions may depend on these missing witnesses.
 
-The Picard projection abstracts six full expressions as real parameters. It does not formalize integration or passage to a limit. The calculation introduces a local fact without discharging the independent test goal. Run `node experiments/calc.cjs` from the checkout to regenerate both chains and test removal of the two edge hints.
+The earlier CalcU08 pilot abstracts six full expressions as real parameters. It does not formalize integration or passage to a limit. The calculation introduces a local fact without discharging the independent test goal. Run `node experiments/calc.cjs` from the checkout to regenerate both chains and test removal of the two edge hints.
 
 ## Replay the Lean checks
 
@@ -67,7 +71,9 @@ lean --version
 lake env lean "$reader/experiments/Sign.lean"
 lake env lean "$reader/experiments/Reflexive.lean"
 lake env lean "$reader/experiments/Mixed.lean"
-lake env lean "$reader/experiments/Deferred.lean"
+trial=$(mktemp -d)
+cp "$reader/experiments/"{ProseHint,Deferred}.lean "$trial/"
+lake env bash -c 'cd "$1" && lean -o ProseHint.olean ProseHint.lean && LEAN_PATH="$PWD:$LEAN_PATH" lean Deferred.lean' _ "$trial"
 lake env lean "$reader/experiments/SignControl.lean"
 lake env lean "$reader/experiments/U03Deferred.lean"
 lake env lean "$reader/experiments/U03Auto.lean"

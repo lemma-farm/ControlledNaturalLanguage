@@ -1,9 +1,11 @@
 import HumanProof
+import ProseHint
 open scoped HumanProof
 set_option humanProof.auto false
 set_option maxHeartbeats 1500000
 example (a : ℝ) (b : ℝ) (f : ℝ → ℝ) (cnl1 : (ContinuousOn f (Set.Icc a b))) (y : ℝ) (cnl2 : (((f a) < y ∧ y < (f b)) ∨ ((f a) > y ∧ y > (f b)))) : (∃ c : ℝ, (c ∈ (Set.Ioo a b)) ∧ ((f c) = y)) := by
   declarative
+    Hint "The theorem says that a continuous function on a closed interval achieves all the values between the values at the endpoints."
     have cnl3 : a ≤ b -- interval convention left open
     rcases cnl2 with cnl4 | cnl5
     ·

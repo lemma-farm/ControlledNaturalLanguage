@@ -16,11 +16,11 @@ function rememberView(){
 }
 function ensureLean(){
   if(leanReading)return;
-  if(entry.id!=='U03'){
+  if(!Object.hasOwn(LeanPane.sources,entry.id)){
     leanReading={status:'unavailable',reason:LeanPane.unavailable};return;
   }
   const doc=proof,pending=leanReading={status:'loading'};
-  LeanPane.load(doc,offline).then(result=>{
+  LeanPane.load(doc,offline,entry.id).then(result=>{
     if(proof!==doc||leanReading!==pending)return;
     const source=views.findIndex(v=>v!=='lean');
     const anchor=source<0?null:anchorAt(source);
@@ -28,7 +28,16 @@ function ensureLean(){
     for(const i of [0,1])if(isLean(i))pane(i);
     highlight();
     for(const i of [0,1])if(isLean(i)){
-      if(anchor)scrollToAnchor(i,anchor);
+      if(anchor&&!result.partial)scrollToAnchor(i,anchor);
+      if(result.partial&&source>=0){
+        const other=$('paper'+source).getBoundingClientRect();
+        const present=proof.steps.find(s=>{
+          if(!result.byId.has(s.id))return false;
+          const box=item(source,s.index)?.getBoundingClientRect();
+          return box&&box.top>=other.top&&box.top<other.bottom;
+        });
+        if(present)reveal(i,present.index);
+      }
       if(selected>=0)reveal(i,selected);
     }
   });
@@ -108,7 +117,7 @@ function meta(){
   }
   if(x.id==='U03'||x.id==='U08'){
     const base='https://github.com/lemma-farm/ControlledNaturalLanguage/blob/main/experiments/';
-    const links=x.id==='U03'?[['Bolzano.lean','Bolzano · open goals'],['Sign.lean','Sign · checked'],['Deferred.lean','Generated · 24 open'],['translate.cjs','Translator'],['U03Auto.lean','Pilot · 3 open'],['SignControl.lean','Pilot sign'],['U03Deferred.lean','13 deferred']]:[['CalcU08.lean','Picard calculation · structure only']];
+    const links=x.id==='U03'?[['Bolzano.lean','Bolzano · open goals'],['Sign.lean','Sign · checked'],['Deferred.lean','Generated · 24 open'],['translate.cjs','Translator'],['U03Auto.lean','Pilot · 3 open'],['SignControl.lean','Pilot sign'],['U03Deferred.lean','13 deferred']]:[['picard/Picard.lean','Picard · 24 open goals'],['picard/reading.json','Five linked equalities'],['CalcU08.lean','Earlier structure only']];
     const el=document.createElement('div');el.className='lean-links';
     el.innerHTML='<b>Human Lean</b>'+(x.id==='U03'?'<a href="roundtrip.html" class="roundtrip">Round trip ↗</a>':'')+[...links,['README.md','Reproduce checks']].map(([f,label])=>ext(base+f,label)).join('');
     $('meta').append(el);
@@ -134,7 +143,7 @@ function pane(i){
   const mode=modes[views[i]], key=mode.field;
   if(isLean(i))ensureLean();
   const stats=mode.field==='cnl'?ParsePanel.stats(views[i]):null;
-  const label=isLean(i)?(leanReading.status==='ready'?LeanPane.label:leanReading.status==='loading'?'Checking alignment…':'No aligned code'):stats?stats.drafts?stats.drafts+' drafts / '+stats.total:stats.total+' parsed · '+stats.holes+' with holes':localRecord?'Local author text':kinds[proof.kind];
+  const label=isLean(i)?(leanReading.status==='ready'?leanReading.label:leanReading.status==='loading'?'Checking alignment…':'No aligned code'):stats?stats.drafts?stats.drafts+' drafts / '+stats.total:stats.total+' parsed · '+stats.holes+' with holes':localRecord?'Local author text':kinds[proof.kind];
   const options=Object.entries(modes).map(([k,m])=>
     '<option value="'+k+'" '+(k===views[i]?'selected':'')+'>'+m.title+(m.field==='cnl'&&ParsePanel.stats(k).drafts?' · draft':'')+'</option>').join('');
   const side=i?'Right':'Left';
@@ -145,7 +154,13 @@ function pane(i){
     LeanPane.render(paper,leanReading,entry.id);
     if(leanReading.status==='ready'){
       const bar=document.createElement('div');bar.className='lean-key';bar.id='lean-key'+i;
-      bar.textContent=LeanPane.describe(leanReading);paper.before(bar);
+      bar.textContent=LeanPane.describe(leanReading);
+      if(leanReading.partial){
+        const wrap=document.createElement('div');wrap.className='lean-partial';
+        const jump=document.createElement('a');jump.href='#U08.54';jump.textContent='Go to 54 →';
+        jump.onclick=e=>{e.preventDefault();selectAtom(proof.byId.get('54').index);};
+        wrap.append(bar,jump);paper.before(wrap);
+      }else paper.before(bar);
     }
   }else renderProse();
   function renderProse(){
@@ -189,7 +204,7 @@ function pane(i){
       if(k>=0&&views.includes('lean')&&leanReading?.status==='ready')reveal(1-i,k);
     }
     if(isLean(i)&&e.target.closest('.lean-scaffold')){
-      $('lean-key'+i).textContent='Generated scaffolding · no aligned clause';
+      $('lean-key'+i).textContent=e.target.closest('.lean-scaffold').title;
     }
   };
   paper.onpointerleave=()=>{hover=-1;sharedHover=[];highlight()};
@@ -258,7 +273,16 @@ function sync(i){
   const p=$('paper'+i);
   if(Math.abs(p.scrollTop-p.ignoreAt)<1||!p.clientHeight)return;
   p.ignoreAt=undefined;
-  scrollToAnchor(1-i,anchorAt(i));
+  const anchor=anchorAt(i);
+  if(views.includes('lean')&&leanReading?.partial&&isLean(i)!==isLean(1-i)){
+    // Side conditions do not correspond to the earlier pages of the proof.
+    // Couple scrolling only while an actual calculation link is in view.
+    const linked=anchors(i).slice(1,-1);
+    if(!linked.length||p.scrollTop<linked[0].y-2||p.scrollTop>linked.at(-1).y+2)return;
+    const at=linked.findLast(a=>a.y<=p.scrollTop+1)||linked[0];
+    scrollToAnchor(1-i,{j:at.j,t:0});return;
+  }
+  scrollToAnchor(1-i,anchor);
 }
 function switchView(i,key){
   const pos=anchorAt(isLean(i)&&leanReading?.status!=='ready'?1-i:i);
@@ -291,6 +315,7 @@ function highlight(){
         const owners=el.dataset.indices.split(' ').map(j=>proof.steps[Number(j)]);
         const atomic=mark||!!s?.after||!!match?.id.startsWith('T');
         const direct=owners.some(o=>o.index===target);
+        el.classList.toggle('direct',!!leanReading?.partial&&direct);
         const same=!!match&&owners.some(o=>(o.sentence||o.id)===(match.sentence||match.id));
         el.classList.toggle('context',!mark&&atomic&&same&&!direct&&!s?.after);
         el.classList.toggle('active',atomic?direct:same);

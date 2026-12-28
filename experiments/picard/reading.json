@@ -1,0 +1,301 @@
+{
+  "input": "proofs/U08.json",
+  "code": "import HumanProof\nopen Filter MeasureTheory Set Topology\nopen scoped HumanProof\nset_option humanProof.auto false\nset_option maxHeartbeats 3200000\n\n-- Continuous field on the declared rectangle and a point in the local interval.\n-- Every additional analytic condition below is a pending obligation.\nexample (I J : Set ℝ) (F : ℝ × ℝ → ℝ) (f : ℝ → ℝ) (u : ℕ → ℝ → ℝ)\n    (h x y₀ : ℝ) (cnlField : ContinuousOn F (I ×ˢ J))\n    (cnlPoint : x ∈ (Set.Icc (-h) h)) :\n    (y₀ + (∫ t in 0..x, (F (t, (f t))))) = (f x) := by\n  declarative\n    have cnlNeed1 : (Set.Icc (-h) h) ⊆ I\n    have cnlNeed2 : Set.MapsTo f (Set.Icc (-h) h) J\n    have cnlNeed3 : ∀ cnlk : ℕ, Set.MapsTo (u cnlk) (Set.Icc (-h) h) J\n    have cnlNeed4 : TendstoUniformlyOn u f atTop (Set.Icc (-h) h)\n    have cnlNeed5 : ∀ t ∈ (Set.uIcc 0 x), (t, (f t)) ∈ I ×ˢ J\n    have cnlNeed6 : (Set.uIcc 0 x) ⊆ (Set.Icc (-h) h)\n    have cnlNeed7 : IntervalIntegrable (fun t : ℝ => (F (t, (f t)))) volume 0 x\n    have cnlNeed8 : ∀ t ∈ (Set.uIcc 0 x), Tendsto (fun n : ℕ => (u n t)) atTop (𝓝 (limUnder atTop (fun n : ℕ => (u n t))))\n    have cnlNeed9 : ∀ t ∈ (Set.uIcc 0 x), (t, (limUnder atTop (fun n : ℕ => (u n t)))) ∈ I ×ˢ J\n    have cnlNeed10 : IntervalIntegrable (fun t : ℝ => (F (t, (limUnder atTop (fun n : ℕ => (u n t)))))) volume 0 x\n    have cnlNeed11 : ∀ n : ℕ, ∀ t ∈ (Set.uIcc 0 x), (t, (u n t)) ∈ I ×ˢ J\n    have cnlNeed12 : ∀ t ∈ (Set.uIcc 0 x), Tendsto (fun n : ℕ => (F (t, (u n t)))) atTop (𝓝 (limUnder atTop (fun n : ℕ => (F (t, (u n t))))))\n    have cnlNeed13 : IntervalIntegrable (fun t : ℝ => (limUnder atTop (fun n : ℕ => (F (t, (u n t)))))) volume 0 x\n    have cnlNeed14 : ∀ n : ℕ, IntervalIntegrable (fun t : ℝ => (F (t, (u n t)))) volume 0 x\n    have cnlNeed15 : Tendsto (fun n : ℕ => (y₀ + (∫ t in 0..x, (F (t, (u n t)))))) atTop (𝓝 (limUnder atTop (fun n : ℕ => (y₀ + (∫ t in 0..x, (F (t, (u n t))))))))\n    have cnlNeed16 : Tendsto (fun n : ℕ => (u (n + 1) x)) atTop (𝓝 (limUnder atTop (fun n : ℕ => (u (n + 1) x))))\n    have cnlNeed17 : TendstoUniformlyOn (fun n : ℕ => fun t : ℝ => (F (t, (u n t)))) (fun t : ℝ => (F (t, (f t)))) atTop (Set.uIcc 0 x)\n    have cnlNeed18 : ∀ cnlk : ℕ, (fun n : ℕ => (y₀ + (∫ t in 0..x, (F (t, (u n t)))))) cnlk = (fun n : ℕ => (u (n + 1) x)) cnlk\n    calc\n      (y₀ + (∫ t in 0..x, (F (t, (f t))))) = (y₀ + (∫ t in 0..x, (F (t, (limUnder atTop (fun n : ℕ => (u n t)))))))\n      (y₀ + (∫ t in 0..x, (F (t, (limUnder atTop (fun n : ℕ => (u n t))))))) = (y₀ + (∫ t in 0..x, (limUnder atTop (fun n : ℕ => (F (t, (u n t)))))))\n      (y₀ + (∫ t in 0..x, (limUnder atTop (fun n : ℕ => (F (t, (u n t))))))) = (limUnder atTop (fun n : ℕ => (y₀ + (∫ t in 0..x, (F (t, (u n t)))))))\n      (limUnder atTop (fun n : ℕ => (y₀ + (∫ t in 0..x, (F (t, (u n t))))))) = (limUnder atTop (fun n : ℕ => (u (n + 1) x)))\n      (limUnder atTop (fun n : ℕ => (u (n + 1) x))) = (f x)\n    conclude\n",
+  "clauses": [
+    {
+      "id": "54",
+      "text": "Therefore, $$y_0 + \\int_0^{x} F(t,f(t)\\bigr)\\,dt = y_0 + \\int_0^{x} F\\bigl(t,\\lim_{n\\to\\infty} f_n(t)\\bigr)\\,dt \\quad$$",
+      "cnl": "Therefore, $$y_0 + \\int_0^{x} F(t,f(t)\\bigr)\\,dt = y_0 + \\int_0^{x} F\\bigl(t,\\lim_{n\\to\\infty} f_n(t)\\bigr)\\,dt \\quad$$"
+    },
+    {
+      "id": "55",
+      "text": "$$= y_0 + \\int_0^{x} \\lim_{n\\to\\infty} F\\bigl(t,f_n(t)\\bigr)\\,dt \\quad \\text{(by continuity of } F\\text{)}$$",
+      "cnl": "$$= y_0 + \\int_0^{x} \\lim_{n\\to\\infty} F\\bigl(t,f_n(t)\\bigr)\\,dt \\quad \\text{(by continuity of } F\\text{)}$$"
+    },
+    {
+      "id": "56",
+      "text": "$$= \\lim_{n\\to\\infty} \\left( y_0 + \\int_0^{x} F\\bigl(t,f_n(t)\\bigr)\\,dt \\right) \\quad \\text{(by uniform convergence)}$$",
+      "cnl": "$$= \\lim_{n\\to\\infty} \\left( y_0 + \\int_0^{x} F\\bigl(t,f_n(t)\\bigr)\\,dt \\right) \\quad \\text{(by uniform convergence)}$$"
+    },
+    {
+      "id": "57",
+      "text": "$$= \\lim_{n\\to\\infty} f_{n+1}(x) = f(x) . \\quad$$",
+      "cnl": "$$= \\lim_{n\\to\\infty} f_{n+1}(x) = f(x) . \\quad$$"
+    }
+  ],
+  "mode": "expandedCnl",
+  "spanConvention": "Zero-based UTF-16 offsets, end excluded, relative to each controlled clause.",
+  "provenance": "Formula strings come from recorded LeanPrint output. The sentence frame encodes a pending obligation.",
+  "conditions": [
+    {
+      "label": "cnlNeed1",
+      "status": "open",
+      "reason": "declared time domain",
+      "reading": "Show that $$[ - h,h] \\subseteq I$$."
+    },
+    {
+      "label": "cnlNeed2",
+      "status": "open",
+      "reason": "limit range",
+      "reading": "Show that $$\\operatorname{MapsTo}\\bigl(f,[ - h,h],J\\bigr)$$."
+    },
+    {
+      "label": "cnlNeed3",
+      "status": "open",
+      "reason": "iterate ranges",
+      "reading": "Show that $$\\forall \\mathit{cnlk} : \\mathbb{N},\\ \\operatorname{MapsTo}\\bigl(u(\\mathit{cnlk}),[ - h,h],J\\bigr)$$."
+    },
+    {
+      "label": "cnlNeed4",
+      "status": "open",
+      "reason": "iterate convergence",
+      "reading": "Show that $$u\\longrightarrow f\\text{ uniformly on }[ - h,h]\\text{ along }+\\infty$$."
+    },
+    {
+      "label": "cnlNeed5",
+      "status": "open",
+      "reason": "field domain",
+      "reading": "Show that $$\\forall t : \\mathbb R,\\ t \\in [\\min(0,x),\\max(0,x)] \\implies (t, f(t)) \\in I\\times J$$."
+    },
+    {
+      "label": "cnlNeed6",
+      "status": "open",
+      "reason": "oriented segment inside time domain",
+      "reading": "Show that $$[\\min(0,x),\\max(0,x)] \\subseteq [ - h,h]$$."
+    },
+    {
+      "label": "cnlNeed7",
+      "status": "open",
+      "reason": "integrability",
+      "reading": "Show that $$(t : \\mathbb R) \\mapsto F(t,f(t))\\text{ is integrable on }(\\min(0,x),\\max(0,x)]$$."
+    },
+    {
+      "label": "cnlNeed8",
+      "status": "open",
+      "reason": "limit exists",
+      "reading": "Show that $$\\forall t : \\mathbb R,\\ t \\in [\\min(0,x),\\max(0,x)] \\implies \\lim_{n\\to +\\infty} u(n,\\allowbreak t)=\\operatorname{limUnder}_{(n)_{1}\\to +\\infty} u((n)_{1},\\allowbreak t)$$."
+    },
+    {
+      "label": "cnlNeed9",
+      "status": "open",
+      "reason": "field domain",
+      "reading": "Show that $$\\forall t : \\mathbb R,\\ t \\in [\\min(0,x),\\max(0,x)] \\implies \\Bigl(t, \\operatorname{limUnder}_{n\\to +\\infty} u(n,\\allowbreak t)\\Bigr) \\in I\\times J$$."
+    },
+    {
+      "label": "cnlNeed10",
+      "status": "open",
+      "reason": "integrability",
+      "reading": "Show that $$(t : \\mathbb R) \\mapsto F\\Bigl(t,\\operatorname{limUnder}_{n\\to +\\infty} u(n,\\allowbreak t)\\Bigr)\\text{ is integrable on }(\\min(0,x),\\max(0,x)]$$."
+    },
+    {
+      "label": "cnlNeed11",
+      "status": "open",
+      "reason": "field domain",
+      "reading": "Show that $$\\forall n : \\mathbb{N},\\ \\forall t : \\mathbb R,\\ t \\in [\\min(0,x),\\max(0,x)] \\implies (t, u(n,\\allowbreak t)) \\in I\\times J$$."
+    },
+    {
+      "label": "cnlNeed12",
+      "status": "open",
+      "reason": "limit exists",
+      "reading": "Show that $$\\forall t : \\mathbb R,\\ t \\in [\\min(0,x),\\max(0,x)] \\implies \\lim_{n\\to +\\infty} F(t,u(n,\\allowbreak t))=\\operatorname{limUnder}_{(n)_{1}\\to +\\infty} F(t,u((n)_{1},\\allowbreak t))$$."
+    },
+    {
+      "label": "cnlNeed13",
+      "status": "open",
+      "reason": "integrability",
+      "reading": "Show that $$(t : \\mathbb R) \\mapsto \\operatorname{limUnder}_{n\\to +\\infty} F(t,u(n,\\allowbreak t))\\text{ is integrable on }(\\min(0,x),\\max(0,x)]$$."
+    },
+    {
+      "label": "cnlNeed14",
+      "status": "open",
+      "reason": "integrability",
+      "reading": "Show that $$\\forall n : \\mathbb{N},\\ (t : \\mathbb R) \\mapsto F(t,u(n,\\allowbreak t))\\text{ is integrable on }(\\min(0,x),\\max(0,x)]$$."
+    },
+    {
+      "label": "cnlNeed15",
+      "status": "open",
+      "reason": "limit exists",
+      "reading": "Show that $$\\lim_{n\\to +\\infty} \\bigl[y_0 + \\int_{0}^{x} F(t,u(n,\\allowbreak t))\\,\\mathrm dt\\bigr]=\\operatorname{limUnder}_{(n)_{1}\\to +\\infty} \\bigl[y_0 + \\int_{0}^{x} F(t,u((n)_{1},\\allowbreak t))\\,\\mathrm dt\\bigr]$$."
+    },
+    {
+      "label": "cnlNeed16",
+      "status": "open",
+      "reason": "limit exists",
+      "reading": "Show that $$\\lim_{n\\to +\\infty} u(n + 1,\\allowbreak x)=\\operatorname{limUnder}_{(n)_{1}\\to +\\infty} u((n)_{1} + 1,\\allowbreak x)$$."
+    },
+    {
+      "label": "cnlNeed17",
+      "status": "open",
+      "reason": "composed uniform convergence",
+      "reading": "Show that $$(n : \\mathbb{N}, t : \\mathbb R) \\mapsto F(t,u(n,\\allowbreak t))\\longrightarrow (t : \\mathbb R) \\mapsto F(t,f(t))\\text{ uniformly on }[\\min(0,x),\\max(0,x)]\\text{ along }+\\infty$$."
+    },
+    {
+      "label": "cnlNeed18",
+      "status": "open",
+      "reason": "sufficient pointwise recurrence",
+      "reading": "Show that $$\\forall \\mathit{cnlk} : \\mathbb{N},\\ y_0 + \\int_{0}^{x} F(t,u(\\mathit{cnlk},\\allowbreak t))\\,\\mathrm dt = u(\\mathit{cnlk} + 1,\\allowbreak x)$$."
+    }
+  ],
+  "links": [
+    {
+      "label": "calc.step1",
+      "status": "open",
+      "source": {
+        "left": {
+          "clause": "54",
+          "start": 13,
+          "end": 48,
+          "source": "y_0 + \\int_0^{x} F(t,f(t)\\bigr)\\,dt"
+        },
+        "operator": {
+          "clause": "54",
+          "start": 49,
+          "end": 50,
+          "source": "="
+        },
+        "right": {
+          "clause": "54",
+          "start": 51,
+          "end": 111,
+          "source": "y_0 + \\int_0^{x} F\\bigl(t,\\lim_{n\\to\\infty} f_n(t)\\bigr)\\,dt"
+        }
+      },
+      "leanLine": 33,
+      "leanTarget": "y₀ + ∫ (t : ℝ) in 0..x, F (t, f t) = y₀ + ∫ (t : ℝ) in 0..x, F (t, atTop.limUnder fun n => u n t)",
+      "formula": "edge1",
+      "reading": "Show that $$y_0 + \\int_{0}^{x} F(t,f(t))\\,\\mathrm dt = y_0 + \\int_{0}^{x} F\\Bigl(t,\\operatorname{limUnder}_{n\\to +\\infty} u(n,\\allowbreak t)\\Bigr)\\,\\mathrm dt$$.",
+      "advisory": []
+    },
+    {
+      "label": "calc.step2",
+      "status": "open",
+      "source": {
+        "left": {
+          "clause": "54",
+          "start": 51,
+          "end": 111,
+          "source": "y_0 + \\int_0^{x} F\\bigl(t,\\lim_{n\\to\\infty} f_n(t)\\bigr)\\,dt"
+        },
+        "operator": {
+          "clause": "55",
+          "start": 2,
+          "end": 3,
+          "source": "="
+        },
+        "right": {
+          "clause": "55",
+          "start": 4,
+          "end": 64,
+          "source": "y_0 + \\int_0^{x} \\lim_{n\\to\\infty} F\\bigl(t,f_n(t)\\bigr)\\,dt"
+        }
+      },
+      "leanLine": 34,
+      "leanTarget": "y₀ + ∫ (t : ℝ) in 0..x, F (t, atTop.limUnder fun n => u n t) =\n    y₀ + ∫ (t : ℝ) in 0..x, atTop.limUnder fun n => F (t, u n t)",
+      "formula": "edge2",
+      "reading": "Show that $$y_0 + \\int_{0}^{x} F\\Bigl(t,\\operatorname{limUnder}_{n\\to +\\infty} u(n,\\allowbreak t)\\Bigr)\\,\\mathrm dt = y_0 + \\int_{0}^{x} \\bigl[\\operatorname{limUnder}_{n\\to +\\infty} F(t,u(n,\\allowbreak t))\\bigr]\\,\\mathrm dt$$.",
+      "advisory": [
+        {
+          "display": "(by continuity of $F$)",
+          "resolution": "local-reference"
+        }
+      ]
+    },
+    {
+      "label": "calc.step3",
+      "status": "open",
+      "source": {
+        "left": {
+          "clause": "55",
+          "start": 4,
+          "end": 64,
+          "source": "y_0 + \\int_0^{x} \\lim_{n\\to\\infty} F\\bigl(t,f_n(t)\\bigr)\\,dt"
+        },
+        "operator": {
+          "clause": "56",
+          "start": 2,
+          "end": 3,
+          "source": "="
+        },
+        "right": {
+          "clause": "56",
+          "start": 4,
+          "end": 79,
+          "source": "\\lim_{n\\to\\infty} \\left( y_0 + \\int_0^{x} F\\bigl(t,f_n(t)\\bigr)\\,dt \\right)"
+        }
+      },
+      "leanLine": 35,
+      "leanTarget": "(y₀ + ∫ (t : ℝ) in 0..x, atTop.limUnder fun n => F (t, u n t)) =\n    atTop.limUnder fun n => y₀ + ∫ (t : ℝ) in 0..x, F (t, u n t)",
+      "formula": "edge3",
+      "reading": "Show that $$y_0 + \\int_{0}^{x} \\bigl[\\operatorname{limUnder}_{n\\to +\\infty} F(t,u(n,\\allowbreak t))\\bigr]\\,\\mathrm dt = \\operatorname{limUnder}_{n\\to +\\infty} \\bigl[y_0 + \\int_{0}^{x} F(t,u(n,\\allowbreak t))\\,\\mathrm dt\\bigr]$$.",
+      "advisory": [
+        {
+          "display": "(by uniform convergence)",
+          "resolution": "candidate"
+        }
+      ]
+    },
+    {
+      "label": "calc.step4",
+      "status": "open",
+      "source": {
+        "left": {
+          "clause": "56",
+          "start": 4,
+          "end": 79,
+          "source": "\\lim_{n\\to\\infty} \\left( y_0 + \\int_0^{x} F\\bigl(t,f_n(t)\\bigr)\\,dt \\right)"
+        },
+        "operator": {
+          "clause": "57",
+          "start": 2,
+          "end": 3,
+          "source": "="
+        },
+        "right": {
+          "clause": "57",
+          "start": 4,
+          "end": 32,
+          "source": "\\lim_{n\\to\\infty} f_{n+1}(x)"
+        }
+      },
+      "leanLine": 36,
+      "leanTarget": "(atTop.limUnder fun n => y₀ + ∫ (t : ℝ) in 0..x, F (t, u n t)) = atTop.limUnder fun n => u (n + 1) x",
+      "formula": "edge4",
+      "reading": "Show that $$\\operatorname{limUnder}_{n\\to +\\infty} \\bigl[y_0 + \\int_{0}^{x} F(t,u(n,\\allowbreak t))\\,\\mathrm dt\\bigr] = \\operatorname{limUnder}_{n\\to +\\infty} u(n + 1,\\allowbreak x)$$.",
+      "advisory": []
+    },
+    {
+      "label": "calc.step5",
+      "status": "open",
+      "source": {
+        "left": {
+          "clause": "57",
+          "start": 4,
+          "end": 32,
+          "source": "\\lim_{n\\to\\infty} f_{n+1}(x)"
+        },
+        "operator": {
+          "clause": "57",
+          "start": 33,
+          "end": 34,
+          "source": "="
+        },
+        "right": {
+          "clause": "57",
+          "start": 35,
+          "end": 39,
+          "source": "f(x)"
+        }
+      },
+      "leanLine": 37,
+      "leanTarget": "(atTop.limUnder fun n => u (n + 1) x) = f x",
+      "formula": "edge5",
+      "reading": "Show that $$\\operatorname{limUnder}_{n\\to +\\infty} u(n + 1,\\allowbreak x) = f(x)$$.",
+      "advisory": []
+    }
+  ],
+  "conclusion": {
+    "status": "open",
+    "label": "conclusion",
+    "reading": "Show that $$y_0 + \\int_{0}^{x} F(t,f(t))\\,\\mathrm dt = f(x)$$."
+  }
+}

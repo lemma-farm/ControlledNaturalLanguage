@@ -1,0 +1,249 @@
+{
+  "sourceSHA256": "8752d7ce95a3cec5acd0205a11a50f0de3d41bed15122dae4bc7dcfe99f4f660",
+  "displaySHA256": "bd9d7a96b7f303054e5020b6395df51a3321ac42acedb6097a3fc5caa5992dcb",
+  "displayChanges": [
+    "Name the anonymous example picard.",
+    "Import the experiment-local display rules for Filter.limUnder and Set.MapsTo."
+  ],
+  "extractor": "Extract.lean --outline --structured",
+  "plan": "render.py make_plan with allow_outlines enabled",
+  "renderTexCharacters": 27833,
+  "status": "outline",
+  "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "automation": "disabled",
+  "statement": "y_0 + \\int_{0}^{x} F(t,f(t))\\,\\mathrm dt = f(x)",
+  "actions": [
+    {
+      "kind": "assert",
+      "leanLine": 14
+    },
+    {
+      "kind": "assert",
+      "leanLine": 15
+    },
+    {
+      "kind": "assert",
+      "leanLine": 16
+    },
+    {
+      "kind": "assert",
+      "leanLine": 17
+    },
+    {
+      "kind": "assert",
+      "leanLine": 18
+    },
+    {
+      "kind": "assert",
+      "leanLine": 19
+    },
+    {
+      "kind": "assert",
+      "leanLine": 20
+    },
+    {
+      "kind": "assert",
+      "leanLine": 21
+    },
+    {
+      "kind": "assert",
+      "leanLine": 22
+    },
+    {
+      "kind": "assert",
+      "leanLine": 23
+    },
+    {
+      "kind": "assert",
+      "leanLine": 24
+    },
+    {
+      "kind": "assert",
+      "leanLine": 25
+    },
+    {
+      "kind": "assert",
+      "leanLine": 26
+    },
+    {
+      "kind": "assert",
+      "leanLine": 27
+    },
+    {
+      "kind": "assert",
+      "leanLine": 28
+    },
+    {
+      "kind": "assert",
+      "leanLine": 29
+    },
+    {
+      "kind": "assert",
+      "leanLine": 30
+    },
+    {
+      "kind": "assert",
+      "leanLine": 31
+    },
+    {
+      "kind": "calc",
+      "leanLine": 32,
+      "rows": 5
+    },
+    {
+      "kind": "conclude",
+      "leanLine": 38
+    }
+  ],
+  "obligations": [
+    {
+      "label": "cnlNeed1",
+      "leanLine": 14,
+      "origin": "HumanProof.statement",
+      "tex": "[ - h,h] \\subseteq I"
+    },
+    {
+      "label": "cnlNeed2",
+      "leanLine": 15,
+      "origin": "HumanProof.statement",
+      "tex": "\\operatorname{MapsTo}\\bigl(f,[ - h,h],J\\bigr)"
+    },
+    {
+      "label": "cnlNeed3",
+      "leanLine": 16,
+      "origin": "HumanProof.statement",
+      "tex": "\\forall \\mathit{cnlk} : \\mathbb{N},\\ \\operatorname{MapsTo}\\bigl(u(\\mathit{cnlk}),[ - h,h],J\\bigr)"
+    },
+    {
+      "label": "cnlNeed4",
+      "leanLine": 17,
+      "origin": "HumanProof.statement",
+      "tex": "u\\longrightarrow f\\text{ uniformly on }[ - h,h]\\text{ along }+\\infty"
+    },
+    {
+      "label": "cnlNeed5",
+      "leanLine": 18,
+      "origin": "HumanProof.statement",
+      "tex": "\\forall t : \\mathbb R,\\ t \\in [\\min(0,x),\\max(0,x)] \\implies (t, f(t)) \\in I\\times J"
+    },
+    {
+      "label": "cnlNeed6",
+      "leanLine": 19,
+      "origin": "HumanProof.statement",
+      "tex": "[\\min(0,x),\\max(0,x)] \\subseteq [ - h,h]"
+    },
+    {
+      "label": "cnlNeed7",
+      "leanLine": 20,
+      "origin": "HumanProof.statement",
+      "tex": "(t : \\mathbb R) \\mapsto F(t,f(t))\\text{ is integrable on }(\\min(0,x),\\max(0,x)]"
+    },
+    {
+      "label": "cnlNeed8",
+      "leanLine": 21,
+      "origin": "HumanProof.statement",
+      "tex": "\\forall t : \\mathbb R,\\ t \\in [\\min(0,x),\\max(0,x)] \\implies \\lim_{n\\to +\\infty} u(n,\\allowbreak t)=\\operatorname{limUnder}_{(n)_{1}\\to +\\infty} u((n)_{1},\\allowbreak t)"
+    },
+    {
+      "label": "cnlNeed9",
+      "leanLine": 22,
+      "origin": "HumanProof.statement",
+      "tex": "\\forall t : \\mathbb R,\\ t \\in [\\min(0,x),\\max(0,x)] \\implies \\Bigl(t, \\operatorname{limUnder}_{n\\to +\\infty} u(n,\\allowbreak t)\\Bigr) \\in I\\times J"
+    },
+    {
+      "label": "cnlNeed10",
+      "leanLine": 23,
+      "origin": "HumanProof.statement",
+      "tex": "(t : \\mathbb R) \\mapsto F\\Bigl(t,\\operatorname{limUnder}_{n\\to +\\infty} u(n,\\allowbreak t)\\Bigr)\\text{ is integrable on }(\\min(0,x),\\max(0,x)]"
+    },
+    {
+      "label": "cnlNeed11",
+      "leanLine": 24,
+      "origin": "HumanProof.statement",
+      "tex": "\\forall n : \\mathbb{N},\\ \\forall t : \\mathbb R,\\ t \\in [\\min(0,x),\\max(0,x)] \\implies (t, u(n,\\allowbreak t)) \\in I\\times J"
+    },
+    {
+      "label": "cnlNeed12",
+      "leanLine": 25,
+      "origin": "HumanProof.statement",
+      "tex": "\\forall t : \\mathbb R,\\ t \\in [\\min(0,x),\\max(0,x)] \\implies \\lim_{n\\to +\\infty} F(t,u(n,\\allowbreak t))=\\operatorname{limUnder}_{(n)_{1}\\to +\\infty} F(t,u((n)_{1},\\allowbreak t))"
+    },
+    {
+      "label": "cnlNeed13",
+      "leanLine": 26,
+      "origin": "HumanProof.statement",
+      "tex": "(t : \\mathbb R) \\mapsto \\operatorname{limUnder}_{n\\to +\\infty} F(t,u(n,\\allowbreak t))\\text{ is integrable on }(\\min(0,x),\\max(0,x)]"
+    },
+    {
+      "label": "cnlNeed14",
+      "leanLine": 27,
+      "origin": "HumanProof.statement",
+      "tex": "\\forall n : \\mathbb{N},\\ (t : \\mathbb R) \\mapsto F(t,u(n,\\allowbreak t))\\text{ is integrable on }(\\min(0,x),\\max(0,x)]"
+    },
+    {
+      "label": "cnlNeed15",
+      "leanLine": 28,
+      "origin": "HumanProof.statement",
+      "tex": "\\lim_{n\\to +\\infty} \\bigl[y_0 + \\int_{0}^{x} F(t,u(n,\\allowbreak t))\\,\\mathrm dt\\bigr]=\\operatorname{limUnder}_{(n)_{1}\\to +\\infty} \\bigl[y_0 + \\int_{0}^{x} F(t,u((n)_{1},\\allowbreak t))\\,\\mathrm dt\\bigr]"
+    },
+    {
+      "label": "cnlNeed16",
+      "leanLine": 29,
+      "origin": "HumanProof.statement",
+      "tex": "\\lim_{n\\to +\\infty} u(n + 1,\\allowbreak x)=\\operatorname{limUnder}_{(n)_{1}\\to +\\infty} u((n)_{1} + 1,\\allowbreak x)"
+    },
+    {
+      "label": "cnlNeed17",
+      "leanLine": 30,
+      "origin": "HumanProof.statement",
+      "tex": "(n : \\mathbb{N}, t : \\mathbb R) \\mapsto F(t,u(n,\\allowbreak t))\\longrightarrow (t : \\mathbb R) \\mapsto F(t,f(t))\\text{ uniformly on }[\\min(0,x),\\max(0,x)]\\text{ along }+\\infty"
+    },
+    {
+      "label": "cnlNeed18",
+      "leanLine": 31,
+      "origin": "HumanProof.statement",
+      "tex": "\\forall \\mathit{cnlk} : \\mathbb{N},\\ y_0 + \\int_{0}^{x} F(t,u(\\mathit{cnlk},\\allowbreak t))\\,\\mathrm dt = u(\\mathit{cnlk} + 1,\\allowbreak x)"
+    },
+    {
+      "label": "calc.step1",
+      "leanLine": 33,
+      "origin": "HumanProof.calculationStep",
+      "tex": "y_0 + \\int_{0}^{x} F(t,f(t))\\,\\mathrm dt = y_0 + \\int_{0}^{x} F\\Bigl(t,\\operatorname{limUnder}_{n\\to +\\infty} u(n,\\allowbreak t)\\Bigr)\\,\\mathrm dt"
+    },
+    {
+      "label": "calc.step2",
+      "leanLine": 34,
+      "origin": "HumanProof.calculationStep",
+      "tex": "y_0 + \\int_{0}^{x} F\\Bigl(t,\\operatorname{limUnder}_{n\\to +\\infty} u(n,\\allowbreak t)\\Bigr)\\,\\mathrm dt = y_0 + \\int_{0}^{x} \\bigl[\\operatorname{limUnder}_{n\\to +\\infty} F(t,u(n,\\allowbreak t))\\bigr]\\,\\mathrm dt"
+    },
+    {
+      "label": "calc.step3",
+      "leanLine": 35,
+      "origin": "HumanProof.calculationStep",
+      "tex": "y_0 + \\int_{0}^{x} \\bigl[\\operatorname{limUnder}_{n\\to +\\infty} F(t,u(n,\\allowbreak t))\\bigr]\\,\\mathrm dt = \\operatorname{limUnder}_{n\\to +\\infty} \\bigl[y_0 + \\int_{0}^{x} F(t,u(n,\\allowbreak t))\\,\\mathrm dt\\bigr]"
+    },
+    {
+      "label": "calc.step4",
+      "leanLine": 36,
+      "origin": "HumanProof.calculationStep",
+      "tex": "\\operatorname{limUnder}_{n\\to +\\infty} \\bigl[y_0 + \\int_{0}^{x} F(t,u(n,\\allowbreak t))\\,\\mathrm dt\\bigr] = \\operatorname{limUnder}_{n\\to +\\infty} u(n + 1,\\allowbreak x)"
+    },
+    {
+      "label": "calc.step5",
+      "leanLine": 37,
+      "origin": "HumanProof.calculationStep",
+      "tex": "\\operatorname{limUnder}_{n\\to +\\infty} u(n + 1,\\allowbreak x) = f(x)"
+    },
+    {
+      "label": "conclusion",
+      "leanLine": 38,
+      "origin": "HumanProof.conclusion",
+      "tex": "y_0 + \\int_{0}^{x} F(t,f(t))\\,\\mathrm dt = f(x)"
+    }
+  ]
+}

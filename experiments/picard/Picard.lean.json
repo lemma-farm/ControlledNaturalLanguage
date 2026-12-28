@@ -1,0 +1,453 @@
+{
+  "input": [
+    "Therefore, $$y_0 + \\int_0^{x} F(t,f(t)\\bigr)\\,dt = y_0 + \\int_0^{x} F\\bigl(t,\\lim_{n\\to\\infty} f_n(t)\\bigr)\\,dt \\quad$$",
+    "$$= y_0 + \\int_0^{x} \\lim_{n\\to\\infty} F\\bigl(t,f_n(t)\\bigr)\\,dt \\quad \\text{(by continuity of } F\\text{)}$$",
+    "$$= \\lim_{n\\to\\infty} \\left( y_0 + \\int_0^{x} F\\bigl(t,f_n(t)\\bigr)\\,dt \\right) \\quad \\text{(by uniform convergence)}$$",
+    "$$= \\lim_{n\\to\\infty} f_{n+1}(x) = f(x) . \\quad$$"
+  ],
+  "hints": [
+    {
+      "edge": 2,
+      "payload": {
+        "raw": "\\text{(by continuity of } F\\text{)}",
+        "origin": {
+          "atom": 88,
+          "start": 71,
+          "end": 106
+        },
+        "scope": [],
+        "kind": "Property",
+        "resolution": "local-reference",
+        "property": "ContinuousOn",
+        "subject": {
+          "kind": "LocalRef",
+          "name": "F",
+          "type": "Real × Real → Real",
+          "binder": 4
+        },
+        "domain": {
+          "kind": "Binary",
+          "type": "Set Real × Real",
+          "start": 17,
+          "end": 27,
+          "op": "×",
+          "args": [
+            {
+              "kind": "Variable",
+              "type": "Set Real",
+              "start": 17,
+              "end": 18,
+              "name": "I"
+            },
+            {
+              "kind": "Variable",
+              "type": "Set Real",
+              "start": 26,
+              "end": 27,
+              "name": "J"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "edge": 3,
+      "payload": {
+        "raw": "\\text{(by uniform convergence)}",
+        "origin": {
+          "atom": 89,
+          "start": 86,
+          "end": 117
+        },
+        "scope": [],
+        "kind": "Method",
+        "resolution": "candidate",
+        "pattern": "UniformConvergence",
+        "slots": {
+          "family": {
+            "kind": "Call",
+            "type": "Real",
+            "start": 56,
+            "end": 77,
+            "callee": {
+              "kind": "Variable",
+              "type": "Real × Real → Real",
+              "start": 56,
+              "end": 57,
+              "name": "F"
+            },
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 63,
+                "end": 64,
+                "name": "t"
+              },
+              {
+                "kind": "Call",
+                "type": "Unknown",
+                "start": 65,
+                "end": 71,
+                "callee": {
+                  "kind": "Index",
+                  "type": "Unknown",
+                  "start": 65,
+                  "end": 68,
+                  "name": "f_n",
+                  "args": [
+                    {
+                      "kind": "Variable",
+                      "type": "Unknown",
+                      "start": 65,
+                      "end": 66,
+                      "name": "f"
+                    },
+                    {
+                      "kind": "Variable",
+                      "type": "Unknown",
+                      "start": 67,
+                      "end": 68,
+                      "name": "n"
+                    }
+                  ]
+                },
+                "args": [
+                  {
+                    "kind": "Variable",
+                    "type": "Unknown",
+                    "start": 69,
+                    "end": 70,
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
+          },
+          "limit": {
+            "kind": "Call",
+            "type": "Real",
+            "start": 103,
+            "end": 122,
+            "callee": {
+              "kind": "Variable",
+              "type": "Real × Real → Real",
+              "start": 103,
+              "end": 104,
+              "name": "F"
+            },
+            "args": [
+              {
+                "kind": "Variable",
+                "type": "Real",
+                "start": 110,
+                "end": 111,
+                "name": "t"
+              },
+              {
+                "kind": "Call",
+                "type": "Unknown",
+                "start": 112,
+                "end": 116,
+                "callee": {
+                  "kind": "Variable",
+                  "type": "Unknown",
+                  "start": 112,
+                  "end": 113,
+                  "name": "f"
+                },
+                "args": [
+                  {
+                    "kind": "Variable",
+                    "type": "Unknown",
+                    "start": 114,
+                    "end": 115,
+                    "name": "t"
+                  }
+                ]
+              }
+            ]
+          },
+          "domain": {
+            "kind": "ConditionalDomain",
+            "type": "Prop",
+            "args": [
+              {
+                "kind": "Binder",
+                "type": "Prop",
+                "args": [
+                  {
+                    "kind": "Relation",
+                    "type": "Prop",
+                    "start": 32,
+                    "end": 43,
+                    "op": "∈",
+                    "args": [
+                      {
+                        "kind": "Variable",
+                        "type": "Real",
+                        "start": 32,
+                        "end": 33,
+                        "name": "t"
+                      },
+                      {
+                        "kind": "Interval",
+                        "type": "Set Real",
+                        "start": 38,
+                        "end": 43,
+                        "leftClosed": true,
+                        "rightClosed": true,
+                        "args": [
+                          {
+                            "kind": "Number",
+                            "type": "Nat",
+                            "start": 39,
+                            "end": 40,
+                            "value": "0"
+                          },
+                          {
+                            "kind": "Variable",
+                            "type": "Unknown",
+                            "start": 41,
+                            "end": 42,
+                            "name": "x"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "start": 0,
+                "end": 68,
+                "name": "t",
+                "sort": "Unspecified"
+              },
+              {
+                "kind": "Interval",
+                "type": "Set Real",
+                "start": 50,
+                "end": 55,
+                "leftClosed": true,
+                "rightClosed": true,
+                "args": [
+                  {
+                    "kind": "Variable",
+                    "type": "Unknown",
+                    "start": 51,
+                    "end": 52,
+                    "name": "x"
+                  },
+                  {
+                    "kind": "Number",
+                    "type": "Nat",
+                    "start": 53,
+                    "end": 54,
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "kind": "Relation",
+                "type": "Prop",
+                "start": 61,
+                "end": 66,
+                "op": "<",
+                "args": [
+                  {
+                    "kind": "Variable",
+                    "type": "Unknown",
+                    "start": 61,
+                    "end": 62,
+                    "name": "x"
+                  },
+                  {
+                    "kind": "Number",
+                    "type": "Nat",
+                    "start": 65,
+                    "end": 66,
+                    "value": "0"
+                  }
+                ]
+              }
+            ],
+            "start": 0,
+            "end": 68
+          }
+        },
+        "sources": [
+          82,
+          85
+        ]
+      }
+    }
+  ],
+  "erasureVerified": true,
+  "context": {
+    "timeSet": "I",
+    "valueSet": "J",
+    "radius": "h",
+    "point": "x",
+    "field": "F",
+    "limitFunction": "f",
+    "iterateFamily": "u",
+    "initialValue": {
+      "base": "y",
+      "index": 0,
+      "lean": "y₀"
+    }
+  },
+  "terms": [
+    "(y₀ + (∫ t in 0..x, (F (t, (f t)))))",
+    "(y₀ + (∫ t in 0..x, (F (t, (limUnder atTop (fun n : ℕ => (u n t)))))))",
+    "(y₀ + (∫ t in 0..x, (limUnder atTop (fun n : ℕ => (F (t, (u n t)))))))",
+    "(limUnder atTop (fun n : ℕ => (y₀ + (∫ t in 0..x, (F (t, (u n t)))))))",
+    "(limUnder atTop (fun n : ℕ => (u (n + 1) x)))",
+    "(f x)"
+  ],
+  "obligations": [
+    {
+      "label": "cnlNeed1",
+      "reason": "declared time domain",
+      "proposition": "(Set.Icc (-h) h) ⊆ I"
+    },
+    {
+      "label": "cnlNeed2",
+      "reason": "limit range",
+      "proposition": "Set.MapsTo f (Set.Icc (-h) h) J"
+    },
+    {
+      "label": "cnlNeed3",
+      "reason": "iterate ranges",
+      "proposition": "∀ cnlk : ℕ, Set.MapsTo (u cnlk) (Set.Icc (-h) h) J"
+    },
+    {
+      "label": "cnlNeed4",
+      "reason": "iterate convergence",
+      "proposition": "TendstoUniformlyOn u f atTop (Set.Icc (-h) h)"
+    },
+    {
+      "label": "cnlNeed5",
+      "reason": "field domain",
+      "proposition": "∀ t ∈ (Set.uIcc 0 x), (t, (f t)) ∈ I ×ˢ J"
+    },
+    {
+      "label": "cnlNeed6",
+      "reason": "oriented segment inside time domain",
+      "proposition": "(Set.uIcc 0 x) ⊆ (Set.Icc (-h) h)"
+    },
+    {
+      "label": "cnlNeed7",
+      "reason": "integrability",
+      "proposition": "IntervalIntegrable (fun t : ℝ => (F (t, (f t)))) volume 0 x"
+    },
+    {
+      "label": "cnlNeed8",
+      "reason": "limit exists",
+      "proposition": "∀ t ∈ (Set.uIcc 0 x), Tendsto (fun n : ℕ => (u n t)) atTop (𝓝 (limUnder atTop (fun n : ℕ => (u n t))))"
+    },
+    {
+      "label": "cnlNeed9",
+      "reason": "field domain",
+      "proposition": "∀ t ∈ (Set.uIcc 0 x), (t, (limUnder atTop (fun n : ℕ => (u n t)))) ∈ I ×ˢ J"
+    },
+    {
+      "label": "cnlNeed10",
+      "reason": "integrability",
+      "proposition": "IntervalIntegrable (fun t : ℝ => (F (t, (limUnder atTop (fun n : ℕ => (u n t)))))) volume 0 x"
+    },
+    {
+      "label": "cnlNeed11",
+      "reason": "field domain",
+      "proposition": "∀ n : ℕ, ∀ t ∈ (Set.uIcc 0 x), (t, (u n t)) ∈ I ×ˢ J"
+    },
+    {
+      "label": "cnlNeed12",
+      "reason": "limit exists",
+      "proposition": "∀ t ∈ (Set.uIcc 0 x), Tendsto (fun n : ℕ => (F (t, (u n t)))) atTop (𝓝 (limUnder atTop (fun n : ℕ => (F (t, (u n t))))))"
+    },
+    {
+      "label": "cnlNeed13",
+      "reason": "integrability",
+      "proposition": "IntervalIntegrable (fun t : ℝ => (limUnder atTop (fun n : ℕ => (F (t, (u n t)))))) volume 0 x"
+    },
+    {
+      "label": "cnlNeed14",
+      "reason": "integrability",
+      "proposition": "∀ n : ℕ, IntervalIntegrable (fun t : ℝ => (F (t, (u n t)))) volume 0 x"
+    },
+    {
+      "label": "cnlNeed15",
+      "reason": "limit exists",
+      "proposition": "Tendsto (fun n : ℕ => (y₀ + (∫ t in 0..x, (F (t, (u n t)))))) atTop (𝓝 (limUnder atTop (fun n : ℕ => (y₀ + (∫ t in 0..x, (F (t, (u n t))))))))"
+    },
+    {
+      "label": "cnlNeed16",
+      "reason": "limit exists",
+      "proposition": "Tendsto (fun n : ℕ => (u (n + 1) x)) atTop (𝓝 (limUnder atTop (fun n : ℕ => (u (n + 1) x))))"
+    },
+    {
+      "label": "cnlNeed17",
+      "reason": "composed uniform convergence",
+      "proposition": "TendstoUniformlyOn (fun n : ℕ => fun t : ℝ => (F (t, (u n t)))) (fun t : ℝ => (F (t, (f t)))) atTop (Set.uIcc 0 x)"
+    },
+    {
+      "label": "cnlNeed18",
+      "reason": "sufficient pointwise recurrence",
+      "proposition": "∀ cnlk : ℕ, (fun n : ℕ => (y₀ + (∫ t in 0..x, (F (t, (u n t)))))) cnlk = (fun n : ℕ => (u (n + 1) x)) cnlk"
+    }
+  ],
+  "integrals": [
+    {
+      "name": "t",
+      "segment": "(Set.uIcc 0 x)",
+      "integrand": "(F (t, (f t)))",
+      "outer": []
+    },
+    {
+      "name": "t",
+      "segment": "(Set.uIcc 0 x)",
+      "integrand": "(F (t, (limUnder atTop (fun n : ℕ => (u n t)))))",
+      "outer": []
+    },
+    {
+      "name": "t",
+      "segment": "(Set.uIcc 0 x)",
+      "integrand": "(limUnder atTop (fun n : ℕ => (F (t, (u n t)))))",
+      "outer": []
+    },
+    {
+      "name": "t",
+      "segment": "(Set.uIcc 0 x)",
+      "integrand": "(F (t, (u n t)))",
+      "outer": [
+        "n"
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "name": "n",
+      "expression": "(u n t)",
+      "outer": [
+        "t"
+      ]
+    },
+    {
+      "name": "n",
+      "expression": "(F (t, (u n t)))",
+      "outer": [
+        "t"
+      ]
+    },
+    {
+      "name": "n",
+      "expression": "(y₀ + (∫ t in 0..x, (F (t, (u n t)))))",
+      "outer": []
+    },
+    {
+      "name": "n",
+      "expression": "(u (n + 1) x)",
+      "outer": []
+    }
+  ]
+}

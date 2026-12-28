@@ -10,9 +10,15 @@ function parse(input,definitions=[],{base=false}={}){
   ...input.statement.map(cnl=>({section:'statement',cnl})),...input.body.map(cnl=>({section:'body',cnl}))]
   :Alignment.project(Alignment.prepare(input),base?'cnl':'expandedCnl').filter(r=>r.section!=='name');
  let ctx={vocabulary:[...definitions,...Object.values(require(path.join(root,'vocabulary.json')))]};
- return clauses.map(({section,cnl},i)=>{
+ return clauses.map(({section,cnl,text,op},i)=>{
   const r=Grammar.parseOne(cnl,ctx);ctx=r.next;
   check(r.ast,'Unsupported clause '+(i+1)+': '+r.diagnostic?.message);
+  if(section==='commentary'){
+   check(op==='Explain'&&r.ast.kind==='Explain'&&text?.trim()&&!/[\u0000-\u001f]/u.test(text),
+    'Prose needs a reviewed explanation and a single source string');
+   return {section,tree:r.ast,cnl,prose:text};
+  }
+  check(r.ast.kind!=='Explain','Explanatory text needs an explicit commentary annotation');
   return {section,tree:r.ast,cnl};
  });
 }
@@ -24,7 +30,7 @@ function id(n){
 function type(t){check(allowedTypes.has(t),'Unsupported type '+t);return allowedTypes.get(t)}
 function relation(op){check(['<','>','≤','≥','=','≠','∈'].includes(op),'Unsupported relation '+op);return op}
 function compile(rows,{auto=false,checkOrder=true,contextual=false,base=false}={}){
- const lines=['import HumanProof','open scoped HumanProof','set_option humanProof.auto '+Boolean(auto),'set_option maxHeartbeats 1500000'];
+ const lines=['import HumanProof',...(rows.some(r=>r.section==='commentary')?['import ProseHint']:[]),'open scoped HumanProof','set_option humanProof.auto '+Boolean(auto),'set_option maxHeartbeats 1500000'];
  let serial=0;
  const name=()=> 'cnl'+(++serial);
  const scope=new Map(),domains=new Map(),binders=[],assumptions=[],orders=new Map(),trace=[];
@@ -71,8 +77,8 @@ function compile(rows,{auto=false,checkOrder=true,contextual=false,base=false}={
    default:throw Error('Unsupported or unresolved expression '+t.kind);
   }
  }
- const statement=[],proof=[];
- for(const {section,tree:t,cnl} of rows){
+ const statement=[],proof=[],comments=[];
+ for(const {section,tree:t,cnl,prose} of rows){
   // Preserve the entire parse, including secondary premises, calculation edges,
   // exact hints and hole environments. Never use source text to select a rule.
   const record={position:trace.length+1,kind:t.kind,section,source:cnl,syntax:t,
@@ -84,7 +90,11 @@ function compile(rows,{auto=false,checkOrder=true,contextual=false,base=false}={
   for(const [i,h] of (t.hints||[]).entries())note(record,'hints['+i+']','metadata','Optional search hint only. No assumption, obligation or lemma application.',[],{wording:h.wording});
   if(section==='statement')statement.push([t,record]);
   else if(section==='body')proof.push([t,record]);
-  else {check(t.kind==='Explain','Unsupported non-proof section '+section);note(record,'commentary','metadata','Expository restatement of the theorem, with no separate assertion.',[header])}
+  else {
+   check(section==='commentary'&&t.kind==='Explain'&&typeof prose==='string'&&prose.trim()&&!/[\u0000-\u001f]/u.test(prose),
+    'Unsupported or unreviewed non-proof section '+section);
+   comments.push({record,prose});
+  }
  }
  let target,fragment,fragmentRecord,targetRecord;
  for(const [t,r] of statement){
@@ -123,6 +133,10 @@ function compile(rows,{auto=false,checkOrder=true,contextual=false,base=false}={
  }
  check(target&&!fragment,'Missing theorem target');
  lines.push('example '+binders.join(' ')+' : '+target+' := by','  declarative');
+ for(const {record,prose} of comments){
+  lines.push('    Hint '+JSON.stringify(prose));
+  note(record,'commentary','inert','Verbatim author explanation. Hint leaves the proof state unchanged.',[lines.length],{prose});
+ }
  for(const [order,records] of orders){
   lines.push('    have '+name()+' : '+order+' -- interval convention left open');
   for(const r of records)note(r,'domain convention','emitted','Extra modeling obligation for the declared interval, not a hypothesis.',[lines.length]);

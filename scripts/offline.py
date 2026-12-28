@@ -10,6 +10,8 @@ for name in ['definitions','proofs','fallbacks','.local/proofs']:
 data={str(p.relative_to(root)):read(p) for p in files}
 data['experiments/roundtrip.json']=read(root/'experiments/roundtrip.json')
 data['experiments/Bolzano.lean']=(root/'experiments/Bolzano.lean').read_text()
+data['experiments/picard/reading.json']=read(root/'experiments/picard/reading.json')
+data['experiments/picard/Picard.lean']=(root/'experiments/picard/Picard.lean').read_text()
 (root/'.local/records.js').write_text('globalThis.localRecords='+json.dumps(data,ensure_ascii=True,separators=(',',':'))+';\n')
 html=(root/'index.html').read_text().replace('<head>','<head>\n<script src=".local/records.js"></script>',1)
 html=html.replace('Controlled Natural Language · Proof reader','Private source review · Controlled Natural Language')

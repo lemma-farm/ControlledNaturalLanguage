@@ -8,6 +8,8 @@ This project studies how mathematical proof writing can be annotated and express
 
 ## Source coverage
 
+The [all-author inventory](https://lemma-farm.github.io/ControlledNaturalLanguage/grammar/) and [recovery study](https://lemma-farm.github.io/ControlledNaturalLanguage/grammar/recovery.html) use all 50 source records. Their public data contains locators and classifications. The private edition also includes the source readings and page images.
+
 **11 of 50 public selections have aligned author wording.** These are U03, U06, U07, U08, U10, U14, U15, U16, U18, R09, R11. The other 39 records are editorial fallbacks. The [edition manifest](sources.json) gives the physical PDF pages, SHA-256 digest and reuse note for every selection. The [per-record audit](SOURCES.md) separates local preparation from public coverage. The reader keeps displaced versions under **Archived fallback**.
 
 A dotted underline identifies a draft that the parser does not accept. Open the atom to see the diagnostic. U03 and U08 have trees for both entire readings, including mathematical expressions. Contextual holes, unknown types and open obligations remain explicit. A source transcription and a syntax tree are separate results.
@@ -20,7 +22,9 @@ Each pane has its own representation menu. Hover a sentence to follow its counte
 
 The collection covers 18 undergraduate passages, 16 graduate passages and 16 research passages. For empirical claims about an author's phrasing, consult the source text or original PDF. Reconstructions study the mathematics and cannot establish how the original author wrote it. **Source & tags** identifies provenance, prerequisites and annotation targets. G14 explicitly marks an omitted argument. R07 tests a reading of the printed size hypothesis and states the variant proved here.
 
-## Four readings per record
+## Four text readings and Human Lean
+
+Both menus include **Human Lean**. Try [Bolzano](https://lemma-farm.github.io/ControlledNaturalLanguage/?left=cnl&right=lean#U03.03) or [the Picard calculation](https://lemma-farm.github.io/ControlledNaturalLanguage/?left=cnl&right=lean#U08.56). The [alignment audit](https://lemma-farm.github.io/ControlledNaturalLanguage/roundtrip.html#U03.03) shows independent Lean-first wording and native open goals. [Reproduce the checks](experiments/roundtrip.md).
 
 Each pane offers Natural language, Controlled English, Expanded natural language and Expanded controlled English. The first pair is the default. Try [the two expanded readings](https://lemma-farm.github.io/ControlledNaturalLanguage/?left=expanded&right=expandedCnl#U03.X03), or [a base and expanded comparison](https://lemma-farm.github.io/ControlledNaturalLanguage/?left=text&right=expandedCnl#U03.X05). The view keys are `text`, `cnl`, `expanded` and `expandedCnl`.
 

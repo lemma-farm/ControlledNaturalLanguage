@@ -1,0 +1,694 @@
+{
+  "schema": 1,
+  "title": "Hand review of 36 rejected controlled fragments",
+  "grammarVersion": "0.2.0",
+  "method": {
+    "scope": "50 source readings in catalogue order. Use the 48 aligned local records plus U03 and U08. Include prelude, statement, source commentary, body and postlude, excluding the optional title and editorial insertions.",
+    "unit": "One aligned fragment, not necessarily a sentence, inference or theorem. Page numbers are one-based physical PDF pages.",
+    "selection": "Filter inventory.json atoms in order by level and unsupported controlled result. Within each level of N rejected fragments, select ranks 1 + floor((2i + 1) × N / 24) for i = 0,…,11. Ranks are one-based within the level after filtering. There was no resampling.",
+    "population": {
+      "U": {
+        "fragments": 1620,
+        "rejected": 1389
+      },
+      "G": {
+        "fragments": 1538,
+        "rejected": 1427
+      },
+      "R": {
+        "fragments": 1434,
+        "rejected": 1367
+      }
+    },
+    "comparison": "Replay natural and controlled columns independently with per-record definitions and shared vocabulary. Inspect the paired source, neighboring clauses, full-clause diagnostics, and isolated math parses in the actual preceding environment. Test wording, notation, vocabulary or context changes using the existing parser. The original columns remain unchanged.",
+    "controls": "A replacement variable, deleted condition or shortened clause is a diagnostic control only. Parser acceptance is a syntax observation, not a guarantee of preserved semantics or a checked proof. The code names the first reported rejection. The human classification may identify additional causes.",
+    "limits": "One reviewer, twelve systematic selections per level. These are sample counts, not estimated corpus percentages. Zero observed cases do not establish that a category is absent. No private source excerpts are reproduced."
+  },
+  "categories": {
+    "vocabulary": "A reusable lexical entry alone repaired the unchanged full clause in the original context. Templates that encode an entire argument do not qualify.",
+    "formula": "A mathematical notation or typing problem could be isolated within an otherwise supported operation. A lossy control can locate a blocker but is not a repair.",
+    "wording": "Only a change of wording or punctuation was needed. All quantities, constraints and logical roles had to remain intact.",
+    "construction": "A logical, referential, definitional or procedural construction is missing from the tested grammar. Parsing individual math tokens is insufficient.",
+    "context": "The original clause parsed when replayed with fresh state, and surrounding text supports a scope diagnosis.",
+    "segmentation": "The selected fragment is an incomplete part of a larger operation. A further obstruction may remain after joining.",
+    "commentary": "The fragment primarily evaluates, motivates or sets a convention. Treating it as a proof obligation would misrepresent its role.",
+    "mixed": "Tests or separate inspection found more than one obstacle. Factors describe the interaction.",
+    "unknown": "Evidence was insufficient to assign a defensible primary diagnosis."
+  },
+  "totals": {
+    "U": {
+      "vocabulary": 0,
+      "formula": 0,
+      "wording": 0,
+      "construction": 3,
+      "context": 1,
+      "segmentation": 1,
+      "commentary": 3,
+      "mixed": 4,
+      "unknown": 0
+    },
+    "G": {
+      "vocabulary": 0,
+      "formula": 1,
+      "wording": 0,
+      "construction": 6,
+      "context": 0,
+      "segmentation": 1,
+      "commentary": 1,
+      "mixed": 3,
+      "unknown": 0
+    },
+    "R": {
+      "vocabulary": 0,
+      "formula": 1,
+      "wording": 0,
+      "construction": 8,
+      "context": 0,
+      "segmentation": 0,
+      "commentary": 0,
+      "mixed": 3,
+      "unknown": 0
+    },
+    "all": {
+      "vocabulary": 0,
+      "formula": 2,
+      "wording": 0,
+      "construction": 17,
+      "context": 1,
+      "segmentation": 2,
+      "commentary": 4,
+      "mixed": 10,
+      "unknown": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "U04.P12",
+      "level": "U",
+      "pdfPage": 293,
+      "rank": 58,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 1,
+      "classification": "mixed",
+      "factors": [
+        "formula",
+        "wording"
+      ],
+      "rationale": "The parser rejects the infinite-cardinal symbol independently of the reformulation cue.",
+      "probe": "Writing the cardinal as the size of the naturals and removing the cue yielded an assertion. Either change alone failed."
+    },
+    {
+      "id": "U06.11",
+      "level": "U",
+      "pdfPage": 151,
+      "rank": 174,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "commentary",
+      "factors": [
+        "strategy",
+        "context"
+      ],
+      "rationale": "This recommends strengthening an inductive invariant and explains the comparison criterion. It does not assert a stronger hypothesis.",
+      "probe": "Even a shortened imperative about finding a stronger hypothesis failed. A plain induction command would lose the comparison."
+    },
+    {
+      "id": "U09.41",
+      "level": "U",
+      "pdfPage": 337,
+      "rank": 290,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "reference",
+        "calculation"
+      ],
+      "rationale": "The attribution points to the second equality inside an earlier calculation, rather than to the whole result.",
+      "probe": "Moving the citation into the ordinary hint position left the ordinal reference unsupported."
+    },
+    {
+      "id": "U11.T41",
+      "level": "U",
+      "pdfPage": 185,
+      "rank": 406,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "segmentation",
+      "factors": [
+        "continuation"
+      ],
+      "rationale": "A short order qualifier modifies a pair of children introduced in the preceding fragment. It has no standalone subject.",
+      "probe": "The adjacent join also failed, so a sentence boundary change alone is not a demonstrated repair."
+    },
+    {
+      "id": "U12.41",
+      "level": "U",
+      "pdfPage": 240,
+      "rank": 521,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "domain-role",
+      "formulaErrors": 0,
+      "classification": "mixed",
+      "factors": [
+        "math-role",
+        "construction"
+      ],
+      "rationale": "Bars around group expressions are interpreted as real absolute values, whereas divisibility needs integer cardinalities. The explanation also names an intervening argument.",
+      "probe": "A bare divisibility test on the group still failed. Schematic integer variables and a simpler inference frame together parsed, but this was a control only."
+    },
+    {
+      "id": "U13.44",
+      "level": "U",
+      "pdfPage": 362,
+      "rank": 637,
+      "authorResult": "Assume",
+      "controlledResult": "unsupported",
+      "diagnostic": "Rebound",
+      "formulaErrors": 0,
+      "classification": "context",
+      "factors": [
+        "scope"
+      ],
+      "rationale": "An integer parameter from an earlier result survives across a new theorem heading. The binder itself is supported.",
+      "probe": "The unchanged controlled fragment parsed as Fix in a fresh document context. A fresh variable name also worked in the original context."
+    },
+    {
+      "id": "U14.13",
+      "level": "U",
+      "pdfPage": 347,
+      "rank": 753,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "commentary",
+      "factors": [
+        "scope",
+        "modality"
+      ],
+      "rationale": "This establishes a usual convention for subsequent discussion, not a universal feasibility assertion or a new variable declaration.",
+      "probe": "An explicit restriction of attention also failed. Promoting the convention to an unconditional premise would change its force."
+    },
+    {
+      "id": "U15.44",
+      "level": "U",
+      "pdfPage": 250,
+      "rank": 869,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 1,
+      "classification": "mixed",
+      "factors": [
+        "formula",
+        "construction"
+      ],
+      "rationale": "The labelled definition uses a vector marker and a set comprehension with a quantified selector. These require more than a new term name.",
+      "probe": "Removing the heading exposed the unsupported vector command. Removing that command still left an unrecognized mathematical connective."
+    },
+    {
+      "id": "U16.46",
+      "level": "U",
+      "pdfPage": 355,
+      "rank": 984,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "TypeMismatch",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "coordination",
+        "reference"
+      ],
+      "rationale": "A relation compares two pairs by their common divisors. The consequence reuses both pairs without naming them again.",
+      "probe": "Deleting the proof-end marker did not help. An isolated comparison of the pairs also failed."
+    },
+    {
+      "id": "U17.24",
+      "level": "U",
+      "pdfPage": 388,
+      "rank": 1100,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "commentary",
+      "factors": [
+        "reference"
+      ],
+      "rationale": "A forward description connects two mathematical families without yet stating the form of the correspondence.",
+      "probe": "A familiar introductory frame did not make the correspondence predicate parse. Treating the description as a bijection would strengthen it."
+    },
+    {
+      "id": "U17.146",
+      "level": "U",
+      "pdfPage": 394,
+      "rank": 1216,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 1,
+      "classification": "mixed",
+      "factors": [
+        "formula",
+        "wording"
+      ],
+      "rationale": "A numbered earlier part is cited in an application frame. A field-degree expression inside the result is parsed with an incompatible type.",
+      "probe": "Changing the citation alone exposed a type error. An ordinary hint with a placeholder for the degree parsed, but loses the field-degree expression."
+    },
+    {
+      "id": "U18.118",
+      "level": "U",
+      "pdfPage": 184,
+      "rank": 1332,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "vocabulary",
+        "modifier"
+      ],
+      "rationale": "An example introduces a family of polynomials by one restriction and predicates an algebra property with another restriction.",
+      "probe": "Removing the example label and adding an algebra predicate left the restricted subject unresolved."
+    },
+    {
+      "id": "G04.08",
+      "level": "G",
+      "pdfPage": 123,
+      "rank": 60,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "reference",
+        "context"
+      ],
+      "rationale": "A prior argument, a particular continuous function and the property required by the goal must all be recovered from earlier discourse.",
+      "probe": "Even a simplified reference to an earlier argument failed. Replaying in a fresh context did not identify the missing claim."
+    },
+    {
+      "id": "G07.21",
+      "level": "G",
+      "pdfPage": 535,
+      "rank": 179,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "definition",
+        "equality"
+      ],
+      "rationale": "A construction identifies the entire zero-dimensional cell collections of two spaces. There is no simple named left-hand variable.",
+      "probe": "The direct equality wording for the two cell collections also failed, although each individual mathematical token parsed."
+    },
+    {
+      "id": "G08.95",
+      "level": "G",
+      "pdfPage": 257,
+      "rank": 298,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "induction",
+        "coordination"
+      ],
+      "rationale": "An induction indexed by cover size licenses the same property for two restricted maps. This is more specific than an induction command.",
+      "probe": "The simultaneous subject still failed under a simple assumption frame with a singular isomorphism predicate registered."
+    },
+    {
+      "id": "G09.98",
+      "level": "G",
+      "pdfPage": 461,
+      "rank": 417,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "diagram",
+        "reference"
+      ],
+      "rationale": "A map is quantified and naturality supplies a commutative diagram carried by the attached figure. The object of the assertion is outside the prose.",
+      "probe": "Even a bare diagram-commutativity assertion failed. A faithful account must also retain the referenced diagram."
+    },
+    {
+      "id": "G11.21",
+      "level": "G",
+      "pdfPage": 405,
+      "rank": 536,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "definition",
+        "quantifier"
+      ],
+      "rationale": "A definition binds a doubly indexed family and filtration, gives a range, two conditions and a separate initial convention.",
+      "probe": "Removing the final initial-value clause did not suffice. Registering a singular name for the array did not recover the indexed definition."
+    },
+    {
+      "id": "G12.61",
+      "level": "G",
+      "pdfPage": 466,
+      "rank": 655,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "commentary",
+      "factors": [
+        "evaluation",
+        "reference"
+      ],
+      "rationale": "An assessment of a definition points forward to later proofs. It states no mathematical inference to discharge.",
+      "probe": "A shorter prospective description also failed. The review counts this separately from a missing proof rule."
+    },
+    {
+      "id": "G13.81",
+      "level": "G",
+      "pdfPage": 225,
+      "rank": 773,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "binder",
+        "restriction"
+      ],
+      "rationale": "Three subgroup names share an ambient abelian group and a further inclusion constrains two of them.",
+      "probe": "Changing the introductory verb, grouping the names or adding ordinary subgroup vocabulary did not suffice."
+    },
+    {
+      "id": "G14.67",
+      "level": "G",
+      "pdfPage": 512,
+      "rank": 892,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 1,
+      "classification": "mixed",
+      "factors": [
+        "formula",
+        "construction"
+      ],
+      "rationale": "The formula contains tensor and smash powers. The surrounding assertion attributes a map property to a coefficient choice.",
+      "probe": "The formula parser stopped at the tensor symbol. Replacing the complete map by a simple name still left the surrounding frame unsupported."
+    },
+    {
+      "id": "G14.194",
+      "level": "G",
+      "pdfPage": 515,
+      "rank": 1011,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 1,
+      "classification": "mixed",
+      "factors": [
+        "formula",
+        "construction"
+      ],
+      "rationale": "An action is introduced on a space expressed as a smash power. Its defining data continue in subsequent material.",
+      "probe": "The formula parser read the smash symbol as a logical connective. Using a named space did not by itself parse the action introduction."
+    },
+    {
+      "id": "G15.42",
+      "level": "G",
+      "pdfPage": 343,
+      "rank": 1130,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 1,
+      "classification": "mixed",
+      "factors": [
+        "formula",
+        "reference"
+      ],
+      "rationale": "The fragment opens a numbered subproof and assumes membership in an orthogonal complement. Both parts obstruct the current grammar.",
+      "probe": "Deleting the part label exposed an argument error at the perpendicular notation. Replacing the complement alone also failed. Doing both parsed as an assumption, a lossy control."
+    },
+    {
+      "id": "G15.165",
+      "level": "G",
+      "pdfPage": 349,
+      "rank": 1249,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "SYNTAX",
+      "formulaErrors": 1,
+      "classification": "formula",
+      "factors": [
+        "tag-position"
+      ],
+      "rationale": "The equation label follows the expression, while the math parser requires an initial equation label.",
+      "probe": "Moving only the label to the front preserved the equation and yielded a quantified assertion. Its star is still represented generically, not verified as an operator adjoint."
+    },
+    {
+      "id": "G16.107",
+      "level": "G",
+      "pdfPage": 388,
+      "rank": 1368,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "segmentation",
+      "factors": [
+        "continuation",
+        "wording"
+      ],
+      "rationale": "This clause supplies parameters but the claim is the display in the next fragment. A method phrase intervenes.",
+      "probe": "Joining the actual next fragment and moving its method to an initial hint yielded Forall with the original display. The join alone failed."
+    },
+    {
+      "id": "R03.16",
+      "level": "R",
+      "pdfPage": 1,
+      "rank": 57,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "quantifier",
+        "vocabulary"
+      ],
+      "rationale": "A universal quantifier over vertices scopes an existential choice of incident edge in a specified family.",
+      "probe": "Changing the family name or registering a binary incidence relation did not introduce the two implicit object binders."
+    },
+    {
+      "id": "R06.18",
+      "level": "R",
+      "pdfPage": 3,
+      "rank": 171,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "UNSUPPORTED",
+      "formulaErrors": 1,
+      "classification": "formula",
+      "factors": [
+        "embedded-range"
+      ],
+      "rationale": "The displayed assignment includes an index range inside the math delimiters in addition to the outer quantifier.",
+      "probe": "Removing the range yielded a quantified definition, but discarded an index constraint. This isolates a blocker without supplying a faithful repair."
+    },
+    {
+      "id": "R08.22",
+      "level": "R",
+      "pdfPage": 2,
+      "rank": 285,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "assignment",
+        "quantifier"
+      ],
+      "rationale": "A correspondence is constructed for every tiling without a named function, explicit variable or displayed defining equation.",
+      "probe": "Recasting it as a choice per tiling did not provide the implicitly bound objects."
+    },
+    {
+      "id": "R09.56",
+      "level": "R",
+      "pdfPage": 5,
+      "rank": 399,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "bound",
+        "reference"
+      ],
+      "rationale": "The known status of an index is used to bound the number of bits for an implicit encoding task. An expression for a count is embedded in a noun phrase.",
+      "probe": "Registering a predicate for the known index alone did not help. The isolated bit bound also failed."
+    },
+    {
+      "id": "R10.83",
+      "level": "R",
+      "pdfPage": 5,
+      "rank": 513,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "count",
+        "quantifier"
+      ],
+      "rationale": "The lower bound counts family members satisfying a property of a derived pair. The threshold is part of the quantifier.",
+      "probe": "Dropping the introductory claim or registering a predicate for irregularity did not account for the counting quantifier."
+    },
+    {
+      "id": "R11.99",
+      "level": "R",
+      "pdfPage": 8,
+      "rank": 627,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "HintDelimiter",
+      "formulaErrors": 1,
+      "classification": "mixed",
+      "factors": [
+        "wording",
+        "formula",
+        "reference"
+      ],
+      "rationale": "The controlled citation lacks its separating comma. Independently, the probability and conditional entropy expression has a type error, and the subject refers to another numbered event.",
+      "probe": "Restoring the comma did not suffice. Even reducing the formula to a scalar left the contribution phrase unsupported."
+    },
+    {
+      "id": "R13.48",
+      "level": "R",
+      "pdfPage": 4,
+      "rank": 741,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "recursion",
+        "assignment"
+      ],
+      "rationale": "An encoding assigns one label to the root and a different label to each node corresponding to an invocation. The controlled reading expresses that rule as an instruction.",
+      "probe": "Isolating the root-labelling instruction did not yield an ordinary assignment. An explicit recursion rule would also need to preserve the descendant clause."
+    },
+    {
+      "id": "R13.163",
+      "level": "R",
+      "pdfPage": 8,
+      "rank": 855,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "reference",
+        "quantifier"
+      ],
+      "rationale": "Reversibility refers to an earlier encoding, with two parameters and a restriction on the second. The encoding itself is unnamed here.",
+      "probe": "Removing the trailing universal restriction left a rejected assertion. That shorter clause would also lose the allowed-vertex condition."
+    },
+    {
+      "id": "R14.57",
+      "level": "R",
+      "pdfPage": 6,
+      "rank": 969,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 1,
+      "classification": "mixed",
+      "factors": [
+        "formula",
+        "construction"
+      ],
+      "rationale": "The logarithm contains an empty TeX group. The sentence also asks for approximation inside a specific earlier equation as a finishing step.",
+      "probe": "Removing the group allowed the isolated formula to parse but not the full instruction, even without the proof-end mark."
+    },
+    {
+      "id": "R15.33",
+      "level": "R",
+      "pdfPage": 4,
+      "rank": 1083,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 1,
+      "classification": "mixed",
+      "factors": [
+        "formula",
+        "vocabulary"
+      ],
+      "rationale": "The tuple uses literal periods, and a binary dependency predicate is missing from the active vocabulary.",
+      "probe": "Changing the ellipsis alone and registering the predicate alone each failed. Combining those two edits gave an assertion with a tuple argument."
+    },
+    {
+      "id": "R16.15",
+      "level": "R",
+      "pdfPage": 4,
+      "rank": 1197,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "sampling",
+        "constraint"
+      ],
+      "rationale": "A statement about an expectation binds random subsets with a prescribed size and uniform sampling law before giving the equality.",
+      "probe": "Removing the proof prefix failed. Parsing the individual expressions does not account for the distribution or its scope."
+    },
+    {
+      "id": "R16.135",
+      "level": "R",
+      "pdfPage": 10,
+      "rank": 1311,
+      "authorResult": "unsupported",
+      "controlledResult": "unsupported",
+      "diagnostic": "Grammar",
+      "formulaErrors": 0,
+      "classification": "construction",
+      "factors": [
+        "reference",
+        "closure"
+      ],
+      "rationale": "This closes one numbered part of a larger proof using the preceding computation. The referenced goal is implicit.",
+      "probe": "An explicit backward reference and a direct conclusion command both failed to select the numbered subgoal."
+    }
+  ]
+}

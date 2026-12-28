@@ -1,0 +1,2487 @@
+{
+  "schema": "human-proof-surface/1",
+  "source": "Bolzano.lean",
+  "sha256": "d616d3f5a3421bbce65a4144272d0a2640fb9e2d9b30c9069762980f56bef867",
+  "extraction": {
+    "schema": "human-proof-render/1",
+    "mode": "outline",
+    "automation": "disabled",
+    "declaration": "bolzano",
+    "status": "outline",
+    "adaptation": "The anonymous example was named theorem bolzano for extraction. All reported UTF-8 byte ranges refer to the unmodified example and were compared to the extractor source slices. End bytes are exclusive. Scope entries are enclosing bullet line numbers.",
+    "rawEvents": 69,
+    "plannerError": "Unsupported authored tactic HumanProof.proseHint at line 8: Hint \"The theorem says that a continuous function on a closed interval achieves "
+  },
+  "statement": "∃ c ∈ Set.Ioo a b, f c = y",
+  "statementTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+  "parameters": [
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6"
+  ],
+  "steps": [
+    {
+      "kind": "HumanProof.declarative",
+      "span": {
+        "startLine": 7,
+        "startByte": 350,
+        "endLine": 40,
+        "endByte": 1952
+      },
+      "source": "declarative\n    Hint \"The theorem says that a continuous function on a closed interval achieves all the values between the values at the endpoints.\"\n    have cnl3 : a ≤ b -- interval convention left open\n    rcases cnl2 with cnl4 | cnl5\n    ·\n      let g : ℝ → ℝ := fun x => ((f x) - y)\n      have cnl6 : ((g a) < 0)\n      have cnl7 : ((g b) > 0)\n      have cnl8 : (ContinuousOn f (Set.Icc a b))\n      have cnl9 : (ContinuousOn (fun x : ℝ => y) (Set.Icc a b))\n      have cnl10 : (ContinuousOn g (Set.Icc a b))\n      have cnl11 : ((g a) = ((f a) - y) ∧ ((f a) - y) < 0)\n      have cnl12 : ((g b) = ((f b) - y) ∧ ((f b) - y) > 0)\n      choose ⟨c, cnl13, cnl14⟩ : (∃ c : ℝ, (c ∈ (Set.Ioo a b)) ∧ ((g c) = 0))\n      have cnl15 : (((g c) = 0) → ((f c) = y))\n      have cnl16 : (0 = (g c) ∧ (g c) = ((f c) - y))\n      have cnl17 : (y = (f c))\n      have cnl18 : ((f c) = y)\n      have cnl19 : (c ∈ (Set.Ioo a b))\n      conclude\n    ·\n      let g : ℝ → ℝ := fun x => (y - (f x))\n      have cnl20 : ((g a) < 0)\n      have cnl21 : ((g b) > 0)\n      have cnl22 : (ContinuousOn (fun x : ℝ => y) (Set.Icc a b))\n      have cnl23 : (ContinuousOn f (Set.Icc a b))\n      have cnl24 : (ContinuousOn g (Set.Icc a b))\n      have cnl25 : ((g a) = (y - (f a)) ∧ (y - (f a)) < 0)\n      have cnl26 : ((g b) = (y - (f b)) ∧ (y - (f b)) > 0)\n      choose ⟨c, cnl27, cnl28⟩ : (∃ c : ℝ, (c ∈ (Set.Ioo a b)) ∧ ((g c) = 0))\n      have cnl29 : (((g c) = 0) → ((f c) = y))\n      have cnl30 : (0 = (g c) ∧ (g c) = (y - (f c)))\n      have cnl31 : ((f c) = y)\n      conclude",
+      "scope": [],
+      "goalsBefore": [
+        "g1"
+      ],
+      "goalsAfter": [
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
+        "g13",
+        "g14",
+        "g15",
+        "g16",
+        "g17",
+        "g18",
+        "g19",
+        "g20",
+        "g21",
+        "g22",
+        "g23",
+        "g24",
+        "g25",
+        "g26",
+        "g27",
+        "g28"
+      ],
+      "pending": []
+    },
+    {
+      "kind": "HumanProof.proseHint",
+      "span": {
+        "startLine": 8,
+        "startByte": 366,
+        "endLine": 8,
+        "endByte": 498
+      },
+      "source": "Hint \"The theorem says that a continuous function on a closed interval achieves all the values between the values at the endpoints.\"",
+      "scope": [],
+      "goalsBefore": [
+        "g1"
+      ],
+      "goalsAfter": [
+        "g1"
+      ],
+      "pending": []
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 9,
+        "startByte": 503,
+        "endLine": 9,
+        "endByte": 522
+      },
+      "source": "have cnl3 : a ≤ b",
+      "scope": [],
+      "goalsBefore": [
+        "g1"
+      ],
+      "goalsAfter": [
+        "g29"
+      ],
+      "pending": [
+        "g2"
+      ]
+    },
+    {
+      "kind": "Lean.Parser.Tactic.rcases",
+      "span": {
+        "startLine": 10,
+        "startByte": 560,
+        "endLine": 10,
+        "endByte": 588
+      },
+      "source": "rcases cnl2 with cnl4 | cnl5",
+      "scope": [],
+      "goalsBefore": [
+        "g29"
+      ],
+      "goalsAfter": [
+        "g30",
+        "g31"
+      ],
+      "pending": []
+    },
+    {
+      "kind": "Lean.cdot",
+      "span": {
+        "startLine": 11,
+        "startByte": 593,
+        "endLine": 26,
+        "endByte": 1304
+      },
+      "source": "·\n      let g : ℝ → ℝ := fun x => ((f x) - y)\n      have cnl6 : ((g a) < 0)\n      have cnl7 : ((g b) > 0)\n      have cnl8 : (ContinuousOn f (Set.Icc a b))\n      have cnl9 : (ContinuousOn (fun x : ℝ => y) (Set.Icc a b))\n      have cnl10 : (ContinuousOn g (Set.Icc a b))\n      have cnl11 : ((g a) = ((f a) - y) ∧ ((f a) - y) < 0)\n      have cnl12 : ((g b) = ((f b) - y) ∧ ((f b) - y) > 0)\n      choose ⟨c, cnl13, cnl14⟩ : (∃ c : ℝ, (c ∈ (Set.Ioo a b)) ∧ ((g c) = 0))\n      have cnl15 : (((g c) = 0) → ((f c) = y))\n      have cnl16 : (0 = (g c) ∧ (g c) = ((f c) - y))\n      have cnl17 : (y = (f c))\n      have cnl18 : ((f c) = y)\n      have cnl19 : (c ∈ (Set.Ioo a b))\n      conclude",
+      "scope": [],
+      "goalsBefore": [
+        "g30",
+        "g31"
+      ],
+      "goalsAfter": [
+        "g31"
+      ],
+      "pending": []
+    },
+    {
+      "kind": "Lean.Parser.Tactic.tacticLet__",
+      "span": {
+        "startLine": 12,
+        "startByte": 602,
+        "endLine": 12,
+        "endByte": 645
+      },
+      "source": "let g : ℝ → ℝ := fun x => ((f x) - y)",
+      "scope": [
+        11
+      ],
+      "goalsBefore": [
+        "g30"
+      ],
+      "goalsAfter": [
+        "g32"
+      ],
+      "pending": []
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 13,
+        "startByte": 652,
+        "endLine": 13,
+        "endByte": 675
+      },
+      "source": "have cnl6 : ((g a) < 0)",
+      "scope": [
+        11
+      ],
+      "goalsBefore": [
+        "g32"
+      ],
+      "goalsAfter": [
+        "g33"
+      ],
+      "pending": [
+        "g3"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 14,
+        "startByte": 682,
+        "endLine": 14,
+        "endByte": 705
+      },
+      "source": "have cnl7 : ((g b) > 0)",
+      "scope": [
+        11
+      ],
+      "goalsBefore": [
+        "g33"
+      ],
+      "goalsAfter": [
+        "g34"
+      ],
+      "pending": [
+        "g4"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 15,
+        "startByte": 712,
+        "endLine": 15,
+        "endByte": 754
+      },
+      "source": "have cnl8 : (ContinuousOn f (Set.Icc a b))",
+      "scope": [
+        11
+      ],
+      "goalsBefore": [
+        "g34"
+      ],
+      "goalsAfter": [
+        "g35"
+      ],
+      "pending": [
+        "g5"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 16,
+        "startByte": 761,
+        "endLine": 16,
+        "endByte": 820
+      },
+      "source": "have cnl9 : (ContinuousOn (fun x : ℝ => y) (Set.Icc a b))",
+      "scope": [
+        11
+      ],
+      "goalsBefore": [
+        "g35"
+      ],
+      "goalsAfter": [
+        "g36"
+      ],
+      "pending": [
+        "g6"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 17,
+        "startByte": 827,
+        "endLine": 17,
+        "endByte": 870
+      },
+      "source": "have cnl10 : (ContinuousOn g (Set.Icc a b))",
+      "scope": [
+        11
+      ],
+      "goalsBefore": [
+        "g36"
+      ],
+      "goalsAfter": [
+        "g37"
+      ],
+      "pending": [
+        "g7"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 18,
+        "startByte": 877,
+        "endLine": 18,
+        "endByte": 931
+      },
+      "source": "have cnl11 : ((g a) = ((f a) - y) ∧ ((f a) - y) < 0)",
+      "scope": [
+        11
+      ],
+      "goalsBefore": [
+        "g37"
+      ],
+      "goalsAfter": [
+        "g38"
+      ],
+      "pending": [
+        "g8"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 19,
+        "startByte": 938,
+        "endLine": 19,
+        "endByte": 992
+      },
+      "source": "have cnl12 : ((g b) = ((f b) - y) ∧ ((f b) - y) > 0)",
+      "scope": [
+        11
+      ],
+      "goalsBefore": [
+        "g38"
+      ],
+      "goalsAfter": [
+        "g39"
+      ],
+      "pending": [
+        "g9"
+      ]
+    },
+    {
+      "kind": "HumanProof.selection",
+      "span": {
+        "startLine": 20,
+        "startByte": 999,
+        "endLine": 20,
+        "endByte": 1082
+      },
+      "source": "choose ⟨c, cnl13, cnl14⟩ : (∃ c : ℝ, (c ∈ (Set.Ioo a b)) ∧ ((g c) = 0))",
+      "scope": [
+        11
+      ],
+      "goalsBefore": [
+        "g39"
+      ],
+      "goalsAfter": [
+        "g40"
+      ],
+      "pending": [
+        "g10"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 21,
+        "startByte": 1089,
+        "endLine": 21,
+        "endByte": 1131
+      },
+      "source": "have cnl15 : (((g c) = 0) → ((f c) = y))",
+      "scope": [
+        11
+      ],
+      "goalsBefore": [
+        "g40"
+      ],
+      "goalsAfter": [
+        "g41"
+      ],
+      "pending": [
+        "g11"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 22,
+        "startByte": 1138,
+        "endLine": 22,
+        "endByte": 1186
+      },
+      "source": "have cnl16 : (0 = (g c) ∧ (g c) = ((f c) - y))",
+      "scope": [
+        11
+      ],
+      "goalsBefore": [
+        "g41"
+      ],
+      "goalsAfter": [
+        "g42"
+      ],
+      "pending": [
+        "g12"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 23,
+        "startByte": 1193,
+        "endLine": 23,
+        "endByte": 1217
+      },
+      "source": "have cnl17 : (y = (f c))",
+      "scope": [
+        11
+      ],
+      "goalsBefore": [
+        "g42"
+      ],
+      "goalsAfter": [
+        "g43"
+      ],
+      "pending": [
+        "g13"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 24,
+        "startByte": 1224,
+        "endLine": 24,
+        "endByte": 1248
+      },
+      "source": "have cnl18 : ((f c) = y)",
+      "scope": [
+        11
+      ],
+      "goalsBefore": [
+        "g43"
+      ],
+      "goalsAfter": [
+        "g44"
+      ],
+      "pending": [
+        "g14"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 25,
+        "startByte": 1255,
+        "endLine": 25,
+        "endByte": 1289
+      },
+      "source": "have cnl19 : (c ∈ (Set.Ioo a b))",
+      "scope": [
+        11
+      ],
+      "goalsBefore": [
+        "g44"
+      ],
+      "goalsAfter": [
+        "g45"
+      ],
+      "pending": [
+        "g15"
+      ]
+    },
+    {
+      "kind": "HumanProof.conclusion",
+      "span": {
+        "startLine": 26,
+        "startByte": 1296,
+        "endLine": 26,
+        "endByte": 1304
+      },
+      "source": "conclude",
+      "scope": [
+        11
+      ],
+      "goalsBefore": [
+        "g45"
+      ],
+      "goalsAfter": [],
+      "pending": [
+        "g16"
+      ]
+    },
+    {
+      "kind": "Lean.cdot",
+      "span": {
+        "startLine": 27,
+        "startByte": 1309,
+        "endLine": 40,
+        "endByte": 1952
+      },
+      "source": "·\n      let g : ℝ → ℝ := fun x => (y - (f x))\n      have cnl20 : ((g a) < 0)\n      have cnl21 : ((g b) > 0)\n      have cnl22 : (ContinuousOn (fun x : ℝ => y) (Set.Icc a b))\n      have cnl23 : (ContinuousOn f (Set.Icc a b))\n      have cnl24 : (ContinuousOn g (Set.Icc a b))\n      have cnl25 : ((g a) = (y - (f a)) ∧ (y - (f a)) < 0)\n      have cnl26 : ((g b) = (y - (f b)) ∧ (y - (f b)) > 0)\n      choose ⟨c, cnl27, cnl28⟩ : (∃ c : ℝ, (c ∈ (Set.Ioo a b)) ∧ ((g c) = 0))\n      have cnl29 : (((g c) = 0) → ((f c) = y))\n      have cnl30 : (0 = (g c) ∧ (g c) = (y - (f c)))\n      have cnl31 : ((f c) = y)\n      conclude",
+      "scope": [],
+      "goalsBefore": [
+        "g31"
+      ],
+      "goalsAfter": [],
+      "pending": []
+    },
+    {
+      "kind": "Lean.Parser.Tactic.tacticLet__",
+      "span": {
+        "startLine": 28,
+        "startByte": 1318,
+        "endLine": 28,
+        "endByte": 1361
+      },
+      "source": "let g : ℝ → ℝ := fun x => (y - (f x))",
+      "scope": [
+        27
+      ],
+      "goalsBefore": [
+        "g31"
+      ],
+      "goalsAfter": [
+        "g46"
+      ],
+      "pending": []
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 29,
+        "startByte": 1368,
+        "endLine": 29,
+        "endByte": 1392
+      },
+      "source": "have cnl20 : ((g a) < 0)",
+      "scope": [
+        27
+      ],
+      "goalsBefore": [
+        "g46"
+      ],
+      "goalsAfter": [
+        "g47"
+      ],
+      "pending": [
+        "g17"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 30,
+        "startByte": 1399,
+        "endLine": 30,
+        "endByte": 1423
+      },
+      "source": "have cnl21 : ((g b) > 0)",
+      "scope": [
+        27
+      ],
+      "goalsBefore": [
+        "g47"
+      ],
+      "goalsAfter": [
+        "g48"
+      ],
+      "pending": [
+        "g18"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 31,
+        "startByte": 1430,
+        "endLine": 31,
+        "endByte": 1490
+      },
+      "source": "have cnl22 : (ContinuousOn (fun x : ℝ => y) (Set.Icc a b))",
+      "scope": [
+        27
+      ],
+      "goalsBefore": [
+        "g48"
+      ],
+      "goalsAfter": [
+        "g49"
+      ],
+      "pending": [
+        "g19"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 32,
+        "startByte": 1497,
+        "endLine": 32,
+        "endByte": 1540
+      },
+      "source": "have cnl23 : (ContinuousOn f (Set.Icc a b))",
+      "scope": [
+        27
+      ],
+      "goalsBefore": [
+        "g49"
+      ],
+      "goalsAfter": [
+        "g50"
+      ],
+      "pending": [
+        "g20"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 33,
+        "startByte": 1547,
+        "endLine": 33,
+        "endByte": 1590
+      },
+      "source": "have cnl24 : (ContinuousOn g (Set.Icc a b))",
+      "scope": [
+        27
+      ],
+      "goalsBefore": [
+        "g50"
+      ],
+      "goalsAfter": [
+        "g51"
+      ],
+      "pending": [
+        "g21"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 34,
+        "startByte": 1597,
+        "endLine": 34,
+        "endByte": 1651
+      },
+      "source": "have cnl25 : ((g a) = (y - (f a)) ∧ (y - (f a)) < 0)",
+      "scope": [
+        27
+      ],
+      "goalsBefore": [
+        "g51"
+      ],
+      "goalsAfter": [
+        "g52"
+      ],
+      "pending": [
+        "g22"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 35,
+        "startByte": 1658,
+        "endLine": 35,
+        "endByte": 1712
+      },
+      "source": "have cnl26 : ((g b) = (y - (f b)) ∧ (y - (f b)) > 0)",
+      "scope": [
+        27
+      ],
+      "goalsBefore": [
+        "g52"
+      ],
+      "goalsAfter": [
+        "g53"
+      ],
+      "pending": [
+        "g23"
+      ]
+    },
+    {
+      "kind": "HumanProof.selection",
+      "span": {
+        "startLine": 36,
+        "startByte": 1719,
+        "endLine": 36,
+        "endByte": 1802
+      },
+      "source": "choose ⟨c, cnl27, cnl28⟩ : (∃ c : ℝ, (c ∈ (Set.Ioo a b)) ∧ ((g c) = 0))",
+      "scope": [
+        27
+      ],
+      "goalsBefore": [
+        "g53"
+      ],
+      "goalsAfter": [
+        "g54"
+      ],
+      "pending": [
+        "g24"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 37,
+        "startByte": 1809,
+        "endLine": 37,
+        "endByte": 1851
+      },
+      "source": "have cnl29 : (((g c) = 0) → ((f c) = y))",
+      "scope": [
+        27
+      ],
+      "goalsBefore": [
+        "g54"
+      ],
+      "goalsAfter": [
+        "g55"
+      ],
+      "pending": [
+        "g25"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 38,
+        "startByte": 1858,
+        "endLine": 38,
+        "endByte": 1906
+      },
+      "source": "have cnl30 : (0 = (g c) ∧ (g c) = (y - (f c)))",
+      "scope": [
+        27
+      ],
+      "goalsBefore": [
+        "g55"
+      ],
+      "goalsAfter": [
+        "g56"
+      ],
+      "pending": [
+        "g26"
+      ]
+    },
+    {
+      "kind": "HumanProof.statement",
+      "span": {
+        "startLine": 39,
+        "startByte": 1913,
+        "endLine": 39,
+        "endByte": 1937
+      },
+      "source": "have cnl31 : ((f c) = y)",
+      "scope": [
+        27
+      ],
+      "goalsBefore": [
+        "g56"
+      ],
+      "goalsAfter": [
+        "g57"
+      ],
+      "pending": [
+        "g27"
+      ]
+    },
+    {
+      "kind": "HumanProof.conclusion",
+      "span": {
+        "startLine": 40,
+        "startByte": 1944,
+        "endLine": 40,
+        "endByte": 1952
+      },
+      "source": "conclude",
+      "scope": [
+        27
+      ],
+      "goalsBefore": [
+        "g57"
+      ],
+      "goalsAfter": [],
+      "pending": [
+        "g28"
+      ]
+    }
+  ],
+  "goals": {
+    "g1": {
+      "tag": "[anonymous]",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ]
+    },
+    "g2": {
+      "tag": "obligation.cnl3",
+      "target": "a ≤ b",
+      "targetTex": "a \\leq b",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 9,
+          "startByte": 503,
+          "endLine": 9,
+          "endByte": 522
+        }
+      }
+    },
+    "g3": {
+      "tag": "obligation.cnl6",
+      "target": "g a < 0",
+      "targetTex": "g(a) < 0",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 13,
+          "startByte": 652,
+          "endLine": 13,
+          "endByte": 675
+        }
+      }
+    },
+    "g4": {
+      "tag": "obligation.cnl7",
+      "target": "g b > 0",
+      "targetTex": "g(b) > 0",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 14,
+          "startByte": 682,
+          "endLine": 14,
+          "endByte": 705
+        }
+      }
+    },
+    "g5": {
+      "tag": "obligation.cnl8",
+      "target": "ContinuousOn f (Set.Icc a b)",
+      "targetTex": "f\\text{ is continuous on }[a,b]",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 15,
+          "startByte": 712,
+          "endLine": 15,
+          "endByte": 754
+        }
+      }
+    },
+    "g6": {
+      "tag": "obligation.cnl9",
+      "target": "ContinuousOn (fun x => y) (Set.Icc a b)",
+      "targetTex": "(x : \\mathbb R) \\mapsto y\\text{ is continuous on }[a,b]",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 16,
+          "startByte": 761,
+          "endLine": 16,
+          "endByte": 820
+        }
+      }
+    },
+    "g7": {
+      "tag": "obligation.cnl10",
+      "target": "ContinuousOn g (Set.Icc a b)",
+      "targetTex": "g\\text{ is continuous on }[a,b]",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 17,
+          "startByte": 827,
+          "endLine": 17,
+          "endByte": 870
+        }
+      }
+    },
+    "g8": {
+      "tag": "obligation.cnl11",
+      "target": "g a = f a - y ∧ f a - y < 0",
+      "targetTex": "g(a) = f(a) - y \\wedge f(a) - y < 0",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 18,
+          "startByte": 877,
+          "endLine": 18,
+          "endByte": 931
+        }
+      }
+    },
+    "g9": {
+      "tag": "obligation.cnl12",
+      "target": "g b = f b - y ∧ f b - y > 0",
+      "targetTex": "g(b) = f(b) - y \\wedge f(b) - y > 0",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 19,
+          "startByte": 938,
+          "endLine": 19,
+          "endByte": 992
+        }
+      }
+    },
+    "g10": {
+      "tag": "obligation.existence",
+      "target": "∃ c ∈ Set.Ioo a b, g c = 0",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge g(c) = 0",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16"
+      ],
+      "origin": {
+        "kind": "HumanProof.selection",
+        "span": {
+          "startLine": 20,
+          "startByte": 999,
+          "endLine": 20,
+          "endByte": 1082
+        }
+      }
+    },
+    "g11": {
+      "tag": "obligation.cnl15",
+      "target": "g c = 0 → f c = y",
+      "targetTex": "g(c) = 0 \\implies f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 21,
+          "startByte": 1089,
+          "endLine": 21,
+          "endByte": 1131
+        }
+      }
+    },
+    "g12": {
+      "tag": "obligation.cnl16",
+      "target": "0 = g c ∧ g c = f c - y",
+      "targetTex": "0 = g(c) \\wedge g(c) = f(c) - y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 22,
+          "startByte": 1138,
+          "endLine": 22,
+          "endByte": 1186
+        }
+      }
+    },
+    "g13": {
+      "tag": "obligation.cnl17",
+      "target": "y = f c",
+      "targetTex": "y = f(c)",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20",
+        "b21"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 23,
+          "startByte": 1193,
+          "endLine": 23,
+          "endByte": 1217
+        }
+      }
+    },
+    "g14": {
+      "tag": "obligation.cnl18",
+      "target": "f c = y",
+      "targetTex": "f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20",
+        "b21",
+        "b22"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 24,
+          "startByte": 1224,
+          "endLine": 24,
+          "endByte": 1248
+        }
+      }
+    },
+    "g15": {
+      "tag": "obligation.cnl19",
+      "target": "c ∈ Set.Ioo a b",
+      "targetTex": "c \\in (a,b)",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20",
+        "b21",
+        "b22",
+        "b23"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 25,
+          "startByte": 1255,
+          "endLine": 25,
+          "endByte": 1289
+        }
+      }
+    },
+    "g16": {
+      "tag": "obligation.conclusion",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists (c)_{1} : \\mathbb R,\\ (c)_{1} \\in (a,b) \\wedge f((c)_{1}) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20",
+        "b21",
+        "b22",
+        "b23",
+        "b24"
+      ],
+      "origin": {
+        "kind": "HumanProof.conclusion",
+        "span": {
+          "startLine": 26,
+          "startByte": 1296,
+          "endLine": 26,
+          "endByte": 1304
+        }
+      }
+    },
+    "g17": {
+      "tag": "obligation.cnl20",
+      "target": "g a < 0",
+      "targetTex": "g(a) < 0",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 29,
+          "startByte": 1368,
+          "endLine": 29,
+          "endByte": 1392
+        }
+      }
+    },
+    "g18": {
+      "tag": "obligation.cnl21",
+      "target": "g b > 0",
+      "targetTex": "g(b) > 0",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 30,
+          "startByte": 1399,
+          "endLine": 30,
+          "endByte": 1423
+        }
+      }
+    },
+    "g19": {
+      "tag": "obligation.cnl22",
+      "target": "ContinuousOn (fun x => y) (Set.Icc a b)",
+      "targetTex": "(x : \\mathbb R) \\mapsto y\\text{ is continuous on }[a,b]",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 31,
+          "startByte": 1430,
+          "endLine": 31,
+          "endByte": 1490
+        }
+      }
+    },
+    "g20": {
+      "tag": "obligation.cnl23",
+      "target": "ContinuousOn f (Set.Icc a b)",
+      "targetTex": "f\\text{ is continuous on }[a,b]",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 32,
+          "startByte": 1497,
+          "endLine": 32,
+          "endByte": 1540
+        }
+      }
+    },
+    "g21": {
+      "tag": "obligation.cnl24",
+      "target": "ContinuousOn g (Set.Icc a b)",
+      "targetTex": "g\\text{ is continuous on }[a,b]",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 33,
+          "startByte": 1547,
+          "endLine": 33,
+          "endByte": 1590
+        }
+      }
+    },
+    "g22": {
+      "tag": "obligation.cnl25",
+      "target": "g a = y - f a ∧ y - f a < 0",
+      "targetTex": "g(a) = y - f(a) \\wedge y - f(a) < 0",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30",
+        "b31"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 34,
+          "startByte": 1597,
+          "endLine": 34,
+          "endByte": 1651
+        }
+      }
+    },
+    "g23": {
+      "tag": "obligation.cnl26",
+      "target": "g b = y - f b ∧ y - f b > 0",
+      "targetTex": "g(b) = y - f(b) \\wedge y - f(b) > 0",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30",
+        "b31",
+        "b32"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 35,
+          "startByte": 1658,
+          "endLine": 35,
+          "endByte": 1712
+        }
+      }
+    },
+    "g24": {
+      "tag": "obligation.existence",
+      "target": "∃ c ∈ Set.Ioo a b, g c = 0",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge g(c) = 0",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30",
+        "b31",
+        "b32",
+        "b33"
+      ],
+      "origin": {
+        "kind": "HumanProof.selection",
+        "span": {
+          "startLine": 36,
+          "startByte": 1719,
+          "endLine": 36,
+          "endByte": 1802
+        }
+      }
+    },
+    "g25": {
+      "tag": "obligation.cnl29",
+      "target": "g c = 0 → f c = y",
+      "targetTex": "g(c) = 0 \\implies f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30",
+        "b31",
+        "b32",
+        "b33",
+        "b34",
+        "b35",
+        "b36"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 37,
+          "startByte": 1809,
+          "endLine": 37,
+          "endByte": 1851
+        }
+      }
+    },
+    "g26": {
+      "tag": "obligation.cnl30",
+      "target": "0 = g c ∧ g c = y - f c",
+      "targetTex": "0 = g(c) \\wedge g(c) = y - f(c)",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30",
+        "b31",
+        "b32",
+        "b33",
+        "b34",
+        "b35",
+        "b36",
+        "b37"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 38,
+          "startByte": 1858,
+          "endLine": 38,
+          "endByte": 1906
+        }
+      }
+    },
+    "g27": {
+      "tag": "obligation.cnl31",
+      "target": "f c = y",
+      "targetTex": "f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30",
+        "b31",
+        "b32",
+        "b33",
+        "b34",
+        "b35",
+        "b36",
+        "b37",
+        "b38"
+      ],
+      "origin": {
+        "kind": "HumanProof.statement",
+        "span": {
+          "startLine": 39,
+          "startByte": 1913,
+          "endLine": 39,
+          "endByte": 1937
+        }
+      }
+    },
+    "g28": {
+      "tag": "obligation.conclusion",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists (c)_{1} : \\mathbb R,\\ (c)_{1} \\in (a,b) \\wedge f((c)_{1}) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30",
+        "b31",
+        "b32",
+        "b33",
+        "b34",
+        "b35",
+        "b36",
+        "b37",
+        "b38",
+        "b39"
+      ],
+      "origin": {
+        "kind": "HumanProof.conclusion",
+        "span": {
+          "startLine": 40,
+          "startByte": 1944,
+          "endLine": 40,
+          "endByte": 1952
+        }
+      }
+    },
+    "g29": {
+      "tag": "[anonymous]",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ]
+    },
+    "g30": {
+      "tag": "inl",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8"
+      ]
+    },
+    "g31": {
+      "tag": "inr",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25"
+      ]
+    },
+    "g32": {
+      "tag": "inl",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9"
+      ]
+    },
+    "g33": {
+      "tag": "inl",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10"
+      ]
+    },
+    "g34": {
+      "tag": "inl",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11"
+      ]
+    },
+    "g35": {
+      "tag": "inl",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12"
+      ]
+    },
+    "g36": {
+      "tag": "inl",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13"
+      ]
+    },
+    "g37": {
+      "tag": "inl",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14"
+      ]
+    },
+    "g38": {
+      "tag": "inl",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15"
+      ]
+    },
+    "g39": {
+      "tag": "inl",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16"
+      ]
+    },
+    "g40": {
+      "tag": "inl",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists (c)_{1} : \\mathbb R,\\ (c)_{1} \\in (a,b) \\wedge f((c)_{1}) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19"
+      ]
+    },
+    "g41": {
+      "tag": "inl",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists (c)_{1} : \\mathbb R,\\ (c)_{1} \\in (a,b) \\wedge f((c)_{1}) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20"
+      ]
+    },
+    "g42": {
+      "tag": "inl",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists (c)_{1} : \\mathbb R,\\ (c)_{1} \\in (a,b) \\wedge f((c)_{1}) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20",
+        "b21"
+      ]
+    },
+    "g43": {
+      "tag": "inl",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists (c)_{1} : \\mathbb R,\\ (c)_{1} \\in (a,b) \\wedge f((c)_{1}) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20",
+        "b21",
+        "b22"
+      ]
+    },
+    "g44": {
+      "tag": "inl",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists (c)_{1} : \\mathbb R,\\ (c)_{1} \\in (a,b) \\wedge f((c)_{1}) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20",
+        "b21",
+        "b22",
+        "b23"
+      ]
+    },
+    "g45": {
+      "tag": "inl",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists (c)_{1} : \\mathbb R,\\ (c)_{1} \\in (a,b) \\wedge f((c)_{1}) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20",
+        "b21",
+        "b22",
+        "b23",
+        "b24"
+      ]
+    },
+    "g46": {
+      "tag": "inr",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26"
+      ]
+    },
+    "g47": {
+      "tag": "inr",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27"
+      ]
+    },
+    "g48": {
+      "tag": "inr",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28"
+      ]
+    },
+    "g49": {
+      "tag": "inr",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29"
+      ]
+    },
+    "g50": {
+      "tag": "inr",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30"
+      ]
+    },
+    "g51": {
+      "tag": "inr",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30",
+        "b31"
+      ]
+    },
+    "g52": {
+      "tag": "inr",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30",
+        "b31",
+        "b32"
+      ]
+    },
+    "g53": {
+      "tag": "inr",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge f(c) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30",
+        "b31",
+        "b32",
+        "b33"
+      ]
+    },
+    "g54": {
+      "tag": "inr",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists (c)_{1} : \\mathbb R,\\ (c)_{1} \\in (a,b) \\wedge f((c)_{1}) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30",
+        "b31",
+        "b32",
+        "b33",
+        "b34",
+        "b35",
+        "b36"
+      ]
+    },
+    "g55": {
+      "tag": "inr",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists (c)_{1} : \\mathbb R,\\ (c)_{1} \\in (a,b) \\wedge f((c)_{1}) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30",
+        "b31",
+        "b32",
+        "b33",
+        "b34",
+        "b35",
+        "b36",
+        "b37"
+      ]
+    },
+    "g56": {
+      "tag": "inr",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists (c)_{1} : \\mathbb R,\\ (c)_{1} \\in (a,b) \\wedge f((c)_{1}) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30",
+        "b31",
+        "b32",
+        "b33",
+        "b34",
+        "b35",
+        "b36",
+        "b37",
+        "b38"
+      ]
+    },
+    "g57": {
+      "tag": "inr",
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "targetTex": "\\exists (c)_{1} : \\mathbb R,\\ (c)_{1} \\in (a,b) \\wedge f((c)_{1}) = y",
+      "locals": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b25",
+        "b26",
+        "b27",
+        "b28",
+        "b29",
+        "b30",
+        "b31",
+        "b32",
+        "b33",
+        "b34",
+        "b35",
+        "b36",
+        "b37",
+        "b38",
+        "b39"
+      ]
+    }
+  },
+  "locals": {
+    "b1": {
+      "name": "a",
+      "type": "ℝ",
+      "typeTex": "\\mathbb R",
+      "isProp": false
+    },
+    "b2": {
+      "name": "b",
+      "type": "ℝ",
+      "typeTex": "\\mathbb R",
+      "isProp": false
+    },
+    "b3": {
+      "name": "f",
+      "type": "ℝ → ℝ",
+      "typeTex": "\\mathbb R \\to \\mathbb R",
+      "isProp": false
+    },
+    "b4": {
+      "name": "cnl1",
+      "type": "ContinuousOn f (Set.Icc a b)",
+      "typeTex": "f\\text{ is continuous on }[a,b]",
+      "isProp": true
+    },
+    "b5": {
+      "name": "y",
+      "type": "ℝ",
+      "typeTex": "\\mathbb R",
+      "isProp": false
+    },
+    "b6": {
+      "name": "cnl2",
+      "type": "f a < y ∧ y < f b ∨ f a > y ∧ y > f b",
+      "typeTex": "f(a) < y \\wedge y < f(b) \\mathrel{\\mathrm{or}} f(a) > y \\wedge y > f(b)",
+      "isProp": true
+    },
+    "b7": {
+      "name": "cnl3",
+      "type": "a ≤ b",
+      "typeTex": "a \\leq b",
+      "isProp": true
+    },
+    "b8": {
+      "name": "cnl4",
+      "type": "f a < y ∧ y < f b",
+      "typeTex": "f(a) < y \\wedge y < f(b)",
+      "isProp": true
+    },
+    "b9": {
+      "name": "g",
+      "type": "ℝ → ℝ",
+      "typeTex": "\\mathbb R \\to \\mathbb R",
+      "isProp": false,
+      "value": "fun x => f x - y",
+      "valueTex": "(x : \\mathbb R) \\mapsto f(x) - y"
+    },
+    "b10": {
+      "name": "cnl6",
+      "type": "g a < 0",
+      "typeTex": "g(a) < 0",
+      "isProp": true
+    },
+    "b11": {
+      "name": "cnl7",
+      "type": "g b > 0",
+      "typeTex": "g(b) > 0",
+      "isProp": true
+    },
+    "b12": {
+      "name": "cnl8",
+      "type": "ContinuousOn f (Set.Icc a b)",
+      "typeTex": "f\\text{ is continuous on }[a,b]",
+      "isProp": true
+    },
+    "b13": {
+      "name": "cnl9",
+      "type": "ContinuousOn (fun x => y) (Set.Icc a b)",
+      "typeTex": "(x : \\mathbb R) \\mapsto y\\text{ is continuous on }[a,b]",
+      "isProp": true
+    },
+    "b14": {
+      "name": "cnl10",
+      "type": "ContinuousOn g (Set.Icc a b)",
+      "typeTex": "g\\text{ is continuous on }[a,b]",
+      "isProp": true
+    },
+    "b15": {
+      "name": "cnl11",
+      "type": "g a = f a - y ∧ f a - y < 0",
+      "typeTex": "g(a) = f(a) - y \\wedge f(a) - y < 0",
+      "isProp": true
+    },
+    "b16": {
+      "name": "cnl12",
+      "type": "g b = f b - y ∧ f b - y > 0",
+      "typeTex": "g(b) = f(b) - y \\wedge f(b) - y > 0",
+      "isProp": true
+    },
+    "b17": {
+      "name": "c",
+      "type": "ℝ",
+      "typeTex": "\\mathbb R",
+      "isProp": false
+    },
+    "b18": {
+      "name": "cnl13",
+      "type": "c ∈ Set.Ioo a b",
+      "typeTex": "c \\in (a,b)",
+      "isProp": true
+    },
+    "b19": {
+      "name": "cnl14",
+      "type": "g c = 0",
+      "typeTex": "g(c) = 0",
+      "isProp": true
+    },
+    "b20": {
+      "name": "cnl15",
+      "type": "g c = 0 → f c = y",
+      "typeTex": "g(c) = 0 \\implies f(c) = y",
+      "isProp": true
+    },
+    "b21": {
+      "name": "cnl16",
+      "type": "0 = g c ∧ g c = f c - y",
+      "typeTex": "0 = g(c) \\wedge g(c) = f(c) - y",
+      "isProp": true
+    },
+    "b22": {
+      "name": "cnl17",
+      "type": "y = f c",
+      "typeTex": "y = f(c)",
+      "isProp": true
+    },
+    "b23": {
+      "name": "cnl18",
+      "type": "f c = y",
+      "typeTex": "f(c) = y",
+      "isProp": true
+    },
+    "b24": {
+      "name": "cnl19",
+      "type": "c ∈ Set.Ioo a b",
+      "typeTex": "c \\in (a,b)",
+      "isProp": true
+    },
+    "b25": {
+      "name": "cnl5",
+      "type": "f a > y ∧ y > f b",
+      "typeTex": "f(a) > y \\wedge y > f(b)",
+      "isProp": true
+    },
+    "b26": {
+      "name": "g",
+      "type": "ℝ → ℝ",
+      "typeTex": "\\mathbb R \\to \\mathbb R",
+      "isProp": false,
+      "value": "fun x => y - f x",
+      "valueTex": "(x : \\mathbb R) \\mapsto y - f(x)"
+    },
+    "b27": {
+      "name": "cnl20",
+      "type": "g a < 0",
+      "typeTex": "g(a) < 0",
+      "isProp": true
+    },
+    "b28": {
+      "name": "cnl21",
+      "type": "g b > 0",
+      "typeTex": "g(b) > 0",
+      "isProp": true
+    },
+    "b29": {
+      "name": "cnl22",
+      "type": "ContinuousOn (fun x => y) (Set.Icc a b)",
+      "typeTex": "(x : \\mathbb R) \\mapsto y\\text{ is continuous on }[a,b]",
+      "isProp": true
+    },
+    "b30": {
+      "name": "cnl23",
+      "type": "ContinuousOn f (Set.Icc a b)",
+      "typeTex": "f\\text{ is continuous on }[a,b]",
+      "isProp": true
+    },
+    "b31": {
+      "name": "cnl24",
+      "type": "ContinuousOn g (Set.Icc a b)",
+      "typeTex": "g\\text{ is continuous on }[a,b]",
+      "isProp": true
+    },
+    "b32": {
+      "name": "cnl25",
+      "type": "g a = y - f a ∧ y - f a < 0",
+      "typeTex": "g(a) = y - f(a) \\wedge y - f(a) < 0",
+      "isProp": true
+    },
+    "b33": {
+      "name": "cnl26",
+      "type": "g b = y - f b ∧ y - f b > 0",
+      "typeTex": "g(b) = y - f(b) \\wedge y - f(b) > 0",
+      "isProp": true
+    },
+    "b34": {
+      "name": "c",
+      "type": "ℝ",
+      "typeTex": "\\mathbb R",
+      "isProp": false
+    },
+    "b35": {
+      "name": "cnl27",
+      "type": "c ∈ Set.Ioo a b",
+      "typeTex": "c \\in (a,b)",
+      "isProp": true
+    },
+    "b36": {
+      "name": "cnl28",
+      "type": "g c = 0",
+      "typeTex": "g(c) = 0",
+      "isProp": true
+    },
+    "b37": {
+      "name": "cnl29",
+      "type": "g c = 0 → f c = y",
+      "typeTex": "g(c) = 0 \\implies f(c) = y",
+      "isProp": true
+    },
+    "b38": {
+      "name": "cnl30",
+      "type": "0 = g c ∧ g c = y - f c",
+      "typeTex": "0 = g(c) \\wedge g(c) = y - f(c)",
+      "isProp": true
+    },
+    "b39": {
+      "name": "cnl31",
+      "type": "f c = y",
+      "typeTex": "f(c) = y",
+      "isProp": true
+    }
+  },
+  "pendingGoals": [
+    "g2",
+    "g3",
+    "g4",
+    "g5",
+    "g6",
+    "g7",
+    "g8",
+    "g9",
+    "g10",
+    "g11",
+    "g12",
+    "g13",
+    "g14",
+    "g15",
+    "g16",
+    "g17",
+    "g18",
+    "g19",
+    "g20",
+    "g21",
+    "g22",
+    "g23",
+    "g24",
+    "g25",
+    "g26",
+    "g27",
+    "g28"
+  ]
+}

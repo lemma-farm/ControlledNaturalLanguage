@@ -1,0 +1,134 @@
+{
+  "lean": "Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)",
+  "mathlib": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+  "humanProofSha256": "40f8fdc582935d0236d4662c722cad612694ae444442265d8e5a9bda6f7e45b0",
+  "sourceSha256": {
+    "ProseHint.lean": "862678b003734d6cf18b062f79112d9a669dfb51c013abed221c33ee38804355",
+    "HumanCNL.lean": "9731b964b5fcc0462cc535b13586372e467c6c9df82ec3e77c5f9b6a9eab462f",
+    "Examples.lean": "525ae9f21dad1b263449b7c3d235584c2e2b30b600580a5241bdb9b594f9246f",
+    "HintCheck.lean": "8c76d8af9ca099c8dae334b411ac1ba4ebe7d5ec638d2c96044f7d752555ad15",
+    "Mutations.lean": "510d1dc87b1082147c2ea9c3038acb2755824c9337bc14f4ba47b6d295457a32",
+    "replay.py": "c827cdd2d8f34eb891ad9dfdcc04111ec9795e81f702960ae67cebcd33255992"
+  },
+  "checks": {
+    "ProseHint.lean": {
+      "exit": 0,
+      "command": "lean -j1 -DwarningAsError=true -o <build>/ProseHint.olean ProseHint.lean"
+    },
+    "HumanCNL.lean": {
+      "exit": 0,
+      "command": "lean -j1 -DwarningAsError=true -o <build>/HumanCNL.olean HumanCNL.lean"
+    },
+    "Examples.lean": {
+      "exit": 0,
+      "command": "lean -j1 -DwarningAsError=true Examples.lean",
+      "noAxioms": [
+        "CNLExamples.guardedWitness",
+        "CNLExamples.nestedGuard",
+        "CNLExamples.pairOrder",
+        "CNLExamples.guardedCases",
+        "CNLExamples.middleLink",
+        "CNLExamples.compoundLink",
+        "CNLExamples.nativeCompatibility"
+      ]
+    },
+    "HintCheck.lean": {
+      "exit": 0,
+      "command": "lean -j1 -DwarningAsError=true HintCheck.lean",
+      "noAxioms": [
+        "literalHint"
+      ]
+    },
+    "Mutations.lean": {
+      "exit": 1,
+      "command": "lean -j1 -DwarningAsError=true Mutations.lean",
+      "rejections": {
+        "wrongBinder": {
+          "line": 12,
+          "column": 4,
+          "diagnostic": "Mutations.lean:12:4: error: Type mismatch: Hypothesis `x` has type\n  ℕ\nbut is expected to have type\n  ℤ\ndue to the provided type annotation"
+        },
+        "wrongGuard": {
+          "line": 18,
+          "column": 4,
+          "diagnostic": "Mutations.lean:18:4: error: Type mismatch: Hypothesis `positive` has type\n  0 < x\nbut is expected to have type\n  x = 0\ndue to the provided type annotation"
+        },
+        "mismatchedTarget": {
+          "line": 24,
+          "column": 4,
+          "diagnostic": "Mutations.lean:24:4: error: 'change' tactic failed, pattern\n  Q\nis not definitionally equal to target\n  P"
+        },
+        "wrongDefinition": {
+          "line": 30,
+          "column": 22,
+          "diagnostic": "Mutations.lean:30:22: error: Type mismatch\n  \"not a natural number\"\nhas type\n  String\nbut is expected to have type\n  ℕ"
+        },
+        "wrongReason": {
+          "line": 36,
+          "column": 27,
+          "diagnostic": "Mutations.lean:36:27: error: Type mismatch\n  h\nhas type\n  Q\nbut is expected to have type\n  P"
+        },
+        "cyclicReason": {
+          "line": 42,
+          "column": 32,
+          "diagnostic": "Mutations.lean:42:32: error(lean.unknownIdentifier): Unknown identifier `invented`"
+        },
+        "unresolvedPremise": {
+          "line": 46,
+          "column": 43,
+          "diagnostic": "Mutations.lean:46:43: error: unsolved goals\ncase obligation.conclusion\nP Q : Prop\nrule : P → Q\n⊢ P"
+        },
+        "wrongWitnessType": {
+          "line": 53,
+          "column": 16,
+          "diagnostic": "Mutations.lean:53:16: error: Application type mismatch: The argument\n  \"not a natural number\"\nhas type\n  String\nbut is expected to have type\n  ℕ\nin the application\n  Exists.intro \"not a natural number\""
+        },
+        "wrongWitnessValue": {
+          "line": 60,
+          "column": 4,
+          "diagnostic": "Mutations.lean:60:4: error: Tactic `rfl` failed: The left-hand side\n  2\nis not definitionally equal to the right-hand side\n  1\n\n⊢ 2 = 1"
+        },
+        "swappedReasons": {
+          "line": 65,
+          "column": 51,
+          "diagnostic": "Mutations.lean:65:51: error: Application type mismatch: The argument\n  r\nhas type\n  Q\nbut is expected to have type\n  P\nin the application\n  And.intro r"
+        },
+        "leakingPair": {
+          "line": 71,
+          "column": 58,
+          "diagnostic": "Mutations.lean:71:58: error(lean.unknownIdentifier): Unknown identifier `leftNew`"
+        },
+        "badPosition": {
+          "line": 78,
+          "column": 4,
+          "diagnostic": "Mutations.lean:78:4: error: Application type mismatch: The argument\n  chain\nhas type\n  P ∧ Q ∧ True\nbut is expected to have type\n  Q ∧ ?m.10\nin the application\n  chain.left"
+        },
+        "beyondChain": {
+          "line": 85,
+          "column": 4,
+          "diagnostic": "Mutations.lean:85:4: error: Application type mismatch: The argument\n  chain\nhas type\n  P ∧ True\nbut is expected to have type\n  ?m.9 ∧ P ∧ ?m.8\nin the application\n  chain.right"
+        },
+        "zeroLink": {
+          "line": 92,
+          "column": 13,
+          "diagnostic": "Mutations.lean:92:13: error: link number must be between 1 and 256"
+        },
+        "wrongBranch": {
+          "line": 100,
+          "column": 6,
+          "diagnostic": "Mutations.lean:100:6: error: Type mismatch\n  h\nhas type\n  ¬P\nbut is expected to have type\n  P"
+        },
+        "inertText": {
+          "line": 103,
+          "column": 26,
+          "diagnostic": "Mutations.lean:103:26: error: unsolved goals\ncase obligation.conclusion\nP : Prop\n⊢ P"
+        },
+        "nonliteralHint": {
+          "line": 110,
+          "column": 8,
+          "diagnostic": "Mutations.lean:110:8: error: unexpected identifier; expected string literal"
+        }
+      }
+    }
+  }
+}

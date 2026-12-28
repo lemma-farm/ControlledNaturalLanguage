@@ -1,0 +1,224 @@
+{
+  "lean": "4.35.0-rc2",
+  "leanCommit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+  "mathlib": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+  "humanProof": "31ceb9130dc3441480ef6f23a3b94c4c6c9f065b",
+  "sourceCheckout": "08113e9f22f3848223f62767e70ac09d53131c1a",
+  "regeneratedWithGrammar": "0.2.0",
+  "checks": {
+    "Picard": {
+      "sha256": "8752d7ce95a3cec5acd0205a11a50f0de3d41bed15122dae4bc7dcfe99f4f660",
+      "exitCode": 1,
+      "errors": [
+        "unsolved goals"
+      ],
+      "elaborated": true,
+      "proved": false,
+      "obligations": [
+        {
+          "label": "cnlNeed1",
+          "target": "Icc (-h) h ⊆ I"
+        },
+        {
+          "label": "cnlNeed2",
+          "target": "MapsTo f (Icc (-h) h) J"
+        },
+        {
+          "label": "cnlNeed3",
+          "target": "∀ (cnlk : ℕ), MapsTo (u cnlk) (Icc (-h) h) J"
+        },
+        {
+          "label": "cnlNeed4",
+          "target": "TendstoUniformlyOn u f atTop (Icc (-h) h)"
+        },
+        {
+          "label": "cnlNeed5",
+          "target": "∀ t ∈ uIcc 0 x, (t, f t) ∈ I ×ˢ J"
+        },
+        {
+          "label": "cnlNeed6",
+          "target": "uIcc 0 x ⊆ Icc (-h) h"
+        },
+        {
+          "label": "cnlNeed7",
+          "target": "IntervalIntegrable (fun t => F (t, f t)) volume 0 x"
+        },
+        {
+          "label": "cnlNeed8",
+          "target": "∀ t ∈ uIcc 0 x, Tendsto (fun n => u n t) atTop (𝓝 (atTop.limUnder fun n => u n t))"
+        },
+        {
+          "label": "cnlNeed9",
+          "target": "∀ t ∈ uIcc 0 x, (t, atTop.limUnder fun n => u n t) ∈ I ×ˢ J"
+        },
+        {
+          "label": "cnlNeed10",
+          "target": "IntervalIntegrable (fun t => F (t, atTop.limUnder fun n => u n t)) volume 0 x"
+        },
+        {
+          "label": "cnlNeed11",
+          "target": "∀ (n : ℕ), ∀ t ∈ uIcc 0 x, (t, u n t) ∈ I ×ˢ J"
+        },
+        {
+          "label": "cnlNeed12",
+          "target": "∀ t ∈ uIcc 0 x, Tendsto (fun n => F (t, u n t)) atTop (𝓝 (atTop.limUnder fun n => F (t, u n t)))"
+        },
+        {
+          "label": "cnlNeed13",
+          "target": "IntervalIntegrable (fun t => atTop.limUnder fun n => F (t, u n t)) volume 0 x"
+        },
+        {
+          "label": "cnlNeed14",
+          "target": "∀ (n : ℕ), IntervalIntegrable (fun t => F (t, u n t)) volume 0 x"
+        },
+        {
+          "label": "cnlNeed15",
+          "target": "Tendsto (fun n => y₀ + ∫ (t : ℝ) in 0..x, F (t, u n t)) atTop\n    (𝓝 (atTop.limUnder fun n => y₀ + ∫ (t : ℝ) in 0..x, F (t, u n t)))"
+        },
+        {
+          "label": "cnlNeed16",
+          "target": "Tendsto (fun n => u (n + 1) x) atTop (𝓝 (atTop.limUnder fun n => u (n + 1) x))"
+        },
+        {
+          "label": "cnlNeed17",
+          "target": "TendstoUniformlyOn (fun n t => F (t, u n t)) (fun t => F (t, f t)) atTop (uIcc 0 x)"
+        },
+        {
+          "label": "cnlNeed18",
+          "target": "∀ (cnlk : ℕ), (fun n => y₀ + ∫ (t : ℝ) in 0..x, F (t, u n t)) cnlk = (fun n => u (n + 1) x) cnlk"
+        },
+        {
+          "label": "calc.step1",
+          "target": "y₀ + ∫ (t : ℝ) in 0..x, F (t, f t) = y₀ + ∫ (t : ℝ) in 0..x, F (t, atTop.limUnder fun n => u n t)"
+        },
+        {
+          "label": "calc.step2",
+          "target": "y₀ + ∫ (t : ℝ) in 0..x, F (t, atTop.limUnder fun n => u n t) =\n    y₀ + ∫ (t : ℝ) in 0..x, atTop.limUnder fun n => F (t, u n t)"
+        },
+        {
+          "label": "calc.step3",
+          "target": "(y₀ + ∫ (t : ℝ) in 0..x, atTop.limUnder fun n => F (t, u n t)) =\n    atTop.limUnder fun n => y₀ + ∫ (t : ℝ) in 0..x, F (t, u n t)"
+        },
+        {
+          "label": "calc.step4",
+          "target": "(atTop.limUnder fun n => y₀ + ∫ (t : ℝ) in 0..x, F (t, u n t)) = atTop.limUnder fun n => u (n + 1) x"
+        },
+        {
+          "label": "calc.step5",
+          "target": "(atTop.limUnder fun n => u (n + 1) x) = f x"
+        },
+        {
+          "label": "conclusion",
+          "target": "y₀ + ∫ (t : ℝ) in 0..x, F (t, f t) = f x"
+        }
+      ]
+    },
+    "PicardShift": {
+      "sha256": "c8a6fbe811a5f2fb6518dff9279ae9b4696984fd42262cf07b3405fde42148ed",
+      "exitCode": 1,
+      "errors": [
+        "unsolved goals"
+      ],
+      "elaborated": true,
+      "proved": false,
+      "obligations": [
+        {
+          "label": "cnlNeed1",
+          "target": "Icc (-h) h ⊆ I"
+        },
+        {
+          "label": "cnlNeed2",
+          "target": "MapsTo f (Icc (-h) h) J"
+        },
+        {
+          "label": "cnlNeed3",
+          "target": "∀ (cnlk : ℕ), MapsTo (u cnlk) (Icc (-h) h) J"
+        },
+        {
+          "label": "cnlNeed4",
+          "target": "TendstoUniformlyOn u f atTop (Icc (-h) h)"
+        },
+        {
+          "label": "cnlNeed5",
+          "target": "∀ t ∈ uIcc 0 x, (t, f t) ∈ I ×ˢ J"
+        },
+        {
+          "label": "cnlNeed6",
+          "target": "uIcc 0 x ⊆ Icc (-h) h"
+        },
+        {
+          "label": "cnlNeed7",
+          "target": "IntervalIntegrable (fun t => F (t, f t)) volume 0 x"
+        },
+        {
+          "label": "cnlNeed8",
+          "target": "∀ t ∈ uIcc 0 x, Tendsto (fun n => u n t) atTop (𝓝 (atTop.limUnder fun n => u n t))"
+        },
+        {
+          "label": "cnlNeed9",
+          "target": "∀ t ∈ uIcc 0 x, (t, atTop.limUnder fun n => u n t) ∈ I ×ˢ J"
+        },
+        {
+          "label": "cnlNeed10",
+          "target": "IntervalIntegrable (fun t => F (t, atTop.limUnder fun n => u n t)) volume 0 x"
+        },
+        {
+          "label": "cnlNeed11",
+          "target": "∀ (n : ℕ), ∀ t ∈ uIcc 0 x, (t, u n t) ∈ I ×ˢ J"
+        },
+        {
+          "label": "cnlNeed12",
+          "target": "∀ t ∈ uIcc 0 x, Tendsto (fun n => F (t, u n t)) atTop (𝓝 (atTop.limUnder fun n => F (t, u n t)))"
+        },
+        {
+          "label": "cnlNeed13",
+          "target": "IntervalIntegrable (fun t => atTop.limUnder fun n => F (t, u n t)) volume 0 x"
+        },
+        {
+          "label": "cnlNeed14",
+          "target": "∀ (n : ℕ), IntervalIntegrable (fun t => F (t, u n t)) volume 0 x"
+        },
+        {
+          "label": "cnlNeed15",
+          "target": "Tendsto (fun n => y₀ + ∫ (t : ℝ) in 0..x, F (t, u n t)) atTop\n    (𝓝 (atTop.limUnder fun n => y₀ + ∫ (t : ℝ) in 0..x, F (t, u n t)))"
+        },
+        {
+          "label": "cnlNeed16",
+          "target": "Tendsto (fun n => u (n + 2) x) atTop (𝓝 (atTop.limUnder fun n => u (n + 2) x))"
+        },
+        {
+          "label": "cnlNeed17",
+          "target": "TendstoUniformlyOn (fun n t => F (t, u n t)) (fun t => F (t, f t)) atTop (uIcc 0 x)"
+        },
+        {
+          "label": "cnlNeed18",
+          "target": "∀ (cnlk : ℕ), (fun n => y₀ + ∫ (t : ℝ) in 0..x, F (t, u n t)) cnlk = (fun n => u (n + 2) x) cnlk"
+        },
+        {
+          "label": "calc.step1",
+          "target": "y₀ + ∫ (t : ℝ) in 0..x, F (t, f t) = y₀ + ∫ (t : ℝ) in 0..x, F (t, atTop.limUnder fun n => u n t)"
+        },
+        {
+          "label": "calc.step2",
+          "target": "y₀ + ∫ (t : ℝ) in 0..x, F (t, atTop.limUnder fun n => u n t) =\n    y₀ + ∫ (t : ℝ) in 0..x, atTop.limUnder fun n => F (t, u n t)"
+        },
+        {
+          "label": "calc.step3",
+          "target": "(y₀ + ∫ (t : ℝ) in 0..x, atTop.limUnder fun n => F (t, u n t)) =\n    atTop.limUnder fun n => y₀ + ∫ (t : ℝ) in 0..x, F (t, u n t)"
+        },
+        {
+          "label": "calc.step4",
+          "target": "(atTop.limUnder fun n => y₀ + ∫ (t : ℝ) in 0..x, F (t, u n t)) = atTop.limUnder fun n => u (n + 2) x"
+        },
+        {
+          "label": "calc.step5",
+          "target": "(atTop.limUnder fun n => u (n + 2) x) = f x"
+        },
+        {
+          "label": "conclusion",
+          "target": "y₀ + ∫ (t : ℝ) in 0..x, F (t, f t) = f x"
+        }
+      ]
+    }
+  }
+}

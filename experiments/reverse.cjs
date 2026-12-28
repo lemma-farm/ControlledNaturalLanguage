@@ -2,7 +2,7 @@
 // Parser for the emitted HumanProof language. No trace, source proof, or theorem
 // database is consulted. This checks a small surface grammar and local roles,
 // not Lean elaboration, proof search, or the truth of an obligation.
-const reserved = new Set(('by fun let in have theorem def example assume do if then else end ' +
+const reserved = new Set(('Hint by fun let in have theorem def example assume do if then else end ' +
   'open scoped import set_option declarative rcases with choose conclude calc true false ' +
   'Continuous ContinuousOn sorry admit axiom exact show from where match return').split(' '));
 const constructors = new Map([
@@ -54,15 +54,39 @@ function tokenize(source) {
       continue;
     }
     const start = pos, at = point(pos, line, pos - bol + 1);
-    let kind = 'symbol';
-    if (/[A-Za-z]/.test(ch)) {
+    let kind = 'symbol', decoded;
+    if (ch === '"') {
+      kind = 'string';
+      pos++; decoded = '';
+      while (pos < source.length && source[pos] !== '"') {
+        const c = source[pos++];
+        if (c === '\n' || c === '\r') fail(at,'String','A Hint string must end on the same line');
+        if (c !== '\\') {
+          if (c.charCodeAt(0) < 32) fail(point(pos-1,line,pos-bol),'String','Escape control characters in Hint text');
+          decoded += c; continue;
+        }
+        const escapeAt = point(pos-1,line,pos-bol);
+        const code = source[pos++];
+        const simple = {'"':'"', "'":"'", '\\':'\\', n:'\n', t:'\t', r:'\r'};
+        if (Object.hasOwn(simple, code)) decoded += simple[code];
+        else if (code === 'x' || code === 'u') {
+          const len = code === 'x' ? 2 : 4;
+          const hex = source.slice(pos,pos+len);
+          if (hex.length !== len || !/^[0-9a-fA-F]+$/.test(hex)) fail(escapeAt,'Escape','Invalid hexadecimal string escape');
+          decoded += String.fromCharCode(parseInt(hex,16)); pos += len;
+        } else fail(escapeAt,'Escape','Unsupported Lean string escape');
+      }
+      if (pos >= source.length) fail(at,'String','Unclosed Hint string');
+      if (/[\uD800-\uDFFF]/u.test(decoded)) fail(at,'String','Invalid Unicode scalar in Hint text');
+      pos++;
+    } else if (/[A-Za-z]/.test(ch)) {
       word.lastIndex = pos; word.exec(source); pos = word.lastIndex; kind = 'word';
     } else if (/[0-9]/.test(ch)) {
       digits.lastIndex = pos; digits.exec(source); pos = digits.lastIndex; kind = 'digits';
     } else if (source.startsWith(':=', pos) || source.startsWith('=>', pos)) pos += 2;
     else if ('()⟨⟩:,|·ℝ∃→∧∨=≠<>≤≥∈+-*/^'.includes(ch)) pos++;
     else fail(at, 'Lexical', ch === '\t' ? 'Use spaces for Lean layout' : 'Unsupported Lean character ' + JSON.stringify(ch));
-    row.push({kind, value: source.slice(start, pos), ...at, end: pos, endColumn: pos - bol + 1});
+    row.push({kind, value: source.slice(start, pos), ...(decoded === undefined ? {} : {decoded}), ...at, end: pos, endColumn: pos - bol + 1});
   }
   flush();
   return {rows, eof: point(pos, line, pos - bol + 1)};
@@ -242,7 +266,10 @@ function header(tokens, env) {
 function prelude(row) {
   const c = new Cursor(row), head = c.take(), last = row.at(-1);
   let result;
-  if (head.value === 'import') result = node('Import', head, last, [], {name: c.expect('HumanProof').value});
+  if (head.value === 'import') {
+    const name = c.at('ProseHint') ? c.take() : c.expect('HumanProof');
+    result = node('Import', head, last, [], {name:name.value});
+  }
   else if (head.value === 'open') {
     c.expect('scoped');
     result = node('OpenScoped', head, last, [], {name: c.expect('HumanProof').value});
@@ -266,7 +293,7 @@ function parseLean(source) {
     if (here().column !== column) fail(here(), 'Layout', 'Expected indentation to column ' + column);
     return rows[i++];
   }
-  const preamble = [], options = new Set(), scope = new Map();
+  const preamble = [], prose = [], options = new Set(), scope = new Map();
   while (i < rows.length && here().value !== 'example') {
     const cmd = prelude(rowAt(1));
     if (cmd.kind === 'SetOption') {
@@ -275,7 +302,10 @@ function parseLean(source) {
     }
     preamble.push(cmd);
   }
-  if (preamble[0]?.kind !== 'Import' || preamble[1]?.kind !== 'OpenScoped' || preamble.slice(2).some(x => x.kind !== 'SetOption'))
+  const proseImport = preamble[1]?.kind === 'Import' && preamble[1].name === 'ProseHint';
+  const openIndex = proseImport ? 2 : 1;
+  if (preamble[0]?.kind !== 'Import' || preamble[0].name !== 'HumanProof' ||
+      preamble[openIndex]?.kind !== 'OpenScoped' || preamble.slice(openIndex+1).some(x => x.kind !== 'SetOption'))
     fail(preamble[0] || here(), 'Preamble', 'Expected import HumanProof and open scoped HumanProof');
   const signature = rowAt(1).slice();
   while (signature.at(-1).value !== 'by') {
@@ -288,7 +318,7 @@ function parseLean(source) {
   if (marker.column <= 1) fail(marker, 'Layout', 'Indent declarative beneath example');
   declaration.expect('declarative'); declaration.finish();
 
-  function block(parent, env) {
+  function block(parent, env, scope = []) {
     const commands = [];
     const indent = here().column;
     if (i === rows.length || indent <= parent) fail(here(), 'Layout', 'Expected an indented proof block');
@@ -296,6 +326,17 @@ function parseLean(source) {
       const row = rowAt(indent), c = new Cursor(row);
       const head = c.take(), last = row.at(-1);
       switch (head.value) {
+        case 'Hint': {
+          if (!proseImport) fail(head,'HintImport','Hint requires import ProseHint');
+          const literal = c.take();
+          if (literal.kind !== 'string') fail(literal,'HintString','Expected one quoted Lean string after Hint');
+          c.finish();
+          // Authored prose stays outside the command stream and the environment.
+          // Keep the command boundary so equal words in different positions do not coincide.
+          prose.push(node('Hint',head,last,[],{value:literal.decoded,raw:literal.value,
+            literal:span(literal),scope:[...scope],before:commands.length}));
+          break;
+        }
         case 'conclude':
           c.finish();
           commands.push(node('Conclude', head, last));
@@ -345,7 +386,7 @@ function parseLean(source) {
             const bullet = new Cursor(rowAt(indent)); bullet.expect('·'); bullet.finish();
             const local = new Map(env);
             add(local, labels[k], prop, split.args[k]);
-            const body = block(indent, local);
+            const body = block(indent, local, [...scope,labels[k].value]);
             branches.push(node('Branch', next, body.at(-1), body, {name: labels[k].value, commands: body}));
           }
           commands.push(node('Cases', head, branches.at(-1), branches,
@@ -373,7 +414,7 @@ function parseLean(source) {
   const commands = block(marker.column, scope);
   if (i !== rows.length) fail(here(), 'Trailing', 'Unexpected command after the proof block');
   return node('Program', preamble[0], commands.at(-1), [...preamble, ...binders, target, ...commands],
-    {preamble, binders, target, commands});
+    {preamble, binders, target, commands, prose});
 }
 
 // Canonical syntax retains bound names, types, commands and operator choices.
@@ -387,4 +428,24 @@ function stripSpans(tree, seen) {
   for (const [k, v] of Object.entries(tree)) if (!spanKeys.has(k)) out[k] = stripSpans(v, seen);
   return out;
 }
-module.exports = {parseLean, parseExpr, semantic};
+// The normal semantic view retains decoded Hint text, its scope and placement.
+// This second view deliberately erases only inert prose and its helper import.
+function semanticLogic(program) {
+  const remove = n => n.kind !== 'Import' || n.name !== 'ProseHint';
+  return semantic({...program, prose:[], args:program.args.filter(remove), preamble:program.preamble.filter(remove)});
+}
+function eraseProse(source) {
+  const program = parseLean(source);
+  const omit = [...program.prose,...program.preamble.filter(t => t.kind === 'Import' && t.name === 'ProseHint')];
+  let out = source;
+  for (const n of omit.sort((a,b) => b.start-a.start)) {
+    const start = source.lastIndexOf('\n',n.start-1)+1;
+    const newline = source.indexOf('\n',n.end);
+    const end = newline < 0 ? source.length : newline + 1;
+    // Keep an unrelated trailing line comment, if present.
+    out = source.slice(n.end,end).trim() ? out.slice(0,n.start)+out.slice(n.end) :
+                                           out.slice(0,start)+out.slice(end);
+  }
+  return out;
+}
+module.exports = {parseLean, parseExpr, semantic, semanticLogic, eraseProse};

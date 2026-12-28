@@ -17,7 +17,7 @@ const rangesFor=(text,trace,program)=>{
  return trace.map(r=>{
    const t=r.syntax,n=t.args?.[0],header=program.target.line;
    const body=r.lines.filter(i=>i!==header).map(line);
-   if(r.section==='commentary')return [];
+   if(r.section==='commentary')return r.lines.map(line);
    if(r.section==='statement'){
      if(t.kind==='Fix'){
        const names=[t.name,...(n.kind==='Declaration'?n.args[1].args.map(x=>x.name):[])];
@@ -47,7 +47,8 @@ const rangesFor=(text,trace,program)=>{
 };
 // Layout is retained as presentation. Identifiers, numeral values, mathematical
 // relations and the arithmetic operator come back from parsed Lean source spans.
-const scan=source=>[...source.matchAll(/[A-Za-z][A-Za-z0-9_]*|\d+|:=|=>|[=<>≤≥∈ℝ+*/−-]/gu)].map(m=>({v:m[0],start:m.index,end:m.index+m[0].length}));
+// Mask prose strings and line comments without changing UTF-16 offsets.
+const scan=source=>[...source.replace(/"(?:[^"\\]|\\.)*"|--[^\n]*/g,x=>' '.repeat(x.length)).matchAll(/[A-Za-z][A-Za-z0-9_]*|\d+|:=|=>|[=<>≤≥∈ℝ+*/−-]/gu)].map(m=>({v:m[0],start:m.index,end:m.index+m[0].length}));
 function recipe(cnl,ranges,program,source){
  const slots=scan(source), parts=[];
  const inRange=(tok,r)=>tok.start>=r.start&&tok.end<=r.end;
@@ -82,7 +83,7 @@ function recipe(cnl,ranges,program,source){
 }
 function invert(source,metadata,defs){
  const actual=parseLean(source),tokens=scan(source);
- const reconstructed=[],rows=[];
+ const reconstructed=[],rows=[];let commentary=0;
  let context={vocabulary:[...defs,...Object.values(vocabulary)]};
  for(const item of metadata.projections){
   const cnl=item.parts.map(p=>{
@@ -100,8 +101,10 @@ function invert(source,metadata,defs){
   if(item.section==='name')continue;
   const r=C.parseOne(cnl,context);
   assert(r.ast,'Reverse projection rejected at '+reconstructed.length+' · '+r.diagnostic?.message);
-  context=r.next;rows.push({cnl,section:item.section,tree:r.ast});
+  context=r.next;rows.push({cnl,section:item.section,tree:r.ast,
+   ...(item.section==='commentary'?{prose:actual.prose[commentary++].value}:{})});
  }
+ assert.equal(commentary,actual.prose.length,'Unexpected prose annotation count');
  const compiled=compile(rows,{contextual:true});
  assert.deepEqual(semantic(parseLean(compiled.lean)),semantic(actual),'Regenerated logic differs from the Lean program');
  return {clauses:reconstructed,changed:digest(source)!==metadata.fingerprint,regenerated:compiled.lean};

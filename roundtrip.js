@@ -17,7 +17,7 @@
   const full = id => 'U03.' + short(id);
   const mainURL = id => './?left=cnl&right=lean#' + (id ? full(id) : 'U03');
   const rowNodes = new Map(), lineNodes = new Map(), byId = new Map(), byLine = new Map();
-  let rows, lines, starts, verifiedCount, active, selectedLine, dataVersion, announcementTimer;
+  let projection, rows, lines, starts, verifiedCount, active, selectedLine, dataVersion, announcementTimer;
   const showExtras = () => $('extras').checked;
   const visible = () => rows.filter(row => !row.after || showExtras());
   const isAddition = row => Boolean(row.after);
@@ -110,7 +110,7 @@
         content.append(selected||cls ? el('span',value,cls+(selected?' precise':'')) : value);
       }
     }
-    const pieces = /--.*$|\b(?:import|open|scoped|set_option|example|by|declarative|have|let|fun|rcases|with|choose|conclude|exact|show|from|def|theorem|obtain|assume|case|intro|sorry|admit)\b/g;
+    const pieces = /--.*$|\b(?:Hint|import|open|scoped|set_option|example|by|declarative|have|let|fun|rcases|with|choose|conclude|exact|show|from|def|theorem|obtain|assume|case|intro|sorry|admit)\b/g;
     let p=0;
     for (const m of text.matchAll(pieces)) {
       const token=m[0];
@@ -162,6 +162,19 @@
       if (active.after) linkList(box,'Inserted after',[link(full(active.after),'#'+full(active.after))]);
       else linkList(box,'Insertions',rows.filter(r=>r.after===active.id).map(r=>link(full(r.id),'#'+full(r.id))));
     }
+    const projected=projection.rows.filter(r=>selectedLine ? r.line===selectedLine : r.owners.includes(active.id));
+    for(const row of projected){
+      const p=description(box,'From Human Lean · '+row.id,'');
+      p.className='canonical';math(p,row.cnl);
+      p.append('  ',link('L'+row.line,'#L'+row.line));
+    }
+    for(const goal of projection.goals.filter(g=>nums.includes(g.line))){
+      const p=description(box,'Open goal · '+goal.id,'');
+      p.className='pending-goal';math(p,'$'+goal.tex+'$');
+    }
+    for(const note of projection.notes.filter(h=>nums.includes(h.line))){
+      description(box,'Inert Hint',note.value+' The extracted goal state was identical before and after this line.').className='prose-hint';
+    }
     for (const row of matches) {
       const prefix=count>1 ? full(row.id)+' · ' : '';
       if (row.actions.length) description(box,prefix+'Actions',row.actions.join(' · '));
@@ -187,11 +200,13 @@
     description(audit,'Offsets','Positions count UTF-16 units from zero, including the start and excluding the end. Hint positions are relative to the controlled clause.');
     description(audit,'Logical content','Lean statements and proof steps express the proposed argument. Hints, IDs and comments record how it was produced. They do not prove obligations.');
     description(audit,'Reverse lookup','Selecting a line finds every row whose generated line list contains it. A shared line can lead back to several clauses. The English pairs on this page come from the generated map.');
+    description(audit,'From Human Lean','The independent projection reads typed parameters, assumptions, terms and scoped commands directly from the Lean file. Its 37 controlled clauses can differ from the editorial wording. Shared Lean ranges link them to the author. A literal Hint keeps the source prose separate.');
     description(audit,'Reconstruction','The reverse parser reads the generated Lean. A presentation recipe retains the English phrasing and notation, while references to Lean tokens restore names, numbers and operators. The test compares the reconstructed controlled clauses with the originals and recompiles them to compare the parsed Lean logic.');
     description(audit,'Round trip',verifiedCount+' of '+rows.length+' rows matched in the generated map. This checks linkage, independently of whether Lean can close the proof.');
     const data=el('p');
     data.append(link('View generated map','experiments/roundtrip.json'),' · Version '+dataVersion);
     data.append(' · ',link('Presentation recipe','experiments/presentation.json'),' · ',link('Reverse parser','experiments/reverse.cjs'),' · ',link('Round-trip test','experiments/roundtrip.cjs'));
+    data.append(' · ',link('Lean-first projection','experiments/projection.json'),' · ',link('Native extraction','experiments/Bolzano.surface.json'),' · ',link('Generator','experiments/project.cjs'));
     audit.append(data);
     const credit=el('p');
     credit.append(link('Jiří Lebl, Basic Analysis I',$('origin').href),' · Retypeset source, controlled English and editorial additions under ',link('CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'),'.');
@@ -312,12 +327,15 @@
     return response;
   }
   async function start() {
-    const [map,source]=await Promise.all([
+    const [reading,map,source]=await Promise.all([
+      load('experiments/projection.json').then(r=>r.json()),
       load('experiments/roundtrip.json').then(r=>r.json()),
       load('experiments/Bolzano.lean').then(r=>r.text())
     ]);
     if (!map.rows?.length || map.lean!=='Bolzano.lean' || !source.length) throw Error('Missing or incompatible round-trip data.');
     if (typeof map.code==='string' && map.code!==source) throw Error('The Lean file and the generated map are from different builds.');
+    if(reading.fingerprint!==map.fingerprint) throw Error('The Lean-first projection is stale.');
+    projection=reading;
     dataVersion=map.version;
     if (new URL(map.source).protocol!=='https:') throw Error('Invalid source URL.');
     $('origin').href=map.source;
@@ -339,7 +357,7 @@
     }
     if (rows.some(r=>r.after && !byId.has(r.after))) throw Error('Missing insertion anchor.');
     verifiedCount=rows.filter(r=>r.verified===true).length;
-    $('score').textContent=verifiedCount+' of '+rows.length+' controlled clauses matched on reconstruction.';
+    $('score').textContent=verifiedCount+' of '+rows.length+' rows matched on reconstruction, including the title.';
     $('extra-count').textContent='('+rows.filter(isAddition).length+')';
     rows.forEach(renderRow);
     lines.forEach((text,i)=>renderLine(text,i+1));

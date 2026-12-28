@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {parseLean, parseExpr, semantic} = require('../experiments/reverse.cjs');
+const {parseLean, parseExpr, semantic, semanticLogic, eraseProse} = require('../experiments/reverse.cjs');
 const fixture = name => fs.readFileSync(path.join(__dirname, '../experiments', name + '.lean'), 'utf8');
 const read = text => semantic(parseExpr(text));
 const base = fixture('Deferred');
@@ -41,7 +41,7 @@ function validateSpans(text, root) {
   visit(root);
 }
 assert.equal(program.kind, 'Program');
-assert.deepEqual(program.preamble.map(t => t.kind), ['Import', 'OpenScoped', 'SetOption', 'SetOption']);
+assert.deepEqual(program.preamble.map(t => t.kind), ['Import', 'Import', 'OpenScoped', 'SetOption', 'SetOption']);
 assert.deepEqual(program.binders.map(t => t.name), ['a', 'b', 'f', 'cnl1', 'y', 'cnl2']);
 assert.deepEqual(program.binders.filter(b => b.role === 'assumption').map(b => b.args[0].kind), ['ContinuousOn', 'Or']);
 assert.equal(program.binders[2].args[0].kind, 'Arrow');
@@ -75,6 +75,34 @@ assert.equal(backward[3].args[0].args[0].annotation.name, 'ℝ');
 assert.equal(forward[5].args[0].kind, 'And');
 assert.equal(slice(base, forward[5].args[0].args[0].args[1]), '((f a) - y)');
 validateSpans(base, program);
+
+// Inert prose is ordered separately. Quoted delimiters and comment-looking
+// substrings are data. Erasing a Hint never admits its contents as a fact.
+assert.equal(program.prose.length,1);
+const [hint] = program.prose;
+assert.equal(hint.line,8); assert.equal(hint.before,0); assert.deepEqual(hint.scope,[]);
+assert.equal(hint.raw,slice(base,hint.literal));
+assert.equal(hint.value,JSON.parse(hint.raw));
+assert.equal(semantic(program).prose[0].value,hint.value);
+const noHint = parseLean(eraseProse(base));
+assert.deepEqual(noHint.prose,[]);
+assert.deepEqual(semanticLogic(program),semantic(noHint));
+assert.notDeepEqual(semantic(program),semantic(noHint));
+const custom = '"Quote \\"x\\" -- \\u03b1 \\x41 ∃ ℝ 🌐 \\\\y\\nnext\\tline"';
+const customSource=edit(hint.raw,custom);
+const withQuotes=parseLean(customSource);
+assert.equal(withQuotes.prose[0].value,'Quote "x" -- α A ∃ ℝ 🌐 \\y\nnext\tline');
+assert.deepEqual(semanticLogic(withQuotes),semanticLogic(program));
+assert.equal(eraseProse(customSource),eraseProse(base));
+const interior=edit('      let g', '      Hint "claim only -- have impossible : a > a"\n      let g');
+assert.deepEqual(parseLean(interior).prose[1].scope,['cnl4']);
+assert.equal(eraseProse(interior),eraseProse(base));
+expectError(()=>parseLean(edit(hint.raw,'cnl1')), 'HintString');
+expectError(()=>parseLean(edit(hint.raw,'"unclosed')), 'String');
+expectError(()=>parseLean(edit(hint.raw,'"\\q"')), 'Escape');
+expectError(()=>parseLean(edit(hint.raw,'"\\u12"')), 'Escape');
+expectError(()=>parseLean(edit(hint.raw,'"ignored" have cnl99 : a = b')), 'Trailing');
+expectError(()=>parseLean(edit('import ProseHint\n','')), 'HintImport');
 
 // Real changes in expression structure must survive the parse.
 const replaceOperand = parseLean(edit('((f x) - y)', '(y - (f x))'));
@@ -125,7 +153,7 @@ expectError(() => parseExpr('∃ c : ℝ, c + 1'), 'Role');
 expectError(() => parseExpr('x = (y + )'), 'Expression', [1, 10]);
 expectError(() => parseExpr('x = 0, y = 0'), 'Trailing');
 expectError(() => parseExpr('x = 0\n#eval 0'), 'Lexical', [2, 1]);
-expectError(() => parseLean(edit('have cnl3 : a ≤ b', 'have cnl3 : c ≤ b')), 'Scope', [7, 17]);
+expectError(() => parseLean(edit('have cnl3 : a ≤ b', 'have cnl3 : c ≤ b')), 'Scope', [9, 17]);
 expectError(() => parseLean(edit('(b : ℝ)', '(a : ℝ)')), 'Duplicate');
 expectError(() => parseLean(edit('(f : ℝ → ℝ)', '(f : ℝ)')), 'Role');
 expectError(() => parseLean(edit('(a : ℝ)', '(a : Nat)')), 'Scope');

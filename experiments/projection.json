@@ -1,0 +1,722 @@
+{
+  "fingerprint": "d616d3f5a3421bbce65a4144272d0a2640fb9e2d9b30c9069762980f56bef867",
+  "rows": [
+    {
+      "id": "P001",
+      "start": 132,
+      "end": 139,
+      "line": 6,
+      "kind": "Binder",
+      "scope": [],
+      "cnl": "Let $a\\in \\mathbb R$.",
+      "owners": [
+        "T01"
+      ]
+    },
+    {
+      "id": "P002",
+      "start": 140,
+      "end": 147,
+      "line": 6,
+      "kind": "Binder",
+      "scope": [],
+      "cnl": "Let $b\\in \\mathbb R$.",
+      "owners": [
+        "T01"
+      ]
+    },
+    {
+      "id": "P003",
+      "start": 148,
+      "end": 159,
+      "line": 6,
+      "kind": "Binder",
+      "scope": [],
+      "cnl": "Let $f\\colon \\mathbb R\\to \\mathbb R$.",
+      "owners": [
+        "T01"
+      ]
+    },
+    {
+      "id": "P004",
+      "start": 160,
+      "end": 199,
+      "line": 6,
+      "kind": "Binder",
+      "scope": [],
+      "cnl": "Assume that $f$ is continuous on $[a,b]$.",
+      "owners": [
+        "T02"
+      ]
+    },
+    {
+      "id": "P005",
+      "start": 200,
+      "end": 207,
+      "line": 6,
+      "kind": "Binder",
+      "scope": [],
+      "cnl": "Let $y\\in \\mathbb R$.",
+      "owners": [
+        "T03"
+      ]
+    },
+    {
+      "id": "P006",
+      "start": 208,
+      "end": 268,
+      "line": 6,
+      "kind": "Binder",
+      "scope": [],
+      "cnl": "Assume that $f(a)<y<f(b)$ or $f(a)>y>f(b)$.",
+      "owners": [
+        "T04",
+        "T05",
+        "01",
+        "07",
+        "X13"
+      ]
+    },
+    {
+      "id": "P007",
+      "start": 271,
+      "end": 300,
+      "line": 6,
+      "kind": "Exists",
+      "scope": [],
+      "cnl": "Then there exists a $c\\in (a,b)$",
+      "owners": [
+        "T06",
+        "X13"
+      ]
+    },
+    {
+      "id": "P008",
+      "start": 303,
+      "end": 314,
+      "line": 6,
+      "kind": "Exists",
+      "scope": [],
+      "cnl": "such that $f(c)=y$.",
+      "owners": [
+        "T07"
+      ]
+    },
+    {
+      "id": "P009",
+      "start": 477,
+      "end": 494,
+      "line": 9,
+      "kind": "Have",
+      "scope": [],
+      "cnl": "Then $a\\le b$.",
+      "owners": [
+        "T01"
+      ]
+    },
+    {
+      "id": "P010",
+      "start": 565,
+      "end": 566,
+      "line": 11,
+      "kind": "Branch",
+      "scope": [
+        "cnl4"
+      ],
+      "cnl": "First suppose that $f(a)<y<f(b)$.",
+      "owners": [
+        "01"
+      ]
+    },
+    {
+      "id": "P011",
+      "start": 573,
+      "end": 610,
+      "line": 12,
+      "kind": "Let",
+      "scope": [
+        "cnl4"
+      ],
+      "cnl": "Define $g(x)\\coloneqq f(x)-y$.",
+      "owners": [
+        "02"
+      ]
+    },
+    {
+      "id": "P012",
+      "start": 617,
+      "end": 640,
+      "line": 13,
+      "kind": "Have",
+      "scope": [
+        "cnl4"
+      ],
+      "cnl": "Then $g(a)<0$.",
+      "owners": [
+        "03"
+      ]
+    },
+    {
+      "id": "P013",
+      "start": 647,
+      "end": 670,
+      "line": 14,
+      "kind": "Have",
+      "scope": [
+        "cnl4"
+      ],
+      "cnl": "Then $g(b)>0$.",
+      "owners": [
+        "04"
+      ]
+    },
+    {
+      "id": "P014",
+      "start": 677,
+      "end": 719,
+      "line": 15,
+      "kind": "Have",
+      "scope": [
+        "cnl4"
+      ],
+      "cnl": "Then $f$ is continuous on $[a,b]$.",
+      "owners": [
+        "X01"
+      ]
+    },
+    {
+      "id": "P015",
+      "start": 726,
+      "end": 783,
+      "line": 16,
+      "kind": "Have",
+      "scope": [
+        "cnl4"
+      ],
+      "cnl": "Then $x\\mapsto y$ is continuous on $[a,b]$.",
+      "owners": [
+        "X02"
+      ]
+    },
+    {
+      "id": "P016",
+      "start": 790,
+      "end": 833,
+      "line": 17,
+      "kind": "Have",
+      "scope": [
+        "cnl4"
+      ],
+      "cnl": "Then $g$ is continuous on $[a,b]$.",
+      "owners": [
+        "X03"
+      ]
+    },
+    {
+      "id": "P017",
+      "start": 840,
+      "end": 892,
+      "line": 18,
+      "kind": "Have",
+      "scope": [
+        "cnl4"
+      ],
+      "cnl": "Then $g(a)=f(a)-y<0$.",
+      "owners": [
+        "X04"
+      ]
+    },
+    {
+      "id": "P018",
+      "start": 899,
+      "end": 951,
+      "line": 19,
+      "kind": "Have",
+      "scope": [
+        "cnl4"
+      ],
+      "cnl": "Then $g(b)=f(b)-y>0$.",
+      "owners": [
+        "X04"
+      ]
+    },
+    {
+      "id": "P019",
+      "start": 958,
+      "end": 1029,
+      "line": 20,
+      "kind": "Choose",
+      "scope": [
+        "cnl4"
+      ],
+      "cnl": "Choose $c\\in (a,b)$ such that $g(c)=0$.",
+      "owners": [
+        "05",
+        "X05"
+      ]
+    },
+    {
+      "id": "P020",
+      "start": 1036,
+      "end": 1076,
+      "line": 21,
+      "kind": "Have",
+      "scope": [
+        "cnl4"
+      ],
+      "cnl": "If $g(c)=0$, then $f(c)=y$.",
+      "owners": [
+        "06"
+      ]
+    },
+    {
+      "id": "P021",
+      "start": 1083,
+      "end": 1129,
+      "line": 22,
+      "kind": "Have",
+      "scope": [
+        "cnl4"
+      ],
+      "cnl": "Then $0=g(c)=f(c)-y$.",
+      "owners": [
+        "X06"
+      ]
+    },
+    {
+      "id": "P022",
+      "start": 1136,
+      "end": 1160,
+      "line": 23,
+      "kind": "Have",
+      "scope": [
+        "cnl4"
+      ],
+      "cnl": "Then $y=f(c)$.",
+      "owners": [
+        "X06"
+      ]
+    },
+    {
+      "id": "P023",
+      "start": 1167,
+      "end": 1191,
+      "line": 24,
+      "kind": "Have",
+      "scope": [
+        "cnl4"
+      ],
+      "cnl": "Then $f(c)=y$.",
+      "owners": [
+        "X07"
+      ]
+    },
+    {
+      "id": "P024",
+      "start": 1198,
+      "end": 1230,
+      "line": 25,
+      "kind": "Have",
+      "scope": [
+        "cnl4"
+      ],
+      "cnl": "Then $c\\in (a,b)$.",
+      "owners": [
+        "X07"
+      ]
+    },
+    {
+      "id": "P025",
+      "start": 1250,
+      "end": 1251,
+      "line": 27,
+      "kind": "Branch",
+      "scope": [
+        "cnl5"
+      ],
+      "cnl": "Now suppose that $f(a)>y>f(b)$.",
+      "owners": [
+        "07"
+      ]
+    },
+    {
+      "id": "P026",
+      "start": 1258,
+      "end": 1295,
+      "line": 28,
+      "kind": "Let",
+      "scope": [
+        "cnl5"
+      ],
+      "cnl": "Define $g(x)\\coloneqq y-f(x)$.",
+      "owners": [
+        "08"
+      ]
+    },
+    {
+      "id": "P027",
+      "start": 1302,
+      "end": 1326,
+      "line": 29,
+      "kind": "Have",
+      "scope": [
+        "cnl5"
+      ],
+      "cnl": "Then $g(a)<0$.",
+      "owners": [
+        "09"
+      ]
+    },
+    {
+      "id": "P028",
+      "start": 1333,
+      "end": 1357,
+      "line": 30,
+      "kind": "Have",
+      "scope": [
+        "cnl5"
+      ],
+      "cnl": "Then $g(b)>0$.",
+      "owners": [
+        "10"
+      ]
+    },
+    {
+      "id": "P029",
+      "start": 1364,
+      "end": 1422,
+      "line": 31,
+      "kind": "Have",
+      "scope": [
+        "cnl5"
+      ],
+      "cnl": "Then $x\\mapsto y$ is continuous on $[a,b]$.",
+      "owners": [
+        "X08"
+      ]
+    },
+    {
+      "id": "P030",
+      "start": 1429,
+      "end": 1472,
+      "line": 32,
+      "kind": "Have",
+      "scope": [
+        "cnl5"
+      ],
+      "cnl": "Then $f$ is continuous on $[a,b]$.",
+      "owners": [
+        "X08"
+      ]
+    },
+    {
+      "id": "P031",
+      "start": 1479,
+      "end": 1522,
+      "line": 33,
+      "kind": "Have",
+      "scope": [
+        "cnl5"
+      ],
+      "cnl": "Then $g$ is continuous on $[a,b]$.",
+      "owners": [
+        "X09"
+      ]
+    },
+    {
+      "id": "P032",
+      "start": 1529,
+      "end": 1581,
+      "line": 34,
+      "kind": "Have",
+      "scope": [
+        "cnl5"
+      ],
+      "cnl": "Then $g(a)=y-f(a)<0$.",
+      "owners": [
+        "X10"
+      ]
+    },
+    {
+      "id": "P033",
+      "start": 1588,
+      "end": 1640,
+      "line": 35,
+      "kind": "Have",
+      "scope": [
+        "cnl5"
+      ],
+      "cnl": "Then $g(b)=y-f(b)>0$.",
+      "owners": [
+        "X10"
+      ]
+    },
+    {
+      "id": "P034",
+      "start": 1647,
+      "end": 1718,
+      "line": 36,
+      "kind": "Choose",
+      "scope": [
+        "cnl5"
+      ],
+      "cnl": "Choose $c\\in (a,b)$ such that $g(c)=0$.",
+      "owners": [
+        "11",
+        "X11"
+      ]
+    },
+    {
+      "id": "P035",
+      "start": 1725,
+      "end": 1765,
+      "line": 37,
+      "kind": "Have",
+      "scope": [
+        "cnl5"
+      ],
+      "cnl": "If $g(c)=0$, then $f(c)=y$.",
+      "owners": [
+        "12"
+      ]
+    },
+    {
+      "id": "P036",
+      "start": 1772,
+      "end": 1818,
+      "line": 38,
+      "kind": "Have",
+      "scope": [
+        "cnl5"
+      ],
+      "cnl": "Then $0=g(c)=y-f(c)$.",
+      "owners": [
+        "X12"
+      ]
+    },
+    {
+      "id": "P037",
+      "start": 1825,
+      "end": 1849,
+      "line": 39,
+      "kind": "Have",
+      "scope": [
+        "cnl5"
+      ],
+      "cnl": "Then $f(c)=y$.",
+      "owners": [
+        "X12"
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "id": "g2",
+      "line": 9,
+      "target": "a ≤ b",
+      "tex": "a \\leq b"
+    },
+    {
+      "id": "g3",
+      "line": 13,
+      "target": "g a < 0",
+      "tex": "g(a) < 0"
+    },
+    {
+      "id": "g4",
+      "line": 14,
+      "target": "g b > 0",
+      "tex": "g(b) > 0"
+    },
+    {
+      "id": "g5",
+      "line": 15,
+      "target": "ContinuousOn f (Set.Icc a b)",
+      "tex": "f\\text{ is continuous on }[a,b]"
+    },
+    {
+      "id": "g6",
+      "line": 16,
+      "target": "ContinuousOn (fun x => y) (Set.Icc a b)",
+      "tex": "(x : \\mathbb R) \\mapsto y\\text{ is continuous on }[a,b]"
+    },
+    {
+      "id": "g7",
+      "line": 17,
+      "target": "ContinuousOn g (Set.Icc a b)",
+      "tex": "g\\text{ is continuous on }[a,b]"
+    },
+    {
+      "id": "g8",
+      "line": 18,
+      "target": "g a = f a - y ∧ f a - y < 0",
+      "tex": "g(a) = f(a) - y \\wedge f(a) - y < 0"
+    },
+    {
+      "id": "g9",
+      "line": 19,
+      "target": "g b = f b - y ∧ f b - y > 0",
+      "tex": "g(b) = f(b) - y \\wedge f(b) - y > 0"
+    },
+    {
+      "id": "g10",
+      "line": 20,
+      "target": "∃ c ∈ Set.Ioo a b, g c = 0",
+      "tex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge g(c) = 0"
+    },
+    {
+      "id": "g11",
+      "line": 21,
+      "target": "g c = 0 → f c = y",
+      "tex": "g(c) = 0 \\implies f(c) = y"
+    },
+    {
+      "id": "g12",
+      "line": 22,
+      "target": "0 = g c ∧ g c = f c - y",
+      "tex": "0 = g(c) \\wedge g(c) = f(c) - y"
+    },
+    {
+      "id": "g13",
+      "line": 23,
+      "target": "y = f c",
+      "tex": "y = f(c)"
+    },
+    {
+      "id": "g14",
+      "line": 24,
+      "target": "f c = y",
+      "tex": "f(c) = y"
+    },
+    {
+      "id": "g15",
+      "line": 25,
+      "target": "c ∈ Set.Ioo a b",
+      "tex": "c \\in (a,b)"
+    },
+    {
+      "id": "g16",
+      "line": 26,
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "tex": "\\exists (c)_{1} : \\mathbb R,\\ (c)_{1} \\in (a,b) \\wedge f((c)_{1}) = y"
+    },
+    {
+      "id": "g17",
+      "line": 29,
+      "target": "g a < 0",
+      "tex": "g(a) < 0"
+    },
+    {
+      "id": "g18",
+      "line": 30,
+      "target": "g b > 0",
+      "tex": "g(b) > 0"
+    },
+    {
+      "id": "g19",
+      "line": 31,
+      "target": "ContinuousOn (fun x => y) (Set.Icc a b)",
+      "tex": "(x : \\mathbb R) \\mapsto y\\text{ is continuous on }[a,b]"
+    },
+    {
+      "id": "g20",
+      "line": 32,
+      "target": "ContinuousOn f (Set.Icc a b)",
+      "tex": "f\\text{ is continuous on }[a,b]"
+    },
+    {
+      "id": "g21",
+      "line": 33,
+      "target": "ContinuousOn g (Set.Icc a b)",
+      "tex": "g\\text{ is continuous on }[a,b]"
+    },
+    {
+      "id": "g22",
+      "line": 34,
+      "target": "g a = y - f a ∧ y - f a < 0",
+      "tex": "g(a) = y - f(a) \\wedge y - f(a) < 0"
+    },
+    {
+      "id": "g23",
+      "line": 35,
+      "target": "g b = y - f b ∧ y - f b > 0",
+      "tex": "g(b) = y - f(b) \\wedge y - f(b) > 0"
+    },
+    {
+      "id": "g24",
+      "line": 36,
+      "target": "∃ c ∈ Set.Ioo a b, g c = 0",
+      "tex": "\\exists c : \\mathbb R,\\ c \\in (a,b) \\wedge g(c) = 0"
+    },
+    {
+      "id": "g25",
+      "line": 37,
+      "target": "g c = 0 → f c = y",
+      "tex": "g(c) = 0 \\implies f(c) = y"
+    },
+    {
+      "id": "g26",
+      "line": 38,
+      "target": "0 = g c ∧ g c = y - f c",
+      "tex": "0 = g(c) \\wedge g(c) = y - f(c)"
+    },
+    {
+      "id": "g27",
+      "line": 39,
+      "target": "f c = y",
+      "tex": "f(c) = y"
+    },
+    {
+      "id": "g28",
+      "line": 40,
+      "target": "∃ c ∈ Set.Ioo a b, f c = y",
+      "tex": "\\exists (c)_{1} : \\mathbb R,\\ (c)_{1} \\in (a,b) \\wedge f((c)_{1}) = y"
+    }
+  ],
+  "notes": [
+    {
+      "line": 8,
+      "value": "The theorem says that a continuous function on a closed interval achieves all the values between the values at the endpoints.",
+      "owners": [
+        "E01"
+      ],
+      "start": 340,
+      "end": 472
+    }
+  ],
+  "extraction": {
+    "sha256": "d616d3f5a3421bbce65a4144272d0a2640fb9e2d9b30c9069762980f56bef867",
+    "matched": 34,
+    "events": 34,
+    "matchedPending": [
+      "g2",
+      "g3",
+      "g4",
+      "g5",
+      "g6",
+      "g7",
+      "g8",
+      "g9",
+      "g10",
+      "g11",
+      "g12",
+      "g13",
+      "g14",
+      "g15",
+      "g17",
+      "g18",
+      "g19",
+      "g20",
+      "g21",
+      "g22",
+      "g23",
+      "g24",
+      "g25",
+      "g26",
+      "g27",
+      "g16",
+      "g28"
+    ],
+    "policy": "Exact UTF-8 ranges only."
+  }
+}

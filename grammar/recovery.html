@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which changes help the parser? · Controlled Natural Language</title>
+<style>*{box-sizing:border-box}body{margin:0;color:#192f34;background:#faf9f5;font:16px/1.53 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:2rem clamp(1rem,4vw,3rem) 4rem}h1,h2{font-family:Georgia,serif;line-height:1.16;font-weight:500;letter-spacing:-.02em}h1{font-size:clamp(2rem,5vw,3.3rem);margin:.55em 0 .4em}h2{font-size:1.75rem;margin:1.65em 0 .5em}a{color:#006555;text-underline-offset:.2em}p{max-width:79ch}nav{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;font-size:.92em}nav a:first-child{font-weight:700}strong{font-weight:650}summary{cursor:pointer;font-weight:600;color:#164e49;padding:.75em 0}details{border-top:1px solid #cbd9d1}small{color:#47615f}.scroll{overflow:auto;margin:.5rem 0 1.2rem}table{width:100%;border-collapse:collapse;font:normal .88rem/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}thead{background:#e2eee8}td,th{padding:.49rem .64rem;border-bottom:1px solid #d6dfdb;text-align:right;white-space:nowrap}th:first-child{text-align:left;white-space:normal;min-width:8rem}tbody th{font-weight:500}td:nth-last-child(2) small{display:inline-block}tbody tr:hover{background:#eef4f1}code{font-size:.92em;overflow-wrap:anywhere}aside{border-left:3px solid #2d746c;padding:.15rem 1rem;margin:1rem 0;background:#eff4ef}aside p{margin:.46rem 0}section{scroll-margin:1rem}footer{margin-top:2rem;font-size:.91em;color:#405858}@media(max-width:570px){main{padding-top:1rem}td,th{padding:.44rem}table{font-size:.8rem}nav{gap:.4rem .8rem}}
+:focus-visible{outline:2px solid #006555;outline-offset:3px}
+.scroll:focus-visible{outline-offset:-2px}
+th[scope="col"]{white-space:normal;vertical-align:bottom}
+tbody tr:last-child th,tbody tr:last-child td{font-weight:650;background:#eff4ef}
+td.gain{color:#006149;font-weight:650}
+li{margin:.55rem 0;max-width:79ch}
+caption{text-align:left;color:#47615f;font-size:.86rem;padding:0 0 .45rem}
+footer{padding-top:.8rem;border-top:1px solid #cbd9d1}
+code{font-size:.89em}
+@media(max-width:570px){th:first-child{min-width:6.5rem}th[scope="col"]{min-width:4rem}.scroll{border-right:1px solid #cbd9d1}}
+</style></head>
+<body><main>
+<nav aria-label="Project navigation"><a href="../index.html">Proof reader</a><a href="index.html">Grammar inventory</a><a href="../controlled-english.html">Controlled English</a><a href="#review">Hand review</a><a href="#method">Method</a></nav>
+<h1>Which changes help the parser?</h1>
+<p>Across 50 proofs, the parser accepted <strong>409 of 4,592</strong> controlled English fragments. After review, vocabulary and symbol changes recovered <strong>8</strong> more. A single wording or punctuation change recovered another <strong>28</strong>, bringing the total to <strong>445 (9.7%)</strong>.</p>
+<aside><p><strong>One pattern accounts for 17 of the 28 wording gains.</strong> The same research paper uses a conditional repeatedly. Rephrasing “Under A we have B” as “If A, then B” keeps both formulas and makes the condition explicit.</p></aside>
+<section id="comparison"><h2>Results by level</h2>
+<p>An accepted fragment has a full parse. The baseline includes 398 parses without marked holes and 11 with missing contextual information. The review examined new successes. It did not revalidate the baseline.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Incremental gains after screening new parses"><table><caption>Incremental gains after screening new parses</caption>
+<thead><tr><th scope="col">Level</th><th scope="col">Fragments</th><th scope="col">Baseline</th><th scope="col">Lexicon gain</th><th scope="col">Wording gain</th><th scope="col">Accepted after review</th><th scope="col">Excluded gains</th></tr></thead>
+<tbody>
+<tr><th scope="row">Undergraduate</th><td>1,620</td><td>231</td><td class="gain">+7</td><td class="gain">+7</td><td>245</td><td>11</td></tr>
+<tr><th scope="row">Graduate</th><td>1,538</td><td>111</td><td class="gain">+0</td><td class="gain">+2</td><td>113</td><td>2</td></tr>
+<tr><th scope="row">Research</th><td>1,434</td><td>67</td><td class="gain">+1</td><td class="gain">+19</td><td>87</td><td>3</td></tr>
+<tr><th scope="row">All levels</th><td>4,592</td><td>409</td><td class="gain">+8</td><td class="gain">+28</td><td>445</td><td>16</td></tr>
+</tbody></table></div>
+<p>The unchanged parser returned 426 accepted fragments with the extended lexicon and 461 after wording changes. <strong>16 of the 52 apparent gains were excluded.</strong> For instance, an array lookup became multiplication, and a field-extension predicate matched a polynomial.</p>
+<details><summary>Compare the independent trials</summary>
+<p>Each column starts from the original context. The combined trial applies the lexical changes first and tries the wording change only if the fragment still fails. One fragment needed both stages.</p><div class="scroll" tabindex="0" role="region" aria-label="Accepted fragments after screening"><table><caption>Accepted fragments after screening</caption>
+<thead><tr><th scope="col">Level</th><th scope="col">Baseline</th><th scope="col">Predicates only</th><th scope="col">Symbols only</th><th scope="col">Both lexical changes</th><th scope="col">Wording only</th><th scope="col">Combined</th></tr></thead>
+<tbody>
+<tr><th scope="row">Undergraduate</th><td>231</td><td>235</td><td>234</td><td>238</td><td>237</td><td>245</td></tr>
+<tr><th scope="row">Graduate</th><td>111</td><td>111</td><td>111</td><td>111</td><td>113</td><td>113</td></tr>
+<tr><th scope="row">Research</th><td>67</td><td>67</td><td>67</td><td>68</td><td>86</td><td>87</td></tr>
+<tr><th scope="row">All levels</th><td>409</td><td>413</td><td>412</td><td>417</td><td>436</td><td>445</td></tr>
+</tbody></table></div>
+<p>Four fragments were recovered by predicates alone and three by symbol aliases alone. A further fragment needed both. In the separate wording-only trial 27 fragments were recovered.</p>
+</details></section>
+<section id="review"><h2>What blocked 36 sampled fragments?</h2>
+<p>One reviewer examined 12 evenly spaced rejections from each level, comparing the original and controlled wording, neighboring fragments and parser diagnostics. A missing construction was the main issue in 17 cases. Another 10 involved multiple obstacles.</p><div class="scroll" tabindex="0" role="region" aria-label="Primary diagnosis in the hand review"><table><caption>Primary diagnosis in the hand review</caption>
+<thead><tr><th scope="col">Diagnosis</th><th scope="col">Undergraduate</th><th scope="col">Graduate</th><th scope="col">Research</th><th scope="col">All</th></tr></thead>
+<tbody>
+<tr><th scope="row">Missing construction</th><td>3</td><td>6</td><td>8</td><td>17</td></tr>
+<tr><th scope="row">Multiple causes</th><td>4</td><td>3</td><td>3</td><td>10</td></tr>
+<tr><th scope="row">Commentary</th><td>3</td><td>1</td><td>0</td><td>4</td></tr>
+<tr><th scope="row">Formula or typing</th><td>0</td><td>1</td><td>1</td><td>2</td></tr>
+<tr><th scope="row">Fragment boundary</th><td>1</td><td>1</td><td>0</td><td>2</td></tr>
+<tr><th scope="row">Context or scope</th><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><th scope="row">Vocabulary alone</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Wording alone</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Unresolved</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Reviewed</th><td>12</td><td>12</td><td>12</td><td>36</td></tr>
+</tbody></table></div>
+<p>These are sample counts. The review found no case resolved by vocabulary alone or wording alone in its 36 selections. That is compatible with the small gains in the full experiment.</p>
+<ul>
+<li><strong>U13.44 · Scope.</strong> A name bound in an earlier theorem was still active. The unchanged binder parsed in a fresh context.</li>
+<li><strong>G15.165 · Notation.</strong> Moving an equation label before the expression preserved the formula and allowed a parse. The mathematical meaning of the adjoint symbol still needed checking.</li>
+<li><strong>R15.33 · Two causes.</strong> A predicate for dependence of a random variable and a recognized list ellipsis were both necessary. This finding informed the lexicon trial, so the review is not an independent test set.</li>
+</ul></section>
+<section id="method"><h2>What changed in each trial?</h2>
+<p>Each trial uses the same parser and the state immediately before the original fragment. Recovering a fragment cannot help the next one. These counts measure local recovery. They do not measure complete proofs or successful Lean verification.</p>
+<p>The lexicon trial activates eligible predicate templates in each document’s definitions, adds one independently suggested dependence predicate and recognizes narrowly specified symbol spellings. The wording trial allows at most one introductory or punctuation change and keeps every mathematical expression intact.</p>
+<p>For example, “So P” became “Thus P” in six reviewed recoveries. A comma after a numbered reference recovered one more. Renumbering references in ten parsed fragments with advisory hints left their logical trees unchanged. Three additional tests compared unfamiliar citations with no citation, and unsupported prose still failed.</p>
+<details><summary>Scope, exclusions and reproducibility</summary>
+<p>The unit is one aligned fragment, which can be shorter than a sentence. The 48 local source records and the two public pilot records include statements, proof steps and surrounding commentary. The comparison excludes inserted explanations and optional title metadata.</p>
+<p>The rules were developed on this collection. The screen excludes new parses with calculation diagnostics, invalid predicate arguments or identified changes of meaning. A retained parse can still require type information or a proof. A diagnostic test that deletes an assumption does not count as a recovery.</p>
+<p>Run <code>node scripts/recovery.cjs --verify</code> from the project root to verify the published counts. A full replay with <code>--check</code> requires the aligned local corpus.</p>
+</details></section>
+<footer><nav aria-label="Evidence and code"><a href="recovery.json">Comparison by ID</a><a href="hand-review.json">All 36 reviews</a><a href="inventory.json">Baseline inventory</a><a href="../scripts/recovery.cjs">Experiment script</a></nav>
+<p>Grammar version 0.2.0 · Public data includes identifiers, parser outcomes and review notes. Source excerpts are omitted.</p></footer>
+</main></body></html>
