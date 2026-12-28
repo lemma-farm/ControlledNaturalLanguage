@@ -165,7 +165,11 @@
     {
       "id": "32",
       "op": "Apply",
-      "text": "By the union bound the restart probability is at most $\\sum_{u\\ge L}m2^{-u}=m2^{1-L}\\le1/2$."
+      "text": "By the union bound the restart probability is at most $\\sum_{u\\ge L}m2^{-u}=m2^{1-L}\\le1/2$.",
+      "hint": {
+        "wording": "By the union bound",
+        "field": "text"
+      }
     },
     {
       "id": "33",
@@ -176,6 +180,18 @@
       "id": "34",
       "op": "Conclude",
       "text": "A successful trial ends only when all clauses are true, so the algorithm finds a satisfying assignment in expected polynomial time."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "A sufficiently sparse $k$-CNF"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "has an expected polynomial-time randomized solution."
     }
   ]
 }

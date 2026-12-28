@@ -64,7 +64,11 @@
     {
       "id": "12",
       "op": "Assume",
-      "text": "By the induction hypotheses, $L,R\\in\\mathcal F$."
+      "text": "By the induction hypotheses, $L,R\\in\\mathcal F$.",
+      "hint": {
+        "wording": "By the induction hypotheses",
+        "field": "text"
+      }
     },
     {
       "id": "13",
@@ -155,6 +159,18 @@
       "id": "30",
       "op": "Conclude",
       "text": "Thus $\\mathcal F\\subseteq\\mathcal R$, proving equality."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Characterize recursive binary trees"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "by excluding infinite paths and shared subtrees."
     }
   ]
 }

@@ -87,5 +87,22 @@
       "op": "Conclude",
       "text": "Since $m_j$ is independent of $x$, the convergence on $E$ is uniform."
     }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "On a finite measure space,"
+    },
+    {
+      "id": "T02",
+      "op": "Condition",
+      "text": "pointwise convergence of real measurable functions"
+    },
+    {
+      "id": "T03",
+      "op": "Conclusion",
+      "text": "becomes uniform outside a set of arbitrarily small measure."
+    }
   ]
 }

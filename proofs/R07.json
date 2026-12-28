@@ -114,7 +114,11 @@
     {
       "id": "22",
       "op": "Apply",
-      "text": "By induction the slice at $a$ contributes at least $Pt_a-Q(t_a-1)$ outputs."
+      "text": "By induction the slice at $a$ contributes at least $Pt_a-Q(t_a-1)$ outputs.",
+      "hint": {
+        "wording": "By induction",
+        "field": "text"
+      }
     },
     {
       "id": "23",
@@ -140,6 +144,13 @@
       "id": "27",
       "op": "Conclude",
       "text": "Multiply by the $\\prod_{j\\notin S}k_j$ disjoint choices of outside coordinates to obtain the support version of the bound."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Claim",
+      "text": "Bound the image of a Cartesian product under a full-rank prime-field map with one-dimensional kernel."
     }
   ]
 }

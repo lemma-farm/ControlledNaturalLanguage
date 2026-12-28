@@ -59,7 +59,11 @@
     {
       "id": "11",
       "op": "Conclude",
-      "text": "By induction $A_n^2=nI$."
+      "text": "By induction $A_n^2=nI$.",
+      "hint": {
+        "wording": "By induction",
+        "field": "text"
+      }
     },
     {
       "id": "12",
@@ -110,6 +114,18 @@
       "id": "21",
       "op": "Conclude",
       "text": "Cancel $|v_u|$ to get $\\Delta(H)\\ge\\deg_H(u)\\ge\\lambda_1(B)\\ge\\sqrt n$."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "An induced $n$-cube subgraph on $2^{n-1}+1$ vertices"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "has maximum degree at least $\\sqrt n$."
     }
   ]
 }

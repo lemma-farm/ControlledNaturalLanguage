@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controlled English for proofs · Language specification</title>
+<meta name="description" content="A draft grammar and interpretation of mathematical proof steps, illustrated with the intermediate value theorem.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c6157'/%3E%3Ctext x='5' y='25' font-size='26' fill='white'%3E%E2%88%80%3C/text%3E%3C/svg%3E">
+<style>
+:root{--ink:#172e32;--teal:#0c6157;--paper:#fffefa;--muted:#526a69;--line:#d6e0da;--soft:#eff5f1;--sans:system-ui,-apple-system,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.6 Palatino,"Palatino Linotype",Georgia,serif}
+a{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+header{background:#fff;border-bottom:1px solid var(--line);font:500 14px var(--sans)}
+header>nav{max-width:1180px;margin:auto;padding:14px 30px;display:flex;align-items:center;gap:22px}
+header a,.contents a{text-decoration:none}
+header a:hover,.contents a:hover{text-decoration:underline}
+.brand{font-size:16px;letter-spacing:-.3px;font-weight:650;display:flex;align-items:center;gap:10px;color:var(--ink);margin-right:auto}
+.brand span{display:inline-block;background:var(--teal);color:white;min-width:32px;line-height:32px;text-align:center;border-radius:8px;font:24px/32px Georgia,serif}
+main{max-width:1140px;margin:0 auto;padding:55px 30px 48px;display:grid;grid-template-columns:196px minmax(0,760px);gap:clamp(34px,6vw,90px)}
+article{min-width:0}
+.contents{align-self:start;position:sticky;top:30px;font:14px/1.45 var(--sans)}
+.contents ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:toc}
+.contents li{counter-increment:toc;border-top:1px solid var(--line)}
+.contents a{display:flex;align-items:baseline;gap:10px;padding:10px 0}
+.contents a:before{content:counter(toc,decimal-leading-zero);font:12px var(--mono);color:var(--muted)}
+.kicker,h3,figcaption,footer,.note,th{font-family:var(--sans)}
+.kicker,figcaption{color:var(--teal);letter-spacing:.11em;text-transform:uppercase;font-size:11px;font-weight:700}
+h1,h2{font-weight:400;line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(39px,5vw,60px);margin:14px 0 18px}
+h2{font-size:clamp(28px,3vw,36px);margin:0 0 18px}
+h2 span{display:inline-block;color:var(--teal);font:14px var(--mono);vertical-align:middle;margin-right:13px}
+h3{font-size:17px;margin:26px 0 7px}
+p{margin:0 0 15px}
+.lead{font-size:22px;line-height:1.45;margin-bottom:24px}
+section{margin-top:42px;padding-top:34px;border-top:1px solid var(--line);scroll-margin-top:12px}
+.note{font-size:14px;line-height:1.65;padding:15px 20px;background:var(--soft);border-left:3px solid var(--teal);margin:22px 0}
+ul,ol{padding-left:1.4em}
+li+li{margin-top:6px}
+.contents li+li{margin-top:0}
+code,pre{font: .84em/1.62 var(--mono)}
+code{overflow-wrap:anywhere}
+pre{font-size:14px;overflow:auto;tab-size:2;background:#f2f5f2;padding:18px 20px;border-radius:5px;border:1px solid var(--line);margin:8px 0 20px}
+pre code{font:inherit;overflow-wrap:normal}.english{white-space:pre-wrap}.english code{overflow-wrap:anywhere}
+figure{margin:24px 0}
+figcaption{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:16.5px;line-height:1.45;margin:18px 0 22px}
+td,th{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{font-size:13px;color:var(--teal);font-weight:650;border-top:1px solid var(--line)}
+td:first-child{width:26%}
+td:last-child{padding-right:0}
+footer{border-top:1px solid var(--line);padding:22px 0;margin-top:45px;font-size:13px;color:var(--muted)}
+footer a{display:inline-block;margin-right:16px}
+@media(max-width:850px){main{display:block;padding:28px 5vw 36px}.contents{position:static;margin-bottom:30px}.contents ol{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.contents a{padding:7px 0}header>nav{padding:12px 5vw;gap:14px}.brand{font-size:14px}.lead{font-size:20px}pre{padding:14px;font-size:13px}body{font-size:17px}}
+@media(max-width:520px){header>nav{font-size:12px}.brand{font-size:0;gap:0}.contents{font-size:13px}.contents a{gap:6px}.contents ol{column-gap:12px}table{font-size:15px;table-layout:fixed}td:first-child,th:first-child{width:30%}td,th{padding-right:7px}section{margin-top:32px;padding-top:26px}}
+@media print{header,.contents,footer{display:none}main{display:block;padding:0}body{font-size:11pt}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:9pt}h2,h3,figcaption{break-after:avoid}tr{break-inside:avoid}section{margin-top:20px;padding-top:16px}}
+</style>
+</head>
+<body id="top">
+<header><nav aria-label="Project"><a class="brand" href="./" aria-label="Controlled Natural Language home"><span aria-hidden="true">∀</span>Controlled Natural Language</a><a href="./">Proof browser</a><a href="https://github.com/lemma-farm/ControlledNaturalLanguage">GitHub ↗</a></nav></header>
+<main>
+<nav class="contents" aria-label="On this page">
+<div class="kicker">On this page</div>
+<ol>
+<li><a href="#scope">Scope</a></li>
+<li><a href="#grammar">Proof grammar</a></li>
+<li><a href="#math">Math grammar</a></li>
+<li><a href="#roles">Vocabulary</a></li>
+<li><a href="#context">Proof state</a></li>
+<li><a href="#lean">Lean meanings</a></li>
+<li><a href="#example">Worked proof</a></li>
+<li><a href="#errors">Diagnostics</a></li>
+<li><a href="#related">Related work</a></li>
+</ol>
+</nav>
+<article>
+<div class="kicker">Language specification · Draft 0.1</div>
+<h1>Controlled English for proofs</h1>
+<p class="lead">What does it mean to “choose a zero” in a proof? We need a point in the interval where the function vanishes. Naming a lemma gives an <a href="#hints">optional hint</a> about where to look for evidence. It leaves the claim itself unchanged.</p>
+<figure>
+<figcaption><a href="./#U03.05">U03.05</a> · Illustrative expansion of the choice</figcaption>
+<pre class="english"><code>By Lemma 3.3.7 applied to $g$, choose $c\in(a,b)$ such that $g(c)=0$.</code></pre>
+</figure>
+<p>This draft gives a precise reading to a small family of sentences like this one. Each rule describes what a reader may infer and what a future translator would need to prove in Lean.</p>
+<div class="note"><strong>Implementation status.</strong> The browser displays curated texts, alignments, definitions and illustrative Lean fragments. The atom inspector shows manually identified hints. The grammar and checking rules below are a proposal. The browser does not parse the corpus with these rules, generate proofs or certify them in Lean.</div>
+<section id="scope">
+<h2><span>01</span>Scope and units</h2>
+<p>A proof starts with a typed theorem context, a target proposition, a vocabulary and a table of named dependencies. These are inputs. Reconstructing the theorem context from a book is outside this draft.</p>
+<p>The smallest unit is an <em>atom</em>, one proposed proof operation. A source sentence may supply several atoms. In <a href="./#U03.01">U03.01</a> the “if” clause opens a case. In <a href="./#U03.02">U03.02</a> the “then” clause defines a function in that case. Keep their two addresses and their single sentence. The definition alone makes no claim of continuity.</p>
+<div class="note" id="omissions"><strong>Preserve omissions.</strong> Keep the author’s sentence boundaries, case scopes and logical force. An implicit premise stays implicit in the aligned English. Record it at the step that would need it, as optional expansion metadata. Preserve “if P, then Q” as an implication even when P seems obvious. Do not insert a proof of P, a reason, a witness property or a closing inference that the author omitted.</div>
+<p>A proof record in this proposal contains an ordered list of such addresses and their text. The address, source span and operation label are metadata. The logical part of the text determines the meaning. Optional hints retain the author’s suggestions about how to establish it. The label is a check on that reading. A sentence marked <code>Explain</code> may annotate a proof but cannot introduce a fact. A <code>Gap</code> records missing evidence and prevents certification.</p>
+<p>For a fixed vocabulary, theorem context and dependency table, an operation must have a unique grammatical interpretation, which may contain typed placeholders. Two competing grammatical interpretations require clarification. A single pronoun can have several possible referents within one such interpretation. The rules prescribe results and leave storage formats and internal representations open.</p>
+</section>
+<section id="grammar">
+<h2><span>02</span>Proof grammar</h2>
+<h3 id="theorem-names">Named statements</h3>
+<p>A theorem may carry a human-readable <code>theoremName</code>. Keep its spelling across languages, separately from its source number and any Lean declaration identifier. The title is optional metadata. Adding or removing it leaves the proposition, bindings and obligations unchanged. A reference by title must still be disambiguated in its scope.</p>
+<p>In <a href="./#U03.N">Bolzano’s intermediate value theorem</a> the heading aligns with the same name in controlled English. The first three clauses introduce the function, continuity and the real parameter. <a href="./#U03.T04">The increasing case</a> and <a href="./#U03.T05">the decreasing case</a> form one assumption, <code>(f a &lt; y ∧ y &lt; f b) ∨ (y &lt; f a ∧ f b &lt; y)</code>. The <a href="./#U03.T06">existential binder</a> scopes over the <a href="./#U03.T07">equation</a>. The reader stores those spans directly. This draft takes their typed theorem context as input.</p>
+<h3>Proof bodies</h3>
+<p>In this EBNF, quoted strings are literals, a comma concatenates, a bar separates alternatives, brackets allow an optional part and braces allow repetition. A semicolon ends a production. The start symbol is <code>proof</code>. The input records supply atom boundaries.</p>
+<figure>
+<figcaption>Core sentences</figcaption>
+<pre><code>proof      = block ;
+block      = { step }, ( finish | split | reductio ) ;
+split      = "First suppose that", prop, ".", block,
+             "Now suppose that", prop, ".", block
+           | "If", branch, ( "If" | "Similarly, if" ), branch ;
+branch     = prop, ", then define", assignment, ".", block ;
+reductio   = "Assume for contradiction that", prop, ".",
+             block ;
+step       = binder | assume | define | infer | choose ;
+binder     = binderForm | "Fix", bound, "." ;
+assume     = "Suppose that", prop, "." | hypothesisForm ;
+define     = "Define", name, "on", region, "by", equation, "."
+           | "Let", equation, "." ;
+infer      = "Since", prop, ", we have", prop, "."
+           | [ prefixHint ], [ assertion ], prop, "."
+           | "From", prop, "obtain", prop, "."
+           | subject, "is continuous", [ "on", region ],
+             [ "by", hintText ], "." ;
+assertion  = ( "We have" | "we have" ), [ "that" ] ;
+subject    = name | "It" | "This function" ;
+choose     = [ choiceHint ], ( "Choose" | "choose" ),
+             bound, "such that", prop, "." ;
+prefixHint = "By", hintText, "," ;
+choiceHint = "By", hintText, [ "," ] ;
+hintText   = ? nonempty advisory span, as delimited below ? ;
+finish     = "Conclude that", prop, "."
+           | "This", value, "is the required witness."
+           | "This is a contradiction." ;
+prop       = atom, { "and", atom } ;
+atom       = [ "it is false that" ],
+             ( formula | propName | predicateForm | membershipForm ) ;
+propName   = ? bare name declared as a proposition ? ;</code></pre>
+</figure>
+<p>Outside math, normalize Unicode to NFC and collapse whitespace runs to one space, ignoring leading and trailing spaces. Word boundaries separate adjacent words. Spaces immediately before commas and full stops are insignificant. Match other letters and punctuation exactly. A dot between digits within a hint belongs to the number. Sentence-final punctuation sits outside math.</p>
+<p><code>binderForm</code>, <code>hypothesisForm</code>, <code>predicateForm</code> and <code>membershipForm</code> range over finite registered forms in the <a href="#roles">corresponding roles</a>. A binder or hypothesis form consumes its own full stop. An embedded predicate or membership form drops its final full stop. The conjunction in <code>prop</code> associates to the right. “It is false that” negates only the following atom.</p>
+<p>A prefix hint ends at the first comma outside dollar-delimited math and balanced parentheses. Before a choice, an unpunctuated hint may also end immediately before the first standalone “choose” outside math. A trailing hint on a continuity assertion ends at the atom’s final full stop. An explicitly marked hint span in the source record takes priority over these delimiters. Keep that span verbatim before whitespace normalization. Other occurrences of “by” can have grammatical content. For example, “by” in <code>Define … by …</code> introduces an equation and cannot be erased.</p>
+<p>The subject-first continuity rule and a registered continuity predicate may spell the same assertion. Treat these as the same reading when they use identical slots and the same predicate declaration. The subject-first rule additionally permits pronouns, an omitted domain and a trailing hint.</p>
+<p>A block ends with an explicit conclusion, a complete two-way split or a proof by contradiction. In a split, each child reads one complete block. In a conditional branch the comma separates the guard atom from the definition atom. The first full stop ends their shared sentence. The branch continues through its own block. Nesting therefore needs no indentation rule. A second branch cannot begin while its first sibling still lacks a final operation.</p>
+</section>
+<section id="math">
+<h2><span>03</span>Math grammar</h2>
+<p>Dollar signs delimit symbolic mathematical expressions. The bare word “it” is also permitted in a value slot. The grammar below describes the accepted tokens after normalization. The reader can typeset a much wider range of TeX. A rendered formula alone supplies no interpretation.</p>
+<figure>
+<figcaption>Expressions inside a sentence</figcaption>
+<pre><code>name       = "$", id, "$" ;
+value      = "$", term, "$" | "it" ;
+region     = "$", setExpr, "$" ;
+bound      = "$", id, "∈", setExpr, "$" ;
+equation   = "$", id, [ "(", id, ")" ], "=", term, "$" ;
+assignment = "$", id, "(", id, ")", ":=", term, "$" ;
+formula    = "$", term, ( relation, term | "∈", setExpr
+           | "&lt;", term, "&lt;", term | "&gt;", term, "&gt;", term ), "$" ;
+relation   = "=" | "≠" | "&lt;" | "≤" | "&gt;" | "≥" ;
+setExpr    = id | "[", term, ",", term, "]"
+           | "(", term, ",", term, ")" ;
+term       = product, { ( "+" | "-" ), product } ;
+product    = power, { ( "*" | "/" ), power } ;
+power      = primary, [ "^", digits ] ;
+primary    = digits | id, [ "(", term, { ",", term }, ")" ]
+           | "(", term, ")" | "-", primary ;
+id         = letter, { letter | digit | "_" } ;
+digits     = digit, { digit } ;
+letter     = ? one ASCII letter ? ;
+digit      = ? one ASCII digit ? ;</code></pre>
+</figure>
+<p>Tokenize identifiers and digit runs maximally. Inside math, spaces separate tokens and are otherwise insignificant. Recognize <code>\in</code>, <code>\ne</code>, <code>\le</code>, <code>\ge</code> and <code>\cdot</code> as aliases of <code>∈ ≠ ≤ ≥ *</code> respectively. Read <code>\coloneqq</code> as <code>:=</code>. Read a backslash and the following maximal run of letters as one command. Reject other commands and implicit products. Write <code>2*k</code> for twice <code>k</code>. A mathematical identifier is case-sensitive.</p>
+<p>Products and sums fold to the left. In this small grammar unary minus binds more tightly than powers. Write <code>-(x^2)</code> for the negative of a square. Allow a strict three-term chain in either direction. Read <code>$a&lt;x&lt;b$</code> as <code>a &lt; x ∧ x &lt; b</code> and <code>$a&gt;x&gt;b$</code> as <code>x &lt; a ∧ b &lt; x</code>. Keep the written order of the adjacent pairs. Normalize each <code>u &gt; v</code> to <code>v &lt; u</code>. The symbol <code>:=</code> introduces a definition in a conditional branch. Parentheses containing two endpoints denote an open interval only in set position. Function application consumes an argument list. Tuple literals are outside this fragment.</p>
+<h3>Type rules</h3>
+<p>The base types are ℕ, ℤ and ℝ. The initial context may also declare sets and functions of fixed arity. A call needs the declared number of arguments with the declared types. Intervals have real endpoints. A set of type <code>Set α</code> expects an element of type <code>α</code>. A proposition has type <code>Prop</code>.</p>
+<p>Unify both operands of each arithmetic or comparison operator. Addition, multiplication and comparison accept all three base types. Subtraction and negation accept ℤ and ℝ. Division here means real division, with a separate nonzero-denominator obligation. An exponent is a natural numeral. Infer numeral types from their surroundings. Reject underdetermined numerals or mixed types rather than silently inserting casts. A definition cannot refer to itself.</p>
+</section>
+<section id="roles">
+<h2><span>04</span>Vocabulary by role</h2>
+<p>A mathematical concept may license several different pieces of English. Each has a grammatical role, a sequence of typed slots and an interpretation. A phrase that introduces a name must be distinguished from a proposition about a name already in scope.</p>
+<table>
+<thead><tr><th>Role</th><th>Form</th><th>Meaning in context</th></tr></thead>
+<tbody>
+<tr><td>Type</td><td>the real numbers</td><td><code>ℝ</code>, a type</td></tr>
+<tr><td>Binder</td><td>Let {x} be a real number.</td><td>Introduce a fresh <code>x : ℝ</code> for a universal goal.</td></tr>
+<tr><td>Membership</td><td>{x} is a real number.</td><td>Check that an existing term has type <code>ℝ</code>. This is a typing judgment.</td></tr>
+<tr><td>Noun phrase</td><td>the open interval from {a} to {b}</td><td><code>Set.Ioo a b</code>, a set of reals</td></tr>
+<tr><td>Membership</td><td>{x} belongs to the open interval from {a} to {b}.</td><td><code>x ∈ Set.Ioo a b</code>, a proposition</td></tr>
+<tr><td>Predicate</td><td>{f} is continuous on {S}.</td><td><code>ContinuousOn f S</code></td></tr>
+<tr><td>Hypothesis</td><td>Suppose {f} is continuous on {S}.</td><td>Introduce evidence of continuity when it is the next premise.</td></tr>
+</tbody>
+</table>
+<p>See the shared <a href="vocabulary.json">number vocabulary</a> and the <a href="definitions/U03.json">interval definitions</a>. Their forms illustrate the surface language. A future checker also needs typed slot declarations and checked interpretations. A displayed Lean snippet alone does not register a rule.</p>
+<h3>Resolving a phrase</h3>
+<ol>
+<li>Select the requested role in the union of the explicitly imported shared and proof-local vocabularies. No entry overrides another by file order. A concept’s default phrase is available only if it has been assigned this role.</li>
+<li>Match the complete literal template. A placeholder such as <code>{x}</code> consumes a dollar-delimited expression of the specified sort, or an identifier in a binder position. A value slot may also consume the pronoun “it”. Inside a delimited math template, it consumes the corresponding math production without extra dollar signs. Repeated slots must agree.</li>
+<li>Check scope, arity, argument types and expected result sort. In <code>prop</code>, keep only readings returning <code>Prop</code>. A type judgment cannot stand in for a proposition. A noun phrase can fill a set slot only where that slot explicitly allows a noun phrase.</li>
+<li>Identify duplicate matches only when they use the same declaration, role and arguments up to renaming bound variables. Zero matches give a diagnostic. More than one gives an ambiguity with all surviving candidates. No prover is consulted to break a tie.</li>
+</ol>
+<p>For example, if <code>x</code> is already a real variable, <code>Let $x$ be a real number.</code> attempts a second declaration. The membership reading cannot rescue that binder. If <code>x</code> is missing, <code>$x$ is a real number.</code> cannot introduce it.</p>
+</section>
+<section id="context">
+<h2><span>05</span>Proof state and binding</h2>
+<p>Write <code>Γ ⊢ G</code> for the current goal <code>G</code> under the ordered local declarations, assumptions and definitions in <code>Γ</code>. A checker also tracks the enclosing blocks, pending obligations and evidence dependencies. These are mathematical requirements on its behavior. Their concrete representation is a design choice.</p>
+<table>
+<thead><tr><th>Operation</th><th>Effect on the current block</th></tr></thead>
+<tbody>
+<tr><td>Let · Fix</td><td>A typed binder consumes a matching universal goal. For <code>Fix $x∈S$.</code> require <code>∀ x, x ∈ S → P x</code>. Introduce fresh <code>x</code> and membership evidence, leaving <code>P x</code>.</td></tr>
+<tr><td>Suppose</td><td>For a goal <code>P → Q</code>, require the stated hypothesis to match <code>P</code>. Extend the child context by that assumption and prove <code>Q</code>.</td></tr>
+<tr><td>Define · Let</td><td>Check the right side before binding the new name. In <code>g(x)=t</code>, only the formal parameter is fresh inside <code>t</code>. Require the same function name in both positions of a <code>Define</code> sentence. An explicit domain fixes the argument type. Otherwise infer it uniquely or reject the definition.</td></tr>
+<tr><td>Since · From</td><td>Resolve the stated premise from the local context. Produce a separate obligation for the announced consequence, with the premise recorded as evidence. A missing premise is itself an obligation.</td></tr>
+<tr><td>Assert · By</td><td>For an assertion of <code>P</code>, require evidence only of <code>P</code>. Attach any optional “By …” phrase to the atom as search guidance. It contributes no premise, binding or goal.</td></tr>
+<tr><td>Choose</td><td>For <code>choose $c∈S$ such that P</code>, require evidence of <code>∃ c, c ∈ S ∧ P c</code>. Bind <code>c</code> in the predicate and subsequent block, never in <code>S</code> or a preceding hint. Unpack membership and predicate separately. A suggested lemma leaves the existential target unchanged.</td></tr>
+<tr><td>If · Similarly, if</td><td>As with “First” and “Now”, require a unique visible disjunction <code>P ∨ Q</code> whose alternatives match the two guards in order. In each branch introduce only the matching guard, project its conjuncts and check the local definition there. Infer the parameter type from its use. Check the original goal under that branch’s declarations. Close both branches and discard their local names. A lone conditional cannot establish an exhaustive split.</td></tr>
+<tr><td>Contradiction</td><td>For target <code>¬P</code>, assume <code>P</code> and prove <code>False</code>. For other targets <code>G</code>, require the explicit assumption <code>¬G</code> and a registered classical contradiction rule. A contradiction finish needs evidence of <code>False</code>.</td></tr>
+<tr><td>Conclude</td><td>Match the stated proposition against the target, then require evidence. A witness finish for <code>∃ x, P x</code> checks the supplied term <code>t</code> and requires <code>P t</code>. Split conjunctions into their own evidence requests.</td></tr>
+</tbody>
+</table>
+<h3 id="hints">Optional hints and soft expansions</h3>
+<p>Keep the original words, atom address and exact character span of each hint. An annotation may add a partial expansion, a candidate declaration, suggested arguments or a description of a method. Any of these fields may be absent or unresolved. An atom with no hint is equally valid. A reference inside a hint stays inside that annotation. Exclude hint contents from type inference, local name resolution and dependency checks on the logical content.</p>
+<p>Free-form hints such as <em>“by continuity”</em>, <em>“by compactness”</em> and <em>“by functoriality”</em> suggest whole families of arguments. They require neither a successful lookup nor a unique lemma. In <a href="./#U18.39">U18.39</a> the author of the reconstruction writes “By compactness choose …”. The task is to produce a finite covering family. The hint cannot add compactness to the assumptions. A proof that uses compactness must find evidence for it in the available context or derive it.</p>
+<figure>
+<figcaption>Four ways to state the same local claim</figcaption>
+<pre class="english"><code>By the fundamental theorem of algebra, P.
+By the fundamental theorem …, P.
+By a factorization argument, P.
+P.</code></pre>
+</figure>
+<p>Suppose <code>P : Prop</code> abbreviates the claim that a particular nonconstant complex polynomial has a root. Each version above requests exactly <code>Γ ⊢ P</code>. The first suggests a theorem for downstream search. It neither asserts that the theorem applies nor assumes its conclusion. There is no separate obligation to identify the theorem, prove it, or establish its hypotheses. If a proposed application fails, another proof of <code>P</code> is still acceptable.</p>
+<div class="note"><strong>Erasure invariant.</strong> Remove every hint and its attaching punctuation, keeping atom addresses and the remaining content fixed. Under the same initial context, the resulting assumptions, bindings, logical goals and contextual slots must agree up to bound-variable renaming. When comparing source locations, use the map back to the original spans. Search order, proposed proof terms and success rates may change.</div>
+<p>Consider an optional editorial expansion at the use of the lemma in <a href="./#U03.05">U03.05</a>, <em>“It is continuous by subtraction.”</em> The author defines the function and proceeds to its endpoint signs. The extra sentence belongs only to expansion metadata. Removing the entire expansion leaves the aligned proof unchanged. If we analyze the expansion on its own, erasing its method hint leaves <em>“It is continuous.”</em> The subject and domain still need interpretation. An unresolved <em>“it”</em> inside a hint such as <em>“By the lemma applied to it”</em> cannot delay elaboration of a separately specified claim.</p>
+<h3 id="references">Pronouns and implicit arguments</h3>
+<p>Keep the original wording whenever a contextual reference has a clear grammatical role. In the hypothetical expansion below, the subject is explicit but indirect. The domain of continuity is implicit. Preserve both features when interpreting the expansion separately from the source.</p>
+<figure>
+<figcaption>Illustrative expansion only · two contextual references</figcaption>
+<pre><code>It is continuous by subtraction.
+ContinuousOn ?subject ?domain
+?subject : ℝ → ℝ    source = “It”
+?domain  : Set ℝ    source = omitted after “continuous”</code></pre>
+</figure>
+<p>Assign a stable placeholder to each occurrence using the atom address and slot position. Retain the exact source span for a pronoun, or a zero-width insertion point for an omitted slot. Record its expected type, the visible declarations at that position, and constraints from the sentence and governing block. An omission is legal only where a production or registered form explicitly licenses it. It cannot introduce a fresh witness.</p>
+<p>An editorial link can designate the branch-local definition of <code>g</code> as the subject and identify <code>Set.Icc a b</code> from the theorem context as the intended interval. If that link is present, unify the slots with those values. Otherwise collect type-compatible visible candidates. A unique solution to all the recorded constraints resolves the reference. Keep an empty or non-singleton candidate set visible for clarification. Never silently choose by proximity or let a declaration from another branch enter the candidate set.</p>
+<p>For example, after introducing functions <code>g</code> and <code>h</code> on the same interval without designating a subject, <em>“It is continuous on $[a,b]$.”</em> can leave <code>?it : ℝ → ℝ</code> with candidates <code>{g, h}</code>. If both satisfy the relevant constraints, display both. A subsequent explicit link, resolver or tactic may supply a candidate, but it must respect the original scope and constraints. Preserve the wording and record the resolution separately.</p>
+<p>This resembles the role of Lean’s <code>_</code> in reserving a position for an inferred term. Lean’s underscore performs no discourse resolution. A pending referent means the expression has yet to be fully elaborated. An open proof obligation already has a definite proposition and lacks evidence. Postpone any obligation whose target still depends on a pending reference.</p>
+<h3>What stays open</h3>
+<p>Every obligation captures its atom address, local context, target and permitted evidence at creation time. Use only preceding visible declarations, applicable dependency entries and the assumptions recorded in that context. A later sibling cannot solve a goal by leaking one of its assumptions. The same spelling may be reused in disjoint branches.</p>
+<p>A missing proof may be kept as a named open obligation so that annotation can continue. Any step using it remains conditional on that obligation. In particular a pending existential permits a provisional local witness only inside its elimination block. Closing the block removes the witness from scope and retains the original existential obligation. An exported conclusion must be independent of that witness as a free name.</p>
+<p>The dependency graph must be acyclic. A goal with unresolved descendants is pending, even if its own final sentence is present. For example, the witness choice in <a href="./#U03.05">U03.05</a> needs an existential proof. Without evidence for it, the conclusion remains conditional even when the lemma’s name is present.</p>
+</section>
+<section id="lean">
+<h2><span>06</span>Lean meanings and evidence</h2>
+<p><strong>Parsing</strong> identifies the words, mathematical expressions and possible grammatical roles. <strong>Elaboration</strong> checks names, types and scope. It either reports a problem, suspends for reference resolution, or produces a unique meaning with explicit proof obligations. <strong>Proof search</strong> may subsequently offer evidence for those obligations. Search must never select the meaning of an ambiguous sentence or introduce an uncited mathematical assumption.</p>
+<p>For the examples below, use total real functions and express interval restrictions through membership and <code>ContinuousOn</code>. Thus “on [a,b]” records the intended domain. A pointwise definition <code>g(x)=f(x)-y</code> denotes a total lambda expression in this setting. Any use restricted to the interval still needs the relevant membership evidence. No arbitrary extension of a partial function is implicit.</p>
+<figure>
+<figcaption>Illustrative Lean 4 denotations · requires Mathlib</figcaption>
+<pre><code>import Mathlib
+
+def BetweenEnds (y u v : ℝ) : Prop :=
+  (u &lt; y ∧ y &lt; v) ∨ (y &lt; u ∧ v &lt; y)
+
+def InteriorZero (g : ℝ → ℝ) (a b c : ℝ) : Prop :=
+  c ∈ Set.Ioo a b ∧ g c = 0
+
+def ZeroBetween (a b : ℝ) : Prop :=
+  ∀ g : ℝ → ℝ, ContinuousOn g (Set.Icc a b) →
+    g a &lt; 0 → 0 &lt; g b → ∃ c, InteriorZero g a b c</code></pre>
+</figure>
+<p>The order of the two conjuncts in the second branch follows <a href="./#U03.07">U03.07</a>. Reordering a conjunction requires an explicit conversion when an imported statement uses the reverse order. Define matching by bound-variable renaming, expansion of declared local definitions, function application reduction and normalization of the approved notation. Do not equate mathematically equivalent propositions by default.</p>
+<h3>Dependency contract</h3>
+<p>Give each dependency a source-qualified key, a typed signature, an ordered argument list, an evidence status and a reference to its origin. The worked Lean example explicitly declares the premise <code>zero_between : ZeroBetween a b</code> in its theorem signature. This is a separate modeling choice, independent of the words “By Lemma 3.3.7”. A search procedure that tries <code>zero_between g</code> must provide evidence for continuity and both signs to construct that particular proof term. Such intermediate search tasks belong to the attempted proof. They do not enter the logical goals of the annotated text. The local name <code>zero_between</code> is illustrative.</p>
+<p>A source reference establishes provenance. To count as checked evidence it must resolve to a Lean declaration in a specified environment, a verified preceding proof or a stated parameter of the theorem. A proof with a parameter proves the conditional statement only. Record the Lean and Mathlib versions, imported modules and allowed axioms when checking. A complete translation requires a kernel-accepted term without placeholders, undeclared assumptions or remaining obligations.</p>
+</section>
+<section id="example">
+<h2><span>07</span>A worked proof</h2>
+<p>Take real numbers <code>a, b, y</code>, a function <code>f : ℝ → ℝ</code>, its continuity on <code>[a,b]</code> and a proof of <code>BetweenEnds y (f a) (f b)</code>. The goal is <code>∃ c, c ∈ Set.Ioo a b ∧ f c = y</code>. Assume the zero-finding lemma above.</p>
+<p>These are the six aligned proof sentences. Each branch opens with one conditional definition. The next sentence combines two sign claims and a compressed lemma application. The last sentence is an implication.</p>
+<figure><figcaption><a href="./#U03.01">U03.01–06</a> · Increasing endpoint values</figcaption>
+<pre class="english"><code>If $f(a) &lt; y &lt; f(b)$, then define $g(x) := f(x)-y$.
+Then $g(a)&lt;0$ and $g(b)&gt;0$, and we apply Lemma 3.3.7 to $g$ to find $c$.
+If $g(c) = 0$, then $f(c) = y$.</code></pre></figure>
+<figure><figcaption><a href="./#U03.07">U03.07–12</a> · Decreasing endpoint values</figcaption>
+<pre class="english"><code>Similarly, if $f(a)&gt;y&gt;f(b)$, then define $g(x) := y-f(x)$.
+Again, $g(a)&lt;0$ and $g(b)&gt;0$, and we apply Lemma 3.3.7 to find $c$.
+As before, if $g(c) = 0$, then $f(c) = y$.</code></pre></figure>
+<p>The compressed choice is outside the core grammar unless a contextual interpretation of the missing predicate is supplied. Preserve its span and leave the intended property of the point unresolved. In <a href="./#U03.06">U03.06</a> and <a href="./#U03.12">U03.12</a>, the proposition is <code>g c = 0 → f c = y</code>. It grants no fact <code>g c = 0</code> to the surrounding context. An explicit application to a proof of the antecedent would be a further operation.</p>
+<h3>Tracing the choice</h3>
+<p>In <a href="./#U03.05">U03.05</a> the author applies a lemma to obtain a point. The optional expansion shown at the top of this page makes the intended properties of that point explicit. Its sole logical obligation is <code>∃ c, c ∈ Set.Ioo a b ∧ g c = 0</code>. Erasing the prefix leaves <code>choose $c\in(a,b)$ such that $g(c)=0$.</code> One possible proof applies the separately supplied zero-finding lemma to the current <code>g</code>. Continuity is a prerequisite at the use of the lemma. In that attempted proof, <code>hg</code> is an extra Lean step derived from the given continuity of <code>f</code> and continuity of a constant using the branch-local definition. The two definitions at <a href="./#U03.02">U03.02</a> and <a href="./#U03.08">U03.08</a> reverse the order of subtraction. Each branch has its own <code>g</code> and its own witness. The sign hypotheses come from <a href="./#U03.03">U03.03</a> and <a href="./#U03.04">U03.04</a>. For the last line, the chosen point supplies membership directly. The remaining equation follows by unfolding <code>g</code> and applying the zero-difference rule.</p>
+<figure>
+<figcaption>One possible Lean proof · conditional on the supplied lemma · uncompiled</figcaption>
+<pre><code>example (a b y : ℝ) (f : ℝ → ℝ)
+    (hf : ContinuousOn f (Set.Icc a b))
+    (endpoints : BetweenEnds y (f a) (f b))
+    (zero_between : ZeroBetween a b) :
+    ∃ c, c ∈ Set.Ioo a b ∧ f c = y := by
+  rcases endpoints with ⟨ha, hb⟩ | ⟨ha, hb⟩
+  · let g : ℝ → ℝ := fun x => f x - y
+    have hg : ContinuousOn g (Set.Icc a b) :=
+      hf.sub continuousOn_const
+    have h₁ : g a &lt; 0 := sub_neg.mpr ha
+    have h₂ : 0 &lt; g b := sub_pos.mpr hb
+    obtain ⟨c, hc, hz⟩ := zero_between g hg h₁ h₂
+    exact ⟨c, hc, sub_eq_zero.mp hz⟩
+  · let g : ℝ → ℝ := fun x => y - f x
+    have hg : ContinuousOn g (Set.Icc a b) :=
+      continuousOn_const.sub hf
+    have h₁ : g a &lt; 0 := sub_neg.mpr ha
+    have h₂ : 0 &lt; g b := sub_pos.mpr hb
+    obtain ⟨c, hc, hz⟩ := zero_between g hg h₁ h₂
+    exact ⟨c, hc, (sub_eq_zero.mp hz).symm⟩</code></pre>
+</figure>
+<p>In <a href="./#U03.11">U03.11</a>, the same lemma is available but the locally bound <code>g</code> has changed. Its zero gives <code>y = f c</code>. The illustrative symmetry step spells out the inference behind <a href="./#U03.12">U03.12</a> because the target asks for <code>f c = y</code>.</p>
+</section>
+<section id="errors">
+<h2><span>08</span>Diagnostics and limits</h2>
+<p>A diagnostic carries a category, atom address, half-open character span measured in Unicode code points of the original atom, expected and actual readings, and any relevant candidate declarations or dependency keys. Preserve offsets through normalization. Report a precise error at the earliest failing stage. Later failures caused by that error may be marked dependent.</p>
+<table>
+<thead><tr><th>Category</th><th>Example and required response</th></tr></thead>
+<tbody>
+<tr><td><code>Syntax</code></td><td><code>$a&lt;x&gt;b$</code> mixes directions in a chain. Request two comparisons joined by “and”.</td></tr>
+<tr><td><code>Unsupported</code></td><td><code>\int</code> introduces an integral. Preserve the source and request an extension for the binder and integrand.</td></tr>
+<tr><td><code>UnknownForm</code></td><td>No template matches the words in the required role. Report the role and unmatched span.</td></tr>
+<tr><td><code>Ambiguous</code></td><td>Two predicate declarations fit the same words and types. List both readings and require clarification of the assertion.</td></tr>
+<tr><td><code>Unbound</code> · <code>Rebound</code></td><td>A branch uses its sibling’s <code>c</code>, or binds the same name twice in a live scope. Identify the conflicting scope.</td></tr>
+<tr><td><code>TypeMismatch</code></td><td>An interval endpoint is a function. Report the expected real number and the inferred function type.</td></tr>
+<tr><td><code>GoalMismatch</code></td><td>A witness finish encounters a universal target. Report the actual target and expected existential shape.</td></tr>
+<tr><td><code>Dependency</code> · <code>Cycle</code></td><td>A required declaration in a selected proof term is missing or depends on the current claim. Reject that evidence and show the missing key or cycle path.</td></tr>
+<tr><td><code>UnresolvedHint</code></td><td>An optional suggestion is partial, unknown or ambiguous. Retain the wording and any candidates as an informational annotation. It never blocks checking or adds an obligation.</td></tr>
+<tr><td><code>PendingReference</code></td><td>Report the expected type, captured scope, source span and remaining candidates. Revisit this slot before certifying a proposition that depends on it.</td></tr>
+<tr><td><code>OpenObligation</code></td><td>The sentence is meaningful, but evidence is missing. Preserve the exact local goal and its dependents. This is a pending proof status.</td></tr>
+</tbody>
+</table>
+<h3>Where the pilots exceed this draft</h3>
+<p><a href="./#U01.02">U01.02</a> chooses two positive integers and uses a square root and a greatest common divisor. A faithful extension would specify joint witness binding, operations on naturals, and conversion to reals before division. <a href="./#U01.07">U01.07</a> further requires an equality, a rewrite direction and a target occurrence.</p>
+<p><a href="./#U08.03">U08.03</a> needs integration with a bound variable. <a href="./#U08.46">U08.46</a> chooses a function using uniform convergence. <a href="./#U08.56">U08.56</a> exchanges a limit and an integral, which requires a theorem and its hypotheses. The proposed grammar also excludes unregistered kinds of reference, recursive definitions, induction, implicit products and unrestricted TeX. Retain the source wording and mark these operations for further analysis.</p>
+</section>
+<section id="related">
+<h2><span>09</span>Related work</h2>
+<p>These projects supply precedents for individual design decisions. The browser has no runtime dependency on them.</p>
+<ul>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S1571066108001680">MathLang</a> connects annotations to the original mathematical text. That separation lets a reader inspect where an interpretation came from.</li>
+<li><a href="https://naproche.github.io/">ForTheL and Naproche</a> use controlled mathematical language with grammatical vocabulary. A <a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol352-itp2025/LIPIcs.ITP.2025.6/LIPIcs.ITP.2025.6.pdf">formalization of perfectoid rings</a> illustrates how local proof tasks can be prepared for an automated prover.</li>
+<li><a href="https://arxiv.org/pdf/2404.01234">GFLean</a> describes a 2024 pipeline from a grammar through normalized syntax trees to Lean statements. This draft leaves the choice of internal representation open.</li>
+<li><a href="https://github.com/medovina/natural_lean">Natural Lean</a> combines controlled-English proof syntax with automated tactics in Lean. In this collection, a gap is also research data and remains visible when evidence is unavailable.</li>
+<li><a href="https://isabelle.in.tum.de/website-Isabelle2025-1/dist/library/Doc/Prog_Prove/Isar.html">Isabelle/Isar</a> distinguishes local assertions, goals, supporting facts and methods for proving them.</li>
+<li><a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol268-itp2023/LIPIcs.ITP.2023.10/LIPIcs.ITP.2023.10.pdf">Mizar</a> separates the analysis of a mathematical text from the checking of its inferences.</li>
+</ul>
+</section>
+<footer>
+<p>The worked example adapts Jiří Lebl’s <a href="https://www.jirka.org/ra/realanal.pdf#page=133">Basic Analysis I, v6.3, Theorem 3.3.8</a>, © 2009–2026 Jiří Lebl. The normalized English and accompanying worked example are adapted under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+<a href="#top">Back to top ↑</a><a href="./#U03.01">Read the proof →</a>
+</footer>
+</article>
+</main>
+</body>
+</html>

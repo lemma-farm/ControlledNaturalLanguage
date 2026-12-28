@@ -37,7 +37,11 @@
     {
       "id": "06",
       "op": "Derive",
-      "text": "By stability of independent normal sums, $T_0$ has the law of $Z$."
+      "text": "By stability of independent normal sums, $T_0$ has the law of $Z$.",
+      "hint": {
+        "wording": "By stability of independent normal sums",
+        "field": "text"
+      }
     },
     {
       "id": "07",
@@ -173,6 +177,18 @@
       "id": "33",
       "op": "Conclude",
       "text": "Send $\\eta$ down to zero. Continuity of $\\Phi$ yields $\\Pr(T_n\\le x)\\to\\Phi(x)$ for every real $x$."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Normalized i.i.d. sums with finite nonzero variance"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "converge to the standard normal law."
     }
   ]
 }

@@ -87,7 +87,11 @@
     {
       "id": "16",
       "op": "Derive",
-      "text": "By orthogonality the terminal second moment of $T_{n,j}-V_{n,j}$ is at most $Cb_n^2(2+b_n^2)$."
+      "text": "By orthogonality the terminal second moment of $T_{n,j}-V_{n,j}$ is at most $Cb_n^2(2+b_n^2)$.",
+      "hint": {
+        "wording": "By orthogonality",
+        "field": "text"
+      }
     },
     {
       "id": "17",
@@ -193,6 +197,18 @@
       "id": "37",
       "op": "Conclude",
       "text": "Slutsky’s theorem transfers the Brownian limit from the interpolated $Y$ sums to $S_n$."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Obtain the martingale functional limit theorem"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "under Lindeberg–Feller assumptions."
     }
   ]
 }

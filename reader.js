@@ -40,7 +40,7 @@ function list(){
     const group=items.filter(x=>x.id[0]===k);
     if(!group.length)return '';
     return '<div class="group">'+name+' · '+group.length+'</div>'+group.map(x=>
-      '<a class="item" href="#'+x.id+'" '+(entry?.id===x.id?'aria-current="page"':'')+'><div><b>'+x.id+'</b>'+x.topic+' · '+x.length+' p.'+(pilots.includes(x.id)?'<em>CNL</em>':'')+'</div><strong>'+escapeHTML(x.title)+'</strong></a>').join('');
+      '<a class="item" href="#'+x.id+'" '+(entry?.id===x.id?'aria-current="page"':'')+'><div><b>'+x.id+'</b>'+x.topic+' · '+x.length+(x.length===1?' page':' pages')+(pilots.includes(x.id)?'<em>CNL</em>':'')+'</div><strong>'+escapeHTML(x.title)+'</strong></a>').join('');
   }).join('') || '<div class="empty">No matches. Try another term or reset the filters.</div>';
 }
 function meta(){
@@ -59,23 +59,32 @@ function pane(i){
   panel.innerHTML='<div class="panehead"><select aria-label="'+(i?'Right':'Left')+' representation" id="view'+i+'">'+options+'</select><small>'+label+'</small></div><div class="paper" tabindex="0" id="paper'+i+'" aria-label="'+(i?'Right':'Left')+' proof"></div>';
   const paper=$('paper'+i);
   if(!available){
-    paper.innerHTML='<div class="empty" style="font:14px/1.6 system-ui"><h3>'+modes[key]+'</h3><p>This document has no '+(key==='cnl'?'aligned CNL text':'Lean Human Proofs rendering')+' yet.</p><p>'+escapeHTML(entry.tag)+'</p><button class="readnl">Read natural language</button> '+ext(entry.url,'Original PDF')+'<p>Aligned examples　<a href="#U03">U03</a> · <a href="#U08">U08</a> · <a href="#U01">U01</a></p></div>';
+    paper.innerHTML='<div class="empty" style="font:14px/1.6 system-ui"><h3>'+modes[key]+'</h3><p>This document has no '+(key==='cnl'?'aligned CNL text':'Lean Human Proofs rendering')+' yet.</p><p class="focus">What to tag</p><p>'+escapeHTML(entry.tag)+'</p><button class="readnl">Read natural language</button> '+ext(entry.url,'Original PDF')+'<p>Aligned examples　<a href="#U03">U03</a> · <a href="#U08">U08</a> · <a href="#U01">U01</a></p><p class="focus">Imported results and prerequisites</p><ul>'+proof.imports.map(t=>'<li>'+typeset(t)+'</li>').join('')+'</ul></div>';
     paper.querySelector('button').onclick=()=>switchView(i,'text');
   } else {
-    let html='';
-    if(key==='lean'){
-      html='<div class="warning">Illustrative Lean-style outline only. Helper names are placeholders. This is uncompiled and has no LeanHumanProofs dependency.</div><div class="code">';
-    }else{
-      const original=proof.kind==='source'&&key==='text';
-      const title=original?'<b>'+escapeHTML(proof.heading)+'</b> '+escapeHTML(proof.subtitle):'<b>Claim.</b>';
-      html='<div class="theorem">'+title+' <i>'+typeset(original?proof.theorem:entry.statement)+'</i>'+(original&&proof.note?'<p class="note">'+typeset(proof.note)+'</p>':'')+'</div><div class="proof"><p><i>Proof.</i> ';
-    }
-    proof.steps.forEach((s,j)=>{
-      const start=s.paragraph || (!s.sentence && j%4===0);
-      if(j&&key!=='lean')html+=start?'</p><p>':' ';
-      let text=key==='lean'?escapeHTML(s[key]):typeset(s[key]);
+    const code=key==='lean';
+    const source=proof.kind==='source'&&key==='text';
+    function unit(s,j){
+      let text=code?escapeHTML(s[key]):typeset(s[key]);
       if(entry.id==='U03'&&key==='text')text=text.replace('Lemma 3.3.7','<span class="lemma">Lemma 3.3.7</span>');
-      html+='<span class="unit" data-i="'+j+'" data-op="'+escapeHTML(s.op)+'" data-atom="'+entry.id+'.'+s.id+'" data-sentence="'+(s.sentence||s.id)+'">'+text+'</span>';
+      return '<span class="unit" data-i="'+j+'" data-op="'+escapeHTML(s.op)+'" data-atom="'+entry.id+'.'+s.id+'" data-sentence="'+(s.sentence||s.id)+'">'+text+'</span>';
+    }
+    const offset=proof.theoremName?1:0;
+    const heading=offset?unit(proof.steps[0],0):'';
+    const explanation=proof.commentary?unit(proof.commentary,offset+proof.statementSteps.length):'';
+    const statement=proof.statementSteps.map((s,j)=>unit(s,j+offset)).join(code?'':' ');
+    let html='';
+    if(code){
+      html='<div class="warning">Illustrative Lean-style outline only. Helper names are placeholders. This is uncompiled and has no LeanHumanProofs dependency.</div><div class="code">'+heading+statement+explanation;
+    }else{
+      const title=proof.theoremName?'<b>'+escapeHTML(proof.heading||'Theorem')+'</b> ('+heading+').':'<b>Claim.</b>';
+      html='<div class="theorem">'+title+' <i>'+statement+'</i>'+(proof.commentary?'<p class="note">'+explanation+'</p>':'')+'</div><div class="proof"><p><i>Proof.</i> ';
+    }
+    const first=offset+proof.statementSteps.length+Number(!!proof.commentary);
+    proof.steps.slice(first).forEach((s,j)=>{
+      const start=s.paragraph || (!s.sentence && j%4===0);
+      if(j&&!code)html+=start?'</p><p>':' ';
+      html+=unit(s,j+first);
     });
     if(key!=='lean')html+='<span class="qed">□</span></p>';
     paper.innerHTML='<article>'+html+'</div></article>';
@@ -89,7 +98,7 @@ function pane(i){
   paper.onpointerleave=()=>{hover=-1;highlight()};
   paper.onclick=e=>{
     const el=e.target.closest('.unit');
-    if(el&&!window.getSelection().toString()){selectAtom(Number(el.dataset.i),false);if(!$('atoms').checked)showAtoms(true);}
+    if(el&&!window.getSelection().toString())selectAtom(Number(el.dataset.i));
   };
   paper.onscroll=()=>sync(i);
 }
@@ -136,22 +145,30 @@ function highlight(){
   $('panes').classList.toggle('mark',mark);
   document.querySelectorAll('.unit').forEach(el=>{
     const index=Number(el.dataset.i);
-    el.classList.toggle('active',!!s&&(mark?index===k:el.dataset.sentence===(s.sentence||s.id)));
+    const same=!!s&&el.dataset.sentence===(s.sentence||s.id);
+    const statement=s?.id.startsWith('T');
+    el.classList.toggle('context',!mark&&statement&&same&&index!==k);
+    el.classList.toggle('active',!!s&&(mark||statement?index===k:same));
     el.classList.toggle('chosen',index===selected&&mark);
   });
   $('position').textContent=(k>=0?k+1:'–')+' / '+proof.steps.length;
   $('prev').disabled=selected<=0;$('next').disabled=selected>=proof.steps.length-1;
-  $('status').textContent=s?entry.id+' · S'+(s.sentence||s.id)+' · A'+s.id+' · '+s.op:'Hover to compare · Click to inspect';
+  $('status').textContent=s?entry.id+'.'+s.id+' · '+(s.sentence?'S'+s.sentence+' · ':'')+s.op:'Hover to compare · Click to inspect';
   if(!mark)return;
   const active=s||proof.steps[0];
   const id=entry.id+'.'+active.id;
-  $('inspector').innerHTML='<div class="inspecthead"><b>'+id+'</b><strong>'+escapeHTML(active.op)+'</strong><span>Sentence '+(active.sentence||active.id)+'</span><span class="fineprint">· Proposed segmentation, unverified</span><span class="spacer"></span><a href="#'+id+'">Permalink</a></div><div class="parallel"><div><small>'+kinds[proof.kind]+'</small>'+typeset(active.text)+'</div>'+(active.cnl?'<div><small>Controlled Natural Language</small>'+typeset(active.cnl)+'</div>':'')+'</div>';
+  const expansion=active.expansion?'<div class="hint"><b>Optional expansion</b> '+typeset(active.expansion)+'</div>':'';
+  const hint=active.hint?'<div class="hint"><b>Optional search hint</b> “'+typeset(active.hint.wording)+'” <span>· No added assumption or goal</span></div>':'';
+  $('inspector').innerHTML='<div class="inspecthead"><b>'+id+'</b><strong>'+escapeHTML(active.op)+'</strong><span>'+(/^[NTE]/.test(active.id)?'Statement':'Proof · S'+(active.sentence||active.id))+'</span><span class="fineprint">· Proposed segmentation, unverified</span><span class="spacer"></span><a href="#'+id+'">Permalink</a></div><div class="parallel"><div><small>'+kinds[proof.kind]+'</small>'+typeset(active.text)+'</div>'+(active.cnl?'<div><small>Controlled Natural Language</small>'+typeset(active.cnl)+'</div>':'')+'</div>'+hint+expansion;
 }
 function showAtoms(on){
   $('atoms').checked=on;
   $('inspector').hidden=!on;
-  if(on&&selected<0)selected=0;
-  if(!on){selected=-1;history.replaceState(null,'','#'+entry.id);}
+  if(on&&selected<0){
+    const first=units(0).length?0:1;
+    selected=Math.max(0,(anchorAt(first)?.j||1)-1);
+  }
+  if(!on){selected=-1;hover=-1;history.replaceState(null,'','#'+entry.id);}
   highlight();
 }
 function reveal(i,k){
@@ -194,6 +211,9 @@ async function route(){
     const data=await Promise.all([json('proofs/'+x.id+'.json'),json('definitions/'+x.id+'.json')]);
     if(current!==request)return;
     entry=x;[proof,defs]=data;hover=selected=-1;saved.fill(null);
+    const name=proof.theoremName;
+    const heading=name?[{id:'N',op:'Theorem name',text:name,cnl:name,lean:'-- '+name}]:[];
+    proof.steps=[...heading,...proof.statementSteps,...(proof.commentary?[proof.commentary]:[]),...proof.steps];
     meta();list();dictionary();
     $('panes').innerHTML='<section id="pane0" class="pane"></section><section id="pane1" class="pane"></section>';
     pane(0);pane(1);

@@ -150,5 +150,17 @@
       "op": "Conclude",
       "text": "Iteration gives $T_n=2^{1+\\cdots+n}=2^{n(n+1)/2}$."
     }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "The order-$n$ diamond"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "has $2^{n(n+1)/2}$ domino tilings."
+    }
   ]
 }

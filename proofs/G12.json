@@ -187,5 +187,17 @@
       "op": "Conclude",
       "text": "Subadditivity gives equality, hence restricting $\\mu^*$ to $\\sigma(\\mathcal A)$ yields the required measure."
     }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "A $\\sigma$-finite measure on an algebra"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "extends uniquely to the generated $\\sigma$-algebra."
+    }
   ]
 }

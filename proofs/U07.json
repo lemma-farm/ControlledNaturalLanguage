@@ -73,12 +73,20 @@
     {
       "id": "14",
       "op": "Apply",
-      "text": "By $P(a)$, unstacking the first substack contributes $a(a-1)/2$ points."
+      "text": "By $P(a)$, unstacking the first substack contributes $a(a-1)/2$ points.",
+      "hint": {
+        "wording": "By $P(a)$",
+        "field": "text"
+      }
     },
     {
       "id": "15",
       "op": "Apply",
-      "text": "By $P(b)$, unstacking the second contributes $b(b-1)/2$ points."
+      "text": "By $P(b)$, unstacking the second contributes $b(b-1)/2$ points.",
+      "hint": {
+        "wording": "By $P(b)$",
+        "field": "text"
+      }
     },
     {
       "id": "16",
@@ -104,6 +112,18 @@
       "id": "20",
       "op": "Conclude",
       "text": "Therefore, the claim is true by strong induction."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Unstacking $n$ blocks"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "always scores $n(n-1)/2$ under the book’s scoring rule."
     }
   ]
 }

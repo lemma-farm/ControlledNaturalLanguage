@@ -55,7 +55,11 @@
     {
       "id": "10",
       "op": "Derive",
-      "text": "By induction $\\partial(\\lambda-T\\partial\\lambda)=S\\partial\\lambda$."
+      "text": "By induction $\\partial(\\lambda-T\\partial\\lambda)=S\\partial\\lambda$.",
+      "hint": {
+        "wording": "By induction",
+        "field": "text"
+      }
     },
     {
       "id": "11",
@@ -156,6 +160,18 @@
       "id": "30",
       "op": "Conclude",
       "text": "For the inclusion $j$, the equality $1-j\\rho=\\partial D+D\\partial$ now makes $\\rho$ a chain homotopy inverse."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Inclusion of small singular chains"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "is a chain homotopy equivalence."
     }
   ]
 }

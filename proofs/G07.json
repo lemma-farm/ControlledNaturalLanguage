@@ -171,7 +171,11 @@
     {
       "id": "33",
       "op": "Choose",
-      "text": "By the induction hypothesis choose a ball about $x$ such that all lower-dimensional simplices meeting it belong to $Z$ and map into $V$."
+      "text": "By the induction hypothesis choose a ball about $x$ such that all lower-dimensional simplices meeting it belong to $Z$ and map into $V$.",
+      "hint": {
+        "wording": "By the induction hypothesis",
+        "field": "text"
+      }
     },
     {
       "id": "34",
@@ -212,6 +216,23 @@
       "id": "41",
       "op": "Conclude",
       "text": "Restricting $r$ to the interior of $Z\\cup K$ supplies the desired neighborhood retraction."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "A compact Euclidean subset"
+    },
+    {
+      "id": "T02",
+      "op": "Condition",
+      "text": "is a neighborhood retract"
+    },
+    {
+      "id": "T03",
+      "op": "Conclusion",
+      "text": "exactly when weakly locally contractible."
     }
   ]
 }

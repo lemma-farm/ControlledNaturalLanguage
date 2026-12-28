@@ -190,7 +190,11 @@
     {
       "id": "37",
       "op": "Apply",
-      "text": "By Claim 2.1 choose a simple graph with densities within $\\varepsilon/4$ of $G$ on all pairs of subsets of sizes at least $20(\\varepsilon/4)^{-2}\\log n$."
+      "text": "By Claim 2.1 choose a simple graph with densities within $\\varepsilon/4$ of $G$ on all pairs of subsets of sizes at least $20(\\varepsilon/4)^{-2}\\log n$.",
+      "hint": {
+        "wording": "By Claim 2.1",
+        "field": "text"
+      }
     },
     {
       "id": "38",
@@ -206,6 +210,18 @@
       "id": "40",
       "op": "Conclude",
       "text": "An $(\\varepsilon/2)$-nice small partition would therefore contradict the weighted bound. Rescaling the parameter gives tower height $\\Omega(1/\\sqrt\\varepsilon)$ for ordinary graphs."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Some graphs"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "require a tower-sized regular partition under the paper’s niceness criterion."
     }
   ]
 }

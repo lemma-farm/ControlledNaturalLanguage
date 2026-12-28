@@ -7,7 +7,6 @@
     "Subtraction preserves continuity."
   ],
   "heading": "Theorem 3.3.8",
-  "subtitle": "(Bolzano’s intermediate value theorem).",
   "theorem": "Let $f \\colon [a,b] \\to \\mathbb R$ be a continuous function. Suppose $y \\in \\mathbb R$ is such that $f(a) < y < f(b)$ or $f(a) > y > f(b)$. Then there exists a $c \\in (a,b)$ such that $f(c) = y$.",
   "note": "The theorem says that a continuous function on a closed interval achieves all the values between the values at the endpoints.",
   "steps": [
@@ -16,8 +15,8 @@
       "sentence": "01",
       "op": "Case",
       "text": "If $f(a) < y < f(b)$,",
-      "cnl": "First suppose that $f(a)<y$ and $y<f(b)$.",
-      "lean": "rcases endpoints with ⟨ha, hb⟩ or ⟨ha, hb⟩",
+      "cnl": "If $f(a) < y < f(b)$,",
+      "lean": "rcases endpoints with ⟨ha, hb⟩ | ⟨ha, hb⟩",
       "paragraph": false
     },
     {
@@ -25,7 +24,7 @@
       "sentence": "01",
       "op": "Define",
       "text": "then define $g(x) \\coloneqq f(x)-y$.",
-      "cnl": "Define $g$ on $[a,b]$ by $g(x)=f(x)-y$. This function is continuous by subtraction.",
+      "cnl": "then define $g(x) \\coloneqq f(x)-y$.",
       "lean": "· let g : ℝ → ℝ := fun x => f x - y",
       "paragraph": false
     },
@@ -34,7 +33,7 @@
       "sentence": "02",
       "op": "Derive",
       "text": "Then $g(a) < 0$",
-      "cnl": "Since $f(a)<y$, we have $g(a)<0$.",
+      "cnl": "Then $g(a)<0$",
       "lean": "  have h₁ : g a < 0 := sub_neg.mpr ha",
       "paragraph": false
     },
@@ -43,7 +42,7 @@
       "sentence": "02",
       "op": "Derive",
       "text": "and $g(b) > 0$,",
-      "cnl": "Since $y<f(b)$, we have $0<g(b)$.",
+      "cnl": "and $g(b)>0$,",
       "lean": "  have h₂ : 0 < g b := sub_pos.mpr hb",
       "paragraph": false
     },
@@ -52,16 +51,21 @@
       "sentence": "02",
       "op": "Choose",
       "text": "and we apply Lemma 3.3.7 to $g$ to find $c$.",
-      "cnl": "By Lemma 3.3.7 applied to $g$, choose $c\\in(a,b)$ such that $g(c)=0$.",
+      "cnl": "and we apply Lemma 3.3.7 to $g$ to find $c$.",
       "lean": "  obtain ⟨c, hc, hz⟩ := zero_between g (hf.sub continuousOn_const) h₁ h₂",
-      "paragraph": false
+      "paragraph": false,
+      "hint": {
+        "field": "cnl",
+        "wording": "Lemma 3.3.7"
+      },
+      "expansion": "Using Lemma 3.3.7 here requires continuity of $g$ on $[a,b]$. The text leaves this prerequisite implicit. The lemma would supply $c\\in(a,b)$ with $g(c)=0$."
     },
     {
       "id": "06",
       "sentence": "03",
-      "op": "Conclude",
+      "op": "Conditional",
       "text": "If $g(c) = 0$, then $f(c) = y$.",
-      "cnl": "From $f(c)-y=0$ conclude that $f(c)=y$. This $c$ is the required witness.",
+      "cnl": "If $g(c) = 0$, then $f(c) = y$.",
       "lean": "  exact ⟨c, hc, sub_eq_zero.mp hz⟩",
       "paragraph": false
     },
@@ -70,7 +74,7 @@
       "sentence": "04",
       "op": "Case",
       "text": "Similarly, if $f(a) > y > f(b)$,",
-      "cnl": "Now suppose that $y<f(a)$ and $f(b)<y$.",
+      "cnl": "Similarly, if $f(a)>y>f(b)$,",
       "lean": "· -- Reverse the order of subtraction.",
       "paragraph": true
     },
@@ -79,7 +83,7 @@
       "sentence": "04",
       "op": "Define",
       "text": "then define $g(x) \\coloneqq y-f(x)$.",
-      "cnl": "Define $g$ on $[a,b]$ by $g(x)=y-f(x)$. This function is continuous by subtraction.",
+      "cnl": "then define $g(x) \\coloneqq y-f(x)$.",
       "lean": "  let g : ℝ → ℝ := fun x => y - f x",
       "paragraph": false
     },
@@ -88,7 +92,7 @@
       "sentence": "05",
       "op": "Derive",
       "text": "Again, $g(a) < 0$",
-      "cnl": "Since $y<f(a)$, we have $g(a)<0$.",
+      "cnl": "Again, $g(a)<0$",
       "lean": "  have h₁ : g a < 0 := sub_neg.mpr ha",
       "paragraph": false
     },
@@ -97,7 +101,7 @@
       "sentence": "05",
       "op": "Derive",
       "text": "and $g(b) > 0$,",
-      "cnl": "Since $f(b)<y$, we have $0<g(b)$.",
+      "cnl": "and $g(b)>0$,",
       "lean": "  have h₂ : 0 < g b := sub_pos.mpr hb",
       "paragraph": false
     },
@@ -106,18 +110,89 @@
       "sentence": "05",
       "op": "Choose",
       "text": "and we apply Lemma 3.3.7 to find $c$.",
-      "cnl": "By Lemma 3.3.7 applied to $g$, choose $c\\in(a,b)$ such that $g(c)=0$.",
+      "cnl": "and we apply Lemma 3.3.7 to find $c$.",
       "lean": "  obtain ⟨c, hc, hz⟩ := zero_between g (continuousOn_const.sub hf) h₁ h₂",
-      "paragraph": false
+      "paragraph": false,
+      "hint": {
+        "field": "cnl",
+        "wording": "Lemma 3.3.7"
+      },
+      "expansion": "Using Lemma 3.3.7 here requires continuity of $g$ on $[a,b]$. The text leaves this prerequisite implicit. The lemma would supply $c\\in(a,b)$ with $g(c)=0$."
     },
     {
       "id": "12",
       "sentence": "06",
-      "op": "Conclude",
+      "op": "Conditional",
       "text": "As before, if $g(c) = 0$, then $f(c) = y$.",
-      "cnl": "From $y-f(c)=0$ obtain $y=f(c)$. By symmetry $f(c)=y$, as required.",
+      "cnl": "As before, if $g(c) = 0$, then $f(c) = y$.",
       "lean": "  exact ⟨c, hc, (sub_eq_zero.mp hz).symm⟩",
       "paragraph": false
     }
-  ]
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Fix",
+      "text": "Let $f \\colon [a,b] \\to \\mathbb R$",
+      "cnl": "Let $f\\colon [a,b]\\to\\mathbb R$",
+      "lean": "example (a b : ℝ) (f : ℝ → ℝ)",
+      "sentence": "H1"
+    },
+    {
+      "id": "T02",
+      "op": "Assume",
+      "text": "be a continuous function.",
+      "cnl": "be a continuous function.",
+      "lean": "    (hf : ContinuousOn f (Set.Icc a b))",
+      "sentence": "H1"
+    },
+    {
+      "id": "T03",
+      "op": "Fix",
+      "text": "Suppose $y \\in \\mathbb R$",
+      "cnl": "Suppose $y\\in\\mathbb R$",
+      "lean": "    (y : ℝ)",
+      "sentence": "H2"
+    },
+    {
+      "id": "T04",
+      "op": "Condition",
+      "text": "is such that $f(a) < y < f(b)$",
+      "cnl": "satisfies either $f(a)<y<f(b)$",
+      "lean": "    (endpoints : (f a < y ∧ y < f b)",
+      "sentence": "H2"
+    },
+    {
+      "id": "T05",
+      "op": "Alternative",
+      "text": "or $f(a) > y > f(b)$.",
+      "cnl": "or $f(a)>y>f(b)$.",
+      "lean": "      ∨ (y < f a ∧ f b < y))",
+      "sentence": "H2"
+    },
+    {
+      "id": "T06",
+      "op": "Existence",
+      "text": "Then there exists a $c \\in (a,b)$",
+      "cnl": "Then there exists a $c\\in(a,b)$",
+      "lean": "    (zero_between : ZeroBetween a b) : ∃ c, c ∈ Set.Ioo a b ∧",
+      "sentence": "H3"
+    },
+    {
+      "id": "T07",
+      "op": "Conclusion",
+      "text": "such that $f(c) = y$.",
+      "cnl": "such that $f(c)=y$.",
+      "lean": "      f c = y := by",
+      "sentence": "H3"
+    }
+  ],
+  "theoremName": "Bolzano’s intermediate value theorem",
+  "commentary": {
+    "id": "E01",
+    "op": "Explain",
+    "text": "The theorem says that a continuous function on a closed interval achieves all the values between the values at the endpoints.",
+    "cnl": "This theorem says that a continuous function on a closed interval takes all the values between its endpoint values.",
+    "lean": "-- Every strictly intermediate value is attained."
+  }
 }

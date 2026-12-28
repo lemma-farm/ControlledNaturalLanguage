@@ -213,5 +213,17 @@
       "op": "Conclude",
       "text": "The natural inverse similarly gives a homotopy inverse on CW models. Hence the $e_n$ exhibit an $\\Omega$-spectrum representing $h^*$."
     }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Represent reduced cohomology on pointed CW complexes"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "by an $\\Omega$-spectrum."
+    }
   ]
 }

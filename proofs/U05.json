@@ -99,7 +99,11 @@
     {
       "id": "19",
       "op": "Choose",
-      "text": "By the recursion there is an $x\\in A_n$ with $g(f(x))=g(b)$."
+      "text": "By the recursion there is an $x\\in A_n$ with $g(f(x))=g(b)$.",
+      "hint": {
+        "wording": "By the recursion",
+        "field": "text"
+      }
     },
     {
       "id": "20",
@@ -115,6 +119,18 @@
       "id": "22",
       "op": "Conclude",
       "text": "Both cases supply a preimage, so $h$ is a bijection."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Injections in both directions"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "give a bijection."
     }
   ]
 }

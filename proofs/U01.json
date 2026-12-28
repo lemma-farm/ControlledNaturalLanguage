@@ -20,7 +20,7 @@
       "sentence": "02",
       "op": "Choose",
       "text": "Write $\\sqrt 2=m/n$ with $m$ and $n$ relatively prime positive integers.",
-      "cnl": "Choose positive integers $m,n$ such that $\\gcd(m,n)=1$ and $\\sqrt 2=m/n$.",
+      "cnl": "Write $\\sqrt 2=m/n$ with relatively prime positive integers $m$ and $n$.",
       "lean": "obtain ⟨m, n, hm, hn, hcop, heq⟩ := reduced_fraction h",
       "paragraph": false
     },
@@ -29,7 +29,7 @@
       "sentence": "03",
       "op": "Derive",
       "text": "Clearing the denominator and squaring gives $m^2=2n^2$.",
-      "cnl": "Since $n>0$, multiply by $n$ and square to obtain $m^2=2n^2$.",
+      "cnl": "Clear the denominator and square to obtain $m^2=2n^2$.",
       "lean": "have hs : m ^ 2 = 2 * n ^ 2 := clear_and_square hn heq",
       "paragraph": false
     },
@@ -38,7 +38,7 @@
       "sentence": "04",
       "op": "Derive",
       "text": "In particular $m^2$ is even.",
-      "cnl": "By the displayed equality, $2$ divides $m^2$.",
+      "cnl": "In particular, $m^2$ is even.",
       "lean": "have hms : 2 ∣ m ^ 2 := ⟨n ^ 2, hs⟩",
       "paragraph": true
     },
@@ -47,7 +47,7 @@
       "sentence": "05",
       "op": "Apply",
       "text": "An odd integer has an odd square, so $m$ itself is even.",
-      "cnl": "By parity of squares, $2$ divides $m$.",
+      "cnl": "An odd integer has an odd square, so $m$ is even.",
       "lean": "have hme := even_of_even_square hms",
       "paragraph": false
     },
@@ -56,7 +56,7 @@
       "sentence": "06",
       "op": "Choose",
       "text": "Put $m=2k$.",
-      "cnl": "Choose a natural number $k$ such that $m=2k$.",
+      "cnl": "Write $m=2k$.",
       "lean": "obtain ⟨k, hk⟩ := hme",
       "paragraph": false
     },
@@ -65,7 +65,7 @@
       "sentence": "07",
       "op": "Rewrite",
       "text": "Substitution yields $4k^2=2n^2$,",
-      "cnl": "Substitute $2k$ for $m$ to obtain $4k^2=2n^2$.",
+      "cnl": "Substitution gives $4k^2=2n^2$,",
       "lean": "rw [hk] at hs",
       "paragraph": false
     },
@@ -74,7 +74,7 @@
       "sentence": "07",
       "op": "Simplify",
       "text": "or $n^2=2k^2$.",
-      "cnl": "Cancel the common factor $2$ and obtain $n^2=2k^2$.",
+      "cnl": "or equivalently $n^2=2k^2$.",
       "lean": "have hns : n ^ 2 = 2 * k ^ 2 := by nlinarith",
       "paragraph": false
     },
@@ -83,16 +83,20 @@
       "sentence": "08",
       "op": "Apply",
       "text": "The same parity argument now shows that $n$ is even.",
-      "cnl": "Since $2$ divides $n^2$, parity of squares gives that $2$ divides $n$.",
+      "cnl": "By the same parity argument, $n$ is even.",
       "lean": "have hne := even_of_even_square (show 2 ∣ n ^ 2 from ⟨k ^ 2, hns⟩)",
-      "paragraph": false
+      "paragraph": false,
+      "hint": {
+        "field": "cnl",
+        "wording": "By the same parity argument"
+      }
     },
     {
       "id": "10",
       "sentence": "09",
       "op": "Contradict",
       "text": "But the common factor $2$ contradicts the choice of a reduced fraction.",
-      "cnl": "The number $2$ divides both $m$ and $n$, contrary to $\\gcd(m,n)=1$.",
+      "cnl": "But the common factor $2$ contradicts the choice of a reduced fraction.",
       "lean": "have absurdity := coprime_no_two hcop ⟨k, hk⟩ hne",
       "paragraph": true
     },
@@ -101,9 +105,18 @@
       "sentence": "10",
       "op": "Conclude",
       "text": "Thus $\\sqrt 2$ is irrational.",
-      "cnl": "Discharge the assumption. Conclude that $\\sqrt 2$ is irrational.",
+      "cnl": "Thus $\\sqrt 2$ is irrational.",
       "lean": "exact absurdity",
       "paragraph": false
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Claim",
+      "text": "$\\sqrt{2}$ is irrational.",
+      "cnl": "The number $\\sqrt 2$ is irrational.",
+      "lean": "example : Irrational (Real.sqrt 2) := by"
     }
   ]
 }

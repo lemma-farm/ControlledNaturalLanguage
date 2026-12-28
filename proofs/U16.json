@@ -95,7 +95,11 @@
     {
       "id": "18",
       "op": "Choose",
-      "text": "By Bézout’s identity scaled by $c/d$, choose integers $u,v$ with $ua+vb=c$."
+      "text": "By Bézout’s identity scaled by $c/d$, choose integers $u,v$ with $ua+vb=c$.",
+      "hint": {
+        "wording": "By Bézout’s identity scaled by $c/d$",
+        "field": "text"
+      }
     },
     {
       "id": "19",
@@ -135,7 +139,11 @@
     {
       "id": "26",
       "op": "Conclude",
-      "text": "By uniqueness of remainders the new target amount is $(r+b)\\bmod a$."
+      "text": "By uniqueness of remainders the new target amount is $(r+b)\\bmod a$.",
+      "hint": {
+        "wording": "By uniqueness of remainders",
+        "field": "text"
+      }
     },
     {
       "id": "27",
@@ -156,6 +164,18 @@
       "id": "30",
       "op": "Conclude",
       "text": "The construction and the invariant prove the equivalence."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "A feasible jug amount is attainable"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "exactly when divisible by the capacities’ gcd."
     }
   ]
 }

@@ -49,7 +49,11 @@
     {
       "id": "09",
       "op": "Apply",
-      "text": "By induction, choose a basis of $W$ consisting of chains $(w_{i,1},\\ldots,w_{i,\\ell_i})$ for $1\\le i\\le s$."
+      "text": "By induction, choose a basis of $W$ consisting of chains $(w_{i,1},\\ldots,w_{i,\\ell_i})$ for $1\\le i\\le s$.",
+      "hint": {
+        "wording": "By induction",
+        "field": "text"
+      }
     },
     {
       "id": "10",
@@ -155,6 +159,18 @@
       "id": "30",
       "op": "Conclude",
       "text": "Concatenating the bases gives Jordan blocks with diagonal $\\lambda$ and superdiagonal $1$, as required."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "A finite-dimensional complex operator"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "admits Jordan form."
     }
   ]
 }

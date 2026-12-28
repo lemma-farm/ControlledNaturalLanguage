@@ -173,5 +173,22 @@
       "op": "Conclude",
       "text": "Exactly one orbit is a singleton and every other orbit has size divisible by $p$, giving $n_p\\equiv1\\pmod p$."
     }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "The Sylow $p$-subgroup count"
+    },
+    {
+      "id": "T02",
+      "op": "Condition",
+      "text": "divides the group order"
+    },
+    {
+      "id": "T03",
+      "op": "Conclusion",
+      "text": "and is $1$ modulo $p$."
+    }
   ]
 }

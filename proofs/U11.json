@@ -134,12 +134,28 @@
     {
       "id": "26",
       "op": "Apply",
-      "text": "By induction the recursive Huffman tree $H$ on the reduced alphabet satisfies $C(H)=C(S_*)$."
+      "text": "By induction the recursive Huffman tree $H$ on the reduced alphabet satisfies $C(H)=C(S_*)$.",
+      "hint": {
+        "wording": "By induction",
+        "field": "text"
+      }
     },
     {
       "id": "27",
       "op": "Conclude",
       "text": "Expanding $z$ in $H$ gives cost $C(S_*)+w_z=C(T_*)$, proving optimality."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Huffman coding"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "minimizes weighted length among binary prefix codes."
     }
   ]
 }

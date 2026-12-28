@@ -179,5 +179,22 @@
       "op": "Conclude",
       "text": "Then $h=u+iv\\in L^1(\\mu)$ satisfies $\\nu(E)=\\int_E h\\,d\\mu$ for all measurable $E$."
     }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "A complex measure"
+    },
+    {
+      "id": "T02",
+      "op": "Condition",
+      "text": "absolutely continuous with respect to a positive $\\sigma$-finite measure"
+    },
+    {
+      "id": "T03",
+      "op": "Conclusion",
+      "text": "has a density."
+    }
   ]
 }

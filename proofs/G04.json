@@ -41,7 +41,11 @@
     {
       "id": "07",
       "op": "Choose",
-      "text": "By density choose $g\\in C_c(\\mathbb R)$ with $\\|f-g\\|_1<\\delta$."
+      "text": "By density choose $g\\in C_c(\\mathbb R)$ with $\\|f-g\\|_1<\\delta$.",
+      "hint": {
+        "wording": "By density",
+        "field": "text"
+      }
     },
     {
       "id": "08",
@@ -102,6 +106,18 @@
       "id": "19",
       "op": "Conclude",
       "text": "The bound $|A_r f(x)-f(x)|\\le A_r(|f-f(x)|)(x)$ also gives convergence of the averages to $f(x)$."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Local averages of an integrable function on the line"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "recover its value almost everywhere."
     }
   ]
 }

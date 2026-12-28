@@ -91,5 +91,17 @@
       "op": "Conclude",
       "text": "For every integer $k\\ge M$, the bound $|f_k(x)-f(x)|<2^{-k}$ holds throughout $X$, proving uniform convergence."
     }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "An extended-real measurable function"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "can be approximated pointwise by simple functions."
+    }
   ]
 }

@@ -150,7 +150,11 @@
     {
       "id": "29",
       "op": "Choose",
-      "text": "By separation choose $w\\in A$ with $w(x)\\ne w(y)$."
+      "text": "By separation choose $w\\in A$ with $w(x)\\ne w(y)$.",
+      "hint": {
+        "wording": "By separation",
+        "field": "text"
+      }
     },
     {
       "id": "30",
@@ -200,7 +204,11 @@
     {
       "id": "39",
       "op": "Choose",
-      "text": "By compactness choose $y_1,\\ldots,y_m$ whose sets cover $X$."
+      "text": "By compactness choose $y_1,\\ldots,y_m$ whose sets cover $X$.",
+      "hint": {
+        "wording": "By compactness",
+        "field": "text"
+      }
     },
     {
       "id": "40",
@@ -261,6 +269,23 @@
       "id": "51",
       "op": "Conclude",
       "text": "Hence $\\overline A=C(X,\\mathbb R)$."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "A real continuous-function algebra on a compact metric space"
+    },
+    {
+      "id": "T02",
+      "op": "Condition",
+      "text": "that separates points and vanishes nowhere collectively"
+    },
+    {
+      "id": "T03",
+      "op": "Conclusion",
+      "text": "is uniformly dense."
     }
   ]
 }

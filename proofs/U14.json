@@ -161,5 +161,17 @@
       "op": "Conclude",
       "text": "The universal upper bound therefore makes $S_*$ a minimum cut and yields $\\max_f|f|=\\min_S C(S)$."
     }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Maximum flow"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "equals minimum cut."
+    }
   ]
 }

@@ -66,7 +66,11 @@
     {
       "id": "12",
       "op": "Apply",
-      "text": "By Markov’s inequality $a\\ge0.9$."
+      "text": "By Markov’s inequality $a\\ge0.9$.",
+      "hint": {
+        "wording": "By Markov’s inequality",
+        "field": "text"
+      }
     },
     {
       "id": "13",
@@ -116,7 +120,11 @@
     {
       "id": "22",
       "op": "Apply",
-      "text": "By concavity of $h$, $1.4h(t)\\ge0.7(h(p)+h(q))$."
+      "text": "By concavity of $h$, $1.4h(t)\\ge0.7(h(p)+h(q))$.",
+      "hint": {
+        "wording": "By concavity of $h$",
+        "field": "text"
+      }
     },
     {
       "id": "23",
@@ -152,6 +160,18 @@
       "id": "29",
       "op": "Conclude",
       "text": "Sum over $i$ and use the chain rule for $A$ to obtain $H(A\\cup B)\\ge1.26H(A)$."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "For i.i.d. random sets with marginals at most $0.01$,"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "union entropy is at least $1.26$ times individual entropy."
     }
   ]
 }

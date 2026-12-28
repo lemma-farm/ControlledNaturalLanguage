@@ -26,7 +26,11 @@
     {
       "id": "04",
       "op": "Choose",
-      "text": "By continuity of $Df$, choose an open ball $V$ about $p$ inside $U$ on which $\\|A-Df(x)\\|<1/(2M)$."
+      "text": "By continuity of $Df$, choose an open ball $V$ about $p$ inside $U$ on which $\\|A-Df(x)\\|<1/(2M)$.",
+      "hint": {
+        "wording": "By continuity of $Df$",
+        "field": "text"
+      }
     },
     {
       "id": "05",
@@ -126,7 +130,11 @@
     {
       "id": "24",
       "op": "Derive",
-      "text": "By contraction, $\\|\\phi_y(x)-\\phi_y(x_0)\\|\\le\\|x-x_0\\|/2\\le r/2$."
+      "text": "By contraction, $\\|\\phi_y(x)-\\phi_y(x_0)\\|\\le\\|x-x_0\\|/2\\le r/2$.",
+      "hint": {
+        "wording": "By contraction",
+        "field": "text"
+      }
     },
     {
       "id": "25",
@@ -181,7 +189,11 @@
     {
       "id": "35",
       "op": "Derive",
-      "text": "By the triangle inequality, $\\|h\\|\\le 2M\\|k\\|$, so $h\\to0$."
+      "text": "By the triangle inequality, $\\|h\\|\\le 2M\\|k\\|$, so $h\\to0$.",
+      "hint": {
+        "wording": "By the triangle inequality",
+        "field": "text"
+      }
     },
     {
       "id": "36",
@@ -212,6 +224,18 @@
       "id": "41",
       "op": "Conclude",
       "text": "This derivative is continuous by continuity of $g$, of $Df$, and of matrix inversion, proving that $g$ is continuously differentiable."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "A continuously differentiable map with invertible derivative at a point"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "has a local differentiable inverse."
     }
   ]
 }

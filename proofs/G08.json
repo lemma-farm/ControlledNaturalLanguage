@@ -205,7 +205,11 @@
     {
       "id": "39",
       "op": "Apply",
-      "text": "By excision and collars of the boundary, the duality map becomes cap product with the oriented simplex from $H^k(\\Delta^n,\\partial\\Delta^n)$ to $H_{n-k}(\\Delta^n)$."
+      "text": "By excision and collars of the boundary, the duality map becomes cap product with the oriented simplex from $H^k(\\Delta^n,\\partial\\Delta^n)$ to $H_{n-k}(\\Delta^n)$.",
+      "hint": {
+        "wording": "By excision and collars of the boundary",
+        "field": "text"
+      }
     },
     {
       "id": "40",
@@ -276,6 +280,18 @@
       "id": "53",
       "op": "Conclude",
       "text": "Therefore $P=M$ and $D_M$ is an isomorphism in every degree."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Cap product"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "gives Poincaré duality with compact supports for oriented manifolds."
     }
   ]
 }

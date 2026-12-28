@@ -25,7 +25,11 @@
     {
       "id": "04",
       "op": "Choose",
-      "text": "By well-ordering, take $d$ to be the least member of $S$."
+      "text": "By well-ordering, take $d$ to be the least member of $S$.",
+      "hint": {
+        "wording": "By well-ordering",
+        "field": "text"
+      }
     },
     {
       "id": "05",
@@ -91,6 +95,23 @@
       "id": "17",
       "op": "Conclude",
       "text": "Thus $d$ is the greatest common divisor, and the chosen $u,v$ witness $\\gcd(a,b)=au+bv$."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "For positive integers $a,b$,"
+    },
+    {
+      "id": "T02",
+      "op": "Condition",
+      "text": "there are integers $x,y$"
+    },
+    {
+      "id": "T03",
+      "op": "Conclusion",
+      "text": "with $ax+by=\\gcd(a,b)$."
     }
   ]
 }

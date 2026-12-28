@@ -117,5 +117,17 @@
       "op": "Conclude",
       "text": "The limits agree, proving $\\widehat f\\in L^2$ and $\\|\\widehat f\\|_2=\\|f\\|_2$."
     }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "The Fourier transform"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "preserves the $L^2$ norm on $L^1\\cap L^2$ on the line."
+    }
   ]
 }

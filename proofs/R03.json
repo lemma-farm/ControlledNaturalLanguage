@@ -94,12 +94,20 @@
     {
       "id": "18",
       "op": "Choose",
-      "text": "By minimality, choose a bridge $b(a)\\in F$ in $G-a$ for each such $a$."
+      "text": "By minimality, choose a bridge $b(a)\\in F$ in $G-a$ for each such $a$.",
+      "hint": {
+        "wording": "By minimality",
+        "field": "text"
+      }
     },
     {
       "id": "19",
       "op": "Apply",
-      "text": "By pigeonhole, there are distinct $a_1,a_2\\in\\overline F$ with the same image $b$."
+      "text": "By pigeonhole, there are distinct $a_1,a_2\\in\\overline F$ with the same image $b$.",
+      "hint": {
+        "wording": "By pigeonhole",
+        "field": "text"
+      }
     },
     {
       "id": "20",
@@ -170,6 +178,18 @@
       "id": "33",
       "op": "Contradict",
       "text": "The resulting perfect matching contains edges in $\\overline F$, contrary to uniqueness. This rules out the counterexample."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "A connected graph with a unique perfect matching"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "has a bridge in that matching."
     }
   ]
 }

@@ -232,5 +232,17 @@
       "op": "Corollary",
       "text": "A sample containing no member has remainder size at least one, so its probability is less than $\\varepsilon$."
     }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Random sampling"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "leaves a small expected remainder in a sufficiently large spread family."
+    }
   ]
 }

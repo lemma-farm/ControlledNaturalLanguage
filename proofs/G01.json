@@ -76,5 +76,17 @@
       "op": "Conclude",
       "text": "Apply the induction hypothesis to this second family of $m-1$ characters to get $a_2=\\cdots=a_m=0$."
     }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Distinct multiplicative characters"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "are linearly independent."
+    }
   ]
 }

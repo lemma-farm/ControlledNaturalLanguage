@@ -38,13 +38,13 @@
     "name": "Strictly between",
     "meaning": "Either $u<y<v$ or $v<y<u$.",
     "phrase": "{y} lies strictly between {u} and {v}.",
-    "lean": "def betweenEnds (y u v : ℝ) : Prop :=\n  (u < y ∧ y < v) ∨ (v < y ∧ y < u)"
+    "lean": "def BetweenEnds (y u v : ℝ) : Prop :=\n  (u < y ∧ y < v) ∨ (y < u ∧ v < y)"
   },
   {
     "name": "Zero in an interval",
     "meaning": "$c$ lies in $(a,b)$ and $g(c)=0$.",
     "phrase": "{c} is a zero of {g} in ({a}, {b}).",
-    "lean": "def interiorZero (g : ℝ → ℝ) (a b c : ℝ) : Prop :=\n  c ∈ Set.Ioo a b ∧ g c = 0"
+    "lean": "def InteriorZero (g : ℝ → ℝ) (a b c : ℝ) : Prop :=\n  c ∈ Set.Ioo a b ∧ g c = 0"
   },
   {
     "name": "Shifted function",

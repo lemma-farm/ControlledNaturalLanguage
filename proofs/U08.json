@@ -16,7 +16,7 @@
       "sentence": "01",
       "op": "Assume",
       "text": "Suppose we could find a solution $f$.",
-      "cnl": "Suppose $f$ solves the initial value problem (6.1).",
+      "cnl": "Suppose we can find a solution $f$.",
       "paragraph": true
     },
     {
@@ -24,92 +24,99 @@
       "sentence": "02",
       "op": "Apply",
       "text": "Using the fundamental theorem of calculus, we integrate the equation $f'(x) = F\\bigl(x,f(x)\\bigr)$, $f(x_0) = y_0$,",
-      "cnl": "Integrate $f'(t)=F(t,f(t))$ from $x_0$ to $x$ by the fundamental theorem of calculus."
+      "cnl": "By the fundamental theorem of calculus, integrate the equation $f'(x) = F\\bigl(x,f(x)\\bigr)$, $f(x_0) = y_0$,",
+      "hint": {
+        "field": "cnl",
+        "wording": "By the fundamental theorem of calculus"
+      }
     },
     {
       "id": "03",
       "sentence": "02",
       "op": "Rewrite",
       "text": "and write (6.1) as the integral equation $$\\tag{6.2} f(x) = y_0 + \\int_{x_0}^x F\\bigl(t,f(t)\\bigr)\\,dt .$$",
-      "cnl": "Substitute $f(x_0)=y_0$. Obtain $f(x)=y_0+\\int_{x_0}^x F(t,f(t))\\,dt$."
+      "cnl": "and write (6.1) as the integral equation $$\\tag{6.2} f(x) = y_0 + \\int_{x_0}^x F\\bigl(t,f(t)\\bigr)\\,dt .$$"
     },
     {
       "id": "04",
       "sentence": "03",
       "op": "Explain",
       "text": "The idea of our proof is that we try to plug in approximations to a solution to the right-hand side of (6.2) to get better approximations on the left-hand side of (6.2).",
-      "cnl": "To improve an approximation, substitute it for $f$ on the right of (6.2)."
+      "cnl": "The idea of our proof is that we try to substitute approximations to a solution into the right-hand side of (6.2) to get better approximations on the left-hand side of (6.2)."
     },
     {
       "id": "05",
       "sentence": "04",
       "op": "Explain",
       "text": "We hope that in the end the sequence converges and solves (6.2) and hence (6.1).",
-      "cnl": "The goal is a limit satisfying (6.2) and hence (6.1)."
+      "cnl": "We hope that ultimately the sequence converges and solves (6.2) and hence (6.1)."
     },
     {
       "id": "06",
       "sentence": "05",
       "op": "Define",
       "text": "The technique below is called Picard iteration,",
-      "cnl": "Call this method Picard iteration."
+      "cnl": "Call the following technique Picard iteration,"
     },
     {
       "id": "07",
       "sentence": "05",
       "op": "Define",
       "text": "and the individual functions $f_k$ are called the Picard iterates.",
-      "cnl": "Call the functions $f_k$ the Picard iterates."
+      "cnl": "and call the individual functions $f_k$ the Picard iterates."
     },
     {
       "id": "08",
       "sentence": "06",
       "op": "Reduce",
       "text": "Without loss of generality, suppose $x_0 = 0$ (exercise below).",
-      "cnl": "By translating $x$ by $x_0$, reduce to $x_0=0$.",
-      "paragraph": true
+      "cnl": "Without loss of generality, assume $x_0 = 0$ (exercise below).",
+      "paragraph": true,
+      "expansion": "By translating $x$ by $x_0$, reduce to $x_0=0$."
     },
     {
       "id": "09",
       "sentence": "07",
       "op": "Apply",
       "text": "Another exercise tells us that $F$ is bounded as it is continuous.",
-      "cnl": "Since $F$ is continuous on the compact rectangle $I\\times J$, it is bounded there."
+      "cnl": "By another exercise, $F$ is bounded as it is continuous.",
+      "expansion": "Since $F$ is continuous on the compact rectangle $I\\times J$, it is bounded there."
     },
     {
       "id": "10",
       "sentence": "08",
       "op": "Choose",
       "text": "Therefore, pick some $M > 0$ so that $\\bigl\\lvert F(x,y)\\bigr\\rvert \\leq M$ for all $(x,y) \\in I\\times J$.",
-      "cnl": "Choose $M>0$ such that $|F(x,y)|\\le M$ for every $(x,y)\\in I\\times J$."
+      "cnl": "Therefore, choose $M > 0$ such that $\\bigl\\lvert F(x,y)\\bigr\\rvert \\leq M$ for all $(x,y) \\in I\\times J$."
     },
     {
       "id": "11",
       "sentence": "09",
       "op": "Choose",
       "text": "Pick $\\alpha > 0$ such that $[-\\alpha,\\alpha] \\subset I$ and $[y_0-\\alpha, y_0 + \\alpha] \\subset J$.",
-      "cnl": "Choose $\\alpha>0$ with $[-\\alpha,\\alpha]\\subseteq I$ and $[y_0-\\alpha,y_0+\\alpha]\\subseteq J$."
+      "cnl": "Choose $\\alpha > 0$ such that $[-\\alpha,\\alpha] \\subset I$ and $[y_0-\\alpha, y_0 + \\alpha] \\subset J$."
     },
     {
       "id": "12",
       "sentence": "10",
       "op": "Define",
       "text": "Define $$h \\coloneqq \\min \\left\\{ \\alpha, \\frac{\\alpha}{M+L\\alpha} \\right\\} .$$",
-      "cnl": "Let $h=\\min\\{\\alpha,\\alpha/(M+L\\alpha)\\}$."
+      "cnl": "Define $$h \\coloneqq \\min \\left\\{ \\alpha, \\frac{\\alpha}{M+L\\alpha} \\right\\} .$$"
     },
     {
       "id": "13",
       "sentence": "11",
       "op": "Derive",
       "text": "Observe $[-h,h] \\subset I$.",
-      "cnl": "Since $h\\le\\alpha$, we have $[-h,h]\\subseteq I$."
+      "cnl": "Observe that $[-h,h] \\subset I$.",
+      "expansion": "Since $h\\le\\alpha$, we have $[-h,h]\\subseteq I$."
     },
     {
       "id": "14",
       "sentence": "12",
       "op": "Define",
       "text": "Set $f_0(x) \\coloneqq y_0$.",
-      "cnl": "Let $f_0(x)=y_0$ on $[-h,h]$.",
+      "cnl": "Set $f_0(x) \\coloneqq y_0$.",
       "paragraph": true
     },
     {
@@ -117,98 +124,104 @@
       "sentence": "13",
       "op": "Explain",
       "text": "We define $f_k$ inductively.",
-      "cnl": "Construct the remaining functions by induction on $k\\ge1$."
+      "cnl": "Define $f_k$ inductively."
     },
     {
       "id": "16",
       "sentence": "14",
       "op": "Assume",
       "text": "Assuming $f_{k-1}([-h,h]) \\subset [y_0-\\alpha,y_0+\\alpha]$,",
-      "cnl": "Assume $f_{k-1}([-h,h])\\subseteq[y_0-\\alpha,y_0+\\alpha]$."
+      "cnl": "If $f_{k-1}([-h,h]) \\subset [y_0-\\alpha,y_0+\\alpha]$,"
     },
     {
       "id": "17",
       "sentence": "14",
       "op": "Derive",
       "text": "we see $F\\bigl(t,f_{k-1}(t)\\bigr)$ is a well-defined function of $t$ for $t \\in [-h,h]$.",
-      "cnl": "For every $t\\in[-h,h]$, the pair $(t,f_{k-1}(t))$ belongs to the domain of $F$."
+      "cnl": "then $F\\bigl(t,f_{k-1}(t)\\bigr)$ is a well-defined function of $t$ for $t \\in [-h,h]$.",
+      "expansion": "For every $t\\in[-h,h]$, the pair $(t,f_{k-1}(t))$ belongs to the domain of $F$."
     },
     {
       "id": "18",
       "sentence": "15",
       "op": "Assume",
       "text": "If $f_{k-1}$ is continuous on $[-h,h]$,",
-      "cnl": "Assume $f_{k-1}$ is continuous on $[-h,h]$."
+      "cnl": "If $f_{k-1}$ is continuous on $[-h,h]$,"
     },
     {
       "id": "19",
       "sentence": "15",
       "op": "Apply",
       "text": "then $F\\bigl(t,f_{k-1}(t)\\bigr)$ is continuous as a function of $t$ on $[-h,h]$ (left as an exercise).",
-      "cnl": "By composition, $t\\mapsto F(t,f_{k-1}(t))$ is continuous on $[-h,h]$."
+      "cnl": "then $F\\bigl(t,f_{k-1}(t)\\bigr)$ is continuous as a function of $t$ on $[-h,h]$ (left as an exercise).",
+      "expansion": "By composition, $t\\mapsto F(t,f_{k-1}(t))$ is continuous on $[-h,h]$."
     },
     {
       "id": "20",
       "sentence": "16",
       "op": "Define",
       "text": "Define $$f_k(x) \\coloneqq y_0+ \\int_{0}^x F\\bigl(t,f_{k-1}(t)\\bigr)\\,dt ,$$",
-      "cnl": "Define $f_k(x)=y_0+\\int_0^x F(t,f_{k-1}(t))\\,dt$ for $x\\in[-h,h]$."
+      "cnl": "Define $$f_k(x) \\coloneqq y_0+ \\int_{0}^x F\\bigl(t,f_{k-1}(t)\\bigr)\\,dt ,$$"
     },
     {
       "id": "21",
       "sentence": "16",
       "op": "Apply",
       "text": "and $f_k$ is continuous on $[-h,h]$ by the fundamental theorem of calculus.",
-      "cnl": "By the fundamental theorem of calculus, $f_k$ is continuous on $[-h,h]$."
+      "cnl": "and $f_k$ is continuous on $[-h,h]$ by the fundamental theorem of calculus.",
+      "hint": {
+        "field": "cnl",
+        "wording": "by the fundamental theorem of calculus"
+      }
     },
     {
       "id": "22",
       "sentence": "17",
       "op": "Explain",
       "text": "To see that $f_k$ maps $[-h,h]$ to $[y_0-\\alpha,y_0+\\alpha]$,",
-      "cnl": "It remains to show that $f_k$ takes values in $[y_0-\\alpha,y_0+\\alpha]$."
+      "cnl": "To show that $f_k$ maps $[-h,h]$ to $[y_0-\\alpha,y_0+\\alpha]$,"
     },
     {
       "id": "23",
       "sentence": "17",
       "op": "Fix",
       "text": "we compute for $x \\in [-h,h]$",
-      "cnl": "Fix $x\\in[-h,h]$."
+      "cnl": "compute for $x \\in [-h,h]$"
     },
     {
       "id": "24",
       "sentence": "17",
       "op": "Derive",
       "text": "$$\\lvert f_k(x) - y_0\\rvert = \\left\\lvert \\int_{0}^x F\\bigl(t,f_{k-1}(t)\\bigr)\\,dt \\right\\rvert \\leq M\\lvert x\\rvert \\leq Mh \\leq M \\frac{\\alpha}{M+L\\alpha} \\leq \\alpha .$$",
-      "cnl": "Bound the integral by $M|x|$. Then $|f_k(x)-y_0|\\le Mh\\le M\\alpha/(M+L\\alpha)\\le\\alpha$."
+      "cnl": "$$\\lvert f_k(x) - y_0\\rvert = \\left\\lvert \\int_{0}^x F\\bigl(t,f_{k-1}(t)\\bigr)\\,dt \\right\\rvert \\leq M\\lvert x\\rvert \\leq Mh \\leq M \\frac{\\alpha}{M+L\\alpha} \\leq \\alpha .$$"
     },
     {
       "id": "25",
       "sentence": "18",
       "op": "Apply",
       "text": "We next define $f_{k+1}$ using $f_k$ and so on.",
-      "cnl": "Apply the same construction to $f_k$ to obtain $f_{k+1}$."
+      "cnl": "Next define $f_{k+1}$ using $f_k$ and so on."
     },
     {
       "id": "26",
       "sentence": "19",
       "op": "Conclude",
       "text": "Thus we have inductively defined a sequence $\\{ f_k \\}_{k=1}^\\infty$ of continuous functions.",
-      "cnl": "Thus every $f_k$ is defined and continuous on $[-h,h]$."
+      "cnl": "Thus we have inductively defined a sequence $\\{ f_k \\}_{k=1}^\\infty$ of continuous functions."
     },
     {
       "id": "27",
       "sentence": "20",
       "op": "Explain",
       "text": "We need to show that it converges to a function $f$ that solves the equation (6.2) and therefore (6.1).",
-      "cnl": "The remaining goal is convergence to a function $f$ satisfying (6.2), hence (6.1)."
+      "cnl": "We need to show that the sequence converges to a function $f$ that solves the equation (6.2) and therefore (6.1)."
     },
     {
       "id": "28",
       "sentence": "21",
       "op": "Explain",
       "text": "We wish to show that the sequence $\\{ f_k \\}_{k=1}^\\infty$ converges uniformly to some function on $[-h,h]$.",
-      "cnl": "Prove uniform convergence of $(f_k)$ on $[-h,h]$.",
+      "cnl": "We aim to show that the sequence $\\{ f_k \\}_{k=1}^\\infty$ converges uniformly to some function on $[-h,h]$.",
       "paragraph": true
     },
     {
@@ -216,147 +229,167 @@
       "sentence": "22",
       "op": "Fix",
       "text": "First, for $t \\in [-h,h]$,",
-      "cnl": "Fix $t\\in[-h,h]$."
+      "cnl": "First, for $t \\in [-h,h]$,"
     },
     {
       "id": "30",
       "sentence": "22",
       "op": "Apply",
       "text": "we have the following useful bound $$\\Bigl\\lvert F\\bigl(t,f_{n}(t)\\bigr) - F\\bigl(t,f_{k}(t)\\bigr)\\Bigr\\rvert \\leq L \\bigl\\lvert f_n(t)-f_k(t)\\bigr\\rvert \\leq L \\lVert f_n-f_k\\rVert_{[-h,h]} ,$$",
-      "cnl": "By the Lipschitz bound, $|F(t,f_n(t))-F(t,f_k(t))|\\le L|f_n(t)-f_k(t)|\\le L\\|f_n-f_k\\|_{[-h,h]}$."
+      "cnl": "we have the following bound $$\\Bigl\\lvert F\\bigl(t,f_{n}(t)\\bigr) - F\\bigl(t,f_{k}(t)\\bigr)\\Bigr\\rvert \\leq L \\bigl\\lvert f_n(t)-f_k(t)\\bigr\\rvert \\leq L \\lVert f_n-f_k\\rVert_{[-h,h]} ,$$",
+      "expansion": "By the Lipschitz bound, $|F(t,f_n(t))-F(t,f_k(t))|\\le L|f_n(t)-f_k(t)|\\le L\\|f_n-f_k\\|_{[-h,h]}$."
     },
     {
       "id": "31",
       "sentence": "22",
       "op": "Define",
       "text": "where $\\lVert f_n-f_k\\rVert_{[-h,h]}$ is the uniform norm, that is, the supremum of $\\bigl\\lvert f_n(t)-f_k(t)\\bigr\\rvert$ for $t \\in [-h,h]$.",
-      "cnl": "Here $\\|f_n-f_k\\|_{[-h,h]}=\\sup_{t\\in[-h,h]}|f_n(t)-f_k(t)|$."
+      "cnl": "where $\\lVert f_n-f_k\\rVert_{[-h,h]}$ is the uniform norm, that is, the supremum of $\\bigl\\lvert f_n(t)-f_k(t)\\bigr\\rvert$ for $t \\in [-h,h]$."
     },
     {
       "id": "32",
       "sentence": "23",
       "op": "Derive",
       "text": "Now note that $\\lvert x\\rvert \\leq h \\leq \\frac{\\alpha}{M+L\\alpha}$.",
-      "cnl": "For $x\\in[-h,h]$ we have $|x|\\le h\\le\\alpha/(M+L\\alpha)$."
+      "cnl": "Now observe that $\\lvert x\\rvert \\leq h \\leq \\frac{\\alpha}{M+L\\alpha}$."
     },
     {
       "id": "33",
       "sentence": "24",
       "op": "Rewrite",
       "text": "Therefore, $$\\bigl\\lvert f_n(x) - f_k(x)\\bigr\\rvert = \\left\\lvert \\int_{0}^x F\\bigl(t,f_{n-1}(t)\\bigr)\\,dt - \\int_{0}^x F\\bigl(t,f_{k-1}(t)\\bigr)\\,dt\\right\\rvert$$",
-      "cnl": "For $n,k\\ge1$, expand $f_n(x)$ and $f_k(x)$ by their definitions and cancel $y_0$."
+      "cnl": "Therefore, $$\\bigl\\lvert f_n(x) - f_k(x)\\bigr\\rvert = \\left\\lvert \\int_{0}^x F\\bigl(t,f_{n-1}(t)\\bigr)\\,dt - \\int_{0}^x F\\bigl(t,f_{k-1}(t)\\bigr)\\,dt\\right\\rvert$$",
+      "expansion": "For $n,k\\ge1$, expand $f_n(x)$ and $f_k(x)$ by their definitions and cancel $y_0$."
     },
     {
       "id": "34",
       "sentence": "24",
       "op": "Rewrite",
       "text": "$$= \\left\\lvert \\int_{0}^x \\Bigl( F\\bigl(t,f_{n-1}(t)\\bigr)- F\\bigl(t,f_{k-1}(t)\\bigr) \\Bigr) \\,dt\\right\\rvert$$",
-      "cnl": "Combine the integrals into the integral of $F(t,f_{n-1}(t))-F(t,f_{k-1}(t))$."
+      "cnl": "$$= \\left\\lvert \\int_{0}^x \\Bigl( F\\bigl(t,f_{n-1}(t)\\bigr)- F\\bigl(t,f_{k-1}(t)\\bigr) \\Bigr) \\,dt\\right\\rvert$$",
+      "expansion": "Combine the integrals into the integral of $F(t,f_{n-1}(t))-F(t,f_{k-1}(t))$."
     },
     {
       "id": "35",
       "sentence": "24",
       "op": "Apply",
       "text": "$$\\leq L \\, \\lVert f_{n-1}-f_{k-1}\\rVert_{[-h,h]} \\, \\lvert x\\rvert$$",
-      "cnl": "Use the Lipschitz estimate to bound the absolute integral by $L\\|f_{n-1}-f_{k-1}\\|_{[-h,h]}|x|$."
+      "cnl": "$$\\leq L \\, \\lVert f_{n-1}-f_{k-1}\\rVert_{[-h,h]} \\, \\lvert x\\rvert$$",
+      "expansion": "Use the Lipschitz estimate to bound the absolute integral by $L\\|f_{n-1}-f_{k-1}\\|_{[-h,h]}|x|$."
     },
     {
       "id": "36",
       "sentence": "24",
       "op": "Derive",
       "text": "$$\\leq \\frac{L\\alpha}{M+L\\alpha} \\lVert f_{n-1}-f_{k-1}\\rVert_{[-h,h]} .$$",
-      "cnl": "Use $|x|\\le\\alpha/(M+L\\alpha)$ to get the upper bound $\\frac{L\\alpha}{M+L\\alpha}\\|f_{n-1}-f_{k-1}\\|_{[-h,h]}$."
+      "cnl": "$$\\leq \\frac{L\\alpha}{M+L\\alpha} \\lVert f_{n-1}-f_{k-1}\\rVert_{[-h,h]} .$$",
+      "expansion": "Use $|x|\\le\\alpha/(M+L\\alpha)$ to get the upper bound $\\frac{L\\alpha}{M+L\\alpha}\\|f_{n-1}-f_{k-1}\\|_{[-h,h]}$."
     },
     {
       "id": "37",
       "sentence": "25",
       "op": "Define",
       "text": "Let $C \\coloneqq \\frac{L\\alpha}{M+L\\alpha}$",
-      "cnl": "Let $C=L\\alpha/(M+L\\alpha)$."
+      "cnl": "Let $C \\coloneqq \\frac{L\\alpha}{M+L\\alpha}$"
     },
     {
       "id": "38",
       "sentence": "25",
       "op": "Derive",
       "text": "and note that $C < 1$.",
-      "cnl": "Since $M>0$ and $L\\alpha\\ge0$, we have $0\\le C<1$."
+      "cnl": "and observe that $C < 1$.",
+      "expansion": "Since $M>0$ and $L\\alpha\\ge0$, we have $0\\le C<1$."
     },
     {
       "id": "39",
       "sentence": "26",
       "op": "Apply",
       "text": "Taking supremum on the left-hand side we get $$\\lVert f_n-f_k\\rVert_{[-h,h]} \\leq C \\lVert f_{n-1}-f_{k-1}\\rVert_{[-h,h]} .$$",
-      "cnl": "Take the supremum over $x\\in[-h,h]$. Obtain $\\|f_n-f_k\\|_{[-h,h]}\\le C\\|f_{n-1}-f_{k-1}\\|_{[-h,h]}$."
+      "cnl": "Taking the supremum on the left-hand side gives $$\\lVert f_n-f_k\\rVert_{[-h,h]} \\leq C \\lVert f_{n-1}-f_{k-1}\\rVert_{[-h,h]} .$$"
     },
     {
       "id": "40",
       "sentence": "27",
       "op": "Reduce",
       "text": "Without loss of generality, suppose $n \\geq k$.",
-      "cnl": "By symmetry in $n$ and $k$, assume $n\\ge k$."
+      "cnl": "Without loss of generality, assume $n \\geq k$.",
+      "expansion": "By symmetry in $n$ and $k$, assume $n\\ge k$."
     },
     {
       "id": "41",
       "sentence": "28",
       "op": "Apply",
       "text": "Then by induction we can show $$\\lVert f_n-f_k\\rVert_{[-h,h]} \\leq C^{k} \\lVert f_{n-k}-f_{0}\\rVert_{[-h,h]} .$$",
-      "cnl": "Apply the preceding inequality $k$ times to get $\\|f_n-f_k\\|_{[-h,h]}\\le C^k\\|f_{n-k}-f_0\\|_{[-h,h]}$."
+      "cnl": "Then by induction we obtain $$\\lVert f_n-f_k\\rVert_{[-h,h]} \\leq C^{k} \\lVert f_{n-k}-f_{0}\\rVert_{[-h,h]} .$$",
+      "expansion": "Apply the preceding inequality $k$ times to get $\\|f_n-f_k\\|_{[-h,h]}\\le C^k\\|f_{n-k}-f_0\\|_{[-h,h]}$."
     },
     {
       "id": "42",
       "sentence": "29",
       "op": "Fix",
       "text": "For $x \\in [-h,h]$,",
-      "cnl": "Fix $x\\in[-h,h]$."
+      "cnl": "For $x \\in [-h,h]$,"
     },
     {
       "id": "43",
       "sentence": "29",
       "op": "Derive",
       "text": "we have $$\\bigl\\lvert f_{n-k}(x)-f_{0}(x)\\bigr\\rvert = \\bigl\\lvert f_{n-k}(x)-y_0\\bigr\\rvert \\leq \\alpha .$$",
-      "cnl": "From $f_0(x)=y_0$ and the range of $f_{n-k}$, infer $|f_{n-k}(x)-f_0(x)|\\le\\alpha$."
+      "cnl": "we have $$\\bigl\\lvert f_{n-k}(x)-f_{0}(x)\\bigr\\rvert = \\bigl\\lvert f_{n-k}(x)-y_0\\bigr\\rvert \\leq \\alpha .$$",
+      "expansion": "From $f_0(x)=y_0$ and the range of $f_{n-k}$, infer $|f_{n-k}(x)-f_0(x)|\\le\\alpha$."
     },
     {
       "id": "44",
       "sentence": "30",
       "op": "Derive",
       "text": "Therefore, $$\\lVert f_n-f_k\\rVert_{[-h,h]} \\leq C^{k} \\lVert f_{n-k}-f_{0}\\rVert_{[-h,h]} \\leq C^{k} \\alpha .$$",
-      "cnl": "Taking the supremum and substituting gives $\\|f_n-f_k\\|_{[-h,h]}\\le C^k\\alpha$."
+      "cnl": "Therefore, $$\\lVert f_n-f_k\\rVert_{[-h,h]} \\leq C^{k} \\lVert f_{n-k}-f_{0}\\rVert_{[-h,h]} \\leq C^{k} \\alpha .$$",
+      "expansion": "Taking the supremum and substituting gives $\\|f_n-f_k\\|_{[-h,h]}\\le C^k\\alpha$."
     },
     {
       "id": "45",
       "sentence": "31",
       "op": "Conclude",
       "text": "As $C < 1$, $\\{f_n\\}_{n=1}^\\infty$ is uniformly Cauchy.",
-      "cnl": "Since $C^k\\alpha\\to0$, the sequence $(f_n)$ is uniformly Cauchy."
+      "cnl": "Since $C < 1$, $\\{f_n\\}_{n=1}^\\infty$ is uniformly Cauchy.",
+      "expansion": "Since $C^k\\alpha\\to0$, the sequence $(f_n)$ is uniformly Cauchy."
     },
     {
       "id": "46",
       "sentence": "32",
       "op": "Apply",
       "text": "By Proposition 6.1.13, $\\{ f_n \\}_{n=1}^\\infty$ converges uniformly on $[-h,h]$ to some function $f \\colon [-h,h] \\to \\mathbb{R}$.",
-      "cnl": "By Proposition 6.1.13, choose $f:[-h,h]\\to\\mathbb R$ such that $f_n\\to f$ uniformly."
+      "cnl": "By Proposition 6.1.13, $\\{ f_n \\}_{n=1}^\\infty$ converges uniformly on $[-h,h]$ to some function $f \\colon [-h,h] \\to \\mathbb{R}$.",
+      "hint": {
+        "field": "cnl",
+        "wording": "By Proposition 6.1.13"
+      }
     },
     {
       "id": "47",
       "sentence": "33",
       "op": "Apply",
       "text": "The function $f$ is the uniform limit of continuous functions and thus continuous.",
-      "cnl": "By continuity of uniform limits, $f$ is continuous."
+      "cnl": "The function $f$ is the uniform limit of continuous functions and is therefore continuous.",
+      "hint": {
+        "field": "cnl",
+        "wording": "the uniform limit of continuous functions"
+      }
     },
     {
       "id": "48",
       "sentence": "34",
       "op": "Derive",
       "text": "Furthermore, since $f_n\\bigl([-h,h]\\bigr) \\subset [y_0-\\alpha,y_0+\\alpha]$ for all $n$, then $f\\bigl([-h,h]\\bigr) \\subset [y_0-\\alpha,y_0+\\alpha]$ (why?).",
-      "cnl": "The interval $[y_0-\\alpha,y_0+\\alpha]$ is closed, so it contains every pointwise limit $f(x)$ for $x\\in[-h,h]$."
+      "cnl": "Furthermore, since $f_n\\bigl([-h,h]\\bigr) \\subset [y_0-\\alpha,y_0+\\alpha]$ for all $n$, then $f\\bigl([-h,h]\\bigr) \\subset [y_0-\\alpha,y_0+\\alpha]$ (why?).",
+      "expansion": "The interval $[y_0-\\alpha,y_0+\\alpha]$ is closed, so it contains every pointwise limit $f(x)$ for $x\\in[-h,h]$."
     },
     {
       "id": "49",
       "sentence": "35",
       "op": "Explain",
       "text": "We now need to show that $f$ solves (6.2).",
-      "cnl": "It remains to prove that $f$ satisfies (6.2).",
+      "cnl": "We must now show that $f$ solves (6.2).",
       "paragraph": true
     },
     {
@@ -364,77 +397,86 @@
       "sentence": "36",
       "op": "Apply",
       "text": "First, as before, we notice $$\\Bigl\\lvert F\\bigl(t,f_{n}(t)\\bigr) - F\\bigl(t,f(t)\\bigr)\\Bigr\\rvert \\leq L \\bigl\\lvert f_n(t)-f(t)\\bigr\\rvert \\leq L \\lVert f_n-f\\rVert_{[-h,h]} .$$",
-      "cnl": "For each $t\\in[-h,h]$, use $|F(t,f_n(t))-F(t,f(t))|\\le L|f_n(t)-f(t)|\\le L\\|f_n-f\\|_{[-h,h]}$."
+      "cnl": "First, as before, we observe $$\\Bigl\\lvert F\\bigl(t,f_{n}(t)\\bigr) - F\\bigl(t,f(t)\\bigr)\\Bigr\\rvert \\leq L \\bigl\\lvert f_n(t)-f(t)\\bigr\\rvert \\leq L \\lVert f_n-f\\rVert_{[-h,h]} .$$"
     },
     {
       "id": "51",
       "sentence": "37",
       "op": "Derive",
       "text": "As $\\lVert f_n-f\\rVert_{[-h,h]}$ converges to zero, $F\\bigl(t,f_n(t)\\bigr)$ converges uniformly to $F\\bigl(t,f(t)\\bigr)$ for $t \\in [-h,h]$.",
-      "cnl": "Since $\\|f_n-f\\|_{[-h,h]}\\to0$, the functions $t\\mapsto F(t,f_n(t))$ converge uniformly to $t\\mapsto F(t,f(t))$ on $[-h,h]$."
+      "cnl": "Since $\\lVert f_n-f\\rVert_{[-h,h]}$ converges to zero, $F\\bigl(t,f_n(t)\\bigr)$ converges uniformly to $F\\bigl(t,f(t)\\bigr)$ for $t \\in [-h,h]$."
     },
     {
       "id": "52",
       "sentence": "38",
       "op": "Fix",
       "text": "Hence, for $x \\in [-h,h]$",
-      "cnl": "Fix $x\\in[-h,h]$."
+      "cnl": "Hence, for $x \\in [-h,h]$"
     },
     {
       "id": "53",
       "sentence": "38",
       "op": "Apply",
       "text": "the convergence is uniform for $t \\in [0,x]$ (or $[x,0]$ if $x < 0$).",
-      "cnl": "Restrict uniform convergence to the interval with endpoints $0$ and $x$."
+      "cnl": "the convergence is uniform for $t \\in [0,x]$ (or $[x,0]$ if $x < 0$)."
     },
     {
       "id": "54",
       "sentence": "39",
       "op": "Rewrite",
       "text": "Therefore, $$y_0 + \\int_0^{x} F(t,f(t)\\bigr)\\,dt = y_0 + \\int_0^{x} F\\bigl(t,\\lim_{n\\to\\infty} f_n(t)\\bigr)\\,dt \\quad$$",
-      "cnl": "In $y_0+\\int_0^x F(t,f(t))\\,dt$, replace $f(t)$ by $\\lim_{n\\to\\infty} f_n(t)$."
+      "cnl": "Therefore, $$y_0 + \\int_0^{x} F(t,f(t)\\bigr)\\,dt = y_0 + \\int_0^{x} F\\bigl(t,\\lim_{n\\to\\infty} f_n(t)\\bigr)\\,dt \\quad$$",
+      "expansion": "In $y_0+\\int_0^x F(t,f(t))\\,dt$, replace $f(t)$ by $\\lim_{n\\to\\infty} f_n(t)$."
     },
     {
       "id": "55",
       "sentence": "39",
       "op": "Apply",
       "text": "$$= y_0 + \\int_0^{x} \\lim_{n\\to\\infty} F\\bigl(t,f_n(t)\\bigr)\\,dt \\quad \\text{(by continuity of } F\\text{)}$$",
-      "cnl": "By continuity of $F$, move the limit outside $F$."
+      "cnl": "$$= y_0 + \\int_0^{x} \\lim_{n\\to\\infty} F\\bigl(t,f_n(t)\\bigr)\\,dt \\quad \\text{(by continuity of } F\\text{)}$$",
+      "expansion": "By continuity of $F$, move the limit outside $F$."
     },
     {
       "id": "56",
       "sentence": "39",
       "op": "Apply",
       "text": "$$= \\lim_{n\\to\\infty} \\left( y_0 + \\int_0^{x} F\\bigl(t,f_n(t)\\bigr)\\,dt \\right) \\quad \\text{(by uniform convergence)}$$",
-      "cnl": "By uniform convergence, move the limit outside the integral to obtain $\\lim_{n\\to\\infty}(y_0+\\int_0^x F(t,f_n(t))\\,dt)$."
+      "cnl": "$$= \\lim_{n\\to\\infty} \\left( y_0 + \\int_0^{x} F\\bigl(t,f_n(t)\\bigr)\\,dt \\right) \\quad \\text{(by uniform convergence)}$$",
+      "expansion": "By uniform convergence, move the limit outside the integral to obtain $\\lim_{n\\to\\infty}(y_0+\\int_0^x F(t,f_n(t))\\,dt)$."
     },
     {
       "id": "57",
       "sentence": "39",
       "op": "Conclude",
       "text": "$$= \\lim_{n\\to\\infty} f_{n+1}(x) = f(x) . \\quad$$",
-      "cnl": "By the recursion, this limit is $\\lim_{n\\to\\infty} f_{n+1}(x)=f(x)$."
+      "cnl": "$$= \\lim_{n\\to\\infty} f_{n+1}(x) = f(x) . \\quad$$",
+      "expansion": "By the recursion, this limit is $\\lim_{n\\to\\infty} f_{n+1}(x)=f(x)$."
     },
     {
       "id": "58",
       "sentence": "40",
       "op": "Apply",
       "text": "We apply the fundamental theorem of calculus (Theorem 5.3.3) to show that $f$ is differentiable and its derivative is $F\\bigl(x,f(x)\\bigr)$.",
-      "cnl": "By Theorem 5.3.3, the integral is differentiable and $f'(x)=F(x,f(x))$."
+      "cnl": "Apply the fundamental theorem of calculus (Theorem 5.3.3) to show that $f$ is differentiable and its derivative is $F\\bigl(x,f(x)\\bigr)$.",
+      "hint": {
+        "field": "cnl",
+        "wording": "the fundamental theorem of calculus (Theorem 5.3.3)"
+      }
     },
     {
       "id": "59",
       "sentence": "41",
       "op": "Derive",
       "text": "It is obvious that $f(0) = y_0$.",
-      "cnl": "At $x=0$ the integral vanishes, giving $f(0)=y_0$."
+      "cnl": "Clearly, $f(0) = y_0$.",
+      "expansion": "At $x=0$ the integral vanishes, giving $f(0)=y_0$."
     },
     {
       "id": "60",
       "sentence": "42",
       "op": "Explain",
       "text": "Finally, what is left to do is to show uniqueness.",
-      "cnl": "It remains to prove uniqueness.",
+      "cnl": "Finally, it remains to show uniqueness.",
       "paragraph": true
     },
     {
@@ -442,74 +484,150 @@
       "sentence": "43",
       "op": "Assume",
       "text": "Suppose $g \\colon [-h,h] \\to J \\subset \\mathbb{R}$ is another solution.",
-      "cnl": "Suppose $g:[-h,h]\\to J$ also solves (6.1)."
+      "cnl": "Assume $g \\colon [-h,h] \\to J \\subset \\mathbb{R}$ is another solution."
     },
     {
       "id": "62",
       "sentence": "44",
       "op": "Apply",
       "text": "As before we use the fact that $\\bigl\\lvert F\\bigl(t,f(t)\\bigr) - F\\bigl(t,g(t)\\bigr)\\bigr\\rvert \\leq L \\lVert f-g\\rVert_{[-h,h]}$.",
-      "cnl": "Use the Lipschitz bound $|F(t,f(t))-F(t,g(t))|\\le L\\|f-g\\|_{[-h,h]}$."
+      "cnl": "As before, use the fact that $\\bigl\\lvert F\\bigl(t,f(t)\\bigr) - F\\bigl(t,g(t)\\bigr)\\bigr\\rvert \\leq L \\lVert f-g\\rVert_{[-h,h]}$."
     },
     {
       "id": "63",
       "sentence": "45",
       "op": "Rewrite",
       "text": "Then $$\\bigl\\lvert f(x)-g(x)\\bigr\\rvert = \\left\\lvert y_0 + \\int_0^{x} F\\bigl(t,f(t)\\bigr)\\,dt - \\left( y_0 + \\int_0^{x} F\\bigl(t,g(t)\\bigr)\\,dt \\right) \\right\\rvert$$",
-      "cnl": "For $x\\in[-h,h]$, substitute the two integral equations into $|f(x)-g(x)|$."
+      "cnl": "Then $$\\bigl\\lvert f(x)-g(x)\\bigr\\rvert = \\left\\lvert y_0 + \\int_0^{x} F\\bigl(t,f(t)\\bigr)\\,dt - \\left( y_0 + \\int_0^{x} F\\bigl(t,g(t)\\bigr)\\,dt \\right) \\right\\rvert$$",
+      "expansion": "For $x\\in[-h,h]$, substitute the two integral equations into $|f(x)-g(x)|$."
     },
     {
       "id": "64",
       "sentence": "45",
       "op": "Rewrite",
       "text": "$$= \\left\\lvert \\int_0^{x} \\Bigl( F\\bigl(t,f(t)\\bigr) - F\\bigl(t,g(t)\\bigr) \\Bigr) \\,dt \\right\\rvert$$",
-      "cnl": "Cancel $y_0$ and combine the integrals into the integral of $F(t,f(t))-F(t,g(t))$."
+      "cnl": "$$= \\left\\lvert \\int_0^{x} \\Bigl( F\\bigl(t,f(t)\\bigr) - F\\bigl(t,g(t)\\bigr) \\Bigr) \\,dt \\right\\rvert$$",
+      "expansion": "Cancel $y_0$ and combine the integrals into the integral of $F(t,f(t))-F(t,g(t))$."
     },
     {
       "id": "65",
       "sentence": "45",
       "op": "Derive",
       "text": "$$\\leq L\\lVert f-g\\rVert_{[-h,h]}\\lvert x\\rvert \\leq Lh\\lVert f-g\\rVert_{[-h,h]} \\leq \\frac{L\\alpha}{M+L\\alpha}\\lVert f-g\\rVert_{[-h,h]} .$$",
-      "cnl": "The absolute integral is at most $L|x|\\|f-g\\|_{[-h,h]}\\le Lh\\|f-g\\|_{[-h,h]}\\le \\frac{L\\alpha}{M+L\\alpha}\\|f-g\\|_{[-h,h]}$."
+      "cnl": "$$\\leq L\\lVert f-g\\rVert_{[-h,h]}\\lvert x\\rvert \\leq Lh\\lVert f-g\\rVert_{[-h,h]} \\leq \\frac{L\\alpha}{M+L\\alpha}\\lVert f-g\\rVert_{[-h,h]} .$$"
     },
     {
       "id": "66",
       "sentence": "46",
       "op": "Derive",
       "text": "As before, $C = \\frac{L\\alpha}{M+L\\alpha} < 1$.",
-      "cnl": "Recall $C=L\\alpha/(M+L\\alpha)<1$."
+      "cnl": "As before, $C = \\frac{L\\alpha}{M+L\\alpha} < 1$."
     },
     {
       "id": "67",
       "sentence": "47",
       "op": "Apply",
       "text": "By taking supremum over $x \\in [-h,h]$ on the left-hand side we obtain $$\\lVert f-g\\rVert_{[-h,h]} \\leq C \\lVert f-g\\rVert_{[-h,h]} .$$",
-      "cnl": "Taking the supremum gives $\\|f-g\\|_{[-h,h]}\\le C\\|f-g\\|_{[-h,h]}$."
+      "cnl": "By taking the supremum over $x \\in [-h,h]$ on the left-hand side we obtain $$\\lVert f-g\\rVert_{[-h,h]} \\leq C \\lVert f-g\\rVert_{[-h,h]} .$$"
     },
     {
       "id": "68",
       "sentence": "48",
       "op": "Derive",
       "text": "This is only possible if $\\lVert f-g\\rVert_{[-h,h]} = 0$.",
-      "cnl": "Since $1-C>0$ and the norm is nonnegative, $\\|f-g\\|_{[-h,h]}=0$."
+      "cnl": "This is possible only if $\\lVert f-g\\rVert_{[-h,h]} = 0$.",
+      "expansion": "Since $1-C>0$ and the norm is nonnegative, $\\|f-g\\|_{[-h,h]}=0$."
     },
     {
       "id": "69",
       "sentence": "49",
       "op": "Conclude",
       "text": "Therefore, $f=g$,",
-      "cnl": "A zero uniform distance implies $f=g$ on $[-h,h]$."
+      "cnl": "Therefore, $f=g$,",
+      "expansion": "A zero uniform distance implies $f=g$ on $[-h,h]$."
     },
     {
       "id": "70",
       "sentence": "49",
       "op": "Conclude",
       "text": "and the solution is unique.",
-      "cnl": "Thus the initial value problem has a unique solution on $[-h,h]$."
+      "cnl": "and the solution is unique."
     }
   ],
   "heading": "Theorem 6.3.2",
-  "subtitle": "(Picard’s theorem on existence and uniqueness).",
   "theorem": "Let $I, J \\subset \\mathbb R$ be closed bounded intervals, let $I^\\circ$ and $J^\\circ$ be their interiors, and let $(x_0,y_0) \\in I^\\circ \\times J^\\circ$. Suppose $F \\colon I \\times J \\to \\mathbb R$ is continuous and Lipschitz in the second variable, that is, there exists an $L \\in \\mathbb R$ such that $$\\bigl\\lvert F(x,y) - F(x,z)\\bigr\\rvert \\leq L |y-z| \\qquad \\text{for all } y,z \\in J, x \\in I .$$ Then there exists an $h > 0$ such that $[x_0-h,x_0+h] \\subset I$ and a unique differentiable function $f \\colon [x_0 - h, x_0 + h] \\to J \\subset \\mathbb R$ such that $$\\tag{6.1} f'(x) = F\\bigl(x,f(x)\\bigr) \\qquad \\text{and} \\qquad f(x_0) = y_0.$$",
-  "tex": "https://github.com/jirilebl/ra/blob/master/ch-seq-funcs.tex#L1611-L1882"
+  "tex": "https://github.com/jirilebl/ra/blob/master/ch-seq-funcs.tex#L1611-L1882",
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Fix",
+      "text": "Let $I, J \\subset \\mathbb R$ be closed bounded intervals,",
+      "cnl": "Let $I, J \\subset \\mathbb R$ be closed bounded intervals,",
+      "sentence": "H01"
+    },
+    {
+      "id": "T02",
+      "op": "Notation",
+      "text": "let $I^\\circ$ and $J^\\circ$ be their interiors,",
+      "cnl": "let $I^\\circ$ and $J^\\circ$ be their interiors,",
+      "sentence": "H01"
+    },
+    {
+      "id": "T03",
+      "op": "Assume",
+      "text": "and let $(x_0,y_0) \\in I^\\circ \\times J^\\circ$.",
+      "cnl": "and let $(x_0,y_0) \\in I^\\circ \\times J^\\circ$.",
+      "sentence": "H01"
+    },
+    {
+      "id": "T04",
+      "op": "Assume",
+      "text": "Suppose $F \\colon I \\times J \\to \\mathbb R$ is continuous",
+      "cnl": "Assume $F \\colon I \\times J \\to \\mathbb R$ is continuous",
+      "sentence": "H02"
+    },
+    {
+      "id": "T05",
+      "op": "Assume",
+      "text": "and Lipschitz in the second variable,",
+      "cnl": "and Lipschitz in the second variable,",
+      "sentence": "H02"
+    },
+    {
+      "id": "T06",
+      "op": "Bound",
+      "text": "that is, there exists an $L \\in \\mathbb R$ such that $$\\bigl\\lvert F(x,y) - F(x,z)\\bigr\\rvert \\leq L |y-z| \\qquad \\text{for all } y,z \\in J, x \\in I .$$",
+      "cnl": "that is, there is an $L \\in \\mathbb R$ such that $$\\bigl\\lvert F(x,y) - F(x,z)\\bigr\\rvert \\leq L |y-z| \\qquad \\text{for all } y,z \\in J, x \\in I .$$",
+      "sentence": "H02"
+    },
+    {
+      "id": "T07",
+      "op": "Existence",
+      "text": "Then there exists an $h > 0$",
+      "cnl": "Then there is an $h > 0$",
+      "sentence": "H03"
+    },
+    {
+      "id": "T08",
+      "op": "Condition",
+      "text": "such that $[x_0-h,x_0+h] \\subset I$",
+      "cnl": "such that $[x_0-h,x_0+h] \\subset I$",
+      "sentence": "H03"
+    },
+    {
+      "id": "T09",
+      "op": "Unique existence",
+      "text": "and a unique differentiable function $f \\colon [x_0 - h, x_0 + h] \\to J \\subset \\mathbb R$",
+      "cnl": "and a unique differentiable function $f \\colon [x_0 - h, x_0 + h] \\to J \\subset \\mathbb R$",
+      "sentence": "H03"
+    },
+    {
+      "id": "T10",
+      "op": "Conclusion",
+      "text": "such that $$\\tag{6.1} f'(x) = F\\bigl(x,f(x)\\bigr) \\qquad \\text{and} \\qquad f(x_0) = y_0.$$",
+      "cnl": "such that $$\\tag{6.1} f'(x) = F\\bigl(x,f(x)\\bigr) \\qquad \\text{and} \\qquad f(x_0) = y_0.$$",
+      "sentence": "H03"
+    }
+  ],
+  "theoremName": "Picard’s theorem on existence and uniqueness"
 }

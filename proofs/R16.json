@@ -237,5 +237,17 @@
       "op": "Conclude",
       "text": "This contradicts nonpositivity, so at most $\\epsilon n^2$ edge deletions suffice."
     }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Few copies of a fixed graph"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "can be eliminated by deleting few edges, with an explicit tower bound."
+    }
   ]
 }

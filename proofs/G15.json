@@ -51,7 +51,11 @@
     {
       "id": "09",
       "op": "Choose",
-      "text": "By the compact spectral theorem choose orthonormal eigenvectors $(e_j)_{j\\in J}$ for its positive spectrum, with multiplicity, spanning $(\\ker A)^\\perp$ after closure."
+      "text": "By the compact spectral theorem choose orthonormal eigenvectors $(e_j)_{j\\in J}$ for its positive spectrum, with multiplicity, spanning $(\\ker A)^\\perp$ after closure.",
+      "hint": {
+        "wording": "By the compact spectral theorem",
+        "field": "text"
+      }
     },
     {
       "id": "10",
@@ -132,6 +136,18 @@
       "id": "25",
       "op": "Conclude",
       "text": "Listing the positive singular values with multiplicity and padding by zeros in finite rank yields $\\|K\\|_{L^2(\\mu\\times\\mu)}^2=\\sum_{n\\ge1}s_n(T)^2$."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "For an integral operator with square-integrable kernel,"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "the squared singular values sum to the squared kernel norm."
     }
   ]
 }

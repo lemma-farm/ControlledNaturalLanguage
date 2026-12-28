@@ -69,7 +69,11 @@
     {
       "id": "13",
       "op": "Choose",
-      "text": "By rank–nullity for evaluation on $T$, take a nonzero $Q\\in W$ vanishing on $T$."
+      "text": "By rank–nullity for evaluation on $T$, take a nonzero $Q\\in W$ vanishing on $T$.",
+      "hint": {
+        "wording": "By rank–nullity for evaluation on $T$",
+        "field": "text"
+      }
     },
     {
       "id": "14",
@@ -135,6 +139,18 @@
       "id": "26",
       "op": "Conclude",
       "text": "Since $D-d=d/2=D/3$, it follows that $|A|\\le3m_{D/3}$."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "A diagonal-only linear equation"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "bounds set size by three times a monomial count."
     }
   ]
 }

@@ -151,7 +151,11 @@
     {
       "id": "29",
       "op": "Observe",
-      "text": "By definition $K\\subseteq E^{H_K}$."
+      "text": "By definition $K\\subseteq E^{H_K}$.",
+      "hint": {
+        "wording": "By definition",
+        "field": "text"
+      }
     },
     {
       "id": "30",
@@ -201,7 +205,11 @@
     {
       "id": "39",
       "op": "Conclude",
-      "text": "By the embedding criterion this setwise invariance is equivalent to normality of $K/F$."
+      "text": "By the embedding criterion this setwise invariance is equivalent to normality of $K/F$.",
+      "hint": {
+        "wording": "By the embedding criterion",
+        "field": "text"
+      }
     },
     {
       "id": "40",
@@ -227,6 +235,18 @@
       "id": "44",
       "op": "Conclude",
       "text": "The first isomorphism theorem yields $G/H_K\\cong\\operatorname{Aut}_F(K)$."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "For a finite normal extension over a finite or characteristic-zero field,"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "intermediate fields correspond in reverse order to subgroups."
     }
   ]
 }

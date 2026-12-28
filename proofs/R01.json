@@ -82,5 +82,17 @@
       "op": "Conclude",
       "text": "In increasing order, counting multiplicity, the eigenvalues satisfy $\\lambda_i(A)\\le\\lambda_i(B)\\le\\lambda_{i+1}(A)$ for $1\\le i<n$."
     }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Deleting a principal row and column"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "interlaces the eigenvalues of a Hermitian matrix."
+    }
   ]
 }

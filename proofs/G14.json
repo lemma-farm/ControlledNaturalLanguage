@@ -189,5 +189,17 @@
       "op": "Conclude",
       "text": "Choose $r$ large enough to suspend any given class to that degree. Commutation with suspension and the suspension isomorphism bring the relation back down."
     }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Construct Steenrod squares"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "and derive their Adem relations."
+    }
   ]
 }

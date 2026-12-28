@@ -145,7 +145,7 @@
     {
       "id": "28",
       "op": "Check",
-      "text": "The following covering primes can be checked by trial division up to $\\sqrt p$ in each case. $3,7,11,13,19,23,31,43,59,79,107,139,181,241,317,421,563,751,997,1327,1759,2347,3121,4159,5531,7369,9817,13063,17419,23227,30971,41281,55021,73363,97813,130411,173867,231823,309091,412123,549481,732631$."
+      "text": "The following covering primes can be checked by trial division up to $\\sqrt p$ in each case. $3$, $7$, $11$, $13$, $19$, $23$, $31$, $43$, $59$, $79$, $107$, $139$, $181$, $241$, $317$, $421$, $563$, $751$, $997$, $1327$, $1759$, $2347$, $3121$, $4159$, $5531$, $7369$, $9817$, $13063$, $17419$, $23227$, $30971$, $41281$, $55021$, $73363$, $97813$, $130411$, $173867$, $231823$, $309091$, $412123$, $549481$, $732631$."
     },
     {
       "id": "29",
@@ -156,6 +156,18 @@
       "id": "30",
       "op": "Conclude",
       "text": "The intervals cover every remaining positive integer, which proves the assertion."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "For every positive integer $n$,"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "there is a prime between $3n$ and $4n$ inclusive."
     }
   ]
 }

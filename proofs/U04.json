@@ -65,5 +65,17 @@
       "op": "Conclude",
       "text": "No map from $A$ onto $\\mathcal P(A)$ exists, so the injection above gives $|A|<|\\mathcal P(A)|$."
     }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Every set"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "has strictly smaller cardinality than its power set."
+    }
   ]
 }

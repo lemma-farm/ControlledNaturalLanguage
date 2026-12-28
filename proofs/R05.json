@@ -153,5 +153,17 @@
       "op": "Conclude",
       "text": "Thus $|K|\\ge\\binom{d+n-1}{n-1}$."
     }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Incidences with many lines"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "force a lower bound on set size."
+    }
   ]
 }

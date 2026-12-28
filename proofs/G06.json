@@ -66,7 +66,11 @@
     {
       "id": "12",
       "op": "Apply",
-      "text": "By symmetry the same upper bound for $-B$ gives $\\liminf_{t\\to\\infty} B_t/L(t)\\ge-1$ almost surely."
+      "text": "By symmetry the same upper bound for $-B$ gives $\\liminf_{t\\to\\infty} B_t/L(t)\\ge-1$ almost surely.",
+      "hint": {
+        "wording": "By symmetry",
+        "field": "text"
+      }
     },
     {
       "id": "13",
@@ -147,6 +151,18 @@
       "id": "28",
       "op": "Conclude",
       "text": "Thus $\\limsup_{t\\to\\infty} B_t/\\sqrt{2t\\log\\log t}=1$ almost surely."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Brownian motion"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "satisfies the law of the iterated logarithm."
     }
   ]
 }

@@ -74,7 +74,11 @@
     {
       "id": "14",
       "op": "Apply",
-      "text": "By multilinearity, $$\\alpha(v_1,\\ldots,v_n)=\\sum_{i_1,\\ldots,i_n=1}^n\\left(\\prod_{j=1}^n a_{i_j j}\\right)\\alpha(e_{i_1},\\ldots,e_{i_n}).$$"
+      "text": "By multilinearity, $$\\alpha(v_1,\\ldots,v_n)=\\sum_{i_1,\\ldots,i_n=1}^n\\left(\\prod_{j=1}^n a_{i_j j}\\right)\\alpha(e_{i_1},\\ldots,e_{i_n}).$$",
+      "hint": {
+        "wording": "By multilinearity",
+        "field": "text"
+      }
     },
     {
       "id": "15",
@@ -145,6 +149,18 @@
       "id": "28",
       "op": "Conclude",
       "text": "This nonzero form attains the upper bound, giving $\\dim\\mathcal A=1$."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Alternating top-degree forms on a finite-dimensional space"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "form a one-dimensional space."
     }
   ]
 }

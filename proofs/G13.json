@@ -72,7 +72,11 @@
     {
       "id": "13",
       "op": "Reduce",
-      "text": "By periodicity, $H^2(G,C_L)\\cong\\widehat H^0(G,C_L)$. The cyclic Herbrand quotient is $p$, so an index dividing $p$ forces index $p$ and trivial $H^1$."
+      "text": "By periodicity, $H^2(G,C_L)\\cong\\widehat H^0(G,C_L)$. The cyclic Herbrand quotient is $p$, so an index dividing $p$ forces index $p$ and trivial $H^1$.",
+      "hint": {
+        "wording": "By periodicity",
+        "field": "text"
+      }
     },
     {
       "id": "14",
@@ -147,7 +151,11 @@
     {
       "id": "28",
       "op": "Derive",
-      "text": "By Kummer theory over $L$ the image of $U_S\\to\\prod_{v\\in T}U_v/U_v^p$ has order $[M:L]=p^t$, where $U_v$ denotes the local units."
+      "text": "By Kummer theory over $L$ the image of $U_S\\to\\prod_{v\\in T}U_v/U_v^p$ has order $[M:L]=p^t$, where $U_v$ denotes the local units.",
+      "hint": {
+        "wording": "By Kummer theory over $L$",
+        "field": "text"
+      }
     },
     {
       "id": "29",
@@ -228,6 +236,18 @@
       "id": "44",
       "op": "Conclude",
       "text": "The norm index divides $p^{2s-(s+t)}=p$, establishing the prime-degree case and hence all three claims by the reductions above."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "Establish the second inequality for idèle classes"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "and its cohomological assertions."
     }
   ]
 }

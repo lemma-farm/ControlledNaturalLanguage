@@ -41,7 +41,11 @@
     {
       "id": "07",
       "op": "Apply",
-      "text": "By Cauchy–Schwarz, inserting the weight $E_B[b\\mathbf1_{b\\mid n}]$ into $A_N(g,j)$ costs at most $\\sqrt{V_B}+o(1)$ as $N\\to\\infty$ with $B$ fixed."
+      "text": "By Cauchy–Schwarz, inserting the weight $E_B[b\\mathbf1_{b\\mid n}]$ into $A_N(g,j)$ costs at most $\\sqrt{V_B}+o(1)$ as $N\\to\\infty$ with $B$ fixed.",
+      "hint": {
+        "wording": "By Cauchy–Schwarz",
+        "field": "text"
+      }
     },
     {
       "id": "08",
@@ -232,6 +236,18 @@
       "id": "45",
       "op": "Conclude",
       "text": "The resulting difference of shifts zero and one for $f$ tends to zero by first taking the upper limit in $N$ and then letting $\\eta$ decrease to zero."
+    }
+  ],
+  "statementSteps": [
+    {
+      "id": "T01",
+      "op": "Given",
+      "text": "The average of a bounded function of the number of prime factors with multiplicity"
+    },
+    {
+      "id": "T02",
+      "op": "Conclusion",
+      "text": "is asymptotically invariant under a unit shift."
     }
   ]
 }
