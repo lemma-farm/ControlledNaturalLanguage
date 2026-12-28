@@ -1,8 +1,12 @@
 # Controlled Natural Language
 
-[Browse the 50 proofs](https://lemma-farm.github.io/ControlledNaturalLanguage/) · [Read the Controlled English specification](https://lemma-farm.github.io/ControlledNaturalLanguage/controlled-english.html)
+[Browse the 50 selections](https://lemma-farm.github.io/ControlledNaturalLanguage/) · [Read the Controlled English specification](https://lemma-farm.github.io/ControlledNaturalLanguage/controlled-english.html)
 
 This project studies how mathematical proof writing can be annotated and expressed in controlled English. Try [choosing a zero in the intermediate value theorem](https://lemma-farm.github.io/ControlledNaturalLanguage/#U03.05) or [a uniform limit in Picard’s theorem](https://lemma-farm.github.io/ControlledNaturalLanguage/#U08.46). Both examples preserve Jiří Lebl’s proof wording with retypeset mathematics. [The irrationality of √2](https://lemma-farm.github.io/ControlledNaturalLanguage/#U01) is an independently written third pilot.
+
+## Source coverage
+
+**2 of 50 selected passages have aligned author wording.** U03 and U08 are the two transcriptions. The other 48 four-view sets are editorial fallbacks, kept in a separate group in the reader. A PDF link, a reconstructed proof and a successful parse each count for zero additional transcriptions. The target is a checked statement and proof span for every selection, including its supporting results.
 
 ## Read the collection
 
@@ -12,7 +16,7 @@ Each pane has its own representation menu. Hover a sentence to follow its counte
 
 The collection covers 18 undergraduate passages, 16 graduate passages and 16 research passages. It contains two retypeset source proofs, four credited adaptations, 43 independent reconstructions and one independent sketch. For empirical claims about an author's phrasing, consult the source text or original PDF. Reconstructions study the mathematics and cannot establish how the original author wrote it. **Source & tags** identifies provenance, prerequisites and annotation targets. G14 explicitly marks an omitted argument. R07 tests a reading of the printed size hypothesis and states the variant proved here.
 
-## Four readings per proof
+## Four readings per record
 
 Each pane offers Natural language, Controlled English, Expanded natural language and Expanded controlled English. The first pair is the default. Try [the two expanded readings](https://lemma-farm.github.io/ControlledNaturalLanguage/?left=expanded&right=expandedCnl#U03.X03), or [a base and expanded comparison](https://lemma-farm.github.io/ControlledNaturalLanguage/?left=text&right=expandedCnl#U03.X05). The view keys are `text`, `cnl`, `expanded` and `expandedCnl`.
 
@@ -22,7 +26,9 @@ Green prose marks added reasoning. Each insertion has a stable X-prefixed addres
 
 All documents have proposed atom boundaries and operation labels. They remain open to revision. Every proof has a manually prepared controlled-English reading and parallel editorial expansions. These are working interpretations, with no machine certification. The vocabulary distinguishes linked declarations from local, uncompiled definitions and unavailable matches.
 
-The [specification](controlled-english.html) describes a first language fragment, including typed references, optional search hints and proof obligations. This reader displays annotations. It does not parse arbitrary English, run tactics or verify proofs. The internal representation and future translation pipeline remain open.
+The [specification](controlled-english.html) describes a first language fragment, including typed references, optional search hints and proof obligations. The [implemented grammar](parser/grammar.md) recognizes a subset of the controlled clauses. Select a clause and open the parser button to inspect the operation tree, scope, typed arguments, contextual holes, hint spans or first unsupported location. The reader runs no tactics and verifies no proofs.
+
+Run `node tests/coverage.cjs` to repeat both syntax passes and compare the results with the [saved measurements](parser/coverage.json). Use `--write` after a grammar or corpus change. Run the independent structural checks with `node tests/math.cjs`, `node tests/english.cjs` and `node tests/domain.cjs`. The internal representation and future translation pipeline remain open.
 
 ## Edit and check
 

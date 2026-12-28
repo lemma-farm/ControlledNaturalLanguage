@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const levels = {U:'Undergraduate', G:'Graduate', R:'Research'};
 const kinds = {source:'Source text', reconstruction:'Independent reconstruction', adaptation:'Adaptation', sketch:'Proof sketch'};
 const modes=Alignment.modes;
-const transcriptions = ['U03','U08'];
+let transcriptions = [];
 let hoveredPart=null;
 let catalog, vocab, entry, proof, defs, selected=-1, hover=-1, request=0;
 const views = ['text','cnl'];
@@ -13,7 +13,7 @@ for(const [i,name] of ['left','right'].entries()){
 }
 const escapeHTML = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const json = async path => {
-  const response = await fetch(path+'?v=4');
+  const response = await fetch(path+'?v=5');
   if (!response.ok) throw new Error(path+' · '+response.status);
   return response.json();
 };
@@ -40,16 +40,19 @@ function list(){
     (!$('pilots').checked||transcriptions.includes(x.id)) &&
     q.every(word=>clean(Object.values(x).join(' ')).includes(word)));
   $('count').textContent=items.length+' of '+catalog.length;
-  $('results').innerHTML=Object.entries(levels).map(([k,name])=>{
-    const group=items.filter(x=>x.id[0]===k);
+  $('source-count').textContent=transcriptions.length+' author transcriptions · '+(catalog.length-transcriptions.length)+' fallbacks';
+  $('results').innerHTML=[true,false].map(authored=>{
+    const group=items.filter(x=>transcriptions.includes(x.id)===authored);
     if(!group.length)return '';
-    return '<div class="group">'+name+' · '+group.length+'</div>'+group.map(x=>
-      '<a class="item" href="#'+x.id+'" '+(entry?.id===x.id?'aria-current="page"':'')+'><div><b>'+x.id+'</b>'+x.topic+' · '+x.length+(x.length===1?' page':' pages')+(transcriptions.includes(x.id)?'<em>Source</em>':'')+'</div><strong>'+escapeHTML(x.title)+'</strong></a>').join('');
+    return '<div class="group">'+(authored?'Author transcriptions':'Editorial fallbacks')+' · '+group.length+'</div>'+group.map(x=>
+      '<a class="item" href="#'+x.id+'" '+(entry?.id===x.id?'aria-current="page"':'')+'><div><b>'+x.id+'</b>'+x.topic+' · '+x.length+(x.length===1?' page':' pages')+'</div><strong>'+escapeHTML(x.title)+'</strong></a>').join('');
   }).join('') || '<div class="empty">No matches. Try another term or reset the filters.</div>';
 }
 function meta(){
   const x=entry;
-  $('meta').innerHTML='<div class="headrow"><span class="id">'+x.id+'</span><span class="level">'+levels[x.id[0]]+' ·</span>'+x.topic+' · '+pageLabel(x)+ext(x.url,'Original PDF')+'</div><h1>'+escapeHTML(x.title)+'</h1><div class="source"><span>'+escapeHTML(x.author+' · '+x.source+' · '+x.section)+'</span><button id="about">Source &amp; tags +</button></div>';
+  const indication=proof.kind==='source'?'':'<div class="gap"><b>Editorial fallback.</b> The four readings here use a '+(proof.kind==='adaptation'?'credited adaptation':proof.kind==='sketch'?'proof sketch':'reconstruction')+'. The author’s wording is still pending.</div>';
+
+  $('meta').innerHTML='<div class="headrow"><span class="id">'+x.id+'</span><span class="level">'+levels[x.id[0]]+' ·</span>'+x.topic+' · '+pageLabel(x)+ext(x.url,'Original PDF')+'</div><h1>'+escapeHTML(x.title)+'</h1><div class="source"><span>'+escapeHTML(x.author+' · '+x.source+' · '+x.section)+'</span><button id="about">Source &amp; tags +</button></div>'+indication;
   $('about').onclick=()=>$('info').showModal();
   $('details').innerHTML='<h2>'+x.id+' · '+escapeHTML(x.title)+'</h2><p>'+escapeHTML(x.author+' · '+x.source)+'</p><p>'+escapeHTML(pageLabel(x)+' · '+x.section)+'</p><p>'+ext(x.url,'Original PDF')+(proof.tex?'　'+ext(proof.tex,'Author’s TeX'):'')+'</p><h3>Statement</h3><p>'+typeset(x.statement)+'</p><h3>What to tag</h3><p>'+escapeHTML(x.tag)+'</p><h3>'+kinds[proof.kind]+'</h3><p>'+escapeHTML(proof.credit).replace(/https:\/\/creativecommons.org\/licenses\/[\w./-]+/g,url=>ext(url,'License'))+'</p><h3>Imported results and prerequisites</h3><ul>'+proof.imports.map(t=>'<li>'+typeset(t)+'</li>').join('')+'</ul><p class="fine">Lengths count inclusive printed pages, including supporting results. Controlled English is manually aligned. Expanded views add editorial reasoning in green. The formal grammar covers a subset of the corpus. No Lean translation has been checked.</p>';
   document.title=x.id+' · '+x.title+' — Controlled Natural Language';
@@ -186,7 +189,7 @@ function highlight(){
   const links=proof.byParent.get(active.id)||[];
   const context=active.after?'Insertion after <a href="#'+entry.id+'.'+active.after+'">'+entry.id+'.'+active.after+'</a>':/^[NTE]/.test(active.id)?'Statement':'Proof · S'+(active.sentence||active.id);
   const expansion=links.length?'<div class="hint"><b>Inspect insertions</b> '+links.map(t=>'<a href="#'+entry.id+'.'+t.id+'">'+t.id+' '+escapeHTML(t.op)+'</a>').join(' · ')+'</div>':active.expansion?'<div class="hint"><b>Optional expansion</b> '+typeset(active.expansion)+'</div>':'';
-  $('inspector').innerHTML='<div class="inspecthead"><b>'+id+'</b><strong>'+escapeHTML(active.op)+'</strong><span>'+context+'</span><span class="fineprint">· Proposed, unverified</span><span class="spacer"></span><a href="#'+id+'">Permalink</a></div><div class="parallel"><div><small>'+(active.after?'Editorial insertion':kinds[proof.kind])+'</small>'+typeset(active.text)+'</div><div><small>Controlled English</small>'+typeset(active.cnl)+'</div></div>'+hint+expansion;
+  $('inspector').innerHTML='<div class="inspecthead"><b>'+id+'</b><strong>'+escapeHTML(active.op)+'</strong><span>'+context+'</span>'+ParsePanel.status(active,expanded(0)||expanded(1))+'<span class="spacer"></span><a href="#'+id+'">Permalink</a></div><div class="parallel"><div><small>'+(active.after?'Editorial insertion':kinds[proof.kind])+'</small>'+typeset(active.text)+'</div><div><small>Controlled English</small>'+typeset(active.cnl)+'</div></div>'+hint+expansion;
 }
 function showAtoms(on){
   $('atoms').checked=on;
@@ -244,6 +247,7 @@ async function route(){
     const data=await Promise.all([json('proofs/'+x.id+'.json'),json('definitions/'+x.id+'.json')]);
     if(current!==request)return;
     entry=x;proof=Alignment.prepare(data[0]);defs=data[1];hover=selected=-1;
+    ParsePanel.load(proof,defs,vocab);
     meta();list();dictionary();
     $('panes').innerHTML='<section id="pane0" class="pane"></section><section id="pane1" class="pane"></section>';
     pane(0);pane(1);
@@ -259,7 +263,9 @@ async function route(){
   else{selected=hover=-1;showAtoms($('atoms').checked);}
 }
 async function start(){
+  ParsePanel.start();
   [catalog,vocab]=await Promise.all([json('catalog.json'),json('vocabulary.json')]);
+  transcriptions=catalog.filter(x=>x.authorText).map(x=>x.id);
   for(const t of [...new Set(catalog.map(x=>x.topic))].sort())$('topic').add(new Option(t,t));
   const controls=['search','level','length','topic','pilots'];
   controls.forEach(id=>$(id).oninput=list);
@@ -271,7 +277,7 @@ async function start(){
   $('atoms').onchange=e=>showAtoms(e.target.checked);
   $('prev').onclick=()=>advance(-1);$('next').onclick=()=>advance(1);
   document.onkeydown=e=>{
-    if($('info').open||$('workspace').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.altKey||e.ctrlKey)return;
+    if($('parser-dialog').open||$('info').open||$('workspace').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.altKey||e.ctrlKey)return;
     if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();advance(e.key==='ArrowRight'?1:-1);}
     if(e.key==='Escape'){showAtoms(false);if(innerWidth<=1000)document.body.classList.remove('compact');}
   };

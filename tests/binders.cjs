@@ -1,0 +1,101 @@
+'use strict';
+// Direct extension tests use production tokens and the production math parser.
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm');
+const E=require('../parser/english.js'),M=require('../parser/math.js'),B=require('../parser/binders.js');
+const run=(text,env={},grammar=B)=>{
+  const tokens=E.lex(text);
+  if(['.',',',';'].includes(tokens.at(-1)?.value))tokens.pop();
+  const fail=(code,message,offset)=>{throw Object.assign(new Error(message),{code,offset});};
+  const ast=grammar.parse(tokens,{text,env,fail,
+    math:t=>M.parse(t.value,env,t.inner),node:(kind,args,extra)=>({kind,args,type:'Prop',...extra}),
+    hint(){throw new Error('No premise should become a hint.');}});
+  if(ast){assert.equal(ast.start,tokens[0].start);assert.equal(ast.end,tokens.at(-1).end);}
+  return ast;
+};
+function ok(s,k,env={}){
+  const n=run(s,env);assert.equal(n?.kind,k,s);return n;
+}
+function rejects(text,code,initial={}) {
+  const env={...initial};
+  if(code)assert.throws(()=>run(text,env),e=>e.code===code&&Number.isInteger(e.offset)&&e.offset>=0&&e.offset<text.length,text);
+  else assert.equal(run(text,env),null,text);
+  assert.deepEqual(env,initial,'failed transaction mutated its environment');
+}
+const outer={x:'Set Int',S:'Set Real',T:'Set Nat'};
+const original={...outer};
+const first=ok('For each $x∈S$, $x>1$.','Forall',outer);
+assert.deepEqual(outer,original);
+assert.equal(first.args[0].bindingType,'Real');
+assert.equal(first.args[1].args[0].args[0].type,'Real');
+const changed=ok('For each $y∈T$, $y<3$.','Forall',outer);
+assert.equal(changed.args[0].bindingType,'Nat');
+assert.equal(changed.args[0].name,'y');
+assert.equal(changed.args[1].args[0].op,'<');
+assert.deepEqual(changed.roles,['binder','body']);
+const nested=ok('For every integer $i$, there exists exactly one integer $j$ such that $j=i+1$.','Forall',outer);
+assert.equal(nested.args[1].kind,'ExistsUnique');
+assert.equal(nested.args[1].args[0].name,'j');
+assert.deepEqual(outer,original);
+const tuple=ok('For each pair $(i,j)∈S$, define $p(i,j)=i+j$.','Forall',{S:'Set Nat × Nat'});
+assert.deepEqual(tuple.args[0].names,['i','j']);
+assert.deepEqual(tuple.args[0].bindingTypes,['Nat','Nat']);
+const seq={A:'Set Real'};
+const pair=ok('Fix points $u,v∈A$.','Fix',seq);
+assert.deepEqual(seq,{A:'Set Real',u:'Real',v:'Real'});
+assert.equal(pair.args[0].args[0].roles[1],'memberOf');
+const choose=ok('Choose positive integers $k,l$ such that $k<l$ and $l<10$.','Choose',seq);
+assert.equal(choose.obligation,'Exists');assert.equal(choose.args[1].kind,'And');
+assert.equal(seq.k,'Int');assert.equal(seq.l,'Int');
+assert.deepEqual(choose.args[0].args[0].properties,['positive']);
+const d={x:'Set Nat'};
+const map=ok('Define the map $f:ℝ→ℝ$ by $f(x)=x+1$.','Define',d);
+assert.deepEqual(d,{x:'Set Nat',f:'Real → Real'});
+assert.deepEqual(map.parameters,['x']);
+assert.deepEqual(map.roles,['target','equation']);
+const arrow=ok('Define the map $g$ from $ℝ$ to $ℝ$ by $t↦t+1$.','Define',d);
+assert.equal(d.g,'Real → Real');assert.deepEqual(arrow.roles,['target','domain','codomain','rule']);
+assert.equal(ok('Define $m=2$ and $n=m+1$.','Definitions',d).args[1].bindingType,'Nat');
+assert.equal(d.n,'Nat');
+const fixed=ok('Let $I,J$ be closed bounded intervals.','Fix',d);
+assert.equal(d.I,'Set Real');assert.equal(d.J,'Set Real');assert.equal(fixed.args[0].kind,'Binders');
+const q=ok('For every $x$ in $I$, choose an integer $r$ such that $r>x$.','Forall',d);
+assert.equal(q.args[0].bindingType,'Real');assert.equal(d.x,'Set Nat');
+const threshold=ok('Choose a tolerance satisfying $0<u<1/2$.','Choose');
+assert.equal(threshold.args[0].name,'u');
+assert.equal(threshold.args[0].args[1].kind,'Chain');
+ok('For each $x∈S$, $x$ is not negative.','Forall',outer);
+ok('For each $x∈S$, $x$ is in $S$.','Forall',outer);
+ok('Define the map $f$ by $f(t)=t^2$.','Define');
+ok('Define $x=1$.','Define');
+ok('Define $x:=1$.','Define');
+ok('Define $x=1$ when $t>0$.','Conditional');
+ok('Fix an integer $r$ and define $s=r+1$.','Then');
+rejects('Define the map $f$ by $g(t)=t+1$.','DefinitionName');
+rejects('Define $f(x,x)=x$.','Rebound');
+rejects('Define $f(x)=f(x)+1$.','RecursiveDefinition');
+rejects('Define $x=1$ and $x=2$.','Rebound');
+rejects('Define $x=2$.','Rebound',{x:'Nat'});
+rejects('Define $f:ℝ→ℝ$ by $f(x)=\\{x\\}$.','TypeMismatch');
+rejects('Define $f:ℝ→ℝ$ by $f(x,y)=x+y$.','TypeMismatch');
+rejects('Define $2x=3$.','ExpectedName');
+rejects('Fix integers $x,x$.','Rebound');
+rejects('For each $u∈S$, $u+2$.','ExpectedProp');
+rejects('For each $u∈S$, $u$ is even.','TypeMismatch',outer);
+rejects('For each $u∈S$, $u∈T$.','TYPE',outer);
+rejects('For each $u∈S$, $u>0$.','TYPE',{S:'Real'});
+rejects('For each $u∈S$, $u$ is in $T$.','TypeMismatch',outer);
+rejects('For each $u∈S$, define $v=u+1$ and $v=3$.','Rebound');
+rejects('Choose a point $u$ such that $u+2$.','ExpectedProp');
+rejects('Choose a point $u$ such that $u>0$ with no justification.');
+rejects('For each $x∈S$, define $p=x+1$ trailing text.');
+rejects('Define the fabulous map $f$ by $f(x)=x$.');
+rejects('Define $x=1$ and unparsed remainder.');
+rejects('For each $x∈S$, a comment mentioning $x<0$.');
+rejects('For each $x∈S$, $x\\in$.' ,'SYNTAX');
+rejects('For each $x∈S$, $\\notACommand{x}=2$.','UNSUPPORTED');
+const browser=vm.createContext({});
+for(const file of ['math','binders'])vm.runInContext(fs.readFileSync(require.resolve('../parser/'+file+'.js'),'utf8'),browser);
+const browserB=vm.runInContext('ProofBinders',browser);
+assert.equal(run('Define $n=2$.',{},browserB).bindingType,'Nat');
+console.log('Scoped binders, role mutations, argument types, erasure on failure and browser exports passed.');

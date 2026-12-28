@@ -1,0 +1,819 @@
+{
+  "grammar": "0.1.0",
+  "documents": [
+    {
+      "id": "U01",
+      "authorText": false,
+      "cnl": {
+        "attempted": 12,
+        "parsed": 12,
+        "contextual": 0,
+        "unsupported": 0
+      },
+      "expandedCnl": {
+        "attempted": 20,
+        "parsed": 15,
+        "contextual": 0,
+        "unsupported": 5
+      }
+    },
+    {
+      "id": "U02",
+      "authorText": false,
+      "cnl": {
+        "attempted": 20,
+        "parsed": 12,
+        "contextual": 0,
+        "unsupported": 8
+      },
+      "expandedCnl": {
+        "attempted": 28,
+        "parsed": 14,
+        "contextual": 0,
+        "unsupported": 14
+      }
+    },
+    {
+      "id": "U03",
+      "authorText": true,
+      "cnl": {
+        "attempted": 20,
+        "parsed": 18,
+        "contextual": 2,
+        "unsupported": 0
+      },
+      "expandedCnl": {
+        "attempted": 33,
+        "parsed": 21,
+        "contextual": 12,
+        "unsupported": 0
+      }
+    },
+    {
+      "id": "U04",
+      "authorText": false,
+      "cnl": {
+        "attempted": 14,
+        "parsed": 8,
+        "contextual": 0,
+        "unsupported": 6
+      },
+      "expandedCnl": {
+        "attempted": 21,
+        "parsed": 9,
+        "contextual": 0,
+        "unsupported": 12
+      }
+    },
+    {
+      "id": "U05",
+      "authorText": false,
+      "cnl": {
+        "attempted": 24,
+        "parsed": 14,
+        "contextual": 0,
+        "unsupported": 10
+      },
+      "expandedCnl": {
+        "attempted": 34,
+        "parsed": 15,
+        "contextual": 0,
+        "unsupported": 19
+      }
+    },
+    {
+      "id": "U06",
+      "authorText": false,
+      "cnl": {
+        "attempted": 22,
+        "parsed": 0,
+        "contextual": 0,
+        "unsupported": 22
+      },
+      "expandedCnl": {
+        "attempted": 33,
+        "parsed": 0,
+        "contextual": 0,
+        "unsupported": 33
+      }
+    },
+    {
+      "id": "U07",
+      "authorText": false,
+      "cnl": {
+        "attempted": 22,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 18
+      },
+      "expandedCnl": {
+        "attempted": 33,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 29
+      }
+    },
+    {
+      "id": "U08",
+      "authorText": true,
+      "cnl": {
+        "attempted": 80,
+        "parsed": 64,
+        "contextual": 12,
+        "unsupported": 4
+      },
+      "expandedCnl": {
+        "attempted": 110,
+        "parsed": 66,
+        "contextual": 12,
+        "unsupported": 32
+      }
+    },
+    {
+      "id": "U09",
+      "authorText": false,
+      "cnl": {
+        "attempted": 32,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 28
+      },
+      "expandedCnl": {
+        "attempted": 43,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 39
+      }
+    },
+    {
+      "id": "U10",
+      "authorText": false,
+      "cnl": {
+        "attempted": 43,
+        "parsed": 18,
+        "contextual": 0,
+        "unsupported": 25
+      },
+      "expandedCnl": {
+        "attempted": 56,
+        "parsed": 18,
+        "contextual": 0,
+        "unsupported": 38
+      }
+    },
+    {
+      "id": "U11",
+      "authorText": false,
+      "cnl": {
+        "attempted": 29,
+        "parsed": 2,
+        "contextual": 0,
+        "unsupported": 27
+      },
+      "expandedCnl": {
+        "attempted": 41,
+        "parsed": 2,
+        "contextual": 0,
+        "unsupported": 39
+      }
+    },
+    {
+      "id": "U12",
+      "authorText": false,
+      "cnl": {
+        "attempted": 36,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 32
+      },
+      "expandedCnl": {
+        "attempted": 49,
+        "parsed": 5,
+        "contextual": 0,
+        "unsupported": 44
+      }
+    },
+    {
+      "id": "U13",
+      "authorText": false,
+      "cnl": {
+        "attempted": 30,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 26
+      },
+      "expandedCnl": {
+        "attempted": 43,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 39
+      }
+    },
+    {
+      "id": "U14",
+      "authorText": false,
+      "cnl": {
+        "attempted": 33,
+        "parsed": 2,
+        "contextual": 0,
+        "unsupported": 31
+      },
+      "expandedCnl": {
+        "attempted": 47,
+        "parsed": 2,
+        "contextual": 0,
+        "unsupported": 45
+      }
+    },
+    {
+      "id": "U15",
+      "authorText": false,
+      "cnl": {
+        "attempted": 32,
+        "parsed": 3,
+        "contextual": 0,
+        "unsupported": 29
+      },
+      "expandedCnl": {
+        "attempted": 45,
+        "parsed": 3,
+        "contextual": 0,
+        "unsupported": 42
+      }
+    },
+    {
+      "id": "U16",
+      "authorText": false,
+      "cnl": {
+        "attempted": 32,
+        "parsed": 3,
+        "contextual": 0,
+        "unsupported": 29
+      },
+      "expandedCnl": {
+        "attempted": 46,
+        "parsed": 5,
+        "contextual": 0,
+        "unsupported": 41
+      }
+    },
+    {
+      "id": "U17",
+      "authorText": false,
+      "cnl": {
+        "attempted": 46,
+        "parsed": 5,
+        "contextual": 0,
+        "unsupported": 41
+      },
+      "expandedCnl": {
+        "attempted": 63,
+        "parsed": 5,
+        "contextual": 0,
+        "unsupported": 58
+      }
+    },
+    {
+      "id": "U18",
+      "authorText": false,
+      "cnl": {
+        "attempted": 54,
+        "parsed": 15,
+        "contextual": 0,
+        "unsupported": 39
+      },
+      "expandedCnl": {
+        "attempted": 74,
+        "parsed": 15,
+        "contextual": 0,
+        "unsupported": 59
+      }
+    },
+    {
+      "id": "G01",
+      "authorText": false,
+      "cnl": {
+        "attempted": 16,
+        "parsed": 3,
+        "contextual": 0,
+        "unsupported": 13
+      },
+      "expandedCnl": {
+        "attempted": 24,
+        "parsed": 3,
+        "contextual": 0,
+        "unsupported": 21
+      }
+    },
+    {
+      "id": "G02",
+      "authorText": false,
+      "cnl": {
+        "attempted": 19,
+        "parsed": 6,
+        "contextual": 0,
+        "unsupported": 13
+      },
+      "expandedCnl": {
+        "attempted": 27,
+        "parsed": 7,
+        "contextual": 0,
+        "unsupported": 20
+      }
+    },
+    {
+      "id": "G03",
+      "authorText": false,
+      "cnl": {
+        "attempted": 19,
+        "parsed": 6,
+        "contextual": 0,
+        "unsupported": 13
+      },
+      "expandedCnl": {
+        "attempted": 28,
+        "parsed": 7,
+        "contextual": 0,
+        "unsupported": 21
+      }
+    },
+    {
+      "id": "G04",
+      "authorText": false,
+      "cnl": {
+        "attempted": 21,
+        "parsed": 5,
+        "contextual": 0,
+        "unsupported": 16
+      },
+      "expandedCnl": {
+        "attempted": 32,
+        "parsed": 7,
+        "contextual": 0,
+        "unsupported": 25
+      }
+    },
+    {
+      "id": "G05",
+      "authorText": false,
+      "cnl": {
+        "attempted": 37,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 33
+      },
+      "expandedCnl": {
+        "attempted": 54,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 50
+      }
+    },
+    {
+      "id": "G06",
+      "authorText": false,
+      "cnl": {
+        "attempted": 30,
+        "parsed": 7,
+        "contextual": 0,
+        "unsupported": 23
+      },
+      "expandedCnl": {
+        "attempted": 45,
+        "parsed": 7,
+        "contextual": 0,
+        "unsupported": 38
+      }
+    },
+    {
+      "id": "G07",
+      "authorText": false,
+      "cnl": {
+        "attempted": 44,
+        "parsed": 3,
+        "contextual": 0,
+        "unsupported": 41
+      },
+      "expandedCnl": {
+        "attempted": 63,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 59
+      }
+    },
+    {
+      "id": "G08",
+      "authorText": false,
+      "cnl": {
+        "attempted": 55,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 51
+      },
+      "expandedCnl": {
+        "attempted": 83,
+        "parsed": 5,
+        "contextual": 0,
+        "unsupported": 78
+      }
+    },
+    {
+      "id": "G09",
+      "authorText": false,
+      "cnl": {
+        "attempted": 43,
+        "parsed": 2,
+        "contextual": 0,
+        "unsupported": 41
+      },
+      "expandedCnl": {
+        "attempted": 54,
+        "parsed": 2,
+        "contextual": 0,
+        "unsupported": 52
+      }
+    },
+    {
+      "id": "G10",
+      "authorText": false,
+      "cnl": {
+        "attempted": 32,
+        "parsed": 3,
+        "contextual": 0,
+        "unsupported": 29
+      },
+      "expandedCnl": {
+        "attempted": 42,
+        "parsed": 3,
+        "contextual": 0,
+        "unsupported": 39
+      }
+    },
+    {
+      "id": "G11",
+      "authorText": false,
+      "cnl": {
+        "attempted": 39,
+        "parsed": 6,
+        "contextual": 0,
+        "unsupported": 33
+      },
+      "expandedCnl": {
+        "attempted": 61,
+        "parsed": 6,
+        "contextual": 0,
+        "unsupported": 55
+      }
+    },
+    {
+      "id": "G12",
+      "authorText": false,
+      "cnl": {
+        "attempted": 38,
+        "parsed": 1,
+        "contextual": 0,
+        "unsupported": 37
+      },
+      "expandedCnl": {
+        "attempted": 50,
+        "parsed": 2,
+        "contextual": 0,
+        "unsupported": 48
+      }
+    },
+    {
+      "id": "G13",
+      "authorText": false,
+      "cnl": {
+        "attempted": 46,
+        "parsed": 1,
+        "contextual": 0,
+        "unsupported": 45
+      },
+      "expandedCnl": {
+        "attempted": 63,
+        "parsed": 1,
+        "contextual": 0,
+        "unsupported": 62
+      }
+    },
+    {
+      "id": "G14",
+      "authorText": false,
+      "cnl": {
+        "attempted": 38,
+        "parsed": 3,
+        "contextual": 0,
+        "unsupported": 35
+      },
+      "expandedCnl": {
+        "attempted": 52,
+        "parsed": 3,
+        "contextual": 0,
+        "unsupported": 49
+      }
+    },
+    {
+      "id": "G15",
+      "authorText": false,
+      "cnl": {
+        "attempted": 27,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 23
+      },
+      "expandedCnl": {
+        "attempted": 40,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 36
+      }
+    },
+    {
+      "id": "G16",
+      "authorText": false,
+      "cnl": {
+        "attempted": 24,
+        "parsed": 6,
+        "contextual": 0,
+        "unsupported": 18
+      },
+      "expandedCnl": {
+        "attempted": 35,
+        "parsed": 6,
+        "contextual": 0,
+        "unsupported": 29
+      }
+    },
+    {
+      "id": "R01",
+      "authorText": false,
+      "cnl": {
+        "attempted": 17,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 13
+      },
+      "expandedCnl": {
+        "attempted": 26,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 22
+      }
+    },
+    {
+      "id": "R02",
+      "authorText": false,
+      "cnl": {
+        "attempted": 28,
+        "parsed": 8,
+        "contextual": 0,
+        "unsupported": 20
+      },
+      "expandedCnl": {
+        "attempted": 41,
+        "parsed": 8,
+        "contextual": 0,
+        "unsupported": 33
+      }
+    },
+    {
+      "id": "R03",
+      "authorText": false,
+      "cnl": {
+        "attempted": 35,
+        "parsed": 2,
+        "contextual": 0,
+        "unsupported": 33
+      },
+      "expandedCnl": {
+        "attempted": 50,
+        "parsed": 2,
+        "contextual": 0,
+        "unsupported": 48
+      }
+    },
+    {
+      "id": "R04",
+      "authorText": false,
+      "cnl": {
+        "attempted": 23,
+        "parsed": 2,
+        "contextual": 0,
+        "unsupported": 21
+      },
+      "expandedCnl": {
+        "attempted": 35,
+        "parsed": 3,
+        "contextual": 0,
+        "unsupported": 32
+      }
+    },
+    {
+      "id": "R05",
+      "authorText": false,
+      "cnl": {
+        "attempted": 31,
+        "parsed": 9,
+        "contextual": 0,
+        "unsupported": 22
+      },
+      "expandedCnl": {
+        "attempted": 47,
+        "parsed": 9,
+        "contextual": 0,
+        "unsupported": 38
+      }
+    },
+    {
+      "id": "R06",
+      "authorText": false,
+      "cnl": {
+        "attempted": 35,
+        "parsed": 5,
+        "contextual": 0,
+        "unsupported": 30
+      },
+      "expandedCnl": {
+        "attempted": 52,
+        "parsed": 5,
+        "contextual": 0,
+        "unsupported": 47
+      }
+    },
+    {
+      "id": "R07",
+      "authorText": false,
+      "cnl": {
+        "attempted": 28,
+        "parsed": 2,
+        "contextual": 0,
+        "unsupported": 26
+      },
+      "expandedCnl": {
+        "attempted": 41,
+        "parsed": 2,
+        "contextual": 0,
+        "unsupported": 39
+      }
+    },
+    {
+      "id": "R08",
+      "authorText": false,
+      "cnl": {
+        "attempted": 31,
+        "parsed": 0,
+        "contextual": 0,
+        "unsupported": 31
+      },
+      "expandedCnl": {
+        "attempted": 44,
+        "parsed": 0,
+        "contextual": 0,
+        "unsupported": 44
+      }
+    },
+    {
+      "id": "R09",
+      "authorText": false,
+      "cnl": {
+        "attempted": 47,
+        "parsed": 3,
+        "contextual": 0,
+        "unsupported": 44
+      },
+      "expandedCnl": {
+        "attempted": 65,
+        "parsed": 3,
+        "contextual": 0,
+        "unsupported": 62
+      }
+    },
+    {
+      "id": "R10",
+      "authorText": false,
+      "cnl": {
+        "attempted": 42,
+        "parsed": 1,
+        "contextual": 0,
+        "unsupported": 41
+      },
+      "expandedCnl": {
+        "attempted": 62,
+        "parsed": 1,
+        "contextual": 0,
+        "unsupported": 61
+      }
+    },
+    {
+      "id": "R11",
+      "authorText": false,
+      "cnl": {
+        "attempted": 31,
+        "parsed": 7,
+        "contextual": 0,
+        "unsupported": 24
+      },
+      "expandedCnl": {
+        "attempted": 45,
+        "parsed": 7,
+        "contextual": 0,
+        "unsupported": 38
+      }
+    },
+    {
+      "id": "R12",
+      "authorText": false,
+      "cnl": {
+        "attempted": 32,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 28
+      },
+      "expandedCnl": {
+        "attempted": 47,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 43
+      }
+    },
+    {
+      "id": "R13",
+      "authorText": false,
+      "cnl": {
+        "attempted": 36,
+        "parsed": 1,
+        "contextual": 0,
+        "unsupported": 35
+      },
+      "expandedCnl": {
+        "attempted": 50,
+        "parsed": 1,
+        "contextual": 0,
+        "unsupported": 49
+      }
+    },
+    {
+      "id": "R14",
+      "authorText": false,
+      "cnl": {
+        "attempted": 47,
+        "parsed": 2,
+        "contextual": 0,
+        "unsupported": 45
+      },
+      "expandedCnl": {
+        "attempted": 61,
+        "parsed": 2,
+        "contextual": 0,
+        "unsupported": 59
+      }
+    },
+    {
+      "id": "R15",
+      "authorText": false,
+      "cnl": {
+        "attempted": 38,
+        "parsed": 5,
+        "contextual": 0,
+        "unsupported": 33
+      },
+      "expandedCnl": {
+        "attempted": 53,
+        "parsed": 5,
+        "contextual": 0,
+        "unsupported": 48
+      }
+    },
+    {
+      "id": "R16",
+      "authorText": false,
+      "cnl": {
+        "attempted": 48,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 44
+      },
+      "expandedCnl": {
+        "attempted": 64,
+        "parsed": 4,
+        "contextual": 0,
+        "unsupported": 60
+      }
+    }
+  ],
+  "totals": {
+    "cnl": {
+      "attempted": 1658,
+      "parsed": 315,
+      "contextual": 14,
+      "unsupported": 1329
+    },
+    "expandedCnl": {
+      "attempted": 2355,
+      "parsed": 338,
+      "contextual": 24,
+      "unsupported": 1993
+    }
+  }
+}

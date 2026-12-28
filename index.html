@@ -6,10 +6,16 @@
 <title>Controlled Natural Language · Proof reader</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135850'/%3E%3Ctext x='5' y='25' font-size='26' fill='white'%3E%E2%88%80%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/katex.min.css">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script defer src="vendor/katex.min.js"></script>
-<script defer src="alignment.js?v=4"></script>
-<script defer src="reader.js?v=4"></script>
+<script defer src="alignment.js?v=5"></script>
+<script defer src="parser/math.js?v=5"></script>
+<script defer src="parser/domain.js?v=5"></script>
+<script defer src="parser/binders.js?v=5"></script>
+<script defer src="parser/english.js?v=5"></script>
+<script defer src="parser/corpus.js?v=5"></script>
+<script defer src="parser/inspect.js?v=5"></script>
+<script defer src="reader.js?v=5"></script>
 </head>
 <body>
 <header>
@@ -22,12 +28,13 @@
 <div id="layout">
 <aside>
 <div class="filters">
-<div class="line"><strong>Collection</strong><small id="count"></small></div>
+<div class="line"><strong>Selections</strong><small id="count"></small></div>
+<div id="source-count"></div>
 <input type="search" id="search" aria-label="Search proofs" placeholder="Search title, author, topic, ID…">
 <div class="line"><select id="level" aria-label="Level"><option value="">All levels</option><option value="U">Undergraduate</option><option value="G">Graduate</option><option value="R">Research</option></select>
 <select id="length" aria-label="Length"><option value="">All lengths</option><option value="short">1–4 pages</option><option value="long">5–10 pages</option></select></div>
 <select id="topic" aria-label="Topic"><option value="">All topics</option></select>
-<div class="line"><label><input id="pilots" type="checkbox"> Source transcriptions</label><button id="clear">Reset</button></div>
+<div class="line"><label><input id="pilots" type="checkbox"> Author text only</label><button id="clear">Reset</button></div>
 </div>
 <div id="results"></div>
 </aside>
@@ -47,4 +54,15 @@
 </main>
 </div>
 <dialog id="info"><button id="close" aria-label="Close details">×</button><div id="details"></div></dialog>
+<dialog id="parser-dialog" aria-labelledby="parse-title">
+<button id="parse-close" aria-label="Close parser">×</button>
+<small id="parse-id"></small><h2 id="parse-title">Controlled English parser</h2>
+<div class="line"><label for="parse-mode">Reading context</label><select id="parse-mode"><option value="cnl">Base</option><option value="expandedCnl">Expanded</option></select></div>
+<p class="fine" id="parse-history"></p>
+<label for="parse-input">Try a change to this clause</label>
+<textarea id="parse-input" spellcheck="false" maxlength="4000" rows="4"></textarea>
+<div class="line"><div><button id="parse-run">Run parser</button> <button id="parse-reset">Restore text</button></div><a href="controlled-english.html#implementation" target="_blank" rel="noopener">Syntax &amp; limits ↗</a></div>
+<h3 id="parse-status" aria-live="polite"></h3>
+<div id="parse-out"></div>
+</dialog>
 </body></html>

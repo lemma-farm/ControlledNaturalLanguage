@@ -10,7 +10,8 @@
     "section": "Ch. 6, √2 proposition",
     "url": "https://richardhammack.github.io/BookOfProof/Main.pdf#page=151",
     "statement": "$\\sqrt{2}$ is irrational.",
-    "tag": "Reduce a fraction to lowest terms, then derive incompatible parity facts."
+    "tag": "Reduce a fraction to lowest terms, then derive incompatible parity facts.",
+    "authorText": false
   },
   {
     "id": "U02",
@@ -23,7 +24,8 @@
     "section": "Prop. 7.1",
     "url": "https://richardhammack.github.io/BookOfProof/Main.pdf#page=164",
     "statement": "For positive integers $a,b$, there are integers $x,y$ with $ax+by=\\gcd(a,b)$.",
-    "tag": "Turn membership in the set of positive linear combinations into explicit witnesses."
+    "tag": "Turn membership in the set of positive linear combinations into explicit witnesses.",
+    "authorText": false
   },
   {
     "id": "U03",
@@ -36,7 +38,8 @@
     "section": "Thm. 3.3.8",
     "url": "https://www.jirka.org/ra/realanal.pdf#page=133",
     "statement": "Let $f:[a,b]\\to\\mathbb R$ be continuous. If $y$ lies strictly between $f(a)$ and $f(b)$, there is a $c\\in(a,b)$ with $f(c)=y$.",
-    "tag": "Negate the auxiliary function to reuse Lemma 3.3.7 in the reverse case."
+    "tag": "Negate the auxiliary function to reuse Lemma 3.3.7 in the reverse case.",
+    "authorText": true
   },
   {
     "id": "U04",
@@ -49,7 +52,8 @@
     "section": "Thm. 14.7",
     "url": "https://richardhammack.github.io/BookOfProof/Main.pdf#page=293",
     "statement": "Every set has strictly smaller cardinality than its power set.",
-    "tag": "Shift from exhibiting an injection to refuting an arbitrary surjection by diagonalization."
+    "tag": "Shift from exhibiting an injection to refuting an arbitrary surjection by diagonalization.",
+    "authorText": false
   },
   {
     "id": "U05",
@@ -62,7 +66,8 @@
     "section": "Thm. 14.10",
     "url": "https://richardhammack.github.io/BookOfProof/Main.pdf#page=298",
     "statement": "Injections in both directions give a bijection.",
-    "tag": "Restrict an inverse to its range, then define the new function by cases."
+    "tag": "Restrict an inverse to its range, then define the new function by cases.",
+    "authorText": false
   },
   {
     "id": "U06",
@@ -75,7 +80,8 @@
     "section": "Thm. 5.1.2 and motivation",
     "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf#page=150",
     "statement": "A square of side $2^n$ with a central cell removed can be tiled by L-trominoes.",
-    "tag": "Separate the unsuccessful attempt from the strengthened induction claim for any missing cell."
+    "tag": "Separate the unsuccessful attempt from the strengthened induction claim for any missing cell.",
+    "authorText": false
   },
   {
     "id": "U07",
@@ -88,7 +94,8 @@
     "section": "Thm. 5.2.1",
     "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf#page=159",
     "statement": "Unstacking $n$ blocks always scores $n(n-1)/2$ under the book’s scoring rule.",
-    "tag": "Apply strong induction twice to sizes chosen by the first move. Only the conclusion is on p. 153."
+    "tag": "Apply strong induction twice to sizes chosen by the first move. Only the conclusion is on p. 153.",
+    "authorText": false
   },
   {
     "id": "U08",
@@ -101,7 +108,8 @@
     "section": "Thm. 6.3.2",
     "url": "https://www.jirka.org/ra/realanal.pdf#page=247",
     "statement": "A continuous scalar ODE with a Lipschitz bound in its dependent variable has a unique local solution.",
-    "tag": "Assume a solution to derive an integral equation, then reverse the implication."
+    "tag": "Assume a solution to derive an integral equation, then reverse the implication.",
+    "authorText": true
   },
   {
     "id": "U09",
@@ -114,7 +122,8 @@
     "section": "Chain · 8.44–8.46",
     "url": "https://linear.axler.net/LADR4e.pdf#page=336",
     "statement": "A finite-dimensional complex operator admits Jordan form.",
-    "tag": "Prove the nilpotent case by dimension induction, then apply it on each generalized eigenspace."
+    "tag": "Prove the nilpotent case by dimension induction, then apply it on each generalized eigenspace.",
+    "authorText": false
   },
   {
     "id": "U10",
@@ -127,7 +136,8 @@
     "section": "Thm. 8.5.1",
     "url": "https://www.jirka.org/ra/realanal2.pdf#page=51",
     "statement": "A continuously differentiable map with invertible derivative at a point has a local differentiable inverse.",
-    "tag": "Track how a ball depends on the target point and why a contraction stays inside it."
+    "tag": "Track how a ball depends on the target point and why a contraction stays inside it.",
+    "authorText": false
   },
   {
     "id": "U11",
@@ -140,7 +150,8 @@
     "section": "Chain · §4.4 through Thm. 4.6",
     "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/Algorithms-JeffE.pdf#page=183",
     "statement": "Huffman coding minimizes weighted length among binary prefix codes.",
-    "tag": "Exchange deepest siblings, merge the pair and lift a smaller optimum."
+    "tag": "Exchange deepest siblings, merge the pair and lift a smaller optimum.",
+    "authorText": false
   },
   {
     "id": "U12",
@@ -153,7 +164,8 @@
     "section": "Chain · §15.1, Thms. 15.1–15.7",
     "url": "https://judsonbooks.org/aata-files/aata-20110810.pdf#page=238",
     "statement": "The Sylow $p$-subgroup count divides the group order and is $1$ modulo $p$.",
-    "tag": "Change the acting group while retaining the set acted on. End before the historical note."
+    "tag": "Change the acting group while retaining the set acted on. End before the historical note.",
+    "authorText": false
   },
   {
     "id": "U13",
@@ -166,7 +178,8 @@
     "section": "Chain · §9B, 9.24–9.37",
     "url": "https://linear.axler.net/LADR4e.pdf#page=360",
     "statement": "Alternating top-degree forms on a finite-dimensional space form a one-dimensional space.",
-    "tag": "Separate the dimension bound from nonzero existence and pair permutations for cancellation."
+    "tag": "Separate the dimension bound from nonzero existence and pair permutations for cancellation.",
+    "authorText": false
   },
   {
     "id": "U14",
@@ -179,7 +192,8 @@
     "section": "Chain · §§10.1–10.3",
     "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/Algorithms-JeffE.pdf#page=346",
     "statement": "Maximum flow equals minimum cut.",
-    "tag": "Use residual reachability to construct a cut and recover equalities from nonnegative summands."
+    "tag": "Use residual reachability to construct a cut and recover equalities from nonnegative summands.",
+    "authorText": false
   },
   {
     "id": "U15",
@@ -192,7 +206,8 @@
     "section": "Chain · §§7.6.1–2 through Thm. 7.6.11",
     "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf#page=248",
     "statement": "Characterize recursive binary trees by excluding infinite paths and shared subtrees.",
-    "tag": "Apply structural induction in one direction and successively choose a bad child in the other. Target pp. 246–247."
+    "tag": "Apply structural induction in one direction and successively choose a bad child in the other. Target pp. 246–247.",
+    "authorText": false
   },
   {
     "id": "U16",
@@ -205,7 +220,8 @@
     "section": "Chain · jug invariant through Thm. 9.2.5",
     "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf#page=353",
     "statement": "A feasible jug amount is attainable exactly when divisible by the capacities’ gcd.",
-    "tag": "Distinguish a worked example from the implicit general construction. The statement comes last."
+    "tag": "Distinguish a worked example from the implicit general construction. The statement comes last.",
+    "authorText": false
   },
   {
     "id": "U17",
@@ -218,7 +234,8 @@
     "section": "Chain · Thms. 23.8–23.15",
     "url": "https://judsonbooks.org/aata-files/aata-20110810.pdf#page=387",
     "statement": "For a finite normal extension over a finite or characteristic-zero field, intermediate fields correspond in reverse order to subgroups.",
-    "tag": "Normalize a minimal relation and restrict automorphisms. Target starts p. 381. Stop before Example 7."
+    "tag": "Normalize a minimal relation and restrict automorphisms. Target starts p. 381. Stop before Example 7.",
+    "authorText": false
   },
   {
     "id": "U18",
@@ -231,7 +248,8 @@
     "section": "Chain · Thms. 11.7.1–11.7.12",
     "url": "https://www.jirka.org/ra/realanal2.pdf#page=179",
     "statement": "A real continuous-function algebra on a compact metric space that separates points and vanishes nowhere collectively is uniformly dense.",
-    "tag": "Derive lattice operations from approximation of absolute value and use compactness twice. Target pp. 185–187."
+    "tag": "Derive lattice operations from approximation of absolute value and use compactness twice. Target pp. 185–187.",
+    "authorText": false
   },
   {
     "id": "G01",
@@ -244,7 +262,8 @@
     "section": "Thm. 5.14",
     "url": "https://www.jmilne.org/math/CourseNotes/FT.pdf#page=67",
     "statement": "Distinct multiplicative characters are linearly independent.",
-    "tag": "Translate a relation, subtract a multiple and reuse induction."
+    "tag": "Translate a relation, subtract a multiple and reuse induction.",
+    "authorText": false
   },
   {
     "id": "G02",
@@ -257,7 +276,8 @@
     "section": "2.89",
     "url": "https://measure.axler.net/MIRA.pdf#page=80",
     "statement": "An extended-real measurable function can be approximated pointwise by simple functions.",
-    "tag": "Split by sign and truncate. Track which conclusions follow from the same bound."
+    "tag": "Split by sign and truncate. Track which conclusions follow from the same bound.",
+    "authorText": false
   },
   {
     "id": "G03",
@@ -270,7 +290,8 @@
     "section": "2.85 · Egorov",
     "url": "https://measure.axler.net/MIRA.pdf#page=78",
     "statement": "On a finite measure space, pointwise convergence of real measurable functions becomes uniform outside a set of arbitrarily small measure.",
-    "tag": "Fix an accuracy index and choose its cutoff before combining exceptional sets."
+    "tag": "Fix an accuracy index and choose its cutoff before combining exceptional sets.",
+    "authorText": false
   },
   {
     "id": "G04",
@@ -283,7 +304,8 @@
     "section": "4.10 · Lebesgue differentiation",
     "url": "https://measure.axler.net/MIRA.pdf#page=123",
     "statement": "Local averages of an integrable function on the line recover its value almost everywhere.",
-    "tag": "Split the exceptional set and combine two different measure estimates."
+    "tag": "Split the exceptional set and combine two different measure estimates.",
+    "authorText": false
   },
   {
     "id": "G05",
@@ -296,7 +318,8 @@
     "section": "9.36 · Radon–Nikodym",
     "url": "https://measure.axler.net/MIRA.pdf#page=287",
     "statement": "A complex measure absolutely continuous with respect to a positive $\\sigma$-finite measure has a density.",
-    "tag": "Relax hypotheses in stages and refer back to the cases already proved."
+    "tag": "Relax hypotheses in stages and refer back to the cases already proved.",
+    "authorText": false
   },
   {
     "id": "G06",
@@ -309,7 +332,8 @@
     "section": "Thm. 8.5.1",
     "url": "https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf#page=424",
     "statement": "Brownian motion satisfies the law of the iterated logarithm.",
-    "tag": "Apply different Borel–Cantelli arguments to opposite bounds."
+    "tag": "Apply different Borel–Cantelli arguments to opposite bounds.",
+    "authorText": false
   },
   {
     "id": "G07",
@@ -322,7 +346,8 @@
     "section": "A.7",
     "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=534",
     "statement": "A compact Euclidean subset is a neighborhood retract exactly when weakly locally contractible.",
-    "tag": "Build a shrinking cell decomposition in the harder direction."
+    "tag": "Build a shrinking cell decomposition in the harder direction.",
+    "authorText": false
   },
   {
     "id": "G08",
@@ -335,7 +360,8 @@
     "section": "Chain · Thm. 3.35 and Lemma 3.36",
     "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=254",
     "statement": "Cap product gives Poincaré duality with compact supports for oriented manifolds.",
-    "tag": "Combine diagram compatibility, two inductions and maximality. Retain the diagram."
+    "tag": "Combine diagram compatibility, two inductions and maximality. Retain the diagram.",
+    "authorText": false
   },
   {
     "id": "G09",
@@ -348,7 +374,8 @@
     "section": "Chain · 4E.1",
     "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=457",
     "statement": "Represent reduced cohomology on pointed CW complexes by an $\\Omega$-spectrum.",
-    "tag": "Reduce to one functor, then recover the structure maps by naturality."
+    "tag": "Reduce to one functor, then recover the structure maps by naturality.",
+    "authorText": false
   },
   {
     "id": "G10",
@@ -361,7 +388,8 @@
     "section": "Prop. 2.21",
     "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=128",
     "statement": "Inclusion of small singular chains is a chain homotopy equivalence.",
-    "tag": "Choose a subdivision count for each simplex. Stop at the first proof end on p. 124."
+    "tag": "Choose a subdivision count for each simplex. Stop at the first proof end on p. 124.",
+    "authorText": false
   },
   {
     "id": "G11",
@@ -374,7 +402,8 @@
     "section": "Chain · §8.2, 8.2.1–8.2.7",
     "url": "https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf#page=404",
     "statement": "Obtain the martingale functional limit theorem under Lindeberg–Feller assumptions.",
-    "tag": "Embed in Brownian motion, bound increments and justify truncation. Record cited exercises as dependencies."
+    "tag": "Embed in Brownian motion, bound increments and justify truncation. Record cited exercises as dependencies.",
+    "authorText": false
   },
   {
     "id": "G12",
@@ -387,7 +416,8 @@
     "section": "Chain · Appendix A.1 through Lemma A.1.7",
     "url": "https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf#page=463",
     "statement": "A $\\sigma$-finite measure on an algebra extends uniquely to the generated $\\sigma$-algebra.",
-    "tag": "Prove uniqueness first via π–λ systems. Then build the outer measure and verify countable additivity."
+    "tag": "Prove uniqueness first via π–λ systems. Then build the outer measure and verify countable additivity.",
+    "authorText": false
   },
   {
     "id": "G13",
@@ -400,7 +430,8 @@
     "section": "Chain · VII §§5–6, Thm. 5.1 through Prop. 6.10",
     "url": "https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=221",
     "statement": "Establish the second inequality for idèle classes and its cohomological assertions.",
-    "tag": "Reduce to special Galois groups, then derive a global index bound from local conditions. Requires class field theory vocabulary."
+    "tag": "Reduce to special Galois groups, then derive a global index bound from local conditions. Requires class field theory vocabulary.",
+    "authorText": false
   },
   {
     "id": "G14",
@@ -413,7 +444,8 @@
     "section": "Chain · §4.L, construction through Thm. 4L.13",
     "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=510",
     "statement": "Construct Steenrod squares and derive their Adem relations.",
-    "tag": "Start at the construction subheading. Track coefficient comparisons, symmetry and suspension. Supply the preceding axioms."
+    "tag": "Start at the construction subheading. Track coefficient comparisons, symmetry and suspension. Supply the preceding axioms.",
+    "authorText": false
   },
   {
     "id": "G15",
@@ -426,7 +458,8 @@
     "section": "Chain · §10D through 10.120",
     "url": "https://measure.axler.net/MIRA.pdf#page=341",
     "statement": "For an integral operator with square-integrable kernel, the squared singular values sum to the squared kernel norm.",
-    "tag": "Follow spectral decomposition into a product-basis computation. The basis check is left to the reader. Stop before 10.124."
+    "tag": "Follow spectral decomposition into a product-basis computation. The basis check is left to the reader. Stop before 10.124.",
+    "authorText": false
   },
   {
     "id": "G16",
@@ -439,7 +472,8 @@
     "section": "Chain · 11.59 through 11.82",
     "url": "https://measure.axler.net/MIRA.pdf#page=382",
     "statement": "The Fourier transform preserves the $L^2$ norm on $L^1\\cap L^2$ on the line.",
-    "tag": "Track the two cases, convolution by the Poisson kernel and distinct justifications for the two limits. Stop before the extension to all L²."
+    "tag": "Track the two cases, convolution by the Poisson kernel and distinct justifications for the two limits. Stop before the extension to all L².",
+    "authorText": false
   },
   {
     "id": "R01",
@@ -452,7 +486,8 @@
     "section": "Cor. 1",
     "url": "https://arxiv.org/pdf/math/0502408#page=1",
     "statement": "Deleting a principal row and column interlaces the eigenvalues of a Hermitian matrix.",
-    "tag": "Read a restriction from a block matrix. Supply Thm. 1."
+    "tag": "Read a restriction from a block matrix. Supply Thm. 1.",
+    "authorText": false
   },
   {
     "id": "R02",
@@ -465,7 +500,8 @@
     "section": "Thm. 4 (statement p. 2)",
     "url": "https://arxiv.org/pdf/1605.09223#page=3",
     "statement": "A diagonal-only linear equation bounds set size by three times a monomial count.",
-    "tag": "Choose maximal support and contradict a dimension bound. Supply Prop. 2."
+    "tag": "Choose maximal support and contradict a dimension bound. Supply Prop. 2.",
+    "authorText": false
   },
   {
     "id": "R03",
@@ -478,7 +514,8 @@
     "section": "§2, Thm. 1",
     "url": "https://arxiv.org/pdf/1402.0949#page=1",
     "statement": "A connected graph with a unique perfect matching has a bridge in that matching.",
-    "tag": "Split a minimal counterexample into cases. Preserve Fig. 1 and overbars."
+    "tag": "Split a minimal counterexample into cases. Preserve Fig. 1 and overbars.",
+    "authorText": false
   },
   {
     "id": "R04",
@@ -491,7 +528,8 @@
     "section": "Chain · Lemmas 2.2–2.3 → Thm. 1.1 (p. 1)",
     "url": "https://arxiv.org/pdf/1907.00847#page=4",
     "statement": "An induced $n$-cube subgraph on $2^{n-1}+1$ vertices has maximum degree at least $\\sqrt n$.",
-    "tag": "Move from a signed matrix to a maximal coordinate. Supply interlacing from p. 3."
+    "tag": "Move from a signed matrix to a maximal coordinate. Supply interlacing from p. 3.",
+    "authorText": false
   },
   {
     "id": "R05",
@@ -504,7 +542,8 @@
     "section": "§2, Thm. 2 (p. 2)",
     "url": "https://arxiv.org/pdf/0803.2336#page=3",
     "statement": "Incidences with many lines force a lower bound on set size.",
-    "tag": "Nest Claim 2.2 in a polynomial argument. Include Def. 1.2. Only the closing sentence reaches p. 5."
+    "tag": "Nest Claim 2.2 in a polynomial argument. Include Def. 1.2. Only the closing sentence reaches p. 5.",
+    "authorText": false
   },
   {
     "id": "R06",
@@ -517,7 +556,8 @@
     "section": "Chain · §2, Lemma 2 → Thm. 1 (p. 1)",
     "url": "https://arxiv.org/pdf/2106.00871#page=2",
     "statement": "Normalized i.i.d. sums with finite nonzero variance converge to the standard normal law.",
-    "tag": "Replace one summand at a time and track uniformity in its index."
+    "tag": "Replace one summand at a time and track uniformity in its index.",
+    "authorText": false
   },
   {
     "id": "R07",
@@ -530,7 +570,8 @@
     "section": "Chain · §2, Lemmas 2.1–2.2 → Thm. 1.2",
     "url": "https://arxiv.org/pdf/1612.09217#page=2",
     "statement": "Bound the image of a Cartesian product under a full-rank prime-field map with one-dimensional kernel.",
-    "tag": "Track invariant quantities as matrix operations change notation. Check the index set in the size hypothesis."
+    "tag": "Track invariant quantities as matrix operations change notation. Check the index set in the size hypothesis.",
+    "authorText": false
   },
   {
     "id": "R08",
@@ -543,7 +584,8 @@
     "section": "Chain · induction through recursion (1), before Remark 4. Thm. 1 on p. 1",
     "url": "https://arxiv.org/pdf/1410.5590#page=2",
     "statement": "The order-$n$ diamond has $2^{n(n+1)/2}$ domino tilings.",
-    "tag": "Reverse arrow fields and count fibers. Retain the diagrams."
+    "tag": "Reverse arrow fields and count fibers. Retain the diagrams.",
+    "authorText": false
   },
   {
     "id": "R09",
@@ -556,7 +598,8 @@
     "section": "§4, Lemma 4 (p. 2)",
     "url": "https://arxiv.org/pdf/1909.04774#page=3",
     "statement": "Random sampling leaves a small expected remainder in a sufficiently large spread family.",
-    "tag": "Strengthen the induction target to geometric decay. Supply Def. 3 and the §3 coding bound."
+    "tag": "Strengthen the induction target to geometric decay. Supply Def. 3 and the §3 coding bound.",
+    "authorText": false
   },
   {
     "id": "R10",
@@ -569,7 +612,8 @@
     "section": "Chain · §2, Thm. 2 through deferred Lemma 2.4",
     "url": "https://arxiv.org/pdf/1308.5352#page=2",
     "statement": "Some graphs require a tower-sized regular partition under the paper’s niceness criterion.",
-    "tag": "Follow approximate refinements and a lemma proved after its first use."
+    "tag": "Follow approximate refinements and a lemma proved after its first use.",
+    "authorText": false
   },
   {
     "id": "R11",
@@ -582,7 +626,8 @@
     "section": "Chain · §§2–4 through proof of Lemma 1. Thm. 1 on p. 4",
     "url": "https://arxiv.org/pdf/2211.09055#page=3",
     "statement": "For i.i.d. random sets with marginals at most $0.01$, union entropy is at least $1.26$ times individual entropy.",
-    "tag": "Track conditioning on histories and the resulting event split. Includes entropy preliminaries."
+    "tag": "Track conditioning on histories and the resulting event split. Includes entropy preliminaries.",
+    "authorText": false
   },
   {
     "id": "R12",
@@ -595,7 +640,8 @@
     "section": "§2 through Thm. 2.1",
     "url": "https://arxiv.org/pdf/1110.2377#page=4",
     "statement": "For every positive integer $n$, there is a prime between $3n$ and $4n$ inclusive.",
-    "tag": "Split a product by prime ranges. Record the §1 bounds and implicit finite checks."
+    "tag": "Split a product by prime ranges. Record the §1 bounds and implicit finite checks.",
+    "authorText": false
   },
   {
     "id": "R13",
@@ -608,7 +654,8 @@
     "section": "Chain · §§2–4 through Thm. 1.2 after Lemma 4.2",
     "url": "https://arxiv.org/pdf/0810.4812#page=2",
     "statement": "A sufficiently sparse $k$-CNF has an expected polynomial-time randomized solution.",
-    "tag": "Turn a run of the algorithm into a witness and bound failure by counting encodings."
+    "tag": "Turn a run of the algorithm into a witness and bound failure by counting encodings.",
+    "authorText": false
   },
   {
     "id": "R14",
@@ -621,7 +668,8 @@
     "section": "Chain · §§2–3 through Prop. 2.2. Thm. 1.1 on p. 2",
     "url": "https://arxiv.org/pdf/2002.03255#page=3",
     "statement": "The average of a bounded function of the number of prime factors with multiplicity is asymptotically invariant under a unit shift.",
-    "tag": "Discharge three postponed requirements on two finite sets. Record Stirling’s formula as a dependency."
+    "tag": "Discharge three postponed requirements on two finite sets. Record Stirling’s formula as a dependency.",
+    "authorText": false
   },
   {
     "id": "R15",
@@ -634,7 +682,8 @@
     "section": "Chain · §§2–3 through Thm. 2",
     "url": "https://arxiv.org/pdf/1507.00357#page=3",
     "statement": "Standardized i.i.d. sums converge against bounded continuous test functions to the Gaussian limit.",
-    "tag": "Track an error budget through truncation, multinomial approximation and Riemann sums. Compare R06."
+    "tag": "Track an error budget through truncation, multinomial approximation and Riemann sums. Compare R06.",
+    "authorText": false
   },
   {
     "id": "R16",
@@ -647,6 +696,7 @@
     "section": "Chain · §§2–4, Thm. 1 (p. 3)",
     "url": "https://arxiv.org/pdf/1006.1300#page=4",
     "statement": "Few copies of a fixed graph can be eliminated by deleting few edges, with an explicit tower bound.",
-    "tag": "Iterate partition refinements and accumulate increments to contradict nonpositivity. Technically demanding."
+    "tag": "Iterate partition refinements and accumulate increments to contradict nonpositivity. Technically demanding.",
+    "authorText": false
   }
 ]
