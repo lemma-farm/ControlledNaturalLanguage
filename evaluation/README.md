@@ -93,3 +93,9 @@ lake env python3 "$runner/run.py" --timeout 1500 --batch-size 1 --output "$D/rep
 ~~~
 
 Every credited record gives the run and directory under the private checks folder. The report retains the original target, local context, origin, source range and ordered display for every goal. The companion adds one import and replaces the theorem header with the recording command. It makes no declaration from an open proof. The public editions include a compact goal list and the exact companion source. The raw private logs stay with the authorized sources.
+
+### Private evidence index
+
+Run `node evaluation/local-index.cjs` after verification to regenerate the private navigation page at `.local/Verification.html`. It links both standalone source files, exact drafts, companion programs, raw diagnostics, goal reports and source spans for all 50 local records. The generator checks the local link targets before writing the page. Only the generator belongs in version control.
+
+The [display audit](check-displayed.cjs) reads the DOM and captures real browser downloads. Each reading is tested with the controlled source on both the left and the right. It verifies all source owners, including split and shared ranges. It checks every typeset line against the original before returning to the exact source. The offline and loopback results must have identical document digests. The [verification script](verify.cjs) joins those results to the remote evidence by SHA-256 and compares ordered native goal displays with the companion reports.
