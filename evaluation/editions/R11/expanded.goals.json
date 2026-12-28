@@ -1,0 +1,1547 @@
+[
+  {
+    "target": "∀ (Ω : Type) [inst : Fintype Ω] (q : Ω → ℝ) (X : Ω → Fin n → Fin 2), uProb q → uEnt q X = ∑ i, uStep q X i",
+    "tag": "obligation.step_1",
+    "range": {
+      "end": {
+        "column": 117,
+        "line": 50
+      },
+      "start": {
+        "column": 4,
+        "line": 50
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y : Fin t) (z : Fin r), uPr q {a | Y a = y ∧ f (Y a) = z} = if f y = z then uPush q Y y else 0",
+    "tag": "obligation.step_2",
+    "range": {
+      "end": {
+        "column": 116,
+        "line": 54
+      },
+      "start": {
+        "column": 6,
+        "line": 54
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : Fin s) (y : Fin t) (z : Fin r),\n  uPr q {a | X a = x ∧ Y a = y ∧ f (Y a) = z} * uPush q Y y =\n    uPr q {a | X a = x ∧ Y a = y} * uPr q {a | Y a = y ∧ f (Y a) = z}",
+    "tag": "obligation.step_3",
+    "range": {
+      "end": {
+        "column": 184,
+        "line": 55
+      },
+      "start": {
+        "column": 6,
+        "line": 55
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uMut q X (f ∘ Y) ≤ uMut q X Y",
+    "tag": "obligation.step_4",
+    "range": {
+      "end": {
+        "column": 49,
+        "line": 56
+      },
+      "start": {
+        "column": 6,
+        "line": 56
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uEnt q X - uCond q X (f ∘ Y) ≤ uEnt q X - uCond q X Y",
+    "tag": "obligation.step_5",
+    "range": {
+      "end": {
+        "column": 73,
+        "line": 57
+      },
+      "start": {
+        "column": 6,
+        "line": 57
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uCond q X Y ≤ uCond q X (f ∘ Y)",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 58
+      },
+      "start": {
+        "column": 6,
+        "line": 58
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (z : (Fin n → Fin 2) × (Fin n → Fin 2)) (i : Fin n), U z i = bitUnion (A z i) (B z i)",
+    "tag": "obligation.step_6",
+    "range": {
+      "end": {
+        "column": 57,
+        "line": 65
+      },
+      "start": {
+        "column": 4,
+        "line": 65
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "bitwise → 1.26 * uEnt law A ≤ uEnt law U",
+    "tag": "obligation.step_7",
+    "range": {
+      "end": {
+        "column": 58,
+        "line": 66
+      },
+      "start": {
+        "column": 4,
+        "line": 66
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uTech → bitwise",
+    "tag": "obligation.step_8",
+    "range": {
+      "end": {
+        "column": 33,
+        "line": 67
+      },
+      "start": {
+        "column": 4,
+        "line": 67
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uProb (uBitLaw q p) ∧ ∀ (c : Fin k), uPush (uBitLaw q p) Prod.fst c = q c ∧ uBitLaw q p (c, 1) = q c * p c",
+    "tag": "obligation.step_9",
+    "range": {
+      "end": {
+        "column": 115,
+        "line": 71
+      },
+      "start": {
+        "column": 6,
+        "line": 71
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uCond (uBitLaw q p) Prod.snd Prod.fst = uSingle q p",
+    "tag": "obligation.step_10",
+    "range": {
+      "end": {
+        "column": 72,
+        "line": 72
+      },
+      "start": {
+        "column": 6,
+        "line": 72
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (c : Fin k), uEnt (uRare (p c)) id = uBinary (p c)",
+    "tag": "obligation.step_11",
+    "range": {
+      "end": {
+        "column": 71,
+        "line": 73
+      },
+      "start": {
+        "column": 6,
+        "line": 73
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uProb (uPair (uBitLaw q p)) ∧ ∀ (a b : Fin k × Fin 2), uPair (uBitLaw q p) (a, b) = uBitLaw q p a * uBitLaw q p b",
+    "tag": "obligation.step_12",
+    "range": {
+      "end": {
+        "column": 115,
+        "line": 75
+      },
+      "start": {
+        "column": 6,
+        "line": 75
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.26 * uCond (uBitLaw q p) Prod.snd Prod.fst ≤\n  uCond (uPair (uBitLaw q p)) (fun z => max z.1.2 z.2.2) fun z => (z.1.1, z.2.1)",
+    "tag": "obligation.step_13",
+    "range": {
+      "end": {
+        "column": 147,
+        "line": 76
+      },
+      "start": {
+        "column": 6,
+        "line": 76
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.26 * uCond (uBitLaw q p) Prod.snd Prod.fst ≤\n  uCond (uPair (uBitLaw q p)) (fun z => max z.1.2 z.2.2) fun z => (z.1.1, z.2.1)",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 77
+      },
+      "start": {
+        "column": 6,
+        "line": 77
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (k : ℕ) (q p : Fin k → ℝ),\n  uProb q →\n    (∀ (c : Fin k), uUnit (p c)) →\n      (uCond (uPair (uBitLaw q p)) (fun z => max z.1.2 z.2.2) fun z => (z.1.1, z.2.1)) = uBoth q q p ∧\n        uCond (uBitLaw q p) Prod.snd Prod.fst = uSingle q p",
+    "tag": "obligation.step_14",
+    "range": {
+      "end": {
+        "column": 228,
+        "line": 78
+      },
+      "start": {
+        "column": 4,
+        "line": 78
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uTech",
+    "tag": "obligation.step_15",
+    "range": {
+      "end": {
+        "column": 24,
+        "line": 79
+      },
+      "start": {
+        "column": 4,
+        "line": 79
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y : ℝ), uUnit x → uUnit y → uOr x y = 1 - (1 - x) * (1 - y)",
+    "tag": "obligation.step_16",
+    "range": {
+      "end": {
+        "column": 75,
+        "line": 80
+      },
+      "start": {
+        "column": 4,
+        "line": 80
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (i : Fin n),\n  (uPush law fun z => (uHist i (A z), A z i)) = uBitLaw (uPush w (uHist i)) (uKernel w i) ∧\n    (uPush law fun z => (uHist i (B z), B z i)) = uBitLaw (uPush w (uHist i)) (uKernel w i)",
+    "tag": "obligation.step_17",
+    "range": {
+      "end": {
+        "column": 201,
+        "line": 81
+      },
+      "start": {
+        "column": 4,
+        "line": 81
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : ℝ),\n  0 ≤ t →\n    t < (3 - √5) / 2 →\n      ∃ ε,\n        0 < ε ∧\n          ∀ (k : ℕ) (q p : Fin k → ℝ),\n            uProb q → (∀ (c : Fin k), uUnit (p c)) → uMean q p = t → (1 + ε) * uSingle q p ≤ uBoth q q p",
+    "tag": "obligation.step_18",
+    "range": {
+      "end": {
+        "column": 184,
+        "line": 83
+      },
+      "start": {
+        "column": 4,
+        "line": 83
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uTech → 1.26 * uEnt law A ≤ uEnt law U",
+    "tag": "obligation.step_19",
+    "range": {
+      "end": {
+        "column": 57,
+        "line": 85
+      },
+      "start": {
+        "column": 4,
+        "line": 85
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(uCond law (fun z => U z i) fun z => (uHist i (A z), uHist i (B z))) ≤ uStep law U i",
+    "tag": "obligation.step_20",
+    "range": {
+      "end": {
+        "column": 105,
+        "line": 88
+      },
+      "start": {
+        "column": 6,
+        "line": 88
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (z : (Fin n → Fin 2) × (Fin n → Fin 2)), uHist i (U z) = uMerge (uHist i (A z), uHist i (B z))",
+    "tag": "obligation.step_21",
+    "range": {
+      "end": {
+        "column": 79,
+        "line": 90
+      },
+      "start": {
+        "column": 6,
+        "line": 90
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(uCond law (fun z => U z i) fun z => (uHist i (A z), uHist i (B z))) ≤ uCond law (fun z => U z i) fun z => uHist i (U z)",
+    "tag": "obligation.step_22",
+    "range": {
+      "end": {
+        "column": 143,
+        "line": 91
+      },
+      "start": {
+        "column": 6,
+        "line": 91
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(uPush law fun z => (uHist i (A z), uHist i (B z))) = uPair histLaw",
+    "tag": "obligation.step_23",
+    "range": {
+      "end": {
+        "column": 88,
+        "line": 93
+      },
+      "start": {
+        "column": 6,
+        "line": 93
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (c : Fin n → Fin 2), uUnit (pBit c)) ∧\n  uStep law A i = uSingle histLaw pBit ∧\n    (uCond law (fun z => U z i) fun z => (uHist i (A z), uHist i (B z))) = uBoth histLaw histLaw pBit",
+    "tag": "obligation.step_24",
+    "range": {
+      "end": {
+        "column": 181,
+        "line": 95
+      },
+      "start": {
+        "column": 6,
+        "line": 95
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uMean histLaw pBit = uPr w {x | x i = 1} ∧ uMean histLaw pBit ≤ 1e-2",
+    "tag": "obligation.step_25",
+    "range": {
+      "end": {
+        "column": 89,
+        "line": 96
+      },
+      "start": {
+        "column": 6,
+        "line": 96
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.26 * uStep law A i ≤ uCond law (fun z => U z i) fun z => (uHist i (A z), uHist i (B z))",
+    "tag": "obligation.step_26",
+    "range": {
+      "end": {
+        "column": 112,
+        "line": 97
+      },
+      "start": {
+        "column": 6,
+        "line": 97
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.26 * uStep law A i ≤ uStep law U i",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 98
+      },
+      "start": {
+        "column": 6,
+        "line": 98
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.26 * uEnt law A ≤ uEnt law U",
+    "tag": "obligation.step_27",
+    "range": {
+      "end": {
+        "column": 49,
+        "line": 99
+      },
+      "start": {
+        "column": 4,
+        "line": 99
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uEnt law A = uEnt w id",
+    "tag": "obligation.step_28",
+    "range": {
+      "end": {
+        "column": 41,
+        "line": 100
+      },
+      "start": {
+        "column": 4,
+        "line": 100
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uEnt law U = ∑ i, uStep law U i",
+    "tag": "obligation.step_29",
+    "range": {
+      "end": {
+        "column": 50,
+        "line": 101
+      },
+      "start": {
+        "column": 4,
+        "line": 101
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uEnt law A = ∑ i, uStep law A i",
+    "tag": "obligation.step_30",
+    "range": {
+      "end": {
+        "column": 50,
+        "line": 102
+      },
+      "start": {
+        "column": 4,
+        "line": 102
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ x, uUnit x ∧ ¬ConvexOn ℝ (Icc 0 1) (gain x)",
+    "tag": "obligation.step_31",
+    "range": {
+      "end": {
+        "column": 79,
+        "line": 109
+      },
+      "start": {
+        "column": 6,
+        "line": 109
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ q₀ p₀,\n  uProb q₀ ∧\n    (∀ (c : Fin 2), uUnit (p₀ c)) ∧\n      uMean q₀ p₀ = μ ∧ uBoth q₀ q₀ p₀ - uSingle q₀ p₀ < uBinary (2 * μ - μ ^ 2) - uBinary μ",
+    "tag": "obligation.step_32",
+    "range": {
+      "end": {
+        "column": 155,
+        "line": 110
+      },
+      "start": {
+        "column": 6,
+        "line": 110
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (p₀ : Fin k → ℝ), (∀ (c : Fin k), p₀ c = 0 ∨ p₀ c = 1) → uSingle q p₀ = 0 ∧ uBoth q q p₀ = 0",
+    "tag": "obligation.step_33",
+    "range": {
+      "end": {
+        "column": 103,
+        "line": 111
+      },
+      "start": {
+        "column": 6,
+        "line": 111
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (m : ℕ) (v : Fin m → ℝ) (Z : Fin m → Fin 2) (d : Fin 2 → Fin 2), uProb v → uCond v (d ∘ Z) Z = 0",
+    "tag": "obligation.step_34",
+    "range": {
+      "end": {
+        "column": 119,
+        "line": 112
+      },
+      "start": {
+        "column": 6,
+        "line": 112
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "¬ConvexOn ℝ (Icc 0 1 ×ˢ Icc 0 1) fun z => uSym z.1 z.2",
+    "tag": "obligation.step_35",
+    "range": {
+      "end": {
+        "column": 102,
+        "line": 113
+      },
+      "start": {
+        "column": 6,
+        "line": 113
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "¬stronger",
+    "tag": "obligation.step_36",
+    "range": {
+      "end": {
+        "column": 31,
+        "line": 116
+      },
+      "start": {
+        "column": 6,
+        "line": 116
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uProb uCounter ∧ ∀ (x : Fin 4), uPush uCounter Prod.fst x = 1 / 4 ∧ uPush uCounter Prod.snd x = 1 / 4",
+    "tag": "obligation.step_37",
+    "range": {
+      "end": {
+        "column": 116,
+        "line": 117
+      },
+      "start": {
+        "column": 6,
+        "line": 117
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (c x : Fin 4), uCounter (c, x) / uPush uCounter Prod.fst c = if uParity x = uParity c then 1 / 2 else 0",
+    "tag": "obligation.step_38",
+    "range": {
+      "end": {
+        "column": 121,
+        "line": 118
+      },
+      "start": {
+        "column": 6,
+        "line": 118
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uEnt (uPair uCounter) uParityPair = uEnt uCounter Prod.snd ∧ uEnt uCounter Prod.snd = uLog 4",
+    "tag": "obligation.step_39",
+    "range": {
+      "end": {
+        "column": 113,
+        "line": 120
+      },
+      "start": {
+        "column": 6,
+        "line": 120
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uCond uCounter Prod.snd Prod.fst = 1 ∧ (uCond (uPair uCounter) uParityPair fun z => (z.1.1, z.2.1)) = 0",
+    "tag": "obligation.step_40",
+    "range": {
+      "end": {
+        "column": 123,
+        "line": 121
+      },
+      "start": {
+        "column": 6,
+        "line": 121
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (z : (Fin 4 × Fin 4) × Fin 4 × Fin 4), 0 < uPair uCounter z → uParityPair z = parities z.1.1 z.2.1",
+    "tag": "obligation.step_41",
+    "range": {
+      "end": {
+        "column": 85,
+        "line": 122
+      },
+      "start": {
+        "column": 6,
+        "line": 122
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "w₁ = uPr q {c | 0.1 < p c} ∧ w₁ ≤ uMean q p / 0.1 ∧ uMean q p / 0.1 ≤ 0.1",
+    "tag": "obligation.step_42",
+    "range": {
+      "end": {
+        "column": 94,
+        "line": 131
+      },
+      "start": {
+        "column": 6,
+        "line": 131
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "0.1 * uPr q {c | 0.1 < p c} ≤ uMean q p",
+    "tag": "obligation.step_43",
+    "range": {
+      "end": {
+        "column": 60,
+        "line": 132
+      },
+      "start": {
+        "column": 6,
+        "line": 132
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "0.9 ≤ w₀ ∧ w₀ + w₁ = 1",
+    "tag": "obligation.step_44",
+    "range": {
+      "end": {
+        "column": 43,
+        "line": 133
+      },
+      "start": {
+        "column": 6,
+        "line": 133
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uSingle q p = w₀ * uSingle low p + w₁ * uSingle high p",
+    "tag": "obligation.step_45",
+    "range": {
+      "end": {
+        "column": 75,
+        "line": 138
+      },
+      "start": {
+        "column": 6,
+        "line": 138
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ c ∈ C₀, ∀ d ∈ C₀, 1.4 * ((uBinary (p c) + uBinary (p d)) / 2) ≤ uBinary (uOr (p c) (p d))",
+    "tag": "obligation.step_46",
+    "range": {
+      "end": {
+        "column": 110,
+        "line": 139
+      },
+      "start": {
+        "column": 6,
+        "line": 139
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.26 * w₀ * uSingle low p ≤ w₀ ^ 2 * uBoth low low p",
+    "tag": "obligation.step_47",
+    "range": {
+      "end": {
+        "column": 71,
+        "line": 140
+      },
+      "start": {
+        "column": 6,
+        "line": 140
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ c ∈ C₀, ∀ d ∈ C₁, 0.9 * uBinary (p d) ≤ uBinary (uOr (p c) (p d))",
+    "tag": "obligation.step_48",
+    "range": {
+      "end": {
+        "column": 86,
+        "line": 141
+      },
+      "start": {
+        "column": 6,
+        "line": 141
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.62 * w₁ * uSingle high p ≤ 2 * w₀ * w₁ * uBoth low high p",
+    "tag": "obligation.step_49",
+    "range": {
+      "end": {
+        "column": 74,
+        "line": 142
+      },
+      "start": {
+        "column": 6,
+        "line": 142
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : ℝ), 0 < t → t ≤ μ → uSingle (uRare t) uRareBit = t * uBinary (uRareBit 1) ∧ uBinary (uRareBit 0) = 0",
+    "tag": "obligation.step_50",
+    "range": {
+      "end": {
+        "column": 124,
+        "line": 144
+      },
+      "start": {
+        "column": 6,
+        "line": 144
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (t : ℝ), 0 < t → t ≤ μ → uSingle (uRare t) uRareBit ≤ 2 * (1 - t) * t * uBinary (uOr (uRareBit 0) (uRareBit 1))",
+    "tag": "obligation.step_51",
+    "range": {
+      "end": {
+        "column": 124,
+        "line": 145
+      },
+      "start": {
+        "column": 6,
+        "line": 145
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "Tendsto (fun t => t ^ 2 * (2 * uBinary (uRareBit 1)) / (t * uBinary (uRareBit 1))) (𝓝[>] 0) (𝓝 0)",
+    "tag": "obligation.step_52",
+    "range": {
+      "end": {
+        "column": 112,
+        "line": 146
+      },
+      "start": {
+        "column": 6,
+        "line": 146
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "0 ≤ w₁ ^ 2 * uBoth high high p ∧ uSingle q p ≤ w₀ ^ 2 * uBoth low low p + 2 * w₀ * w₁ * uBoth low high p",
+    "tag": "obligation.step_53",
+    "range": {
+      "end": {
+        "column": 113,
+        "line": 147
+      },
+      "start": {
+        "column": 6,
+        "line": 147
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "x = 0 → y = 0 → wanted",
+    "tag": "obligation.step_54",
+    "range": {
+      "end": {
+        "column": 45,
+        "line": 153
+      },
+      "start": {
+        "column": 8,
+        "line": 153
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ z ∈ D, uQuot z.1 z.2 = 2 * uBinary (uOr z.1 z.2) / (uBinary z.1 + uBinary z.2)",
+    "tag": "obligation.step_55",
+    "range": {
+      "end": {
+        "column": 99,
+        "line": 155
+      },
+      "start": {
+        "column": 8,
+        "line": 155
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(uBinary x + uBinary y) / 2 ≤ uBinary ((x + y) / 2)",
+    "tag": "obligation.step_56",
+    "range": {
+      "end": {
+        "column": 68,
+        "line": 156
+      },
+      "start": {
+        "column": 8,
+        "line": 156
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "0.9 * (x + y) ≤ uOr x y",
+    "tag": "obligation.step_57",
+    "range": {
+      "end": {
+        "column": 42,
+        "line": 157
+      },
+      "start": {
+        "column": 8,
+        "line": 157
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(x, y) ∈ D → uLower (x + y) ≤ uQuot x y",
+    "tag": "obligation.step_58",
+    "range": {
+      "end": {
+        "column": 59,
+        "line": 158
+      },
+      "start": {
+        "column": 8,
+        "line": 158
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "MonotoneOn uBinary (Icc 0 (1 / 2)) ∧ uOr x y ≤ 1 / 2 ∧ 0.9 * (x + y) ≤ 1 / 2",
+    "tag": "obligation.step_59",
+    "range": {
+      "end": {
+        "column": 97,
+        "line": 159
+      },
+      "start": {
+        "column": 8,
+        "line": 159
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ s ∈ Ioc 0 0.2, uLower 0.2 ≤ uLower s",
+    "tag": "obligation.step_60",
+    "range": {
+      "end": {
+        "column": 69,
+        "line": 160
+      },
+      "start": {
+        "column": 8,
+        "line": 160
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "AntitoneOn uLower (Ioc 0 0.2)",
+    "tag": "obligation.step_61",
+    "range": {
+      "end": {
+        "column": 60,
+        "line": 161
+      },
+      "start": {
+        "column": 8,
+        "line": 161
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(x, y) ∈ D → uLower 0.2 < uQuot x y",
+    "tag": "obligation.step_62",
+    "range": {
+      "end": {
+        "column": 57,
+        "line": 162
+      },
+      "start": {
+        "column": 8,
+        "line": 162
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uLower 0.2 = 1.45",
+    "tag": "obligation.step_63",
+    "range": {
+      "end": {
+        "column": 40,
+        "line": 163
+      },
+      "start": {
+        "column": 8,
+        "line": 163
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.4 * ((uBinary x + uBinary y) / 2) ≤ uBinary (uOr x y)",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 164
+      },
+      "start": {
+        "column": 8,
+        "line": 164
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "|uLower 0.2 - 1.450071| < 1e-6",
+    "tag": "obligation.step_64",
+    "range": {
+      "end": {
+        "column": 55,
+        "line": 165
+      },
+      "start": {
+        "column": 6,
+        "line": 165
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "x * uBinary 1 + (1 - x) * uBinary y ≤ uBinary (x * 1 + (1 - x) * y)",
+    "tag": "obligation.step_65",
+    "range": {
+      "end": {
+        "column": 76,
+        "line": 168
+      },
+      "start": {
+        "column": 8,
+        "line": 168
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "x * uBinary 1 + (1 - x) * uBinary y = (1 - x) * uBinary y",
+    "tag": "obligation.step_66",
+    "range": {
+      "end": {
+        "column": 70,
+        "line": 169
+      },
+      "start": {
+        "column": 8,
+        "line": 169
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(1 - x) * uBinary y ≤ uBinary (uOr x y)",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 170
+      },
+      "start": {
+        "column": 8,
+        "line": 170
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (c : Fin k), q c = uPush q id c",
+    "tag": "obligation.step_67",
+    "range": {
+      "end": {
+        "column": 44,
+        "line": 171
+      },
+      "start": {
+        "column": 6,
+        "line": 171
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ c ∈ C₀, q₀ c = q c / w₀",
+    "tag": "obligation.step_68",
+    "range": {
+      "end": {
+        "column": 44,
+        "line": 173
+      },
+      "start": {
+        "column": 6,
+        "line": 173
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y : ℝ), uSmall x → uSmall y → (x, y) ≠ (0, 0) → uQuot 0.1 0.1 ≤ uQuot x y",
+    "tag": "obligation.step_69",
+    "range": {
+      "end": {
+        "column": 97,
+        "line": 175
+      },
+      "start": {
+        "column": 8,
+        "line": 175
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "|uQuot 0.1 0.1 - 1.496| ≤ 5e-4",
+    "tag": "obligation.step_70",
+    "range": {
+      "end": {
+        "column": 55,
+        "line": 176
+      },
+      "start": {
+        "column": 8,
+        "line": 176
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "w₀ * uSingle low p = w₀ * uSingle q₀ p",
+    "tag": "obligation.step_71",
+    "range": {
+      "end": {
+        "column": 57,
+        "line": 177
+      },
+      "start": {
+        "column": 8,
+        "line": 177
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "w₀ * uSingle low p = w₀ / 2 * ∑ c, low c * (uBinary (p c) + uSingle low p)",
+    "tag": "obligation.step_72",
+    "range": {
+      "end": {
+        "column": 93,
+        "line": 178
+      },
+      "start": {
+        "column": 8,
+        "line": 178
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "w₀ * uSingle low p = w₀ * ∑ c, ∑ d, low c * low d * ((uBinary (p c) + uBinary (p d)) / 2)",
+    "tag": "obligation.step_73",
+    "range": {
+      "end": {
+        "column": 106,
+        "line": 179
+      },
+      "start": {
+        "column": 8,
+        "line": 179
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "w₀ * ∑ c, ∑ d, low c * low d * ((uBinary (p c) + uBinary (p d)) / 2) ≤ w₀ / 1.4 * uBoth low low p",
+    "tag": "obligation.step_74",
+    "range": {
+      "end": {
+        "column": 112,
+        "line": 180
+      },
+      "start": {
+        "column": 8,
+        "line": 180
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "w₀ / 1.4 * uBoth low low p ≤ w₀ ^ 2 / 1.26 * uBoth low low p",
+    "tag": "obligation.step_75",
+    "range": {
+      "end": {
+        "column": 73,
+        "line": 181
+      },
+      "start": {
+        "column": 8,
+        "line": 181
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.26 * (w₀ * uSingle low p) ≤ w₀ ^ 2 * uBoth low low p",
+    "tag": "obligation.step_76",
+    "range": {
+      "end": {
+        "column": 71,
+        "line": 182
+      },
+      "start": {
+        "column": 8,
+        "line": 182
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.26 * w₀ * uSingle low p ≤ w₀ ^ 2 * uBoth low low p",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 183
+      },
+      "start": {
+        "column": 8,
+        "line": 183
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.4 * 0.9 = 1.26",
+    "tag": "obligation.step_77",
+    "range": {
+      "end": {
+        "column": 39,
+        "line": 184
+      },
+      "start": {
+        "column": 6,
+        "line": 184
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "2 * w₀ * w₁ * uBoth low high p = 2 * ∑ c ∈ C₀.toFinset, ∑ d ∈ C₁.toFinset, q c * q d * uBinary (uOr (p c) (p d))",
+    "tag": "obligation.step_78",
+    "range": {
+      "end": {
+        "column": 125,
+        "line": 186
+      },
+      "start": {
+        "column": 8,
+        "line": 186
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "2 * ∑ c ∈ C₀.toFinset, ∑ d ∈ C₁.toFinset, q c * q d * (1 - p c) * uBinary (p d) ≤\n  2 * ∑ c ∈ C₀.toFinset, ∑ d ∈ C₁.toFinset, q c * q d * uBinary (uOr (p c) (p d))",
+    "tag": "obligation.step_79",
+    "range": {
+      "end": {
+        "column": 172,
+        "line": 187
+      },
+      "start": {
+        "column": 8,
+        "line": 187
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "2 * ∑ c ∈ C₀.toFinset, ∑ d ∈ C₁.toFinset, q c * q d * (1 - p c) * uBinary (p d) =\n  (2 * ∑ c ∈ C₀.toFinset, q c * (1 - p c)) * ∑ d ∈ C₁.toFinset, q d * uBinary (p d)",
+    "tag": "obligation.step_80",
+    "range": {
+      "end": {
+        "column": 170,
+        "line": 188
+      },
+      "start": {
+        "column": 8,
+        "line": 188
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(2 * ∑ c ∈ C₀.toFinset, q c * (1 - p c)) * ∑ d ∈ C₁.toFinset, q d * uBinary (p d) =\n  2 * w₁ * uSingle high p * ∑ c ∈ C₀.toFinset, q c * (1 - p c)",
+    "tag": "obligation.step_81",
+    "range": {
+      "end": {
+        "column": 151,
+        "line": 189
+      },
+      "start": {
+        "column": 8,
+        "line": 189
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "2 * w₁ * uSingle high p * ∑ c ∈ C₀.toFinset, q c * 0.9 ≤ 2 * w₁ * uSingle high p * ∑ c ∈ C₀.toFinset, q c * (1 - p c)",
+    "tag": "obligation.step_82",
+    "range": {
+      "end": {
+        "column": 126,
+        "line": 190
+      },
+      "start": {
+        "column": 8,
+        "line": 190
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "2 * w₁ * uSingle high p * ∑ c ∈ C₀.toFinset, q c * 0.9 = 1.8 * w₀ * w₁ * uSingle high p",
+    "tag": "obligation.step_83",
+    "range": {
+      "end": {
+        "column": 98,
+        "line": 191
+      },
+      "start": {
+        "column": 8,
+        "line": 191
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.62 * w₁ * uSingle high p ≤ 1.8 * w₀ * w₁ * uSingle high p",
+    "tag": "obligation.step_84",
+    "range": {
+      "end": {
+        "column": 72,
+        "line": 192
+      },
+      "start": {
+        "column": 8,
+        "line": 192
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.62 * w₁ * uSingle high p ≤ 2 * w₀ * w₁ * uBoth low high p",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 193
+      },
+      "start": {
+        "column": 8,
+        "line": 193
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uBoth q q p = w₀ ^ 2 * uBoth low low p + 2 * w₀ * w₁ * uBoth low high p + w₁ ^ 2 * uBoth high high p",
+    "tag": "obligation.step_85",
+    "range": {
+      "end": {
+        "column": 107,
+        "line": 195
+      },
+      "start": {
+        "column": 6,
+        "line": 195
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uPr (uPair q) (lowLeft ∩ lowRight) = w₀ ^ 2",
+    "tag": "obligation.step_86",
+    "range": {
+      "end": {
+        "column": 62,
+        "line": 196
+      },
+      "start": {
+        "column": 6,
+        "line": 196
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uPr (uPair q) (lowLeft ∩ lowRightᶜ ∪ lowLeftᶜ ∩ lowRight) = 2 * w₀ * w₁",
+    "tag": "obligation.step_87",
+    "range": {
+      "end": {
+        "column": 92,
+        "line": 197
+      },
+      "start": {
+        "column": 6,
+        "line": 197
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uBoth low high p = uBoth high low p",
+    "tag": "obligation.step_88",
+    "range": {
+      "end": {
+        "column": 56,
+        "line": 198
+      },
+      "start": {
+        "column": 6,
+        "line": 198
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "uPr (uPair q) (lowLeftᶜ ∩ lowRightᶜ) = w₁ ^ 2",
+    "tag": "obligation.step_89",
+    "range": {
+      "end": {
+        "column": 64,
+        "line": 199
+      },
+      "start": {
+        "column": 6,
+        "line": 199
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.26 * w₀ * uSingle low p ≤ w₀ ^ 2 * uBoth low low p",
+    "tag": "obligation.step_90",
+    "range": {
+      "end": {
+        "column": 71,
+        "line": 200
+      },
+      "start": {
+        "column": 6,
+        "line": 200
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.62 * w₁ * uSingle high p ≤ 2 * w₀ * w₁ * uBoth low high p",
+    "tag": "obligation.step_91",
+    "range": {
+      "end": {
+        "column": 74,
+        "line": 201
+      },
+      "start": {
+        "column": 6,
+        "line": 201
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "0 ≤ w₁ * uSingle high p ∧ 1.26 * w₁ * uSingle high p ≤ 1.62 * w₁ * uSingle high p",
+    "tag": "obligation.step_92",
+    "range": {
+      "end": {
+        "column": 92,
+        "line": 202
+      },
+      "start": {
+        "column": 6,
+        "line": 202
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "0 ≤ w₁ ^ 2 * uBoth high high p",
+    "tag": "obligation.step_93",
+    "range": {
+      "end": {
+        "column": 47,
+        "line": 203
+      },
+      "start": {
+        "column": 6,
+        "line": 203
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.26 * uSingle q p ≤ uBoth q q p",
+    "tag": "obligation.step_94",
+    "range": {
+      "end": {
+        "column": 53,
+        "line": 204
+      },
+      "start": {
+        "column": 6,
+        "line": 204
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.26 * uSingle q p ≤ uBoth q q p",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 205
+      },
+      "start": {
+        "column": 6,
+        "line": 205
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1.26 * uEnt w id ≤ uEnt (uPair w) uMerge",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 12,
+        "line": 206
+      },
+      "start": {
+        "column": 4,
+        "line": 206
+      }
+    },
+    "origin": "tactic"
+  }
+]

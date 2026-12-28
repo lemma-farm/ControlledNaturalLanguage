@@ -277,7 +277,7 @@
   {
     "label": "Test",
     "count": 16,
-    "summary": "Before typed annotation, 0 of 32 readings generated code. 0 emitted every operation. 0 of 16 documents met that condition in both readings. On the first typed attempt, 9 of 16 scored pairs passed both checks (18 readings). After test remediation, 7 of 16 pairs have matching native and companion checks. The 16 checked readings have 1,183 open goals in total. 0 proofs closed.",
+    "summary": "Before typed annotation, 0 of 32 readings generated code. 0 emitted every operation. 0 of 16 documents met that condition in both readings. On the first typed attempt, 9 of 16 scored pairs passed both checks (18 readings). After test remediation, 14 of 16 pairs have matching native and companion checks. The 28 checked readings have 2,563 open goals in total. 0 proofs closed.",
     "files": [
       [
         "Original readings",
@@ -416,17 +416,25 @@
     ],
     "rows": [
       {
-        "id": "U08"
+        "id": "U08",
+        "base": 60,
+        "expanded": 90,
+        "public": true
       },
       {
         "id": "U11"
       },
       {
         "id": "U14",
-        "base": 73
+        "base": 73,
+        "expanded": 89,
+        "public": true
       },
       {
-        "id": "U16"
+        "id": "U16",
+        "base": 114,
+        "expanded": 135,
+        "public": true
       },
       {
         "id": "U02",
@@ -442,7 +450,9 @@
         "expanded": 144
       },
       {
-        "id": "G15"
+        "id": "G15",
+        "base": 183,
+        "expanded": 201
       },
       {
         "id": "G03",
@@ -456,10 +466,14 @@
       },
       {
         "id": "G11",
+        "base": 93,
         "expanded": 123
       },
       {
-        "id": "R11"
+        "id": "R11",
+        "base": 87,
+        "expanded": 103,
+        "public": true
       },
       {
         "id": "R03",
@@ -467,7 +481,9 @@
         "expanded": 53
       },
       {
-        "id": "R10"
+        "id": "R10",
+        "base": 103,
+        "expanded": 122
       },
       {
         "id": "R05",

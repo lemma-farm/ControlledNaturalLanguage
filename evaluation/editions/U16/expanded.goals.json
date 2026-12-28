@@ -1,0 +1,2027 @@
+[
+  {
+    "target": "b ≤ 2 * a ∧ 2 * b ≤ 3 * a →\n  List.IsChain (jugMove a b)\n    [(0, 0), (a, 0), (0, a), (a, a), (2 * a - b, b), (2 * a - b, 0), (0, 2 * a - b), (a, 2 * a - b), (3 * a - 2 * b, b)]",
+    "tag": "obligation.step_1",
+    "range": {
+      "end": {
+        "column": 148,
+        "line": 46
+      },
+      "start": {
+        "column": 6,
+        "line": 46
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀\n  s ∈\n    [(0, 0), (a, 0), (0, a), (a, a), (2 * a - b, b), (2 * a - b, 0), (0, 2 * a - b), (a, 2 * a - b),\n      (3 * a - 2 * b, b)],\n  jugCombo a b s",
+    "tag": "obligation.step_2",
+    "range": {
+      "end": {
+        "column": 136,
+        "line": 47
+      },
+      "start": {
+        "column": 6,
+        "line": 47
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (z : ℤ), isCombination a b z ↔ ∃ s t, z = s * a + t * b",
+    "tag": "obligation.step_3",
+    "range": {
+      "end": {
+        "column": 73,
+        "line": 48
+      },
+      "start": {
+        "column": 6,
+        "line": 48
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (Q : ℕ → Prop), Q 0 → (∀ (n : ℕ), Q n → Q (n + 1)) → ∀ (n : ℕ), Q n",
+    "tag": "obligation.step_4",
+    "range": {
+      "end": {
+        "column": 77,
+        "line": 49
+      },
+      "start": {
+        "column": 6,
+        "line": 49
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (n : ℕ) (s : ℤ × ℤ), jugAfter a b n s → jugCombo a b s) → ∀ (s : ℤ × ℤ), jugReach a b s → jugCombo a b s",
+    "tag": "obligation.step_5",
+    "range": {
+      "end": {
+        "column": 108,
+        "line": 51
+      },
+      "start": {
+        "column": 6,
+        "line": 51
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (s : ℤ × ℤ), jugAfter a b 0 s → s = (0, 0)) ∧ 0 * a + 0 * b = 0 ∧ P 0",
+    "tag": "obligation.step_6",
+    "range": {
+      "end": {
+        "column": 75,
+        "line": 53
+      },
+      "start": {
+        "column": 6,
+        "line": 53
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ x y, jugAfter a b n (x, y) ∧ jugMove a b (x, y) t",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 82,
+        "line": 56
+      },
+      "start": {
+        "column": 8,
+        "line": 56
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "jugBounds a b (x, y) ∧ (fountain a b (x, y) t ∨ transfer a b (x, y) t)",
+    "tag": "obligation.step_7",
+    "range": {
+      "end": {
+        "column": 89,
+        "line": 57
+      },
+      "start": {
+        "column": 8,
+        "line": 57
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(t.1 = 0 ∨ t.1 = a) ∧ t.2 = y ∨ (t.2 = 0 ∨ t.2 = b) ∧ t.1 = x",
+    "tag": "obligation.step_8",
+    "range": {
+      "end": {
+        "column": 89,
+        "line": 60
+      },
+      "start": {
+        "column": 10,
+        "line": 60
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(t.1 = x → isCombination a b t.1) ∧ (t.2 = y → isCombination a b t.2)",
+    "tag": "obligation.step_9",
+    "range": {
+      "end": {
+        "column": 93,
+        "line": 61
+      },
+      "start": {
+        "column": 10,
+        "line": 61
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "0 = 0 * a + 0 * b ∧ a = 1 * a + 0 * b ∧ b = 0 * a + 1 * b",
+    "tag": "obligation.step_10",
+    "range": {
+      "end": {
+        "column": 64,
+        "line": 62
+      },
+      "start": {
+        "column": 10,
+        "line": 62
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "jugCombo a b t",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 18,
+        "line": 63
+      },
+      "start": {
+        "column": 10,
+        "line": 63
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "isCombination a b x ∧ isCombination a b y",
+    "tag": "obligation.step_11",
+    "range": {
+      "end": {
+        "column": 66,
+        "line": 66
+      },
+      "start": {
+        "column": 10,
+        "line": 66
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "t.1 = 0 ∨ t.1 = a ∨ t.2 = 0 ∨ t.2 = b",
+    "tag": "obligation.step_12",
+    "range": {
+      "end": {
+        "column": 62,
+        "line": 67
+      },
+      "start": {
+        "column": 10,
+        "line": 67
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "t.1 + t.2 = x + y",
+    "tag": "obligation.step_13",
+    "range": {
+      "end": {
+        "column": 38,
+        "line": 68
+      },
+      "start": {
+        "column": 10,
+        "line": 68
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(t.1 = 0 → t.2 = x + y) ∧ (t.1 = a → t.2 = x + y - a) ∧ (t.2 = 0 → t.1 = x + y) ∧ (t.2 = b → t.1 = x + y - b)",
+    "tag": "obligation.step_14",
+    "range": {
+      "end": {
+        "column": 122,
+        "line": 69
+      },
+      "start": {
+        "column": 10,
+        "line": 69
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "isCombination a b (x + y) ∧ isCombination a b (x + y - a) ∧ isCombination a b (x + y - b)",
+    "tag": "obligation.step_15",
+    "range": {
+      "end": {
+        "column": 104,
+        "line": 70
+      },
+      "start": {
+        "column": 10,
+        "line": 70
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "jugCombo a b t",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 18,
+        "line": 71
+      },
+      "start": {
+        "column": 10,
+        "line": 71
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "jugCombo a b t",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 72
+      },
+      "start": {
+        "column": 8,
+        "line": 72
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), P n",
+    "tag": "obligation.step_16",
+    "range": {
+      "end": {
+        "column": 33,
+        "line": 73
+      },
+      "start": {
+        "column": 6,
+        "line": 73
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (s : ℤ × ℤ), jugReach a b s → jugCombo a b s",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 74
+      },
+      "start": {
+        "column": 6,
+        "line": 74
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℤ), 0 < a → a ≤ b → ∀ (x y : ℤ), jugReach a b (x, y) → isCombination a b x ∧ isCombination a b y",
+    "tag": "obligation.step_17",
+    "range": {
+      "end": {
+        "column": 115,
+        "line": 75
+      },
+      "start": {
+        "column": 4,
+        "line": 75
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (s : ℤ × ℤ), jugReach 12 18 s → jugCombo 12 18 s",
+    "tag": "obligation.step_18",
+    "range": {
+      "end": {
+        "column": 61,
+        "line": 77
+      },
+      "start": {
+        "column": 6,
+        "line": 77
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (z : ℤ), isCombination 12 18 z → 6 ∣ z) ∧ ¬6 ∣ 4 ∧ ¬getEither 12 18 4",
+    "tag": "obligation.step_19",
+    "range": {
+      "end": {
+        "column": 99,
+        "line": 78
+      },
+      "start": {
+        "column": 6,
+        "line": 78
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (z : ℤ), isCombination 899 1147 z → 31 ∣ z) ∧ ¬31 ∣ 32 ∧ ¬getEither 899 1147 32",
+    "tag": "obligation.step_20",
+    "range": {
+      "end": {
+        "column": 109,
+        "line": 79
+      },
+      "start": {
+        "column": 6,
+        "line": 79
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "¬getEither 12 18 4 ∧ ¬getEither 899 1147 32",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 80
+      },
+      "start": {
+        "column": 6,
+        "line": 80
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "899 = 29 * 31 ∧ 1147 = 37 * 31 ∧ 32 = 31 + 1",
+    "tag": "obligation.step_21",
+    "range": {
+      "end": {
+        "column": 75,
+        "line": 81
+      },
+      "start": {
+        "column": 4,
+        "line": 81
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (d : ℤ), 0 < d → isCommon 21 26 d → d = 1) ∧ 1 ∣ 3",
+    "tag": "obligation.step_22",
+    "range": {
+      "end": {
+        "column": 76,
+        "line": 83
+      },
+      "start": {
+        "column": 4,
+        "line": 83
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (d : ℤ), isCommon 21 26 d → d ∣ 3) ∧ ¬∃ x, jugAfter 21 26 0 (x, 3)",
+    "tag": "obligation.step_23",
+    "range": {
+      "end": {
+        "column": 90,
+        "line": 84
+      },
+      "start": {
+        "column": 4,
+        "line": 84
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b d : ℤ), isCommon a b d ↔ d ∣ a ∧ d ∣ b",
+    "tag": "obligation.step_24",
+    "range": {
+      "end": {
+        "column": 62,
+        "line": 89
+      },
+      "start": {
+        "column": 4,
+        "line": 89
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℤ), a ≠ 0 ∨ b ≠ 0 → IsGreatest {d | isCommon a b d} (gcdZ a b)",
+    "tag": "obligation.step_25",
+    "range": {
+      "end": {
+        "column": 92,
+        "line": 90
+      },
+      "start": {
+        "column": 4,
+        "line": 90
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "gcdZ 18 24 = 6",
+    "tag": "obligation.step_26",
+    "range": {
+      "end": {
+        "column": 33,
+        "line": 91
+      },
+      "start": {
+        "column": 4,
+        "line": 91
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℤ), a ≠ 0 ∨ b ≠ 0 → ∃ d, IsGreatest {z | isCommon a b z} d",
+    "tag": "obligation.step_27",
+    "range": {
+      "end": {
+        "column": 92,
+        "line": 92
+      },
+      "start": {
+        "column": 4,
+        "line": 92
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℤ), gcdZ n 1 = 1 ∧ n ∣ 0 ∧ (n ≠ 0 → gcdZ n n = |n| ∧ gcdZ n 0 = |n|)",
+    "tag": "obligation.step_28",
+    "range": {
+      "end": {
+        "column": 92,
+        "line": 95
+      },
+      "start": {
+        "column": 4,
+        "line": 95
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "a = q * b + r ∧ 0 ≤ r ∧ r < |b|",
+    "tag": "obligation.step_29",
+    "range": {
+      "end": {
+        "column": 48,
+        "line": 104
+      },
+      "start": {
+        "column": 6,
+        "line": 104
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (d : ℤ), isCommon b r d → d ∣ a) ∧ r = a - q * b ∧ ∀ (d : ℤ), isCommon a b d → d ∣ r",
+    "tag": "obligation.step_30",
+    "range": {
+      "end": {
+        "column": 102,
+        "line": 105
+      },
+      "start": {
+        "column": 6,
+        "line": 105
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "{d | isCommon a b d} = {d | isCommon b r d}",
+    "tag": "obligation.step_31",
+    "range": {
+      "end": {
+        "column": 72,
+        "line": 106
+      },
+      "start": {
+        "column": 6,
+        "line": 106
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "gcdZ a b = gcdZ b (a % b)",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 107
+      },
+      "start": {
+        "column": 6,
+        "line": 107
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b q r : ℤ), a = q * b + r → (∀ (d : ℤ), isCommon b r d → d ∣ a) ∧ r = a - q * b ∧ ∀ (d : ℤ), isCommon a b d → d ∣ r",
+    "tag": "obligation.step_32",
+    "range": {
+      "end": {
+        "column": 127,
+        "line": 108
+      },
+      "start": {
+        "column": 4,
+        "line": 108
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "1147 % 899 = 248 ∧ 899 % 248 = 155 ∧ 248 % 155 = 93 ∧ 155 % 93 = 62 ∧ 93 % 62 = 31 ∧ 62 % 31 = 0",
+    "tag": "obligation.step_33",
+    "range": {
+      "end": {
+        "column": 151,
+        "line": 110
+      },
+      "start": {
+        "column": 4,
+        "line": 110
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "gcdZ 1147 899 = gcdZ 899 248 ∧\n  gcdZ 899 248 = gcdZ 248 155 ∧\n    gcdZ 248 155 = gcdZ 155 93 ∧\n      gcdZ 155 93 = gcdZ 93 62 ∧ gcdZ 93 62 = gcdZ 62 31 ∧ gcdZ 62 31 = gcdZ 31 0 ∧ gcdZ 31 0 = 31",
+    "tag": "obligation.step_34",
+    "range": {
+      "end": {
+        "column": 201,
+        "line": 111
+      },
+      "start": {
+        "column": 4,
+        "line": 111
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "gcdZ 1147 899 = 31 ∧ ¬getEither 1147 899 32",
+    "tag": "obligation.step_35",
+    "range": {
+      "end": {
+        "column": 63,
+        "line": 112
+      },
+      "start": {
+        "column": 4,
+        "line": 112
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "gcdZ 26 21 = gcdZ 21 5 ∧ gcdZ 21 5 = gcdZ 5 1 ∧ gcdZ 5 1 = 1 ∧ gcdZ 26 21 ∣ 3",
+    "tag": "obligation.step_36",
+    "range": {
+      "end": {
+        "column": 96,
+        "line": 113
+      },
+      "start": {
+        "column": 4,
+        "line": 113
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (c : ℤ), 0 ≤ c → c ≤ 26 → getSecond 21 26 c",
+    "tag": "obligation.step_37",
+    "range": {
+      "end": {
+        "column": 62,
+        "line": 114
+      },
+      "start": {
+        "column": 4,
+        "line": 114
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (s t : ℕ × ℕ), euStep s t ↔ 0 < s.2 ∧ t = (s.2, s.1 % s.2)",
+    "tag": "obligation.step_38",
+    "range": {
+      "end": {
+        "column": 76,
+        "line": 118
+      },
+      "start": {
+        "column": 4,
+        "line": 118
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (s t : ℕ × ℕ), euStep s t → s.1.gcd s.2 = t.1.gcd t.2",
+    "tag": "obligation.step_39",
+    "range": {
+      "end": {
+        "column": 72,
+        "line": 119
+      },
+      "start": {
+        "column": 4,
+        "line": 119
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b n : ℕ), (euRun a b n).1.gcd (euRun a b n).2 = a.gcd b",
+    "tag": "obligation.step_40",
+    "range": {
+      "end": {
+        "column": 85,
+        "line": 120
+      },
+      "start": {
+        "column": 4,
+        "line": 120
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℕ), euRun a b 0 = (a, b) ∧ (euRun a b 0).1.gcd (euRun a b 0).2 = a.gcd b",
+    "tag": "obligation.step_41",
+    "range": {
+      "end": {
+        "column": 105,
+        "line": 121
+      },
+      "start": {
+        "column": 4,
+        "line": 121
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b n : ℕ), (euRun a b n).2 = 0 → (euRun a b n).1 = (euRun a b n).1.gcd 0 ∧ (euRun a b n).1 = a.gcd b",
+    "tag": "obligation.step_42",
+    "range": {
+      "end": {
+        "column": 129,
+        "line": 122
+      },
+      "start": {
+        "column": 4,
+        "line": 122
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℕ), 0 < a → 0 < b → ¬printedStop a b",
+    "tag": "obligation.step_43",
+    "range": {
+      "end": {
+        "column": 63,
+        "line": 124
+      },
+      "start": {
+        "column": 4,
+        "line": 124
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b n : ℕ), 0 < a → 0 < b → euFinished a b n → (euRun a b n).2 = 0 ∧ (euRun a b n).1 = a.gcd b ∧ 0 < (euRun a b n).1",
+    "tag": "obligation.step_44",
+    "range": {
+      "end": {
+        "column": 140,
+        "line": 125
+      },
+      "start": {
+        "column": 4,
+        "line": 125
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y : ℕ), 0 < y → y ≤ x → 0 < x % y → (euRun x y 2).1 = x % y ∧ 2 * (euRun x y 2).1 ≤ x",
+    "tag": "obligation.step_45",
+    "range": {
+      "end": {
+        "column": 105,
+        "line": 126
+      },
+      "start": {
+        "column": 4,
+        "line": 126
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y : ℕ), 0 < x → 0 < y → 0 < min x y ∧ min x y ≤ max x y ∧ (max x y).gcd (min x y) = x.gcd y",
+    "tag": "obligation.step_46",
+    "range": {
+      "end": {
+        "column": 121,
+        "line": 127
+      },
+      "start": {
+        "column": 4,
+        "line": 127
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℕ), 0 < b → b ≤ a → ∃ n, ↑n ≤ 2 * logTwo a ∧ (euRun a b n).1 = a.gcd b",
+    "tag": "obligation.step_47",
+    "range": {
+      "end": {
+        "column": 107,
+        "line": 128
+      },
+      "start": {
+        "column": 4,
+        "line": 128
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b n : ℕ), 0 < b → b ≤ a → (euRun a b n).1 = a.gcd b → (euRun a b n).2 = 0 ∨ (euRun a b (n + 1)).2 = 0",
+    "tag": "obligation.step_48",
+    "range": {
+      "end": {
+        "column": 125,
+        "line": 129
+      },
+      "start": {
+        "column": 4,
+        "line": 129
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℕ), 0 < b → b ≤ a → ∃ n, euFinished a b n ∧ ↑n ≤ 1 + 2 * logTwo a",
+    "tag": "obligation.step_49",
+    "range": {
+      "end": {
+        "column": 96,
+        "line": 130
+      },
+      "start": {
+        "column": 4,
+        "line": 130
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b k : ℕ),\n  0 < b →\n    b ≤ a →\n      (∀ i < 2 * k, 0 < (euRun a b i).2) →\n        2 ^ k * (euRun a b (2 * k)).1 ≤ a ∧ 0 < (euRun a b (2 * k)).1 ∧ a.gcd b ∣ (euRun a b (2 * k)).1",
+    "tag": "obligation.step_50",
+    "range": {
+      "end": {
+        "column": 182,
+        "line": 131
+      },
+      "start": {
+        "column": 4,
+        "line": 131
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y : ℕ), 0 < y → y ≤ x → 2 * (x % y) ≤ x",
+    "tag": "obligation.step_51",
+    "range": {
+      "end": {
+        "column": 59,
+        "line": 132
+      },
+      "start": {
+        "column": 4,
+        "line": 132
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y : ℕ), 0 < y → 2 * y ≤ x → x % y < y ∧ 2 * (x % y) ≤ x",
+    "tag": "obligation.step_52",
+    "range": {
+      "end": {
+        "column": 73,
+        "line": 133
+      },
+      "start": {
+        "column": 4,
+        "line": 133
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y : ℕ), y ≤ x → x < 2 * y → x % y = x - y ∧ 2 * (x - y) < x",
+    "tag": "obligation.step_53",
+    "range": {
+      "end": {
+        "column": 73,
+        "line": 134
+      },
+      "start": {
+        "column": 4,
+        "line": 134
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "¬printedSharp 1 1",
+    "tag": "obligation.step_54",
+    "range": {
+      "end": {
+        "column": 37,
+        "line": 136
+      },
+      "start": {
+        "column": 4,
+        "line": 136
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℕ), 0 < b → b < a → printedSharp a b",
+    "tag": "obligation.step_55",
+    "range": {
+      "end": {
+        "column": 62,
+        "line": 137
+      },
+      "start": {
+        "column": 4,
+        "line": 137
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℤ), isCombination a b (gcdZ a b) ↔ ∃ s t, gcdZ a b = s * a + t * b",
+    "tag": "obligation.step_56",
+    "range": {
+      "end": {
+        "column": 92,
+        "line": 141
+      },
+      "start": {
+        "column": 6,
+        "line": 141
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b z : ℤ), isCombination a b z → (∀ (d : ℤ), isCommon a b d → d ∣ z) ∧ gcdZ a b ∣ z",
+    "tag": "obligation.step_57",
+    "range": {
+      "end": {
+        "column": 104,
+        "line": 142
+      },
+      "start": {
+        "column": 6,
+        "line": 142
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b k : ℤ), isCombination a b (gcdZ a b) → isCombination a b (k * gcdZ a b)",
+    "tag": "obligation.step_58",
+    "range": {
+      "end": {
+        "column": 97,
+        "line": 143
+      },
+      "start": {
+        "column": 6,
+        "line": 143
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (a b : ℤ), a ≠ 0 ∨ b ≠ 0 → isCombination a b (gcdZ a b)) →\n  ∀ (a b z : ℤ), a ≠ 0 ∨ b ≠ 0 → (isCombination a b z ↔ gcdZ a b ∣ z)",
+    "tag": "obligation.step_59",
+    "range": {
+      "end": {
+        "column": 146,
+        "line": 144
+      },
+      "start": {
+        "column": 6,
+        "line": 144
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (d a b s t k : ℤ), d = s * a + t * b → k * d = k * s * a + k * t * b",
+    "tag": "obligation.step_60",
+    "range": {
+      "end": {
+        "column": 75,
+        "line": 145
+      },
+      "start": {
+        "column": 6,
+        "line": 145
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∃ s t, gcdZ a b = s * a + t * b) → isCombination a b (gcdZ a b)",
+    "tag": "obligation.step_61",
+    "range": {
+      "end": {
+        "column": 83,
+        "line": 147
+      },
+      "start": {
+        "column": 6,
+        "line": 147
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "259 % 70 = 49 ∧ 70 % 49 = 21 ∧ 49 % 21 = 7 ∧ 21 % 7 = 0",
+    "tag": "obligation.step_62",
+    "range": {
+      "end": {
+        "column": 100,
+        "line": 149
+      },
+      "start": {
+        "column": 6,
+        "line": 149
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "gcdZ 259 70 = gcdZ 70 49 ∧ gcdZ 70 49 = gcdZ 49 21 ∧ gcdZ 49 21 = gcdZ 21 7 ∧ gcdZ 21 7 = gcdZ 7 0 ∧ gcdZ 7 0 = 7",
+    "tag": "obligation.step_63",
+    "range": {
+      "end": {
+        "column": 134,
+        "line": 150
+      },
+      "start": {
+        "column": 6,
+        "line": 150
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "isCombination 259 70 49 ∧ isCombination 259 70 21 ∧ isCombination 259 70 7",
+    "tag": "obligation.step_64",
+    "range": {
+      "end": {
+        "column": 95,
+        "line": 151
+      },
+      "start": {
+        "column": 6,
+        "line": 151
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ),\n  (extRun a b n).1.2 = 0 →\n    extInvariant a b (extRun a b n) → gcdZ a b = |(extRun a b n).1.1| ∧ isCombination a b (gcdZ a b)",
+    "tag": "obligation.step_65",
+    "range": {
+      "end": {
+        "column": 151,
+        "line": 153
+      },
+      "start": {
+        "column": 6,
+        "line": 153
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "49 = 259 - 3 * 70 ∧\n  21 = 70 - 1 * 49 ∧\n    21 = 70 - 1 * (259 - 3 * 70) ∧\n      21 = -1 * 259 + 4 * 70 ∧\n        7 = 49 - 2 * 21 ∧ 7 = 259 - 3 * 70 - 2 * (-1 * 259 + 4 * 70) ∧ 7 = 3 * 259 - 11 * 70 ∧ 21 % 7 = 0",
+    "tag": "obligation.step_66",
+    "range": {
+      "end": {
+        "column": 221,
+        "line": 154
+      },
+      "start": {
+        "column": 6,
+        "line": 154
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(extStart a b).1 = (a, b)",
+    "tag": "obligation.step_67",
+    "range": {
+      "end": {
+        "column": 45,
+        "line": 155
+      },
+      "start": {
+        "column": 6,
+        "line": 155
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(extStart a b).2.1 = (1, 0) ∧ (extStart a b).2.2 = (0, 1)",
+    "tag": "obligation.step_68",
+    "range": {
+      "end": {
+        "column": 76,
+        "line": 156
+      },
+      "start": {
+        "column": 6,
+        "line": 156
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), (extRun 259 70 n).1 = (↑(euRun 259 70 n).1, ↑(euRun 259 70 n).2)",
+    "tag": "obligation.step_69",
+    "range": {
+      "end": {
+        "column": 103,
+        "line": 157
+      },
+      "start": {
+        "column": 6,
+        "line": 157
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y : ℤ), y ≠ 0 → x % y = x - x / y * y",
+    "tag": "obligation.step_70",
+    "range": {
+      "end": {
+        "column": 61,
+        "line": 158
+      },
+      "start": {
+        "column": 6,
+        "line": 158
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y u v r s q : ℤ), x = u * a + v * b → y = r * a + s * b → q = x / y → x % y = u * a + v * b - q * (r * a + s * b)",
+    "tag": "obligation.step_71",
+    "range": {
+      "end": {
+        "column": 109,
+        "line": 159
+      },
+      "start": {
+        "column": 6,
+        "line": 159
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y : ℤ), y ≠ 0 → isCombination a b x → isCombination a b y → isCombination a b (x % y)",
+    "tag": "obligation.step_72",
+    "range": {
+      "end": {
+        "column": 109,
+        "line": 160
+      },
+      "start": {
+        "column": 6,
+        "line": 160
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y u v r s q : ℤ), x = u * a + v * b → y = r * a + s * b → q = x / y → x % y = (u - q * r) * a + (v - q * s) * b",
+    "tag": "obligation.step_73",
+    "range": {
+      "end": {
+        "column": 107,
+        "line": 161
+      },
+      "start": {
+        "column": 6,
+        "line": 161
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "gcdZ 259 70 = 3 * 259 - 11 * 70",
+    "tag": "obligation.step_74",
+    "range": {
+      "end": {
+        "column": 46,
+        "line": 162
+      },
+      "start": {
+        "column": 6,
+        "line": 162
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "3 * 259 - 11 * 70 = 777 - 770 ∧ 777 - 770 = 7",
+    "tag": "obligation.step_75",
+    "range": {
+      "end": {
+        "column": 68,
+        "line": 163
+      },
+      "start": {
+        "column": 6,
+        "line": 163
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "extInvariant a b (extStart a b) ∧\n  (∀ (p : (ℤ × ℤ) × (ℤ × ℤ) × ℤ × ℤ), extInvariant a b p → extInvariant a b (extNext p)) ∧\n    ∃ n, (extRun a b n).1.2 = 0 ∧ extInvariant a b (extRun a b n)",
+    "tag": "obligation.step_76",
+    "range": {
+      "end": {
+        "column": 181,
+        "line": 165
+      },
+      "start": {
+        "column": 6,
+        "line": 165
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y n : ℕ), (extRun (↑x) (↑y) n).1 = (↑(euRun x y n).1, ↑(euRun x y n).2)",
+    "tag": "obligation.step_77",
+    "range": {
+      "end": {
+        "column": 98,
+        "line": 166
+      },
+      "start": {
+        "column": 6,
+        "line": 166
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "isCombination a b (gcdZ a b)",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 167
+      },
+      "start": {
+        "column": 6,
+        "line": 167
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b c : ℤ), a ≠ 0 ∨ b ≠ 0 → (isCombination a b c ↔ gcdZ a b ∣ c)",
+    "tag": "obligation.step_78",
+    "range": {
+      "end": {
+        "column": 84,
+        "line": 169
+      },
+      "start": {
+        "column": 4,
+        "line": 169
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℤ), 0 < a → 0 < b → ∀ (s : ℤ × ℤ), jugReach a b s → gcdZ a b ∣ s.1 ∧ gcdZ a b ∣ s.2",
+    "tag": "obligation.step_79",
+    "range": {
+      "end": {
+        "column": 99,
+        "line": 170
+      },
+      "start": {
+        "column": 4,
+        "line": 170
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "gcdZ 3 6 = 3 ∧ ¬gcdZ 3 6 ∣ 4 ∧ ¬getEither 3 6 4",
+    "tag": "obligation.step_80",
+    "range": {
+      "end": {
+        "column": 68,
+        "line": 171
+      },
+      "start": {
+        "column": 4,
+        "line": 171
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "gcdZ 21 26 = 1 ∧ gcdZ 21 26 ∣ 3 ∧ isCombination 21 26 3",
+    "tag": "obligation.step_81",
+    "range": {
+      "end": {
+        "column": 74,
+        "line": 173
+      },
+      "start": {
+        "column": 4,
+        "line": 173
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ s t, 3 = s * 21 + t * 26",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 49,
+        "line": 174
+      },
+      "start": {
+        "column": 4,
+        "line": 174
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∃ i j, 3 = i * 21 + j * 26 ∧ i < 0) ∧ ∃ i j, 3 = i * 21 + j * 26 ∧ 0 < i",
+    "tag": "obligation.step_82",
+    "range": {
+      "end": {
+        "column": 90,
+        "line": 175
+      },
+      "start": {
+        "column": 4,
+        "line": 175
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ i j, 3 = i * 21 + j * 26 ∧ 0 < i",
+    "tag": "obligation.step_83",
+    "range": {
+      "end": {
+        "column": 51,
+        "line": 176
+      },
+      "start": {
+        "column": 4,
+        "line": 176
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(s + 26) * 21 + (t - 21) * 26 = s * 21 + t * 26",
+    "tag": "obligation.step_84",
+    "range": {
+      "end": {
+        "column": 50,
+        "line": 177
+      },
+      "start": {
+        "column": 4,
+        "line": 177
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "26 * 21 - 21 * 26 = 0",
+    "tag": "obligation.step_85",
+    "range": {
+      "end": {
+        "column": 40,
+        "line": 178
+      },
+      "start": {
+        "column": 4,
+        "line": 178
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ k s' t', s' = s + ↑k * 26 ∧ t' = t - ↑k * 21 ∧ 0 < s' ∧ t' < 0 ∧ s' * 21 + t' * 26 = 3",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 127,
+        "line": 179
+      },
+      "start": {
+        "column": 4,
+        "line": 179
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y : ℤ), 0 ≤ y → y < 26 → jugAction 21 26 (0, y) (21, y)",
+    "tag": "obligation.step_86",
+    "range": {
+      "end": {
+        "column": 73,
+        "line": 181
+      },
+      "start": {
+        "column": 4,
+        "line": 181
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y : ℤ), 0 ≤ y → y < 26 → jugAction 21 26 (21, y) (pourRight 26 (21, y))",
+    "tag": "obligation.step_87",
+    "range": {
+      "end": {
+        "column": 89,
+        "line": 182
+      },
+      "start": {
+        "column": 4,
+        "line": 182
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (y : ℤ),\n  0 ≤ y →\n    y < 26 →\n      26 ≤ 21 + y →\n        jugAction 21 26 (21, y) (21 + y - 26, 26) ∧\n          jugAction 21 26 (21 + y - 26, 26) (21 + y - 26, 0) ∧\n            (26 < 21 + y → jugAction 21 26 (21 + y - 26, 0) (0, 21 + y - 26))",
+    "tag": "obligation.step_88",
+    "range": {
+      "end": {
+        "column": 191,
+        "line": 183
+      },
+      "start": {
+        "column": 4,
+        "line": 183
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "emptyCount 21 26 rounds = -t'",
+    "tag": "obligation.step_89",
+    "range": {
+      "end": {
+        "column": 48,
+        "line": 184
+      },
+      "start": {
+        "column": 4,
+        "line": 184
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "↑rounds * 21 = s' * 21 ∧\n  26 ∣ emptyCount 21 26 rounds * 26 ∧ waterAfter 21 26 rounds = s' * 21 - emptyCount 21 26 rounds * 26",
+    "tag": "obligation.step_90",
+    "range": {
+      "end": {
+        "column": 143,
+        "line": 185
+      },
+      "start": {
+        "column": 4,
+        "line": 185
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (m : ℤ), emptyCount 21 26 rounds = m → waterAfter 21 26 rounds = 21 * s' - 26 * m",
+    "tag": "obligation.step_91",
+    "range": {
+      "end": {
+        "column": 94,
+        "line": 186
+      },
+      "start": {
+        "column": 4,
+        "line": 186
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (m : ℤ),\n  (m < -t' → 3 + 26 ≤ s' * 21 - m * 26 ∧ 26 < s' * 21 - m * 26) ∧\n    (-t' < m → s' * 21 - m * 26 ≤ 3 - 26 ∧ s' * 21 - m * 26 < 0)",
+    "tag": "obligation.step_92",
+    "range": {
+      "end": {
+        "column": 124,
+        "line": 187
+      },
+      "start": {
+        "column": 4,
+        "line": 187
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "s' * 21 - -t' * 26 = 3 ∧ waterAfter 21 26 rounds = 3",
+    "tag": "obligation.step_93",
+    "range": {
+      "end": {
+        "column": 67,
+        "line": 188
+      },
+      "start": {
+        "column": 4,
+        "line": 188
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "15 * 21 + -12 * 26 = 315 - 312 ∧ 315 - 312 = 3",
+    "tag": "obligation.step_94",
+    "range": {
+      "end": {
+        "column": 69,
+        "line": 189
+      },
+      "start": {
+        "column": 4,
+        "line": 189
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), jugRun 21 26 (n + 1) = jugRule 21 26 (jugRun 21 26 n)",
+    "tag": "obligation.step_95",
+    "range": {
+      "end": {
+        "column": 79,
+        "line": 190
+      },
+      "start": {
+        "column": 4,
+        "line": 190
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ n, (jugRun 21 26 n).2 = 3 ∧ ∀ i < n, (jugRun 21 26 i).2 ≠ 3",
+    "tag": "obligation.step_96",
+    "range": {
+      "end": {
+        "column": 92,
+        "line": 191
+      },
+      "start": {
+        "column": 4,
+        "line": 191
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), jugAfter 21 26 n (jugRun 21 26 n) ∧ jugBounds 21 26 (jugRun 21 26 n)",
+    "tag": "obligation.step_97",
+    "range": {
+      "end": {
+        "column": 96,
+        "line": 192
+      },
+      "start": {
+        "column": 4,
+        "line": 192
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "jugRun 21 26 0 = (0, 0)",
+    "tag": "obligation.step_98",
+    "range": {
+      "end": {
+        "column": 41,
+        "line": 193
+      },
+      "start": {
+        "column": 4,
+        "line": 193
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "List.IsChain (jugAction 21 26) [(0, 0), (21, 0), (0, 21)]",
+    "tag": "obligation.step_99",
+    "range": {
+      "end": {
+        "column": 71,
+        "line": 194
+      },
+      "start": {
+        "column": 4,
+        "line": 194
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "List.IsChain (jugAction 21 26) [(0, 21), (21, 21), (16, 26), (16, 0), (0, 16)]",
+    "tag": "obligation.step_100",
+    "range": {
+      "end": {
+        "column": 89,
+        "line": 195
+      },
+      "start": {
+        "column": 4,
+        "line": 195
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "List.IsChain (jugAction 21 26) [(0, 16), (21, 16), (11, 26), (11, 0), (0, 11)]",
+    "tag": "obligation.step_101",
+    "range": {
+      "end": {
+        "column": 89,
+        "line": 196
+      },
+      "start": {
+        "column": 4,
+        "line": 196
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "List.IsChain (jugAction 21 26) [(0, 11), (21, 11), (6, 26), (6, 0), (0, 6)]",
+    "tag": "obligation.step_102",
+    "range": {
+      "end": {
+        "column": 86,
+        "line": 197
+      },
+      "start": {
+        "column": 4,
+        "line": 197
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "List.IsChain (jugAction 21 26) [(0, 6), (21, 6), (1, 26), (1, 0), (0, 1)]",
+    "tag": "obligation.step_103",
+    "range": {
+      "end": {
+        "column": 84,
+        "line": 198
+      },
+      "start": {
+        "column": 4,
+        "line": 198
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "List.IsChain (jugAction 21 26) [(0, 1), (21, 1), (0, 22)]",
+    "tag": "obligation.step_104",
+    "range": {
+      "end": {
+        "column": 72,
+        "line": 199
+      },
+      "start": {
+        "column": 4,
+        "line": 199
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "List.IsChain (jugAction 21 26) [(0, 22), (21, 22), (17, 26), (17, 0), (0, 17)]",
+    "tag": "obligation.step_105",
+    "range": {
+      "end": {
+        "column": 89,
+        "line": 200
+      },
+      "start": {
+        "column": 4,
+        "line": 200
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "List.IsChain (jugAction 21 26) [(0, 17), (21, 17), (12, 26), (12, 0), (0, 12)]",
+    "tag": "obligation.step_106",
+    "range": {
+      "end": {
+        "column": 89,
+        "line": 201
+      },
+      "start": {
+        "column": 4,
+        "line": 201
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "List.IsChain (jugAction 21 26) [(0, 12), (21, 12), (7, 26), (7, 0), (0, 7)]",
+    "tag": "obligation.step_107",
+    "range": {
+      "end": {
+        "column": 86,
+        "line": 202
+      },
+      "start": {
+        "column": 4,
+        "line": 202
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "List.IsChain (jugAction 21 26) [(0, 7), (21, 7), (2, 26), (2, 0), (0, 2)]",
+    "tag": "obligation.step_108",
+    "range": {
+      "end": {
+        "column": 84,
+        "line": 203
+      },
+      "start": {
+        "column": 4,
+        "line": 203
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "List.IsChain (jugAction 21 26) [(0, 2), (21, 2), (0, 23)]",
+    "tag": "obligation.step_109",
+    "range": {
+      "end": {
+        "column": 72,
+        "line": 204
+      },
+      "start": {
+        "column": 4,
+        "line": 204
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "List.IsChain (jugAction 21 26) [(0, 23), (21, 23), (18, 26), (18, 0), (0, 18)]",
+    "tag": "obligation.step_110",
+    "range": {
+      "end": {
+        "column": 89,
+        "line": 205
+      },
+      "start": {
+        "column": 4,
+        "line": 205
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "List.IsChain (jugAction 21 26) [(0, 18), (21, 18), (13, 26), (13, 0), (0, 13)]",
+    "tag": "obligation.step_111",
+    "range": {
+      "end": {
+        "column": 89,
+        "line": 206
+      },
+      "start": {
+        "column": 4,
+        "line": 206
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "List.IsChain (jugAction 21 26) [(0, 13), (21, 13), (8, 26), (8, 0), (0, 8)]",
+    "tag": "obligation.step_112",
+    "range": {
+      "end": {
+        "column": 86,
+        "line": 207
+      },
+      "start": {
+        "column": 4,
+        "line": 207
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "List.IsChain (jugAction 21 26) [(0, 8), (21, 8), (3, 26), (3, 0), (0, 3)]",
+    "tag": "obligation.step_113",
+    "range": {
+      "end": {
+        "column": 84,
+        "line": 208
+      },
+      "start": {
+        "column": 4,
+        "line": 208
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "jugReach 21 26 (0, 3) ∧ (0, 3).1 = 0 ∧ (0, 3).2 = 3",
+    "tag": "obligation.step_114",
+    "range": {
+      "end": {
+        "column": 88,
+        "line": 209
+      },
+      "start": {
+        "column": 4,
+        "line": 209
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b c : ℤ), 0 < a → a ≤ b → 0 ≤ c → c ≤ b → gcdZ a b ∣ c → getSecond a b c",
+    "tag": "obligation.step_115",
+    "range": {
+      "end": {
+        "column": 95,
+        "line": 210
+      },
+      "start": {
+        "column": 4,
+        "line": 210
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b c : ℤ), 0 < a → a ≤ b → 0 < c → c < b → gcdZ a b ∣ c → ∃ n, (jugRun a b n).2 = c ∧ ∀ i < n, (jugRun a b i).2 ≠ c",
+    "tag": "obligation.step_116",
+    "range": {
+      "end": {
+        "column": 149,
+        "line": 211
+      },
+      "start": {
+        "column": 4,
+        "line": 211
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b y : ℤ), 0 < a → a ≤ b → 0 ≤ y → y < b → jugAction a b (0, y) (a, y)",
+    "tag": "obligation.step_117",
+    "range": {
+      "end": {
+        "column": 90,
+        "line": 212
+      },
+      "start": {
+        "column": 4,
+        "line": 212
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b y : ℤ), 0 < a → a ≤ b → 0 ≤ y → y < b → jugAction a b (a, y) (pourRight b (a, y))",
+    "tag": "obligation.step_118",
+    "range": {
+      "end": {
+        "column": 104,
+        "line": 213
+      },
+      "start": {
+        "column": 4,
+        "line": 213
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b y : ℤ),\n  0 < a →\n    a ≤ b →\n      0 ≤ y →\n        y < b →\n          b ≤ a + y →\n            jugAction a b (a, y) (a + y - b, b) ∧\n              jugAction a b (a + y - b, b) (a + y - b, 0) ∧ (b < a + y → jugAction a b (a + y - b, 0) (0, a + y - b))",
+    "tag": "obligation.step_119",
+    "range": {
+      "end": {
+        "column": 188,
+        "line": 214
+      },
+      "start": {
+        "column": 4,
+        "line": 214
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b c : ℤ), 0 < a → a ≤ b → 0 ≤ c → c ≤ b → (getSecond a b c ↔ gcdZ a b ∣ c)",
+    "tag": "obligation.step_120",
+    "range": {
+      "end": {
+        "column": 97,
+        "line": 215
+      },
+      "start": {
+        "column": 4,
+        "line": 215
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℤ), 0 < a → a ≤ b → ∀ (n : ℕ), waterAfter a b n = ↑n * a % b ∧ jugReach a b (0, waterAfter a b n)",
+    "tag": "obligation.step_121",
+    "range": {
+      "end": {
+        "column": 126,
+        "line": 216
+      },
+      "start": {
+        "column": 4,
+        "line": 216
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b c : ℤ),\n  0 < a → a ≤ b → 0 < c → c < b → gcdZ a b ∣ c → ∃ u v k, c = u * a + v * b ∧ 0 < u + ↑k * b ∧ (u + ↑k * b) * a % b = c",
+    "tag": "obligation.step_122",
+    "range": {
+      "end": {
+        "column": 158,
+        "line": 217
+      },
+      "start": {
+        "column": 4,
+        "line": 217
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b : ℤ), 0 < a → a ≤ b → jugReach a b (0, 0) ∧ jugMove a b (0, 0) (0, b)",
+    "tag": "obligation.step_123",
+    "range": {
+      "end": {
+        "column": 91,
+        "line": 218
+      },
+      "start": {
+        "column": 4,
+        "line": 218
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b c : ℤ), 0 < a → a ≤ b → 0 ≤ c → c ≤ a → jugReach a b (0, c) → jugMove a b (0, c) (c, 0) ∧ getFirst a b c",
+    "tag": "obligation.step_124",
+    "range": {
+      "end": {
+        "column": 126,
+        "line": 221
+      },
+      "start": {
+        "column": 4,
+        "line": 221
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (a b c : ℤ), 0 < a → 0 < b → 0 ≤ c → c ≤ a → (getFirst a b c ↔ gcdZ a b ∣ c)",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 12,
+        "line": 222
+      },
+      "start": {
+        "column": 4,
+        "line": 222
+      }
+    },
+    "origin": "tactic"
+  }
+]

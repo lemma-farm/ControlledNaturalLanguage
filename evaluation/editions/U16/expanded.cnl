@@ -1,0 +1,225 @@
+Controlled mathematics 1.
+Open `Set`.
+Open `Function`.
+Open `Classical`.
+Context.
+Define `isCombination (a b z : ℤ) : Prop` as `∃ s t : ℤ, z = s*a+t*b`.
+Define `isCommon (a b d : ℤ) : Prop` as `d ∣ a ∧ d ∣ b`.
+Define `gcdZ (a b : ℤ) : ℤ` as `(Int.gcd a b : ℤ)`.
+Define `jugBounds (a b : ℤ) (s : ℤ × ℤ) : Prop` as `0 ≤ s.1 ∧ s.1 ≤ a ∧ 0 ≤ s.2 ∧ s.2 ≤ b`.
+Define `jugCombo (a b : ℤ) (s : ℤ × ℤ) : Prop` as `isCombination a b s.1 ∧ isCombination a b s.2`.
+Define `fountain (a b : ℤ) (s t : ℤ × ℤ) : Prop` as `t = (a,s.2) ∨ t = (0,s.2) ∨ t = (s.1,b) ∨ t = (s.1,0)`.
+Define `pourRight (b : ℤ) (s : ℤ × ℤ) : ℤ × ℤ` as `(s.1 - min s.1 (b-s.2), s.2 + min s.1 (b-s.2))`.
+Define `pourLeft (a : ℤ) (s : ℤ × ℤ) : ℤ × ℤ` as `(s.1 + min s.2 (a-s.1), s.2 - min s.2 (a-s.1))`.
+Define `transfer (a b : ℤ) (s t : ℤ × ℤ) : Prop` as `t = pourRight b s ∨ t = pourLeft a s`.
+Define `jugMove (a b : ℤ) (s t : ℤ × ℤ) : Prop` as `jugBounds a b s ∧ (fountain a b s t ∨ transfer a b s t)`.
+Define `jugAfter (a b : ℤ) (n : ℕ) (s : ℤ × ℤ) : Prop` as `∃ path : ℕ → ℤ × ℤ, path 0 = (0,0) ∧ path n = s ∧ ∀ i : ℕ, i < n → jugMove a b (path i) (path (i+1))`.
+Define `jugReach (a b : ℤ) (s : ℤ × ℤ) : Prop` as `∃ n : ℕ, jugAfter a b n s`.
+Define `getFirst (a b c : ℤ) : Prop` as `∃ y : ℤ, jugReach a b (c,y)`.
+Define `getSecond (a b c : ℤ) : Prop` as `∃ x : ℤ, jugReach a b (x,c)`.
+Define `getEither (a b c : ℤ) : Prop` as `getFirst a b c ∨ getSecond a b c`.
+Define `jugRule (a b : ℤ) (s : ℤ × ℤ) : ℤ × ℤ` as `if s.2 = b then (s.1,0) else if s.1 = 0 then (a,s.2) else pourRight b s`.
+Define `jugAction (a b : ℤ) (s t : ℤ × ℤ) : Prop` as `jugMove a b s t ∧ jugRule a b s = t`.
+Define `jugRun (a b : ℤ) (n : ℕ) : ℤ × ℤ` as `(jugRule a b)^[n] (0,0)`.
+Define `roundWater (a b : ℤ) (y : ℤ) : ℤ` as `if a+y < b then a+y else a+y-b`.
+Define `waterAfter (a b : ℤ) (n : ℕ) : ℤ` as `(roundWater a b)^[n] 0`.
+Define `emptyCount (a b : ℤ) : ℕ → ℤ` as `Nat.rec (motive := fun _ => ℤ) 0 (fun n m => if a + waterAfter a b n < b then m else m+1)`.
+Define `euNext (s : ℕ × ℕ) : ℕ × ℕ` as `if s.2 = 0 then s else (s.2, s.1 % s.2)`.
+Define `euStep (s t : ℕ × ℕ) : Prop` as `0 < s.2 ∧ t = (s.2, s.1 % s.2)`.
+Define `euRun (a b n : ℕ) : ℕ × ℕ` as `euNext^[n] (a,b)`.
+Define `euFinished (a b n : ℕ) : Prop` as `(euRun a b n).2 = 0 ∧ ∀ k : ℕ, k < n → 0 < (euRun a b k).2`.
+Define `logTwo (a : ℕ) : ℝ` as `Real.log (a : ℝ) / Real.log 2`.
+Define `golden : ℝ` as `(1 + Real.sqrt 5)/2`.
+Define `extStart (a b : ℤ) : (ℤ × ℤ) × (ℤ × ℤ) × (ℤ × ℤ)` as `((a,b),(1,0),(0,1))`.
+Define `extNext (p : (ℤ × ℤ) × (ℤ × ℤ) × (ℤ × ℤ)) : (ℤ × ℤ) × (ℤ × ℤ) × (ℤ × ℤ)` as `if p.1.2 = 0 then p else ((p.1.2, p.1.1 % p.1.2), p.2.2, (p.2.1.1 - p.1.1 / p.1.2 * p.2.2.1, p.2.1.2 - p.1.1 / p.1.2 * p.2.2.2))`.
+Define `extRun (a b : ℤ) (n : ℕ) : (ℤ × ℤ) × (ℤ × ℤ) × (ℤ × ℤ)` as `extNext^[n] (extStart a b)`.
+Define `extInvariant (a b : ℤ) (p : (ℤ × ℤ) × (ℤ × ℤ) × (ℤ × ℤ)) : Prop` as `gcdZ p.1.1 p.1.2 = gcdZ a b ∧ p.1.1 = p.2.1.1*a+p.2.1.2*b ∧ p.1.2 = p.2.2.1*a+p.2.2.2*b`.
+Argument.
+Explanation "A Water Jug Invariant".
+Prove `waterInvariant : ∀ a b : ℤ, 0 < a → a ≤ b → ∀ s, jugReach a b s → jugCombo a b s`.
+Introduce `a b ha hab`.
+We have if `(b ≤ 2*a ∧ 2*b ≤ 3*a)`, then `List.IsChain (jugMove a b) [(0,0),(a,0),(0,a),(a,a),(2*a-b,b),(2*a-b,0),(0,2*a-b),(a,2*a-b),(3*a-2*b,b)]`.
+We have for every `s ∈ ([(0,0),(a,0),(0,a),(a,a),(2*a-b,b),(2*a-b,0),(0,2*a-b),(a,2*a-b),(3*a-2*b,b)] : List (ℤ × ℤ))`, `jugCombo a b s`.
+We have for every `z : ℤ`, `isCombination a b z ↔ ∃ s t : ℤ, z = s*a+t*b`.
+We have for every `Q : ℕ → Prop`, if `Q 0`, then `(∀ n, Q n → Q (n+1)) → ∀ n : ℕ, Q n`.
+Explanation "Lemma 9.1.6 (Water Jugs).".
+We have `(∀ n : ℕ, ∀ s, jugAfter a b n s → jugCombo a b s) → ∀ s, jugReach a b s → jugCombo a b s`.
+Define `P : ℕ → Prop` as `fun n => ∀ s, jugAfter a b n s → jugCombo a b s`.
+We have `(∀ s, jugAfter a b 0 s → s = (0,0)) ∧ 0*a+0*b = 0 ∧ P 0`.
+Prove `stepCase : ∀ n : ℕ, P n → P (n+1)`.
+Introduce `n ih t ht`.
+Choose `⟨x, y, hxy⟩` such that there exists `x y : ℤ` such that `jugAfter a b n (x,y) ∧ jugMove a b (x,y) t`.
+We have `jugBounds a b (x,y) ∧ (fountain a b (x,y) t ∨ transfer a b (x,y) t)`.
+Prove `fountainCase : fountain a b (x,y) t → jugCombo a b t`.
+Introduce `hf`.
+We have `((t.1 = 0 ∨ t.1 = a) ∧ t.2 = y) ∨ ((t.2 = 0 ∨ t.2 = b) ∧ t.1 = x)`.
+We have `(t.1 = x → isCombination a b t.1) ∧ (t.2 = y → isCombination a b t.2)`.
+We have `0 = 0*a+0*b ∧ a = 1*a+0*b ∧ b = 0*a+1*b`.
+Conclude.
+End proof.
+Prove `transferCase : transfer a b (x,y) t → jugCombo a b t`.
+Introduce `hp`.
+We have `isCombination a b x ∧ isCombination a b y`.
+We have `t.1 = 0 ∨ t.1 = a ∨ t.2 = 0 ∨ t.2 = b`.
+We have `t.1+t.2 = x+y`.
+We have `(t.1 = 0 → t.2 = x+y) ∧ (t.1 = a → t.2 = x+y-a) ∧ (t.2 = 0 → t.1 = x+y) ∧ (t.2 = b → t.1 = x+y-b)`.
+We have `isCombination a b (x+y) ∧ isCombination a b (x+y-a) ∧ isCombination a b (x+y-b)`.
+Conclude.
+End proof.
+Conclude.
+End proof.
+We have for every `n : ℕ`, `P n`.
+Conclude.
+End proof.
+We have for every `a b : ℤ`, if `0 < a`, then if `a ≤ b`, then for every `x y`, `jugReach a b (x,y) → isCombination a b x ∧ isCombination a b y`.
+Prove `impossible : ¬ getEither 12 18 4 ∧ ¬ getEither 899 1147 32`.
+We have for every `s`, if `jugReach 12 18 s`, then `jugCombo 12 18 s`.
+We have `(∀ z : ℤ, isCombination 12 18 z → 6 ∣ z) ∧ ¬ (6 : ℤ) ∣ 4 ∧ ¬ getEither 12 18 4`.
+We have `(∀ z : ℤ, isCombination 899 1147 z → 31 ∣ z) ∧ ¬ (31 : ℤ) ∣ 32 ∧ ¬ getEither 899 1147 32`.
+Conclude.
+End proof.
+We have `(899 : ℤ) = 29*31 ∧ (1147 : ℤ) = 37*31 ∧ (32 : ℤ) = 31+1`.
+Explanation "But the Water Jugs Lemma doesn’t tell the complete story.".
+We have `(∀ d : ℤ, 0 < d → isCommon 21 26 d → d = 1) ∧ (1 : ℤ) ∣ 3`.
+We have `(∀ d : ℤ, isCommon 21 26 d → d ∣ 3) ∧ ¬ ∃ x : ℤ, jugAfter 21 26 0 (x,3)`.
+Explanation "A bigger issue is that we’ve just managed to recast a pretty understandable question about water jugs into a technical question about linear combinations.".
+Explanation "This might not seem like a lot of progress.".
+Explanation "Fortunately, linear combinations are closely related to something more familiar, greatest common divisors, and will help us solve the general water jug problem.".
+Explanation "9.2 The Greatest Common Divisor".
+We have for every `a b d : ℤ`, `isCommon a b d ↔ d ∣ a ∧ d ∣ b`.
+We have for every `a b : ℤ`, if `a ≠ 0 ∨ b ≠ 0`, then `IsGreatest {d : ℤ | isCommon a b d} (gcdZ a b)`.
+We have `gcdZ 18 24 = 6`.
+We have for every `a b : ℤ`, if `a ≠ 0 ∨ b ≠ 0`, then there exists `d : ℤ` such that `IsGreatest {z : ℤ | isCommon a b z} d`.
+Explanation "The gcd turns out to be very valuable for reasoning about the relationship between $a$ and $b$ and for reasoning about integers in general.".
+Explanation "We’ll be making lots of use of gcd’s in what follows.".
+We have for every `n : ℤ`, `gcdZ n 1 = 1 ∧ n ∣ 0 ∧ (n ≠ 0 → gcdZ n n = |n| ∧ gcdZ n 0 = |n|)`.
+Explanation "9.2.1 Euclid’s Algorithm".
+Explanation "The first thing to figure out is how to find gcd’s.".
+Explanation "A good way called Euclid’s algorithm has been known for several thousand years.".
+Explanation "It is based on the following elementary observation.".
+Prove `gcdReduction : ∀ a b : ℤ, b ≠ 0 → gcdZ a b = gcdZ b (a % b)`.
+Introduce `a b hb`.
+Define `q : ℤ` as `a / b`.
+Define `r : ℤ` as `a % b`.
+We have `a = q*b+r ∧ 0 ≤ r ∧ r < |b|`.
+We have `(∀ d : ℤ, isCommon b r d → d ∣ a) ∧ r = a-q*b ∧ (∀ d : ℤ, isCommon a b d → d ∣ r)`.
+We have `{d : ℤ | isCommon a b d} = {d : ℤ | isCommon b r d}`.
+Conclude.
+End proof.
+We have for every `a b q r : ℤ`, if `a = q*b+r`, then `(∀ d : ℤ, isCommon b r d → d ∣ a) ∧ r = a-q*b ∧ (∀ d : ℤ, isCommon a b d → d ∣ r)`.
+Explanation "Lemma 9.2.1 is useful for quickly computing the greatest common divisor of two numbers.".
+We have `(1147 : ℤ) % 899 = 248 ∧ (899 : ℤ) % 248 = 155 ∧ (248 : ℤ) % 155 = 93 ∧ (155 : ℤ) % 93 = 62 ∧ (93 : ℤ) % 62 = 31 ∧ (62 : ℤ) % 31 = 0`.
+We have `gcdZ 1147 899 = gcdZ 899 248 ∧ gcdZ 899 248 = gcdZ 248 155 ∧ gcdZ 248 155 = gcdZ 155 93 ∧ gcdZ 155 93 = gcdZ 93 62 ∧ gcdZ 93 62 = gcdZ 62 31 ∧ gcdZ 62 31 = gcdZ 31 0 ∧ gcdZ 31 0 = 31`.
+We have `gcdZ 1147 899 = 31 ∧ ¬ getEither 1147 899 32`.
+We have `gcdZ 26 21 = gcdZ 21 5 ∧ gcdZ 21 5 = gcdZ 5 1 ∧ gcdZ 5 1 = 1 ∧ gcdZ 26 21 ∣ 3`.
+We have for every `c : ℤ`, if `0 ≤ c`, then if `c ≤ 26`, then `getSecond 21 26 c`.
+Explanation "To explain this, we will need a little more number theory.".
+Explanation "Euclid’s Algorithm as a State Machine".
+Define `euState : Type` as `ℕ × ℕ`.
+We have for every `s t : ℕ × ℕ`, `euStep s t ↔ 0 < s.2 ∧ t = (s.2,s.1 % s.2)`.
+We have for every `s t`, if `euStep s t`, then `Nat.gcd s.1 s.2 = Nat.gcd t.1 t.2`.
+We have for every `a b n : ℕ`, `Nat.gcd (euRun a b n).1 (euRun a b n).2 = Nat.gcd a b`.
+We have for every `a b : ℕ`, `euRun a b 0 = (a,b) ∧ Nat.gcd (euRun a b 0).1 (euRun a b 0).2 = Nat.gcd a b`.
+We have for every `a b n : ℕ`, if `(euRun a b n).2 = 0`, then `(euRun a b n).1 = Nat.gcd (euRun a b n).1 0 ∧ (euRun a b n).1 = Nat.gcd a b`.
+Define `printedStop : ℕ → ℕ → Prop` as `fun a b => ∃ n : ℕ, (euRun a b n).1 = 0 ∧ (euRun a b n).2 = 0`.
+We have for every `a b : ℕ`, if `0 < a`, then if `0 < b`, then `¬ printedStop a b`.
+We have for every `a b n : ℕ`, if `0 < a`, then if `0 < b`, then if `euFinished a b n`, then `(euRun a b n).2 = 0 ∧ (euRun a b n).1 = Nat.gcd a b ∧ 0 < (euRun a b n).1`.
+We have for every `x y : ℕ`, if `0 < y`, then if `y ≤ x`, then if `0 < x % y`, then `(euRun x y 2).1 = x % y ∧ 2*(euRun x y 2).1 ≤ x`.
+We have for every `x y : ℕ`, if `0 < x`, then if `0 < y`, then `0 < min x y ∧ min x y ≤ max x y ∧ Nat.gcd (max x y) (min x y) = Nat.gcd x y`.
+We have for every `a b : ℕ`, if `0 < b`, then if `b ≤ a`, then there exists `n : ℕ` such that `(n : ℝ) ≤ 2*logTwo a ∧ (euRun a b n).1 = Nat.gcd a b`.
+We have for every `a b n : ℕ`, if `0 < b`, then if `b ≤ a`, then if `(euRun a b n).1 = Nat.gcd a b`, then `(euRun a b n).2 = 0 ∨ (euRun a b (n+1)).2 = 0`.
+We have for every `a b : ℕ`, if `0 < b`, then if `b ≤ a`, then there exists `n : ℕ` such that `euFinished a b n ∧ (n : ℝ) ≤ 1+2*logTwo a`.
+We have for every `a b k : ℕ`, if `0 < b`, then if `b ≤ a`, then `(∀ i : ℕ, i < 2*k → 0 < (euRun a b i).2) → 2^k * (euRun a b (2*k)).1 ≤ a ∧ 0 < (euRun a b (2*k)).1 ∧ Nat.gcd a b ∣ (euRun a b (2*k)).1`.
+We have for every `x y : ℕ`, if `0 < y`, then if `y ≤ x`, then `2*(x % y) ≤ x`.
+We have for every `x y : ℕ`, if `0 < y`, then if `2*y ≤ x`, then `x % y < y ∧ 2*(x % y) ≤ x`.
+We have for every `x y : ℕ`, if `y ≤ x`, then if `x < 2*y`, then `x % y = x-y ∧ 2*(x-y) < x`.
+Define `printedSharp : ℕ → ℕ → Prop` as `fun a b => ∃ n : ℕ, euFinished a b n ∧ (n : ℝ) ≤ Real.log (a : ℝ) / Real.log golden`.
+We have `¬ printedSharp 1 1`.
+We have for every `a b : ℕ`, if `0 < b`, then if `b < a`, then `printedSharp a b`.
+Explanation "9.2.2 The Pulverizer".
+Explanation "We will get a lot of mileage out of the following key fact:".
+Prove `bezoutIdentity : ∀ a b : ℤ, a ≠ 0 ∨ b ≠ 0 → isCombination a b (gcdZ a b)`.
+We have for every `a b : ℤ`, `isCombination a b (gcdZ a b) ↔ ∃ s t : ℤ, gcdZ a b = s*a+t*b`.
+We have for every `a b z : ℤ`, if `isCombination a b z`, then `(∀ d : ℤ, isCommon a b d → d ∣ z) ∧ gcdZ a b ∣ z`.
+We have for every `a b k : ℤ`, if `isCombination a b (gcdZ a b)`, then `isCombination a b (k * gcdZ a b)`.
+We have `(∀ a b : ℤ, a ≠ 0 ∨ b ≠ 0 → isCombination a b (gcdZ a b)) → ∀ a b z : ℤ, a ≠ 0 ∨ b ≠ 0 → (isCombination a b z ↔ gcdZ a b ∣ z)`.
+We have for every `d a b s t k : ℤ`, if `d = s*a+t*b`, then `k*d = (k*s)*a+(k*t)*b`.
+Introduce `a b hab`.
+We have `(∃ s t : ℤ, gcdZ a b = s*a+t*b) → isCombination a b (gcdZ a b)`.
+Explanation "This job is tackled by a mathematical tool that dates back to sixth-century India, where it was called kuttaka, which means “the Pulverizer.” Today, the Pulverizer is more commonly known as the “Extended Euclidean Gcd Algorithm,” because it is so close to Euclid’s algorithm.".
+We have `(259 : ℤ) % 70 = 49 ∧ (70 : ℤ) % 49 = 21 ∧ (49 : ℤ) % 21 = 7 ∧ (21 : ℤ) % 7 = 0`.
+We have `gcdZ 259 70 = gcdZ 70 49 ∧ gcdZ 70 49 = gcdZ 49 21 ∧ gcdZ 49 21 = gcdZ 21 7 ∧ gcdZ 21 7 = gcdZ 7 0 ∧ gcdZ 7 0 = 7`.
+We have `isCombination 259 70 49 ∧ isCombination 259 70 21 ∧ isCombination 259 70 7`.
+Explanation "⁶ This result is often referred to as Bezout’s lemma, which is a misattribution since it was first published in the West 150 years earlier by someone else, and was described a thousand years before that by Indian mathematicians Aryabhata and Bhaskara.".
+We have for every `n : ℕ`, if `(extRun a b n).1.2 = 0`, then if `extInvariant a b (extRun a b n)`, then `gcdZ a b = |(extRun a b n).1.1| ∧ isCombination a b (gcdZ a b)`.
+We have `(49 : ℤ) = 259-3*70 ∧ (21 : ℤ) = 70-1*49 ∧ (21 : ℤ) = 70-1*(259-3*70) ∧ (21 : ℤ) = (-1)*259+4*70 ∧ (7 : ℤ) = 49-2*21 ∧ (7 : ℤ) = (259-3*70)-2*((-1)*259+4*70) ∧ (7 : ℤ) = 3*259-11*70 ∧ (21 : ℤ) % 7 = 0`.
+We have `(extStart a b).1 = (a,b)`.
+We have `(extStart a b).2.1 = (1,0) ∧ (extStart a b).2.2 = (0,1)`.
+We have for every `n : ℕ`, `(extRun 259 70 n).1 = (((euRun 259 70 n).1 : ℤ),((euRun 259 70 n).2 : ℤ))`.
+We have for every `x y : ℤ`, if `y ≠ 0`, then `x % y = x - x / y * y`.
+We have for every `x y u v r s q : ℤ`, if `x = u*a+v*b`, then if `y = r*a+s*b`, then if `q = x/y`, then `x % y = (u*a+v*b)-q*(r*a+s*b)`.
+We have for every `x y : ℤ`, if `y ≠ 0`, then if `isCombination a b x`, then if `isCombination a b y`, then `isCombination a b (x % y)`.
+We have for every `x y u v r s q : ℤ`, if `x = u*a+v*b`, then if `y = r*a+s*b`, then if `q = x/y`, then `x % y = (u-q*r)*a+(v-q*s)*b`.
+We have `gcdZ 259 70 = 3*259-11*70`.
+We have `(3 : ℤ)*259-11*70 = 777-770 ∧ (777 : ℤ)-770 = 7`.
+Explanation "This should make it pretty clear how and why the Pulverizer works.".
+We have `extInvariant a b (extStart a b) ∧ (∀ p, extInvariant a b p → extInvariant a b (extNext p)) ∧ (∃ n : ℕ, (extRun a b n).1.2 = 0 ∧ extInvariant a b (extRun a b n))`.
+We have for every `x y n : ℕ`, `(extRun x y n).1 = (((euRun x y n).1 : ℤ),((euRun x y n).2 : ℤ))`.
+Conclude.
+End proof.
+Explanation "As we will soon see, its speed makes the Pulverizer a very useful tool in the field of cryptography.".
+We have for every `a b c : ℤ`, if `a ≠ 0 ∨ b ≠ 0`, then `(isCombination a b c ↔ gcdZ a b ∣ c)`.
+We have for every `a b : ℤ`, if `0 < a`, then if `0 < b`, then for every `s`, if `jugReach a b s`, then `gcdZ a b ∣ s.1 ∧ gcdZ a b ∣ s.2`.
+We have `gcdZ 3 6 = 3 ∧ ¬ gcdZ 3 6 ∣ 4 ∧ ¬ getEither 3 6 4`.
+Explanation "9.2.3 One Solution for All Water Jug Problems".
+We have `gcdZ 21 26 = 1 ∧ gcdZ 21 26 ∣ 3 ∧ isCombination 21 26 3`.
+Choose `⟨s, t, hst⟩` such that there exists `s t : ℤ` such that `3 = s*21+t*26`.
+We have `(∃ i j : ℤ, 3 = i*21+j*26 ∧ i < 0) ∧ (∃ i j : ℤ, 3 = i*21+j*26 ∧ 0 < i)`.
+We have there exists `i j : ℤ` such that `3 = i*21+j*26 ∧ 0 < i`.
+We have `(s+26)*21+(t-21)*26 = s*21+t*26`.
+We have `(26 : ℤ)*21-21*26 = 0`.
+Choose `⟨k, s', t', hpos⟩` such that there exists `(k : ℕ) (s' t' : ℤ)` such that `s' = s+(k : ℤ)*26 ∧ t' = t-(k : ℤ)*21 ∧ 0 < s' ∧ t' < 0 ∧ s'*21+t'*26 = 3`.
+Define `rounds : ℕ` as `s'.toNat`.
+We have for every `y : ℤ`, if `0 ≤ y`, then if `y < 26`, then `jugAction 21 26 (0,y) (21,y)`.
+We have for every `y : ℤ`, if `0 ≤ y`, then if `y < 26`, then `jugAction 21 26 (21,y) (pourRight 26 (21,y))`.
+We have for every `y : ℤ`, if `0 ≤ y`, then if `y < 26`, then if `26 ≤ 21+y`, then `jugAction 21 26 (21,y) (21+y-26,26) ∧ jugAction 21 26 (21+y-26,26) (21+y-26,0) ∧ (26 < 21+y → jugAction 21 26 (21+y-26,0) (0,21+y-26))`.
+We have `emptyCount 21 26 rounds = -t'`.
+We have `(rounds : ℤ)*21 = s'*21 ∧ 26 ∣ emptyCount 21 26 rounds * 26 ∧ waterAfter 21 26 rounds = s'*21 - emptyCount 21 26 rounds * 26`.
+We have for every `m : ℤ`, if `emptyCount 21 26 rounds = m`, then `waterAfter 21 26 rounds = 21*s'-26*m`.
+We have for every `m : ℤ`, `(m < -t' → 3+26 ≤ s'*21-m*26 ∧ 26 < s'*21-m*26) ∧ (-t' < m → s'*21-m*26 ≤ 3-26 ∧ s'*21-m*26 < 0)`.
+We have `s'*21-(-t')*26 = 3 ∧ waterAfter 21 26 rounds = 3`.
+We have `(15 : ℤ)*21+(-12)*26 = 315-312 ∧ (315 : ℤ)-312 = 3`.
+We have for every `n : ℕ`, `jugRun 21 26 (n+1) = jugRule 21 26 (jugRun 21 26 n)`.
+We have there exists `n : ℕ` such that `(jugRun 21 26 n).2 = 3 ∧ ∀ i : ℕ, i < n → (jugRun 21 26 i).2 ≠ 3`.
+We have for every `n : ℕ`, `jugAfter 21 26 n (jugRun 21 26 n) ∧ jugBounds 21 26 (jugRun 21 26 n)`.
+We have `jugRun 21 26 0 = (0,0)`.
+We have `List.IsChain (jugAction 21 26) [(0,0),(21,0),(0,21)]`.
+We have `List.IsChain (jugAction 21 26) [(0,21),(21,21),(16,26),(16,0),(0,16)]`.
+We have `List.IsChain (jugAction 21 26) [(0,16),(21,16),(11,26),(11,0),(0,11)]`.
+We have `List.IsChain (jugAction 21 26) [(0,11),(21,11),(6,26),(6,0),(0,6)]`.
+We have `List.IsChain (jugAction 21 26) [(0,6),(21,6),(1,26),(1,0),(0,1)]`.
+We have `List.IsChain (jugAction 21 26) [(0,1),(21,1),(0,22)]`.
+We have `List.IsChain (jugAction 21 26) [(0,22),(21,22),(17,26),(17,0),(0,17)]`.
+We have `List.IsChain (jugAction 21 26) [(0,17),(21,17),(12,26),(12,0),(0,12)]`.
+We have `List.IsChain (jugAction 21 26) [(0,12),(21,12),(7,26),(7,0),(0,7)]`.
+We have `List.IsChain (jugAction 21 26) [(0,7),(21,7),(2,26),(2,0),(0,2)]`.
+We have `List.IsChain (jugAction 21 26) [(0,2),(21,2),(0,23)]`.
+We have `List.IsChain (jugAction 21 26) [(0,23),(21,23),(18,26),(18,0),(0,18)]`.
+We have `List.IsChain (jugAction 21 26) [(0,18),(21,18),(13,26),(13,0),(0,13)]`.
+We have `List.IsChain (jugAction 21 26) [(0,13),(21,13),(8,26),(8,0),(0,8)]`.
+We have `List.IsChain (jugAction 21 26) [(0,8),(21,8),(3,26),(3,0),(0,3)]`.
+We have `jugReach 21 26 (0,3) ∧ ((0,3) : ℤ × ℤ).1 = 0 ∧ ((0,3) : ℤ × ℤ).2 = 3`.
+We have for every `a b c : ℤ`, if `0 < a`, then if `a ≤ b`, then if `0 ≤ c`, then if `c ≤ b`, then if `gcdZ a b ∣ c`, then `getSecond a b c`.
+We have for every `a b c : ℤ`, if `0 < a`, then if `a ≤ b`, then if `0 < c`, then if `c < b`, then if `gcdZ a b ∣ c`, then there exists `n : ℕ` such that `(jugRun a b n).2 = c ∧ ∀ i : ℕ, i < n → (jugRun a b i).2 ≠ c`.
+We have for every `a b y : ℤ`, if `0 < a`, then if `a ≤ b`, then if `0 ≤ y`, then if `y < b`, then `jugAction a b (0,y) (a,y)`.
+We have for every `a b y : ℤ`, if `0 < a`, then if `a ≤ b`, then if `0 ≤ y`, then if `y < b`, then `jugAction a b (a,y) (pourRight b (a,y))`.
+We have for every `a b y : ℤ`, if `0 < a`, then if `a ≤ b`, then if `0 ≤ y`, then if `y < b`, then if `b ≤ a+y`, then `jugAction a b (a,y) (a+y-b,b) ∧ jugAction a b (a+y-b,b) (a+y-b,0) ∧ (b < a+y → jugAction a b (a+y-b,0) (0,a+y-b))`.
+We have for every `a b c : ℤ`, if `0 < a`, then if `a ≤ b`, then if `0 ≤ c`, then if `c ≤ b`, then `(getSecond a b c ↔ gcdZ a b ∣ c)`.
+We have for every `a b : ℤ`, if `0 < a`, then if `a ≤ b`, then for every `n : ℕ`, `waterAfter a b n = ((n : ℤ)*a) % b ∧ jugReach a b (0,waterAfter a b n)`.
+We have for every `a b c : ℤ`, if `0 < a`, then if `a ≤ b`, then if `0 < c`, then if `c < b`, then if `gcdZ a b ∣ c`, then there exists `(u v : ℤ) (k : ℕ)` such that `c = u*a+v*b ∧ 0 < u+(k : ℤ)*b ∧ ((u+(k : ℤ)*b)*a) % b = c`.
+We have for every `a b : ℤ`, if `0 < a`, then if `a ≤ b`, then `jugReach a b (0,0) ∧ jugMove a b (0,0) (0,b)`.
+Explanation "No ingenuity is needed at all!".
+Explanation "So now we have the complete water jug story:".
+We must show for every `a b c : ℤ`, if `0 < a`, then if `0 < b`, then if `0 ≤ c`, then if `c ≤ a`, then `(getFirst a b c ↔ gcdZ a b ∣ c)`.
+We have for every `a b c : ℤ`, if `0 < a`, then if `a ≤ b`, then if `0 ≤ c`, then if `c ≤ a`, then `jugReach a b (0,c) → jugMove a b (0,c) (c,0) ∧ getFirst a b c`.
+End.

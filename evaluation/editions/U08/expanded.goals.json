@@ -1,0 +1,1352 @@
+[
+  {
+    "target": "∃ L, odeLip I J F L",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 44,
+        "line": 28
+      },
+      "start": {
+        "column": 4,
+        "line": 28
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ odeSegment x₀ r, odeInt F u x₀ x = u x - u x₀",
+    "tag": "obligation.integrated",
+    "range": {
+      "end": {
+        "column": 75,
+        "line": 31
+      },
+      "start": {
+        "column": 6,
+        "line": 31
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ odeSegment x₀ r, u x = y₀ + odeInt F u x₀ x",
+    "tag": "obligation.step_1",
+    "range": {
+      "end": {
+        "column": 69,
+        "line": 32
+      },
+      "start": {
+        "column": 6,
+        "line": 32
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn u (odeSegment x₀ r) ∧ ContinuousOn (odeEval F u) (odeSegment x₀ r)",
+    "tag": "obligation.step_2",
+    "range": {
+      "end": {
+        "column": 99,
+        "line": 33
+      },
+      "start": {
+        "column": 6,
+        "line": 33
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ odeSegment x₀ r, odeInt F u x₀ x = u x - u x₀ ∧ u x₀ = y₀",
+    "tag": "obligation.step_3",
+    "range": {
+      "end": {
+        "column": 83,
+        "line": 34
+      },
+      "start": {
+        "column": 6,
+        "line": 34
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ odeSegment x₀ r, u x = y₀ + odeInt F u x₀ x",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 83,
+        "line": 34
+      },
+      "start": {
+        "column": 4,
+        "line": 29
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "odeLocal I J F x₀ y₀",
+    "tag": "obligation.transfer",
+    "range": {
+      "end": {
+        "column": 44,
+        "line": 41
+      },
+      "start": {
+        "column": 4,
+        "line": 41
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x y : ℝ), G (x - x₀, y) = F (x, y) ∧ x₀ - x₀ = 0",
+    "tag": "obligation.step_4",
+    "range": {
+      "end": {
+        "column": 65,
+        "line": 42
+      },
+      "start": {
+        "column": 4,
+        "line": 42
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "odeLip I₀ J G L ∧ (∀ (s : ℝ), s + x₀ - x₀ = s) ∧ ∀ (x : ℝ), x - x₀ + x₀ = x",
+    "tag": "obligation.step_5",
+    "range": {
+      "end": {
+        "column": 91,
+        "line": 43
+      },
+      "start": {
+        "column": 4,
+        "line": 43
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "BddAbove ((fun z => |G z|) '' I₀.prod J)",
+    "tag": "obligation.bounded",
+    "range": {
+      "end": {
+        "column": 63,
+        "line": 44
+      },
+      "start": {
+        "column": 4,
+        "line": 44
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "IsCompact (I₀.prod J) ∧ ContinuousOn (fun z => |G z|) (I₀.prod J) ∧ ∃ z ∈ I₀.prod J, ∀ w ∈ I₀.prod J, |G w| ≤ |G z|",
+    "tag": "obligation.step_6",
+    "range": {
+      "end": {
+        "column": 149,
+        "line": 45
+      },
+      "start": {
+        "column": 4,
+        "line": 45
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ M, 0 < M ∧ ∀ x ∈ I₀, ∀ y ∈ J, |G (x, y)| ≤ M",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 78,
+        "line": 46
+      },
+      "start": {
+        "column": 4,
+        "line": 46
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∃ y ∈ J, ∃ z ∈ J, y ≠ z) ∧ 0 ≤ L",
+    "tag": "obligation.step_7",
+    "range": {
+      "end": {
+        "column": 51,
+        "line": 47
+      },
+      "start": {
+        "column": 4,
+        "line": 47
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ α, 0 < α ∧ Icc (-α) α ⊆ I₀ ∧ odeSegment y₀ α ⊆ J",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 91,
+        "line": 48
+      },
+      "start": {
+        "column": 4,
+        "line": 48
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ r s,\n  0 < r ∧\n    0 < s ∧\n      Icc (-r) r ⊆ I₀ ∧ odeSegment y₀ s ⊆ J ∧ 0 < min r s ∧ Icc (-min r s) (min r s) ⊆ I₀ ∧ odeSegment y₀ (min r s) ⊆ J",
+    "tag": "obligation.step_8",
+    "range": {
+      "end": {
+        "column": 168,
+        "line": 49
+      },
+      "start": {
+        "column": 4,
+        "line": 49
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "0 < M + L * α ∧ 0 < α / (M + L * α) ∧ 0 < h",
+    "tag": "obligation.step_9",
+    "range": {
+      "end": {
+        "column": 57,
+        "line": 51
+      },
+      "start": {
+        "column": 4,
+        "line": 51
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "D ⊆ I₀",
+    "tag": "obligation.hD",
+    "range": {
+      "end": {
+        "column": 20,
+        "line": 54
+      },
+      "start": {
+        "column": 4,
+        "line": 54
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn f₀ D ∧ MapsTo f₀ D Y ∧ ∀ x ∈ D, f₀ x = y₀",
+    "tag": "obligation.step_10",
+    "range": {
+      "end": {
+        "column": 77,
+        "line": 56
+      },
+      "start": {
+        "column": 4,
+        "line": 56
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "u 0 = f₀",
+    "tag": "obligation.step_11",
+    "range": {
+      "end": {
+        "column": 27,
+        "line": 58
+      },
+      "start": {
+        "column": 4,
+        "line": 58
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ t ∈ D, t ∈ I₀ ∧ u k t ∈ J",
+    "tag": "obligation.step_12",
+    "range": {
+      "end": {
+        "column": 48,
+        "line": 61
+      },
+      "start": {
+        "column": 6,
+        "line": 61
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "MapsTo (fun t => (t, u k t)) D (I₀.prod J)",
+    "tag": "obligation.step_13",
+    "range": {
+      "end": {
+        "column": 70,
+        "line": 62
+      },
+      "start": {
+        "column": 6,
+        "line": 62
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn (odeEval G (u k)) D",
+    "tag": "obligation.integrandContinuous",
+    "range": {
+      "end": {
+        "column": 67,
+        "line": 65
+      },
+      "start": {
+        "column": 8,
+        "line": 65
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn (fun t => (t, u k t)) D ∧ ContinuousOn G (I₀.prod J) ∧ ContinuousOn (G ∘ fun t => (t, u k t)) D",
+    "tag": "obligation.step_15",
+    "range": {
+      "end": {
+        "column": 135,
+        "line": 66
+      },
+      "start": {
+        "column": 8,
+        "line": 66
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (x : ℝ), u (k + 1) x = y₀ + odeInt G (u k) 0 x",
+    "tag": "obligation.recurrence",
+    "range": {
+      "end": {
+        "column": 70,
+        "line": 67
+      },
+      "start": {
+        "column": 8,
+        "line": 67
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn (u (k + 1)) D",
+    "tag": "obligation.step_16",
+    "range": {
+      "end": {
+        "column": 47,
+        "line": 68
+      },
+      "start": {
+        "column": 8,
+        "line": 68
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "|u (k + 1) x - y₀| = |odeInt G (u k) 0 x|",
+    "tag": "obligation.step_17",
+    "range": {
+      "end": {
+        "column": 64,
+        "line": 71
+      },
+      "start": {
+        "column": 10,
+        "line": 71
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "|odeInt G (u k) 0 x| ≤ M * |x| ∧ M * |x| ≤ M * h ∧ M * h ≤ M * (α / (M + L * α)) ∧ M * (α / (M + L * α)) ≤ α",
+    "tag": "obligation.step_18",
+    "range": {
+      "end": {
+        "column": 113,
+        "line": 72
+      },
+      "start": {
+        "column": 10,
+        "line": 72
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "x < 0 → odeInt G (u k) 0 x = -odeInt G (u k) x 0 ∧ |odeInt G (u k) x 0| ≤ M * |x|",
+    "tag": "obligation.step_19",
+    "range": {
+      "end": {
+        "column": 106,
+        "line": 73
+      },
+      "start": {
+        "column": 10,
+        "line": 73
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "y₀ - α ≤ u (k + 1) x ∧ u (k + 1) x ≤ y₀ + α",
+    "tag": "obligation.step_20",
+    "range": {
+      "end": {
+        "column": 64,
+        "line": 74
+      },
+      "start": {
+        "column": 10,
+        "line": 74
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "u (k + 1) x ∈ Y",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 64,
+        "line": 74
+      },
+      "start": {
+        "column": 8,
+        "line": 69
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn (u (k + 1)) D ∧ MapsTo (u (k + 1)) D Y",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 75
+      },
+      "start": {
+        "column": 8,
+        "line": 75
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn (u k) D → ContinuousOn (u (k + 1)) D ∧ MapsTo (u (k + 1)) D Y",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 75
+      },
+      "start": {
+        "column": 4,
+        "line": 59
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (k : ℕ) (x : ℝ), u (k + 1) x = y₀ + odeInt G (u k) 0 x",
+    "tag": "obligation.iterate",
+    "range": {
+      "end": {
+        "column": 73,
+        "line": 76
+      },
+      "start": {
+        "column": 4,
+        "line": 76
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (k : ℕ), ContinuousOn (u k) D ∧ MapsTo (u k) D Y",
+    "tag": "obligation.iterates",
+    "range": {
+      "end": {
+        "column": 72,
+        "line": 77
+      },
+      "start": {
+        "column": 4,
+        "line": 77
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (w : ℝ → ℝ), ContinuousOn w D → MapsTo w D J → (∀ x ∈ D, w x = y₀ + odeInt G w 0 x) → odeSol D J G 0 y₀ w",
+    "tag": "obligation.step_21",
+    "range": {
+      "end": {
+        "column": 128,
+        "line": 78
+      },
+      "start": {
+        "column": 4,
+        "line": 78
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n k : ℕ),\n  ∀ t ∈ D,\n    |odeEval G (u n) t - odeEval G (u k) t| ≤ L * |u n t - u k t| ∧ L * |u n t - u k t| ≤ L * odeDist D (u n) (u k)",
+    "tag": "obligation.step_22",
+    "range": {
+      "end": {
+        "column": 161,
+        "line": 80
+      },
+      "start": {
+        "column": 6,
+        "line": 80
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n k : ℕ), odeDist D (u n) (u k) = sSup ((fun t => |u n t - u k t|) '' D)",
+    "tag": "obligation.step_23",
+    "range": {
+      "end": {
+        "column": 94,
+        "line": 81
+      },
+      "start": {
+        "column": 6,
+        "line": 81
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "IsCompact D ∧ ∀ (n k : ℕ), ContinuousOn (fun t => |u n t - u k t|) D ∧ BddAbove ((fun t => |u n t - u k t|) '' D)",
+    "tag": "obligation.step_24",
+    "range": {
+      "end": {
+        "column": 132,
+        "line": 82
+      },
+      "start": {
+        "column": 6,
+        "line": 82
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ D, |x| ≤ h ∧ h ≤ α / (M + L * α)",
+    "tag": "obligation.step_25",
+    "range": {
+      "end": {
+        "column": 57,
+        "line": 83
+      },
+      "start": {
+        "column": 6,
+        "line": 83
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n k : ℕ), ∀ x ∈ D, |u (n + 1) x - u (k + 1) x| = |odeInt G (u n) 0 x - odeInt G (u k) 0 x|",
+    "tag": "obligation.step_26",
+    "range": {
+      "end": {
+        "column": 117,
+        "line": 84
+      },
+      "start": {
+        "column": 6,
+        "line": 84
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n k : ℕ), ∀ x ∈ D, |odeInt G (u n) 0 x - odeInt G (u k) 0 x| = |odeDiffInt G (u n) (u k) x|",
+    "tag": "obligation.step_27",
+    "range": {
+      "end": {
+        "column": 122,
+        "line": 85
+      },
+      "start": {
+        "column": 6,
+        "line": 85
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n k : ℕ), ∀ x ∈ D, |odeDiffInt G (u n) (u k) x| ≤ L * odeDist D (u n) (u k) * |x|",
+    "tag": "obligation.step_28",
+    "range": {
+      "end": {
+        "column": 112,
+        "line": 86
+      },
+      "start": {
+        "column": 6,
+        "line": 86
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n k : ℕ), ∀ x ∈ D, L * odeDist D (u n) (u k) * |x| ≤ L * α / (M + L * α) * odeDist D (u n) (u k)",
+    "tag": "obligation.step_29",
+    "range": {
+      "end": {
+        "column": 121,
+        "line": 87
+      },
+      "start": {
+        "column": 6,
+        "line": 87
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n k : ℕ) (x : ℝ),\n  y₀ + odeInt G (u n) 0 x - (y₀ + odeInt G (u k) 0 x) = odeInt G (u n) 0 x - odeInt G (u k) 0 x ∧\n    ∀ t ∈ D, |odeEval G (u n) t - odeEval G (u k) t| ≤ L * odeDist D (u n) (u k)",
+    "tag": "obligation.step_30",
+    "range": {
+      "end": {
+        "column": 216,
+        "line": 88
+      },
+      "start": {
+        "column": 6,
+        "line": 88
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "C < 1",
+    "tag": "obligation.step_31",
+    "range": {
+      "end": {
+        "column": 26,
+        "line": 90
+      },
+      "start": {
+        "column": 6,
+        "line": 90
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "0 ≤ L * α ∧ L * α < M + L * α ∧ 0 ≤ C ∧ C < 1",
+    "tag": "obligation.step_32",
+    "range": {
+      "end": {
+        "column": 60,
+        "line": 91
+      },
+      "start": {
+        "column": 6,
+        "line": 91
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n k : ℕ), odeDist D (u (n + 1)) (u (k + 1)) ≤ C * odeDist D (u n) (u k)",
+    "tag": "obligation.contraction",
+    "range": {
+      "end": {
+        "column": 93,
+        "line": 92
+      },
+      "start": {
+        "column": 6,
+        "line": 92
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n k : ℕ), k ≤ n ∨ n ≤ k",
+    "tag": "obligation.step_33",
+    "range": {
+      "end": {
+        "column": 45,
+        "line": 93
+      },
+      "start": {
+        "column": 6,
+        "line": 93
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n k : ℕ), odeDist D (u n) (u k) = odeDist D (u k) (u n)",
+    "tag": "obligation.step_34",
+    "range": {
+      "end": {
+        "column": 77,
+        "line": 94
+      },
+      "start": {
+        "column": 6,
+        "line": 94
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n k : ℕ), k ≤ n → odeDist D (u n) (u k) ≤ C ^ k * odeDist D (u (n - k)) (u 0)",
+    "tag": "obligation.step_35",
+    "range": {
+      "end": {
+        "column": 95,
+        "line": 95
+      },
+      "start": {
+        "column": 6,
+        "line": 95
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n k j : ℕ), j ≤ k → k ≤ n → odeDist D (u n) (u k) ≤ C ^ j * odeDist D (u (n - j)) (u (k - j))",
+    "tag": "obligation.step_36",
+    "range": {
+      "end": {
+        "column": 109,
+        "line": 96
+      },
+      "start": {
+        "column": 6,
+        "line": 96
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n k : ℕ) (x : ℝ), k ≤ n → x ∈ D → |u (n - k) x - u 0 x| = |u (n - k) x - y₀| ∧ |u (n - k) x - y₀| ≤ α",
+    "tag": "obligation.step_37",
+    "range": {
+      "end": {
+        "column": 119,
+        "line": 97
+      },
+      "start": {
+        "column": 6,
+        "line": 97
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n k : ℕ),\n  k ≤ n → odeDist D (u n) (u k) ≤ C ^ k * odeDist D (u (n - k)) (u 0) ∧ C ^ k * odeDist D (u (n - k)) (u 0) ≤ C ^ k * α",
+    "tag": "obligation.step_38",
+    "range": {
+      "end": {
+        "column": 139,
+        "line": 98
+      },
+      "start": {
+        "column": 6,
+        "line": 98
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (ε : ℝ), 0 < ε → ∃ N, ∀ m ≥ N, C ^ m * α < ε",
+    "tag": "obligation.step_39",
+    "range": {
+      "end": {
+        "column": 67,
+        "line": 99
+      },
+      "start": {
+        "column": 6,
+        "line": 99
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (ε : ℝ), 0 < ε → ∃ N, ∀ n ≥ N, ∀ k ≥ N, odeDist D (u n) (u k) ≤ C ^ min n k * α ∧ C ^ min n k * α < ε",
+    "tag": "obligation.step_40",
+    "range": {
+      "end": {
+        "column": 126,
+        "line": 100
+      },
+      "start": {
+        "column": 6,
+        "line": 100
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "odeCauchy D u",
+    "tag": "obligation.step_41",
+    "range": {
+      "end": {
+        "column": 34,
+        "line": 101
+      },
+      "start": {
+        "column": 6,
+        "line": 101
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ v, odeUniform D u v",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 34,
+        "line": 101
+      },
+      "start": {
+        "column": 4,
+        "line": 79
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ f, odeUniform D u f",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 56,
+        "line": 102
+      },
+      "start": {
+        "column": 4,
+        "line": 102
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn f D",
+    "tag": "obligation.step_42",
+    "range": {
+      "end": {
+        "column": 35,
+        "line": 103
+      },
+      "start": {
+        "column": 4,
+        "line": 103
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "MapsTo f D Y",
+    "tag": "obligation.step_43",
+    "range": {
+      "end": {
+        "column": 35,
+        "line": 104
+      },
+      "start": {
+        "column": 4,
+        "line": 104
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "IsClosed Y ∧ ∀ x ∈ D, odeConverges (fun n => u n x) (f x) ∧ f x ∈ Y",
+    "tag": "obligation.step_44",
+    "range": {
+      "end": {
+        "column": 86,
+        "line": 105
+      },
+      "start": {
+        "column": 4,
+        "line": 105
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (n : ℕ), ∀ t ∈ D, |odeEval G (u n) t - odeEval G f t| ≤ L * |u n t - f t| ∧ L * |u n t - f t| ≤ L * odeDist D (u n) f",
+    "tag": "obligation.step_45",
+    "range": {
+      "end": {
+        "column": 138,
+        "line": 107
+      },
+      "start": {
+        "column": 6,
+        "line": 107
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "odeConverges (fun n => odeDist D (u n) f) 0 ∧ odeUniform D (fun n => odeEval G (u n)) (odeEval G f)",
+    "tag": "obligation.step_46",
+    "range": {
+      "end": {
+        "column": 120,
+        "line": 108
+      },
+      "start": {
+        "column": 6,
+        "line": 108
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "odeConverges (fun n => L * odeDist D (u n) f) 0 ∧\n  ∀ (ε : ℝ), 0 < ε → ∃ N, ∀ n ≥ N, ∀ t ∈ D, |odeEval G (u n) t - odeEval G f t| < ε",
+    "tag": "obligation.step_47",
+    "range": {
+      "end": {
+        "column": 154,
+        "line": 109
+      },
+      "start": {
+        "column": 6,
+        "line": 109
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "odeUniform (Icc (min 0 x) (max 0 x)) (fun n => odeEval G (u n)) (odeEval G f)",
+    "tag": "obligation.step_48",
+    "range": {
+      "end": {
+        "column": 102,
+        "line": 111
+      },
+      "start": {
+        "column": 6,
+        "line": 111
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "Icc (min 0 x) (max 0 x) ⊆ D",
+    "tag": "obligation.step_49",
+    "range": {
+      "end": {
+        "column": 52,
+        "line": 112
+      },
+      "start": {
+        "column": 6,
+        "line": 112
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "y₀ + odeInt G f 0 x = y₀ + odeInt G (fun t => odeLim fun n => u n t) 0 x",
+    "tag": "obligation.step_50",
+    "range": {
+      "end": {
+        "column": 95,
+        "line": 113
+      },
+      "start": {
+        "column": 6,
+        "line": 113
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "y₀ + odeInt G (fun t => odeLim fun n => u n t) 0 x = y₀ + ∫ (t : ℝ) in 0..x, odeLim fun n => odeEval G (u n) t",
+    "tag": "obligation.step_51",
+    "range": {
+      "end": {
+        "column": 135,
+        "line": 114
+      },
+      "start": {
+        "column": 6,
+        "line": 114
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(y₀ + ∫ (t : ℝ) in 0..x, odeLim fun n => odeEval G (u n) t) = odeLim fun n => y₀ + odeInt G (u n) 0 x",
+    "tag": "obligation.step_52",
+    "range": {
+      "end": {
+        "column": 126,
+        "line": 115
+      },
+      "start": {
+        "column": 6,
+        "line": 115
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "((odeLim fun n => y₀ + odeInt G (u n) 0 x) = odeLim fun n => u (n + 1) x) ∧ (odeLim fun n => u (n + 1) x) = f x",
+    "tag": "obligation.step_53",
+    "range": {
+      "end": {
+        "column": 128,
+        "line": 116
+      },
+      "start": {
+        "column": 6,
+        "line": 116
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "odeConverges (fun n => u n x) (f x) ∧ odeConverges (fun n => u (n + 1) x) (f x)",
+    "tag": "obligation.step_54",
+    "range": {
+      "end": {
+        "column": 98,
+        "line": 117
+      },
+      "start": {
+        "column": 6,
+        "line": 117
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "f x = y₀ + odeInt G f 0 x",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 98,
+        "line": 117
+      },
+      "start": {
+        "column": 4,
+        "line": 106
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ D, HasDerivWithinAt f (G (x, f x)) D x",
+    "tag": "obligation.step_55",
+    "range": {
+      "end": {
+        "column": 62,
+        "line": 118
+      },
+      "start": {
+        "column": 4,
+        "line": 118
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "ContinuousOn (odeEval G f) D",
+    "tag": "obligation.step_56",
+    "range": {
+      "end": {
+        "column": 47,
+        "line": 119
+      },
+      "start": {
+        "column": 4,
+        "line": 119
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "f 0 = y₀",
+    "tag": "obligation.step_57",
+    "range": {
+      "end": {
+        "column": 27,
+        "line": 120
+      },
+      "start": {
+        "column": 4,
+        "line": 120
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "odeInt G f 0 0 = 0",
+    "tag": "obligation.step_58",
+    "range": {
+      "end": {
+        "column": 37,
+        "line": 121
+      },
+      "start": {
+        "column": 4,
+        "line": 121
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ D, g x = y₀ + odeInt G g 0 x",
+    "tag": "obligation.step_59",
+    "range": {
+      "end": {
+        "column": 55,
+        "line": 124
+      },
+      "start": {
+        "column": 6,
+        "line": 124
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ t ∈ D, |odeEval G f t - odeEval G g t| ≤ L * odeDist D f g",
+    "tag": "obligation.step_60",
+    "range": {
+      "end": {
+        "column": 81,
+        "line": 125
+      },
+      "start": {
+        "column": 6,
+        "line": 125
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ D, |f x - g x| = |y₀ + odeInt G f 0 x - (y₀ + odeInt G g 0 x)|",
+    "tag": "obligation.step_61",
+    "range": {
+      "end": {
+        "column": 89,
+        "line": 126
+      },
+      "start": {
+        "column": 6,
+        "line": 126
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ D, |y₀ + odeInt G f 0 x - (y₀ + odeInt G g 0 x)| = |odeDiffInt G f g x|",
+    "tag": "obligation.step_62",
+    "range": {
+      "end": {
+        "column": 98,
+        "line": 127
+      },
+      "start": {
+        "column": 6,
+        "line": 127
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ D,\n  |odeDiffInt G f g x| ≤ L * odeDist D f g * |x| ∧\n    L * odeDist D f g * |x| ≤ L * h * odeDist D f g ∧ L * h * odeDist D f g ≤ L * α / (M + L * α) * odeDist D f g",
+    "tag": "obligation.step_63",
+    "range": {
+      "end": {
+        "column": 188,
+        "line": 128
+      },
+      "start": {
+        "column": 6,
+        "line": 128
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "MapsTo f D J ∧ MapsTo g D J ∧ ∀ t ∈ D, |odeEval G f t - odeEval G g t| ≤ L * |f t - g t|",
+    "tag": "obligation.step_64",
+    "range": {
+      "end": {
+        "column": 117,
+        "line": 129
+      },
+      "start": {
+        "column": 6,
+        "line": 129
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "C < 1",
+    "tag": "obligation.step_65",
+    "range": {
+      "end": {
+        "column": 26,
+        "line": 131
+      },
+      "start": {
+        "column": 6,
+        "line": 131
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "odeDist D f g ≤ C * odeDist D f g",
+    "tag": "obligation.step_66",
+    "range": {
+      "end": {
+        "column": 54,
+        "line": 132
+      },
+      "start": {
+        "column": 6,
+        "line": 132
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(1 - C) * odeDist D f g ≤ 0 ∧ 0 < 1 - C ∧ 0 ≤ odeDist D f g",
+    "tag": "obligation.step_67",
+    "range": {
+      "end": {
+        "column": 80,
+        "line": 133
+      },
+      "start": {
+        "column": 6,
+        "line": 133
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "odeDist D f g = 0",
+    "tag": "obligation.step_68",
+    "range": {
+      "end": {
+        "column": 38,
+        "line": 134
+      },
+      "start": {
+        "column": 6,
+        "line": 134
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ x ∈ D, 0 ≤ |f x - g x| ∧ |f x - g x| ≤ odeDist D f g ∧ odeDist D f g = 0",
+    "tag": "obligation.step_69",
+    "range": {
+      "end": {
+        "column": 95,
+        "line": 135
+      },
+      "start": {
+        "column": 6,
+        "line": 135
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "EqOn g f D",
+    "tag": "obligation.step_70",
+    "range": {
+      "end": {
+        "column": 35,
+        "line": 136
+      },
+      "start": {
+        "column": 6,
+        "line": 136
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "EqOn g f D",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 35,
+        "line": 136
+      },
+      "start": {
+        "column": 4,
+        "line": 122
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "odeLocal I₀ J G 0 y₀",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 12,
+        "line": 137
+      },
+      "start": {
+        "column": 4,
+        "line": 137
+      }
+    },
+    "origin": "tactic"
+  }
+]

@@ -1,0 +1,175 @@
+Controlled mathematics 1.
+Open `Set`.
+Use scope `BigOperators`.
+Context.
+Define `netOut {V : Type} [Fintype V] (f : V → V → ℝ) (v : V) : ℝ` as `(∑ w, f v w) - ∑ u, f u v`.
+Define `conserves {V : Type} [Fintype V] (s t : V) (f : V → V → ℝ) : Prop` as `∀ v : V, v ≠ s → v ≠ t → (∑ u, f u v) = ∑ w, f v w`.
+Define `offEdgesZero {V : Type} [DecidableEq V] (E : Finset (V × V)) (f : V → V → ℝ) : Prop` as `∀ u v : V, (u, v) ∉ E → f u v = 0`.
+Define `isFeasible {V : Type} [Fintype V] (s t : V) (c f : V → V → ℝ) : Prop` as `conserves s t f ∧ ∀ u v : V, 0 ≤ f u v ∧ f u v ≤ c u v`.
+Define `sourceValue {V : Type} [Fintype V] (s : V) (f : V → V → ℝ) : ℝ` as `netOut f s`.
+Define `maximumFlow {V : Type} [Fintype V] (s t : V) (c f : V → V → ℝ) : Prop` as `isFeasible s t c f ∧ ∀ g : V → V → ℝ, isFeasible s t c g → sourceValue s g ≤ sourceValue s f`.
+Define `separatingCut {V : Type} [Fintype V] [DecidableEq V] (s t : V) (S T : Finset V) : Prop` as `S ∪ T = Finset.univ ∧ Disjoint S T ∧ s ∈ S ∧ t ∈ T`.
+Define `acrossCut {V : Type} (f : V → V → ℝ) (S T : Finset V) : ℝ` as `∑ u ∈ S, ∑ v ∈ T, f u v`.
+Define `minimumCut {V : Type} [Fintype V] [DecidableEq V] (s t : V) (c : V → V → ℝ) (S T : Finset V) : Prop` as `separatingCut s t S T ∧ ∀ U W : Finset V, separatingCut s t U W → acrossCut c S T ≤ acrossCut c U W`.
+Define `flowEqualsCut {V : Type} [Fintype V] [DecidableEq V] (s t : V) (c : V → V → ℝ) : Prop` as `∃ (f : V → V → ℝ) (S T : Finset V), maximumFlow s t c f ∧ minimumCut s t c S T ∧ sourceValue s f = acrossCut c S T`.
+Define `reducedEdges {V : Type} [DecidableEq V] (E : Finset (V × V)) : Prop` as `∀ u v : V, (u, v) ∈ E → (v, u) ∉ E`.
+Define `splitCapacity {V : Type} [DecidableEq V] (c : V → V → ℝ) (a b : V ⊕ (V × V)) : ℝ` as `match a, b with | Sum.inl u, Sum.inr p => if u = p.1 then c p.1 p.2 else 0 | Sum.inr p, Sum.inl v => if v = p.2 then c p.1 p.2 else 0 | _, _ => 0`.
+Define `splitEdges {V : Type} [Fintype V] [DecidableEq V] (E : Finset (V × V)) : Finset ((V ⊕ (V × V)) × (V ⊕ (V × V)))` as `(E.image (fun p => (Sum.inl p.1, Sum.inr p))) ∪ (E.image (fun p => (Sum.inr p, Sum.inl p.2)))`.
+Define `sideLift {V : Type} [Fintype V] [DecidableEq V] (S : Finset V) : Finset (V ⊕ (V × V))` as `Finset.univ.filter (fun x : V ⊕ (V × V) => (match x with | Sum.inl v => v | Sum.inr p => p.1) ∈ S)`.
+Define `sideTrace {V : Type} [Fintype V] [DecidableEq V] (S : Finset (V ⊕ (V × V))) : Finset V` as `Finset.univ.filter (fun v => Sum.inl v ∈ S)`.
+Define `resCap {V : Type} [DecidableEq V] (E : Finset (V × V)) (c f : V → V → ℝ) (u v : V) : ℝ` as `if (u, v) ∈ E then c u v - f u v else if (v, u) ∈ E then f v u else 0`.
+Define `resReach {V : Type} (r : V → V → ℝ) (s t : V) : Prop` as `Relation.ReflTransGen (fun x y => 0 < r x y) s t`.
+Define `pathEdges {V : Type} [DecidableEq V] (p : List V) : Finset (V × V)` as `(p.zip p.tail).toFinset`.
+Define `augmenting {V : Type} [DecidableEq V] (r : V → V → ℝ) (s t : V) (p : List V) : Prop` as `p.Nodup ∧ p.head? = some s ∧ p.getLast? = some t ∧ (pathEdges p).Nonempty ∧ ∀ e ∈ pathEdges p, 0 < r e.1 e.2`.
+Define `bottleneck {V : Type} [DecidableEq V] (r : V → V → ℝ) (p : List V) (a : ℝ) : Prop` as `(∃ e ∈ pathEdges p, r e.1 e.2 = a) ∧ ∀ e ∈ pathEdges p, a ≤ r e.1 e.2`.
+Define `pushPath {V : Type} [DecidableEq V] (E : Finset (V × V)) (f : V → V → ℝ) (p : List V) (a : ℝ) (u v : V) : ℝ` as `if (u, v) ∈ E then (if (u, v) ∈ pathEdges p then f u v + a else if (v, u) ∈ pathEdges p then f u v - a else f u v) else 0`.
+Argument.
+Fix `(V : Type) [Fintype V] [DecidableEq V] (E : Finset (V × V)) (s t : V)`.
+Assume `(hst : s ≠ t)`.
+Assume `(hloop : ∀ v : V, (v, v) ∉ E)`.
+Define `flow : (V → V → ℝ) → Prop` as `fun f => offEdgesZero E f ∧ conserves s t f`.
+We have for every `f : V → V → ℝ`, if `flow f`, then for every `v : V`, if `v ≠ s`, then if `v ≠ t`, then `(∑ u, f u v) = ∑ w, f v w`.
+We have for every `f : V → V → ℝ`, if `flow f`, then for every `u v : V`, `(u, v) ∉ E → f u v = 0`.
+We have for every `f : V → V → ℝ`, `sourceValue s f = (∑ w, f s w) - ∑ u, f u s`.
+Prove `sinkValue : ∀ f : V → V → ℝ, flow f → sourceValue s f = (∑ u, f u t) - ∑ w, f t w`.
+Introduce `f hf`.
+Define `printed : V → ℝ` as `fun v => (∑ u, f u v) - ∑ w, f v w`.
+We have for every `v : V`, `netOut f v = -printed v`.
+We have `(∀ v : V, v ≠ s → v ≠ t → printed v = 0) ∧ (∑ v, printed v) = printed s + printed t`.
+We have `∑ v, printed v = 0`.
+We have `(∑ v, ∑ u, f u v) = (∑ u, ∑ v, f u v)`.
+We have `sourceValue s f = printed s ∧ printed s = -printed t`.
+We have `sourceValue s f = netOut f s ∧ netOut f s = -netOut f t`.
+Conclude.
+End proof.
+Fix `(c : V → V → ℝ)`.
+Assume `(hc : ∀ u v : V, 0 ≤ c u v)`.
+Assume `(hcE : offEdgesZero E c)`.
+We have for every `f : V → V → ℝ`, `isFeasible s t c f ↔ flow f ∧ ∀ u v : V, (u, v) ∈ E → 0 ≤ f u v ∧ f u v ≤ c u v`.
+Define `feasibleSet : Set (V → V → ℝ)` as `{f | isFeasible s t c f}`.
+Define `saturates : (V → V → ℝ) → V → V → Prop` as `fun f u v => f u v = c u v`.
+Define `avoids : (V → V → ℝ) → V → V → Prop` as `fun f u v => f u v = 0`.
+We have for every `f : V → V → ℝ`, `maximumFlow s t c f ↔ f ∈ feasibleSet ∧ ∀ g ∈ feasibleSet, sourceValue s g ≤ sourceValue s f`.
+Define `figCap : Fin 6 → Fin 6 → ℝ` as `![![0, 20, 10, 0, 0, 0], ![0, 0, 10, 5, 0, 0], ![0, 0, 0, 0, 10, 0], ![0, 0, 15, 0, 0, 15], ![0, 0, 0, 10, 0, 20], ![0, 0, 0, 0, 0, 0]]`.
+Define `figFlow : Fin 6 → Fin 6 → ℝ` as `![![0, 10, 0, 0, 0, 0], ![0, 0, 10, 0, 0, 0], ![0, 0, 0, 0, 10, 0], ![0, 0, 0, 0, 0, 5], ![0, 0, 0, 5, 0, 5], ![0, 0, 0, 0, 0, 0]]`.
+Define `figEdges : Finset (Fin 6 × Fin 6)` as `{(0, 1), (0, 2), (1, 2), (1, 3), (3, 2), (2, 4), (4, 3), (3, 5), (4, 5)}`.
+We have `isFeasible 0 5 figCap figFlow ∧ sourceValue 0 figFlow = 10`.
+Explanation "10.2 Cuts".
+We have for every `S T : Finset V`, `separatingCut s t S T ↔ S ∪ T = Finset.univ ∧ S ∩ T = ∅ ∧ s ∈ S ∧ t ∈ T`.
+We have for every `S T : Finset V`, `acrossCut c S T = ∑ u ∈ S, ∑ v ∈ T, c u v`.
+We have for every `u v : V`, `(u, v) ∉ E → c u v = 0`.
+We have for every `(S T : Finset V) (b : V → V → ℝ)`, if `separatingCut s t S T`, then `(∀ u ∈ S, ∀ v ∈ T, b u v = c u v) → acrossCut b S T = acrossCut c S T`.
+We have `acrossCut figCap {0, 1, 2} {3, 4, 5} ≠ acrossCut figCap {3, 4, 5} {0, 1, 2} ∨ ∃ b : Fin 2 → Fin 2 → ℝ, (∀ i j, 0 ≤ b i j) ∧ acrossCut b {0} {1} ≠ acrossCut b {1} {0}`.
+We have for every `S T : Finset V`, `minimumCut s t c S T ↔ separatingCut s t S T ∧ ∀ U W : Finset V, separatingCut s t U W → acrossCut c S T ≤ acrossCut c U W`.
+We have `separatingCut (0 : Fin 6) 5 {0, 1, 2} {3, 4, 5} ∧ acrossCut figCap {0, 1, 2} {3, 4, 5} = 5 + 10 ∧ acrossCut figCap {0, 1, 2} {3, 4, 5} = 15`.
+We have for every `S T : Finset V`, if `minimumCut s t c S T`, then for every `f : V → V → ℝ`, if `isFeasible s t c f`, then `(∀ u ∈ S, ∀ v ∈ T, f u v = 0) → sourceValue s f ≤ 0`.
+Prove `cutBound : ∀ (f : V → V → ℝ) (S T : Finset V), isFeasible s t c f → separatingCut s t S T → sourceValue s f ≤ acrossCut c S T ∧ (sourceValue s f = acrossCut c S T ↔ (∀ u ∈ S, ∀ v ∈ T, saturates f u v) ∧ (∀ v ∈ T, ∀ u ∈ S, avoids f v u))`.
+Introduce `f S T hf hcut`.
+We have `sourceValue s f = netOut f s`.
+We have `netOut f s = ∑ v ∈ S, netOut f v`.
+We have `(∑ v ∈ S, netOut f v) = (∑ v ∈ S, ∑ w, f v w) - (∑ v ∈ S, ∑ u, f u v)`.
+We have `(∑ v ∈ S, ∑ w, f v w) - (∑ v ∈ S, ∑ u, f u v) = (∑ v ∈ S, ∑ w ∈ Sᶜ, f v w) - (∑ v ∈ S, ∑ u ∈ Sᶜ, f u v)`.
+We have `(∑ v ∈ S, ∑ w ∈ Sᶜ, f v w) - (∑ v ∈ S, ∑ u ∈ Sᶜ, f u v) = acrossCut f S T - acrossCut f T S`.
+We have `acrossCut f S T - acrossCut f T S ≤ acrossCut f S T`.
+We have `acrossCut f S T ≤ ∑ v ∈ S, ∑ w ∈ T, c v w`.
+We have `(∑ v ∈ S, ∑ w ∈ T, c v w) = acrossCut c S T`.
+We have if `sourceValue s f = acrossCut c S T`, then `acrossCut f S T - acrossCut f T S = acrossCut f S T ∧ acrossCut f S T = acrossCut c S T`.
+We have for every `v ∈ S`, if `v ≠ s`, then `netOut f v = 0`.
+We have `(∑ v ∈ S, ∑ w ∈ S, f v w) - (∑ v ∈ S, ∑ u ∈ S, f u v) = 0`.
+We have `acrossCut f S T - acrossCut f T S = acrossCut f S T ↔ ∀ v ∈ T, ∀ u ∈ S, avoids f v u`.
+We have `acrossCut f S T = acrossCut c S T ↔ ∀ u ∈ S, ∀ v ∈ T, saturates f u v`.
+Conclude.
+End proof.
+We have for every `(g : V → V → ℝ) (S T : Finset V)`, `(∀ u ∈ S, ∀ v ∈ T, 0 ≤ g u v) → (acrossCut g S T = 0 ↔ ∀ u ∈ S, ∀ v ∈ T, g u v = 0)`.
+We have for every `(f : V → V → ℝ) (S T : Finset V)`, if `isFeasible s t c f`, then if `separatingCut s t S T`, then if `sourceValue s f = acrossCut c S T`, then `maximumFlow s t c f ∧ minimumCut s t c S T`.
+Explanation "10.3 The Maxflow-Mincut Theorem".
+Explanation "This is the famous Maxflow-Mincut Theorem, first proved by Lester Ford (of shortest-path fame) and Delbert Fulkerson in 1954 and independently by Peter Elias, Amiel Feinstein, and Claude Shannon (of information-theory and maze-solving-robot fame) in 1956.".
+We must show `flowEqualsCut s t c`.
+Explanation "Ford and Fulkerson proved this theorem as follows.".
+Define `reduced : Prop` as `reducedEdges E`.
+We have if `reduced`, then for every `u v : V`, `c u v = 0 ∨ c v u = 0`.
+Define `Esub : Finset ((V ⊕ (V × V)) × (V ⊕ (V × V)))` as `splitEdges E`.
+Define `Csub : (V ⊕ (V × V)) → (V ⊕ (V × V)) → ℝ` as `splitCapacity c`.
+Define `s₀ : V ⊕ (V × V)` as `Sum.inl s`.
+Define `t₀ : V ⊕ (V × V)` as `Sum.inl t`.
+We have `reducedEdges Esub ∧ offEdgesZero Esub Csub ∧ ∀ u v : V, (u, v) ∈ E → Csub (Sum.inl u) (Sum.inr (u, v)) = c u v ∧ Csub (Sum.inr (u, v)) (Sum.inl v) = c u v`.
+We have for every `z : ℝ`, `(∃ f : V → V → ℝ, maximumFlow s t c f ∧ sourceValue s f = z) ↔ ∃ g : (V ⊕ (V × V)) → (V ⊕ (V × V)) → ℝ, maximumFlow s₀ t₀ Csub g ∧ sourceValue s₀ g = z`.
+We have for every `z : ℝ`, `(∃ S T : Finset V, minimumCut s t c S T ∧ acrossCut c S T = z) ↔ ∃ U W : Finset (V ⊕ (V × V)), minimumCut s₀ t₀ Csub U W ∧ acrossCut Csub U W = z`.
+We have for every `g : (V ⊕ (V × V)) → (V ⊕ (V × V)) → ℝ`, if `isFeasible s₀ t₀ Csub g`, then for every `u v : V`, `(u, v) ∈ E → g (Sum.inl u) (Sum.inr (u, v)) = g (Sum.inr (u, v)) (Sum.inl v)`.
+We have for every `S T : Finset V`, if `separatingCut s t S T`, then `separatingCut s₀ t₀ (sideLift S) (sideLift T) ∧ acrossCut Csub (sideLift S) (sideLift T) = acrossCut c S T`.
+We have for every `U W : Finset (V ⊕ (V × V))`, if `separatingCut s₀ t₀ U W`, then `separatingCut s t (sideTrace U) (sideTrace W) ∧ acrossCut c (sideTrace U) (sideTrace W) ≤ acrossCut Csub U W`.
+We have for every `(d : Fin 2 → Fin 2 → ℝ)`, if `d 0 1 = 10`, then if `d 1 0 = 7`, then `splitCapacity d (Sum.inl 0) (Sum.inr (0, 1)) = 10 ∧ splitCapacity d (Sum.inr (0, 1)) (Sum.inl 1) = 10 ∧ splitCapacity d (Sum.inl 1) (Sum.inr (1, 0)) = 7 ∧ splitCapacity d (Sum.inr (1, 0)) (Sum.inl 0) = 7`.
+Prove `reducedTheorem : ∀ (Y : Type) [Fintype Y] [DecidableEq Y] (D : Finset (Y × Y)) (a b : Y) (k : Y → Y → ℝ), a ≠ b → reducedEdges D → offEdgesZero D k → (∀ u v, 0 ≤ k u v) → flowEqualsCut a b k`.
+Introduce `Y fy dy D a b k hab hred hkD hk`.
+Prove `alternatives : ∀ f : Y → Y → ℝ, isFeasible a b k f → (¬ maximumFlow a b k f) ∨ ∃ S T : Finset Y, maximumFlow a b k f ∧ minimumCut a b k S T ∧ sourceValue a f = acrossCut k S T`.
+Introduce `f hf`.
+Define `r : Y → Y → ℝ` as `resCap D k f`.
+We have for every `u v : Y`, `r u v = if (u, v) ∈ D then k u v - f u v else if (v, u) ∈ D then f v u else 0`.
+We have for every `u v : Y`, `(u, v) ∈ D → ∀ d : ℝ, 0 ≤ d → (d ≤ r u v ↔ f u v + d ≤ k u v)`.
+We have for every `u v : Y`, `0 ≤ r u v`.
+We have for every `u v : Y`, `(u, v) ∉ D → 0 < f v u → 0 < r u v`.
+We have `(2, 1) ∉ figEdges ∧ 0 < resCap figEdges figCap figFlow 2 1`.
+Define `residualEdges : Set (Y × Y)` as `{p | 0 < r p.1 p.2}`.
+We have for every `u v : Y`, if `0 < f u v`, then if `f u v < k u v`, then `(u, v) ∈ residualEdges ∧ (v, u) ∈ residualEdges`.
+Define `figResidual : Fin 6 → Fin 6 → ℝ` as `resCap figEdges figCap figFlow`.
+We have `figResidual = ![![0, 10, 10, 0, 0, 0], ![10, 0, 0, 5, 0, 0], ![0, 10, 0, 0, 0, 0], ![0, 0, 15, 0, 5, 10], ![0, 0, 10, 5, 0, 15], ![0, 0, 0, 5, 5, 0]]`.
+We have `resReach r a b ∨ ¬ resReach r a b`.
+Prove `canImprove : resReach r a b → ¬ maximumFlow a b k f`.
+Introduce `hroute`.
+Choose `⟨p, hp⟩` such that there exists `p : List Y` such that `augmenting r a b p`.
+Choose `⟨F, hF⟩` such that there exists `F : ℝ` such that `bottleneck r p F`.
+We have `(∀ e ∈ pathEdges p, 0 < r e.1 e.2) ∧ 0 < F`.
+Define `g : Y → Y → ℝ` as `pushPath D f p F`.
+We have `(∀ v : Y, v ≠ a → v ≠ b → netOut g v = netOut f v) ∧ conserves a b g`.
+Define `figPath : List (Fin 6)` as `[0, 2, 1, 3, 4, 5]`.
+We have `augmenting figResidual 0 5 figPath ∧ bottleneck figResidual figPath 5 ∧ pushPath figEdges figFlow figPath 5 = ![![0, 10, 5, 0, 0, 0], ![0, 0, 5, 5, 0, 0], ![0, 0, 0, 0, 10, 0], ![0, 0, 0, 0, 0, 5], ![0, 0, 0, 0, 0, 10], ![0, 0, 0, 0, 0, 0]]`.
+Prove `updatedFeasible : isFeasible a b k g`.
+Prove `edgeBounds : ∀ u v : Y, (u, v) ∈ D → 0 ≤ g u v ∧ g u v ≤ k u v`.
+Introduce `u v huv`.
+We have `(u, v) ∈ pathEdges p ∨ (v, u) ∈ pathEdges p ∨ ((u, v) ∉ pathEdges p ∧ (v, u) ∉ pathEdges p)`.
+Prove `forward : (u, v) ∈ pathEdges p → 0 ≤ g u v ∧ g u v ≤ k u v`.
+Introduce `hforward`.
+We have `g u v = f u v + F ∧ f u v + F > f u v ∧ f u v ≥ 0`.
+We have `g u v = f u v + F ∧ f u v + F ≤ f u v + r u v ∧ f u v + r u v = f u v + k u v - f u v ∧ f u v + k u v - f u v = k u v`.
+Conclude.
+End proof.
+Prove `backward : (v, u) ∈ pathEdges p → 0 ≤ g u v ∧ g u v ≤ k u v`.
+Introduce `hbackward`.
+We have `g u v = f u v - F ∧ f u v - F < f u v ∧ f u v ≤ k u v`.
+We have `g u v = f u v - F ∧ f u v - F ≥ f u v - r v u ∧ f u v - r v u = f u v - f u v ∧ f u v - f u v = 0`.
+Conclude.
+End proof.
+We have `(u, v) ∉ pathEdges p → (v, u) ∉ pathEdges p → g u v = f u v ∧ 0 ≤ g u v ∧ g u v ≤ k u v`.
+Conclude.
+End proof.
+We have `isFeasible a b k f`.
+Conclude.
+End proof.
+We have `isFeasible a b k g`.
+We have `(∃! v : Y, (a, v) ∈ pathEdges p) ∧ (∀ u : Y, (u, a) ∉ pathEdges p) ∧ sourceValue a g = sourceValue a f + F ∧ sourceValue a f + F > sourceValue a f`.
+We have `isFeasible a b k g ∧ sourceValue a f < sourceValue a g`.
+We have `¬ maximumFlow a b k f`.
+Conclude.
+End proof.
+We have `({u : Y → Y → ℝ | isFeasible a b k u} : Set (Y → Y → ℝ)).Nonempty ∧ IsCompact {u : Y → Y → ℝ | isFeasible a b k u} ∧ Continuous (sourceValue a) ∧ ∃ u : Y → Y → ℝ, maximumFlow a b k u`.
+We have if `maximumFlow a b k f`, then `¬ resReach r a b`.
+Prove `blocked : ¬ resReach r a b → ∃ S T : Finset Y, maximumFlow a b k f ∧ minimumCut a b k S T ∧ sourceValue a f = acrossCut k S T`.
+Introduce `hblocked`.
+Choose `⟨S, hS⟩` such that there exists `S : Finset Y` such that for every `v : Y`, `v ∈ S ↔ resReach r a v`.
+Define `T : Finset Y` as `Sᶜ`.
+We have `separatingCut a b S T`.
+We have `resReach r a a ∧ a ∈ S ∧ ¬ resReach r a b ∧ b ∈ T`.
+We have for every `u ∈ S`, for every `v ∈ T`, `r u v = (k u v - f u v) + f v u ∧ (k u v - f u v) + f v u = 0`.
+We have for every `u ∈ S`, for every `v ∈ T`, if `0 < r u v`, then `resReach r a v ∧ v ∈ S ∧ False`.
+We have for every `u ∈ S`, for every `v ∈ T`, `0 ≤ k u v - f u v ∧ 0 ≤ f v u ∧ k u v - f u v = 0 ∧ f v u = 0`.
+We have for every `x y : ℝ`, if `0 ≤ x`, then if `0 ≤ y`, then if `x + y = 0`, then `x = 0 ∧ y = 0`.
+We have `(∀ u ∈ S, ∀ v ∈ T, f u v = k u v) ∧ ∀ v ∈ T, ∀ u ∈ S, f v u = 0`.
+We have `sourceValue a f = acrossCut k S T ∧ maximumFlow a b k f ∧ minimumCut a b k S T`.
+Conclude.
+End proof.
+Conclude.
+End proof.
+Conclude.
+End proof.
+Conclude.
+End.

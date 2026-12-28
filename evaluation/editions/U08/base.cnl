@@ -1,0 +1,118 @@
+Controlled mathematics 1.
+Open `Set`.
+Open `MeasureTheory`.
+Open `Classical`.
+Context.
+Define `odeIsInterval (D : Set ℝ) : Prop` as `∃ a b : ℝ, a ≤ b ∧ D = Set.Icc a b`.
+Define `odeSegment (c r : ℝ) : Set ℝ` as `Set.Icc (c - r) (c + r)`.
+Define `odeLip (D E : Set ℝ) (G : ℝ × ℝ → ℝ) (K : ℝ) : Prop` as `∀ x ∈ D, ∀ y ∈ E, ∀ z ∈ E, |G (x,y) - G (x,z)| ≤ K * |y-z|`.
+Define `odeSol (D E : Set ℝ) (G : ℝ × ℝ → ℝ) (c v : ℝ) (u : ℝ → ℝ) : Prop` as `Set.MapsTo u D E ∧ u c = v ∧ ∀ x ∈ D, HasDerivWithinAt u (G (x,u x)) D x`.
+Define `odeLocal (D E : Set ℝ) (G : ℝ × ℝ → ℝ) (c v : ℝ) : Prop` as `∃ r : ℝ, 0 < r ∧ odeSegment c r ⊆ D ∧ ∃ u : ℝ → ℝ, odeSol (odeSegment c r) E G c v u ∧ ∀ w : ℝ → ℝ, odeSol (odeSegment c r) E G c v w → Set.EqOn w u (odeSegment c r)`.
+Define `odeEval (G : ℝ × ℝ → ℝ) (u : ℝ → ℝ) (t : ℝ) : ℝ` as `G (t,u t)`.
+Define `odeInt (G : ℝ × ℝ → ℝ) (u : ℝ → ℝ) (c x : ℝ) : ℝ` as `∫ t in c..x, odeEval G u t`.
+Define `odeDiffInt (G : ℝ × ℝ → ℝ) (u v : ℝ → ℝ) (x : ℝ) : ℝ` as `∫ t in (0 : ℝ)..x, (odeEval G u t - odeEval G v t)`.
+Define `odeDist (D : Set ℝ) (u v : ℝ → ℝ) : ℝ` as `sSup ((fun t => |u t - v t|) '' D)`.
+Define `odeUniform (D : Set ℝ) (u : ℕ → ℝ → ℝ) (f : ℝ → ℝ) : Prop` as `∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ x ∈ D, |u n x - f x| < ε`.
+Define `odeCauchy (D : Set ℝ) (u : ℕ → ℝ → ℝ) : Prop` as `∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ k ≥ N, ∀ x ∈ D, |u n x - u k x| < ε`.
+Define `odeConverges (u : ℕ → ℝ) (c : ℝ) : Prop` as `∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, |u n - c| < ε`.
+Define `odeLim (u : ℕ → ℝ) : ℝ` as `sSup {v : ℝ | odeConverges u v}`.
+Define `odePicard (G : ℝ × ℝ → ℝ) (v : ℝ) (n : ℕ) : ℝ → ℝ` as `Nat.rec (motive := fun _ => ℝ → ℝ) (fun _ => v) (fun _ u x => v + odeInt G u 0 x) n`.
+Argument.
+Fix `(I J : Set ℝ)`.
+Assume `(hI : odeIsInterval I)`.
+Assume `(hJ : odeIsInterval J)`.
+Define `openI : Set ℝ` as `interior I`.
+Define `openJ : Set ℝ` as `interior J`.
+Fix `(x₀ y₀ : ℝ)`.
+Assume `(hpoint : x₀ ∈ interior I ∧ y₀ ∈ interior J)`.
+Fix `(F : ℝ × ℝ → ℝ)`.
+Assume `(hF : ContinuousOn F (Set.prod I J))`.
+Assume `(hLip : ∃ L : ℝ, odeLip I J F L)`.
+Choose `⟨L, hL⟩` such that there exists `L : ℝ` such that `odeLip I J F L`.
+We must show `odeLocal I J F x₀ y₀`.
+Prove `integralForm : ∀ r : ℝ, 0 < r → odeSegment x₀ r ⊆ I → ∀ u : ℝ → ℝ, odeSol (odeSegment x₀ r) J F x₀ y₀ u → ∀ x ∈ odeSegment x₀ r, u x = y₀ + odeInt F u x₀ x`.
+Introduce `r hr hsub u hu`.
+We have `integrated : ∀ x ∈ odeSegment x₀ r, odeInt F u x₀ x = u x - u x₀`.
+We have for every `x ∈ odeSegment x₀ r`, `u x = y₀ + odeInt F u x₀ x`.
+End proof.
+Explanation "The idea of our proof is that we try to plug in approximations to a solution to the right-hand side of (6.2) to get better approximations on the left-hand side of (6.2).".
+Explanation "We hope that in the end the sequence converges and solves (6.2) and hence (6.1).".
+Explanation "The technique below is called Picard iteration,".
+Explanation "and the individual functions $f_k$ are called the Picard iterates.".
+Define `I₀ : Set ℝ` as `{s : ℝ | s + x₀ ∈ I}`.
+Define `G : ℝ × ℝ → ℝ` as `fun z => F (z.1 + x₀,z.2)`.
+Suffices `centered : odeLocal I₀ J G 0 y₀`.
+We have `bounded : BddAbove ((fun z => |G z|) '' Set.prod I₀ J)`.
+Choose `⟨M, hM, Mbound⟩` such that there exists `M : ℝ` such that `0 < M ∧ ∀ x ∈ I₀, ∀ y ∈ J, |G (x,y)| ≤ M`.
+Choose `⟨α, ha, subI, subJ⟩` such that there exists `α : ℝ` such that `0 < α ∧ Set.Icc (-α) α ⊆ I₀ ∧ odeSegment y₀ α ⊆ J`.
+Define `h : ℝ` as `min α (α / (M + L * α))`.
+Define `D : Set ℝ` as `Set.Icc (-h) h`.
+Define `Y : Set ℝ` as `odeSegment y₀ α`.
+We have `hD : D ⊆ I₀`.
+Define `f₀ : ℝ → ℝ` as `fun _ => y₀`.
+Define `u : ℕ → ℝ → ℝ` as `odePicard G y₀`.
+We have `u 0 = f₀`.
+Prove `step : ∀ k : ℕ, Set.MapsTo (u k) D Y → ContinuousOn (u k) D → ContinuousOn (u (k+1)) D ∧ Set.MapsTo (u (k+1)) D Y`.
+Introduce `k oldRange`.
+We have for every `t ∈ D`, `t ∈ I₀ ∧ u k t ∈ J`.
+When `oldContinuous : ContinuousOn (u k) D`, show `ContinuousOn (u (k+1)) D ∧ Set.MapsTo (u (k+1)) D Y`.
+We have `integrandContinuous : ContinuousOn (odeEval G (u k)) D`.
+We have `recurrence : ∀ x : ℝ, u (k+1) x = y₀ + odeInt G (u k) 0 x`.
+We have `ContinuousOn (u (k+1)) D`.
+Prove `nextRange : Set.MapsTo (u (k+1)) D Y`.
+Introduce `x hx`.
+We have `|u (k+1) x - y₀| = |odeInt G (u k) 0 x|`.
+We have `|odeInt G (u k) 0 x| ≤ M * |x| ∧ M * |x| ≤ M*h ∧ M*h ≤ M*(α/(M+L*α)) ∧ M*(α/(M+L*α)) ≤ α`.
+End proof.
+Conclude.
+End proof.
+End proof.
+We have `iterate : ∀ (k : ℕ) (x : ℝ), u (k+1) x = y₀ + odeInt G (u k) 0 x`.
+We have `iterates : ∀ k : ℕ, ContinuousOn (u k) D ∧ Set.MapsTo (u k) D Y`.
+We have for every `w : ℝ → ℝ`, if `ContinuousOn w D`, then if `Set.MapsTo w D J`, then `(∀ x ∈ D, w x = y₀ + odeInt G w 0 x) → odeSol D J G 0 y₀ w`.
+Prove `hasLimit : ∃ v : ℝ → ℝ, odeUniform D u v`.
+We have for every `(n k : ℕ) (t : ℝ)`, if `t ∈ D`, then `|odeEval G (u n) t - odeEval G (u k) t| ≤ L * |u n t - u k t| ∧ L * |u n t - u k t| ≤ L * odeDist D (u n) (u k)`.
+We have for every `n k : ℕ`, `odeDist D (u n) (u k) = sSup ((fun t => |u n t - u k t|) '' D)`.
+We have for every `x ∈ D`, `|x| ≤ h ∧ h ≤ α / (M + L*α)`.
+We have for every `(n k : ℕ) (x : ℝ)`, if `x ∈ D`, then `|u (n+1) x - u (k+1) x| = |odeInt G (u n) 0 x - odeInt G (u k) 0 x|`.
+We have for every `(n k : ℕ) (x : ℝ)`, if `x ∈ D`, then `|odeInt G (u n) 0 x - odeInt G (u k) 0 x| = |odeDiffInt G (u n) (u k) x|`.
+We have for every `(n k : ℕ) (x : ℝ)`, if `x ∈ D`, then `|odeDiffInt G (u n) (u k) x| ≤ L * odeDist D (u n) (u k) * |x|`.
+We have for every `(n k : ℕ) (x : ℝ)`, if `x ∈ D`, then `L * odeDist D (u n) (u k) * |x| ≤ (L*α/(M+L*α)) * odeDist D (u n) (u k)`.
+Define `C : ℝ` as `L * α / (M + L * α)`.
+We have `C < 1`.
+We have `contraction : ∀ n k : ℕ, odeDist D (u (n+1)) (u (k+1)) ≤ C * odeDist D (u n) (u k)`.
+We have for every `n k : ℕ`, `k ≤ n ∨ n ≤ k`.
+We have for every `n k : ℕ`, if `k ≤ n`, then `odeDist D (u n) (u k) ≤ C^k * odeDist D (u (n-k)) (u 0)`.
+We have for every `(n k : ℕ) (x : ℝ)`, if `k ≤ n`, then if `x ∈ D`, then `|u (n-k) x - u 0 x| = |u (n-k) x - y₀| ∧ |u (n-k) x - y₀| ≤ α`.
+We have for every `n k : ℕ`, if `k ≤ n`, then `odeDist D (u n) (u k) ≤ C^k * odeDist D (u (n-k)) (u 0) ∧ C^k * odeDist D (u (n-k)) (u 0) ≤ C^k * α`.
+We have `odeCauchy D u`.
+End proof.
+Choose `⟨f, limitOnD⟩` such that there exists `f : ℝ → ℝ` such that `odeUniform D u f`.
+We have `ContinuousOn f D`.
+We have `Set.MapsTo f D Y`.
+Prove `integralEquation : ∀ x ∈ D, f x = y₀ + odeInt G f 0 x`.
+We have for every `n : ℕ`, for every `t ∈ D`, `|odeEval G (u n) t - odeEval G f t| ≤ L * |u n t - f t| ∧ L * |u n t - f t| ≤ L * odeDist D (u n) f`.
+We have `odeConverges (fun n => odeDist D (u n) f) 0 ∧ odeUniform D (fun n => odeEval G (u n)) (odeEval G f)`.
+Introduce `x hx`.
+We have `odeUniform (Set.Icc (min 0 x) (max 0 x)) (fun n => odeEval G (u n)) (odeEval G f)`.
+We have `y₀ + odeInt G f 0 x = y₀ + odeInt G (fun t => odeLim (fun n => u n t)) 0 x`.
+We have `y₀ + odeInt G (fun t => odeLim (fun n => u n t)) 0 x = y₀ + ∫ t in (0 : ℝ)..x, odeLim (fun n => odeEval G (u n) t)`.
+We have `y₀ + (∫ t in (0 : ℝ)..x, odeLim (fun n => odeEval G (u n) t)) = odeLim (fun n => y₀ + odeInt G (u n) 0 x)`.
+We have `odeLim (fun n => y₀ + odeInt G (u n) 0 x) = odeLim (fun n => u (n+1) x) ∧ odeLim (fun n => u (n+1) x) = f x`.
+End proof.
+We have for every `x ∈ D`, `HasDerivWithinAt f (G (x,f x)) D x`.
+We have `f 0 = y₀`.
+Prove `uniqueness : ∀ g : ℝ → ℝ, odeSol D J G 0 y₀ g → Set.EqOn g f D`.
+Introduce `g hg`.
+We have for every `t ∈ D`, `|odeEval G f t - odeEval G g t| ≤ L * odeDist D f g`.
+We have for every `x ∈ D`, `|f x - g x| = |y₀ + odeInt G f 0 x - (y₀ + odeInt G g 0 x)|`.
+We have for every `x ∈ D`, `|y₀ + odeInt G f 0 x - (y₀ + odeInt G g 0 x)| = |odeDiffInt G f g x|`.
+We have for every `x ∈ D`, `|odeDiffInt G f g x| ≤ L * odeDist D f g * |x| ∧ L * odeDist D f g * |x| ≤ L * h * odeDist D f g ∧ L * h * odeDist D f g ≤ L * α / (M + L * α) * odeDist D f g`.
+Define `C : ℝ` as `L * α / (M + L*α)`.
+We have `C < 1`.
+We have `odeDist D f g ≤ C * odeDist D f g`.
+We have `odeDist D f g = 0`.
+We have `Set.EqOn g f D`.
+End proof.
+Conclude.
+End.

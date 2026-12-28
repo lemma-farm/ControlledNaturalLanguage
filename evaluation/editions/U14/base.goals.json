@@ -1,0 +1,1097 @@
+[
+  {
+    "target": "∀ (f : V → V → ℝ), flow f → ∀ (v : V), v ≠ s → v ≠ t → ∑ u, f u v = ∑ w, f v w",
+    "tag": "obligation.step_1",
+    "range": {
+      "end": {
+        "column": 94,
+        "line": 35
+      },
+      "start": {
+        "column": 4,
+        "line": 35
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (f : V → V → ℝ), flow f → ∀ (u v : V), (u, v) ∉ E → f u v = 0",
+    "tag": "obligation.step_2",
+    "range": {
+      "end": {
+        "column": 77,
+        "line": 36
+      },
+      "start": {
+        "column": 4,
+        "line": 36
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (f : V → V → ℝ), sourceValue s f = ∑ w, f s w - ∑ u, f u s",
+    "tag": "obligation.step_3",
+    "range": {
+      "end": {
+        "column": 78,
+        "line": 37
+      },
+      "start": {
+        "column": 4,
+        "line": 37
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ (v : V), v ≠ s → v ≠ t → printed v = 0) ∧ ∑ v, printed v = printed s + printed t",
+    "tag": "obligation.step_4",
+    "range": {
+      "end": {
+        "column": 103,
+        "line": 41
+      },
+      "start": {
+        "column": 6,
+        "line": 41
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∑ v, printed v = 0",
+    "tag": "obligation.step_5",
+    "range": {
+      "end": {
+        "column": 38,
+        "line": 42
+      },
+      "start": {
+        "column": 6,
+        "line": 42
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "sourceValue s f = printed s ∧ printed s = -printed t",
+    "tag": "obligation.step_6",
+    "range": {
+      "end": {
+        "column": 72,
+        "line": 43
+      },
+      "start": {
+        "column": 6,
+        "line": 43
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "sourceValue s f = netOut f s ∧ netOut f s = -netOut f t",
+    "tag": "obligation.step_7",
+    "range": {
+      "end": {
+        "column": 75,
+        "line": 44
+      },
+      "start": {
+        "column": 6,
+        "line": 44
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "sourceValue s f = ∑ u, f u t - ∑ w, f t w",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 45
+      },
+      "start": {
+        "column": 6,
+        "line": 45
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (f : V → V → ℝ), isFeasible s t c f ↔ flow f ∧ ∀ (u v : V), (u, v) ∈ E → 0 ≤ f u v ∧ f u v ≤ c u v",
+    "tag": "obligation.step_8",
+    "range": {
+      "end": {
+        "column": 114,
+        "line": 46
+      },
+      "start": {
+        "column": 4,
+        "line": 46
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (f : V → V → ℝ), maximumFlow s t c f ↔ f ∈ feasibleSet ∧ ∀ g ∈ feasibleSet, sourceValue s g ≤ sourceValue s f",
+    "tag": "obligation.step_9",
+    "range": {
+      "end": {
+        "column": 127,
+        "line": 50
+      },
+      "start": {
+        "column": 4,
+        "line": 50
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "isFeasible 0 5 figCap figFlow ∧ sourceValue 0 figFlow = 10",
+    "tag": "obligation.step_10",
+    "range": {
+      "end": {
+        "column": 77,
+        "line": 54
+      },
+      "start": {
+        "column": 4,
+        "line": 54
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (S T : Finset V), separatingCut s t S T ↔ S ∪ T = Finset.univ ∧ S ∩ T = ∅ ∧ s ∈ S ∧ t ∈ T",
+    "tag": "obligation.step_11",
+    "range": {
+      "end": {
+        "column": 108,
+        "line": 56
+      },
+      "start": {
+        "column": 4,
+        "line": 56
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (S T : Finset V), acrossCut c S T = ∑ u ∈ S, ∑ v ∈ T, c u v",
+    "tag": "obligation.step_12",
+    "range": {
+      "end": {
+        "column": 78,
+        "line": 57
+      },
+      "start": {
+        "column": 4,
+        "line": 57
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (u v : V), (u, v) ∉ E → c u v = 0",
+    "tag": "obligation.step_13",
+    "range": {
+      "end": {
+        "column": 52,
+        "line": 58
+      },
+      "start": {
+        "column": 4,
+        "line": 58
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (S T : Finset V) (b : V → V → ℝ),\n  separatingCut s t S T → (∀ u ∈ S, ∀ v ∈ T, b u v = c u v) → acrossCut b S T = acrossCut c S T",
+    "tag": "obligation.step_14",
+    "range": {
+      "end": {
+        "column": 148,
+        "line": 59
+      },
+      "start": {
+        "column": 4,
+        "line": 59
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (S T : Finset V),\n  minimumCut s t c S T ↔\n    separatingCut s t S T ∧ ∀ (U W : Finset V), separatingCut s t U W → acrossCut c S T ≤ acrossCut c U W",
+    "tag": "obligation.step_15",
+    "range": {
+      "end": {
+        "column": 159,
+        "line": 60
+      },
+      "start": {
+        "column": 4,
+        "line": 60
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "separatingCut 0 5 {0, 1, 2} {3, 4, 5} ∧\n  acrossCut figCap {0, 1, 2} {3, 4, 5} = 5 + 10 ∧ acrossCut figCap {0, 1, 2} {3, 4, 5} = 15",
+    "tag": "obligation.step_16",
+    "range": {
+      "end": {
+        "column": 158,
+        "line": 61
+      },
+      "start": {
+        "column": 4,
+        "line": 61
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (S T : Finset V),\n  minimumCut s t c S T → ∀ (f : V → V → ℝ), isFeasible s t c f → (∀ u ∈ S, ∀ v ∈ T, f u v = 0) → sourceValue s f ≤ 0",
+    "tag": "obligation.step_17",
+    "range": {
+      "end": {
+        "column": 149,
+        "line": 62
+      },
+      "start": {
+        "column": 4,
+        "line": 62
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "sourceValue s f = netOut f s",
+    "tag": "obligation.step_18",
+    "range": {
+      "end": {
+        "column": 49,
+        "line": 65
+      },
+      "start": {
+        "column": 6,
+        "line": 65
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "netOut f s = ∑ v ∈ S, netOut f v",
+    "tag": "obligation.step_19",
+    "range": {
+      "end": {
+        "column": 53,
+        "line": 66
+      },
+      "start": {
+        "column": 6,
+        "line": 66
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∑ v ∈ S, netOut f v = ∑ v ∈ S, ∑ w, f v w - ∑ v ∈ S, ∑ u, f u v",
+    "tag": "obligation.step_20",
+    "range": {
+      "end": {
+        "column": 90,
+        "line": 67
+      },
+      "start": {
+        "column": 6,
+        "line": 67
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∑ v ∈ S, ∑ w, f v w - ∑ v ∈ S, ∑ u, f u v = ∑ v ∈ S, ∑ w ∈ Sᶜ, f v w - ∑ v ∈ S, ∑ u ∈ Sᶜ, f u v",
+    "tag": "obligation.step_21",
+    "range": {
+      "end": {
+        "column": 124,
+        "line": 68
+      },
+      "start": {
+        "column": 6,
+        "line": 68
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∑ v ∈ S, ∑ w ∈ Sᶜ, f v w - ∑ v ∈ S, ∑ u ∈ Sᶜ, f u v = acrossCut f S T - acrossCut f T S",
+    "tag": "obligation.step_22",
+    "range": {
+      "end": {
+        "column": 112,
+        "line": 69
+      },
+      "start": {
+        "column": 6,
+        "line": 69
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "acrossCut f S T - acrossCut f T S ≤ acrossCut f S T",
+    "tag": "obligation.step_23",
+    "range": {
+      "end": {
+        "column": 72,
+        "line": 70
+      },
+      "start": {
+        "column": 6,
+        "line": 70
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "acrossCut f S T ≤ ∑ v ∈ S, ∑ w ∈ T, c v w",
+    "tag": "obligation.step_24",
+    "range": {
+      "end": {
+        "column": 62,
+        "line": 71
+      },
+      "start": {
+        "column": 6,
+        "line": 71
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∑ v ∈ S, ∑ w ∈ T, c v w = acrossCut c S T",
+    "tag": "obligation.step_25",
+    "range": {
+      "end": {
+        "column": 64,
+        "line": 72
+      },
+      "start": {
+        "column": 6,
+        "line": 72
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ v ∈ S, v ≠ s → netOut f v = 0",
+    "tag": "obligation.step_26",
+    "range": {
+      "end": {
+        "column": 52,
+        "line": 73
+      },
+      "start": {
+        "column": 6,
+        "line": 73
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∑ v ∈ S, ∑ w ∈ S, f v w - ∑ v ∈ S, ∑ u ∈ S, f u v = 0",
+    "tag": "obligation.step_27",
+    "range": {
+      "end": {
+        "column": 78,
+        "line": 74
+      },
+      "start": {
+        "column": 6,
+        "line": 74
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "acrossCut f S T - acrossCut f T S = acrossCut f S T ↔ ∀ v ∈ T, ∀ u ∈ S, avoids f v u",
+    "tag": "obligation.step_28",
+    "range": {
+      "end": {
+        "column": 105,
+        "line": 75
+      },
+      "start": {
+        "column": 6,
+        "line": 75
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "acrossCut f S T = acrossCut c S T ↔ ∀ u ∈ S, ∀ v ∈ T, saturates f u v",
+    "tag": "obligation.step_29",
+    "range": {
+      "end": {
+        "column": 90,
+        "line": 76
+      },
+      "start": {
+        "column": 6,
+        "line": 76
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "sourceValue s f ≤ acrossCut c S T ∧\n  (sourceValue s f = acrossCut c S T ↔ (∀ u ∈ S, ∀ v ∈ T, saturates f u v) ∧ ∀ v ∈ T, ∀ u ∈ S, avoids f v u)",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 77
+      },
+      "start": {
+        "column": 6,
+        "line": 77
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (f : V → V → ℝ) (S T : Finset V),\n  isFeasible s t c f →\n    separatingCut s t S T → sourceValue s f = acrossCut c S T → maximumFlow s t c f ∧ minimumCut s t c S T",
+    "tag": "obligation.step_30",
+    "range": {
+      "end": {
+        "column": 178,
+        "line": 78
+      },
+      "start": {
+        "column": 4,
+        "line": 78
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "reduced → ∀ (u v : V), c u v = 0 ∨ c v u = 0",
+    "tag": "obligation.step_31",
+    "range": {
+      "end": {
+        "column": 61,
+        "line": 83
+      },
+      "start": {
+        "column": 4,
+        "line": 83
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "reducedEdges Esub ∧\n  offEdgesZero Esub Csub ∧\n    ∀ (u v : V), (u, v) ∈ E → Csub (Sum.inl u) (Sum.inr (u, v)) = c u v ∧ Csub (Sum.inr (u, v)) (Sum.inl v) = c u v",
+    "tag": "obligation.step_32",
+    "range": {
+      "end": {
+        "column": 173,
+        "line": 88
+      },
+      "start": {
+        "column": 4,
+        "line": 88
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (z : ℝ), (∃ f, maximumFlow s t c f ∧ sourceValue s f = z) ↔ ∃ g, maximumFlow s₀ t₀ Csub g ∧ sourceValue s₀ g = z",
+    "tag": "obligation.step_33",
+    "range": {
+      "end": {
+        "column": 179,
+        "line": 89
+      },
+      "start": {
+        "column": 4,
+        "line": 89
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (z : ℝ),\n  (∃ S T, minimumCut s t c S T ∧ acrossCut c S T = z) ↔ ∃ U W, minimumCut s₀ t₀ Csub U W ∧ acrossCut Csub U W = z",
+    "tag": "obligation.step_34",
+    "range": {
+      "end": {
+        "column": 173,
+        "line": 90
+      },
+      "start": {
+        "column": 4,
+        "line": 90
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (d : Fin 2 → Fin 2 → ℝ),\n  d 0 1 = 10 →\n    d 1 0 = 7 →\n      splitCapacity d (Sum.inl 0) (Sum.inr (0, 1)) = 10 ∧\n        splitCapacity d (Sum.inr (0, 1)) (Sum.inl 1) = 10 ∧\n          splitCapacity d (Sum.inl 1) (Sum.inr (1, 0)) = 7 ∧ splitCapacity d (Sum.inr (1, 0)) (Sum.inl 0) = 7",
+    "tag": "obligation.step_35",
+    "range": {
+      "end": {
+        "column": 274,
+        "line": 91
+      },
+      "start": {
+        "column": 4,
+        "line": 91
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (u v : Y), r u v = if (u, v) ∈ D then k u v - f u v else if (v, u) ∈ D then f v u else 0",
+    "tag": "obligation.step_36",
+    "range": {
+      "end": {
+        "column": 111,
+        "line": 97
+      },
+      "start": {
+        "column": 8,
+        "line": 97
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (u v : Y), (u, v) ∈ D → ∀ (d : ℝ), 0 ≤ d → (d ≤ r u v ↔ f u v + d ≤ k u v)",
+    "tag": "obligation.step_37",
+    "range": {
+      "end": {
+        "column": 95,
+        "line": 98
+      },
+      "start": {
+        "column": 8,
+        "line": 98
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (u v : Y), 0 ≤ r u v",
+    "tag": "obligation.step_38",
+    "range": {
+      "end": {
+        "column": 43,
+        "line": 99
+      },
+      "start": {
+        "column": 8,
+        "line": 99
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (u v : Y), (u, v) ∉ D → 0 < f v u → 0 < r u v",
+    "tag": "obligation.step_39",
+    "range": {
+      "end": {
+        "column": 68,
+        "line": 100
+      },
+      "start": {
+        "column": 8,
+        "line": 100
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(2, 1) ∉ figEdges ∧ 0 < resCap figEdges figCap figFlow 2 1",
+    "tag": "obligation.step_40",
+    "range": {
+      "end": {
+        "column": 81,
+        "line": 101
+      },
+      "start": {
+        "column": 8,
+        "line": 101
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ (u v : Y), 0 < f u v → f u v < k u v → (u, v) ∈ residualEdges ∧ (v, u) ∈ residualEdges",
+    "tag": "obligation.step_41",
+    "range": {
+      "end": {
+        "column": 109,
+        "line": 103
+      },
+      "start": {
+        "column": 8,
+        "line": 103
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "figResidual =\n  ![![0, 10, 10, 0, 0, 0], ![10, 0, 0, 5, 0, 0], ![0, 10, 0, 0, 0, 0], ![0, 0, 15, 0, 5, 10], ![0, 0, 10, 5, 0, 15],\n    ![0, 0, 0, 5, 5, 0]]",
+    "tag": "obligation.step_42",
+    "range": {
+      "end": {
+        "column": 172,
+        "line": 105
+      },
+      "start": {
+        "column": 8,
+        "line": 105
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "resReach r a b ∨ ¬resReach r a b",
+    "tag": "obligation.step_43",
+    "range": {
+      "end": {
+        "column": 56,
+        "line": 106
+      },
+      "start": {
+        "column": 8,
+        "line": 106
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ p, augmenting r a b p",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 59,
+        "line": 109
+      },
+      "start": {
+        "column": 10,
+        "line": 109
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ F, bottleneck r p F",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 52,
+        "line": 110
+      },
+      "start": {
+        "column": 10,
+        "line": 110
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "augmenting figResidual 0 5 figPath ∧\n  bottleneck figResidual figPath 5 ∧\n    pushPath figEdges figFlow figPath 5 =\n      ![![0, 10, 5, 0, 0, 0], ![0, 0, 5, 5, 0, 0], ![0, 0, 0, 0, 10, 0], ![0, 0, 0, 0, 0, 5], ![0, 0, 0, 0, 0, 10],\n        ![0, 0, 0, 0, 0, 0]]",
+    "tag": "obligation.step_44",
+    "range": {
+      "end": {
+        "column": 265,
+        "line": 113
+      },
+      "start": {
+        "column": 10,
+        "line": 113
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(u, v) ∈ pathEdges p ∨ (v, u) ∈ pathEdges p ∨ (u, v) ∉ pathEdges p ∧ (v, u) ∉ pathEdges p",
+    "tag": "obligation.step_45",
+    "range": {
+      "end": {
+        "column": 120,
+        "line": 117
+      },
+      "start": {
+        "column": 14,
+        "line": 117
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g u v = f u v + F ∧ f u v + F > f u v ∧ f u v ≥ 0",
+    "tag": "obligation.step_46",
+    "range": {
+      "end": {
+        "column": 80,
+        "line": 120
+      },
+      "start": {
+        "column": 16,
+        "line": 120
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g u v = f u v + F ∧ f u v + F ≤ f u v + r u v ∧ f u v + r u v = f u v + k u v - f u v ∧ f u v + k u v - f u v = k u v",
+    "tag": "obligation.step_47",
+    "range": {
+      "end": {
+        "column": 148,
+        "line": 121
+      },
+      "start": {
+        "column": 16,
+        "line": 121
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "0 ≤ g u v ∧ g u v ≤ k u v",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 24,
+        "line": 122
+      },
+      "start": {
+        "column": 16,
+        "line": 122
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g u v = f u v - F ∧ f u v - F < f u v ∧ f u v ≤ k u v",
+    "tag": "obligation.step_48",
+    "range": {
+      "end": {
+        "column": 84,
+        "line": 125
+      },
+      "start": {
+        "column": 16,
+        "line": 125
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "g u v = f u v - F ∧ f u v - F ≥ f u v - r v u ∧ f u v - r v u = f u v - f u v ∧ f u v - f u v = 0",
+    "tag": "obligation.step_49",
+    "range": {
+      "end": {
+        "column": 128,
+        "line": 126
+      },
+      "start": {
+        "column": 16,
+        "line": 126
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "0 ≤ g u v ∧ g u v ≤ k u v",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 24,
+        "line": 127
+      },
+      "start": {
+        "column": 16,
+        "line": 127
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(u, v) ∉ pathEdges p → (v, u) ∉ pathEdges p → g u v = f u v ∧ 0 ≤ g u v ∧ g u v ≤ k u v",
+    "tag": "obligation.step_50",
+    "range": {
+      "end": {
+        "column": 116,
+        "line": 128
+      },
+      "start": {
+        "column": 14,
+        "line": 128
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "0 ≤ g u v ∧ g u v ≤ k u v",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 22,
+        "line": 129
+      },
+      "start": {
+        "column": 14,
+        "line": 129
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "isFeasible a b k f",
+    "tag": "obligation.step_51",
+    "range": {
+      "end": {
+        "column": 45,
+        "line": 130
+      },
+      "start": {
+        "column": 12,
+        "line": 130
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "isFeasible a b k g",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 20,
+        "line": 131
+      },
+      "start": {
+        "column": 12,
+        "line": 131
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∃! v, (a, v) ∈ pathEdges p) ∧\n  (∀ (u : Y), (u, a) ∉ pathEdges p) ∧ sourceValue a g = sourceValue a f + F ∧ sourceValue a f + F > sourceValue a f",
+    "tag": "obligation.step_52",
+    "range": {
+      "end": {
+        "column": 171,
+        "line": 132
+      },
+      "start": {
+        "column": 10,
+        "line": 132
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "isFeasible a b k g ∧ sourceValue a f < sourceValue a g",
+    "tag": "obligation.step_53",
+    "range": {
+      "end": {
+        "column": 79,
+        "line": 133
+      },
+      "start": {
+        "column": 10,
+        "line": 133
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "¬maximumFlow a b k f",
+    "tag": "obligation.step_54",
+    "range": {
+      "end": {
+        "column": 46,
+        "line": 134
+      },
+      "start": {
+        "column": 10,
+        "line": 134
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "¬maximumFlow a b k f",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 18,
+        "line": 135
+      },
+      "start": {
+        "column": 10,
+        "line": 135
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ S, ∀ (v : Y), v ∈ S ↔ resReach r a v",
+    "tag": "obligation.existence",
+    "range": {
+      "end": {
+        "column": 74,
+        "line": 138
+      },
+      "start": {
+        "column": 10,
+        "line": 138
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "separatingCut a b S T",
+    "tag": "obligation.step_55",
+    "range": {
+      "end": {
+        "column": 46,
+        "line": 140
+      },
+      "start": {
+        "column": 10,
+        "line": 140
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ u ∈ S, ∀ v ∈ T, r u v = k u v - f u v + f v u ∧ k u v - f u v + f v u = 0",
+    "tag": "obligation.step_56",
+    "range": {
+      "end": {
+        "column": 104,
+        "line": 141
+      },
+      "start": {
+        "column": 10,
+        "line": 141
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∀ u ∈ S, ∀ v ∈ T, 0 ≤ k u v - f u v ∧ 0 ≤ f v u ∧ k u v - f u v = 0 ∧ f v u = 0",
+    "tag": "obligation.step_57",
+    "range": {
+      "end": {
+        "column": 104,
+        "line": 142
+      },
+      "start": {
+        "column": 10,
+        "line": 142
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "(∀ u ∈ S, ∀ v ∈ T, f u v = k u v) ∧ ∀ v ∈ T, ∀ u ∈ S, f v u = 0",
+    "tag": "obligation.step_58",
+    "range": {
+      "end": {
+        "column": 88,
+        "line": 143
+      },
+      "start": {
+        "column": 10,
+        "line": 143
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "sourceValue a f = acrossCut k S T ∧ maximumFlow a b k f ∧ minimumCut a b k S T",
+    "tag": "obligation.step_59",
+    "range": {
+      "end": {
+        "column": 103,
+        "line": 144
+      },
+      "start": {
+        "column": 10,
+        "line": 144
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "∃ S T, maximumFlow a b k f ∧ minimumCut a b k S T ∧ sourceValue a f = acrossCut k S T",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 18,
+        "line": 145
+      },
+      "start": {
+        "column": 10,
+        "line": 145
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "¬maximumFlow a b k f ∨ ∃ S T, maximumFlow a b k f ∧ minimumCut a b k S T ∧ sourceValue a f = acrossCut k S T",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 16,
+        "line": 146
+      },
+      "start": {
+        "column": 8,
+        "line": 146
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "flowEqualsCut a b k",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 14,
+        "line": 147
+      },
+      "start": {
+        "column": 6,
+        "line": 147
+      }
+    },
+    "origin": "tactic"
+  },
+  {
+    "target": "flowEqualsCut s t c",
+    "tag": "obligation.conclusion",
+    "range": {
+      "end": {
+        "column": 12,
+        "line": 148
+      },
+      "start": {
+        "column": 4,
+        "line": 148
+      }
+    },
+    "origin": "tactic"
+  }
+]
